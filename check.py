@@ -48,3 +48,21 @@ print(len(pages),'reachable unique URLs with canonical tags, unique titles and p
 home=file('/').read_text()
 assert home.count('name="google-site-verification"') == 1
 assert home.index('<head>') < home.index('<meta name="google-site-verification"') < home.index('</head>') < home.index('<body>')
+
+# Check nested pages and redirects, even if excluded from the sitemap.
+class Icons(HTMLParser):
+ def __init__(self,page):
+  super().__init__()
+  self.url=base+'/'+page.relative_to(root).as_posix()
+  self.links=[]
+ def handle_starttag(self,tag,attrs):
+  a=dict(attrs)
+  if tag=='link' and a.get('rel') in ('icon','apple-touch-icon'):
+   self.links.append((a['rel'],urljoin(self.url,a['href'])))
+expected=[('icon',base+'/favicon.png'),('icon',base+'/favicon.svg'),('apple-touch-icon',base+'/apple-touch-icon.png')]
+for _,asset in expected:
+ assert file(urlparse(asset).path).stat().st_size>0,asset
+for page in root.rglob('*.html'):
+ icons=Icons(page)
+ icons.feed(page.read_text().split('</head>',1)[0].split('<body',1)[0])
+ assert sorted(icons.links)==sorted(expected),(page,icons.links)
