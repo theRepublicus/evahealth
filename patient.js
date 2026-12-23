@@ -514,12 +514,19 @@ function takeaways(s){
  <div class="briefSource">Source · ${official(s.id,'ClinicalTrials.gov')}</div></details>`
 }
 const patientTerms=[
+ [/sacituzumab govitecan|sacituzumab tirumotecan/i,'Targeted cancer medicine','This medicine attaches to a protein called TROP2 on cells and delivers a cancer drug. It can affect healthy cells too.'],
+ [/pembrolizumab/i,'Pembrolizumab','A medicine that helps the immune system recognise and attack cancer cells.'],
+ [/hormone receptor-positive/i,'Hormone receptor-positive','The cancer cells have proteins that can use oestrogen or progesterone signals to grow. Hormone treatments may help block these signals.'],
+ [/antibody[–-]drug conjugates?/i,'Antibody–drug conjugate','A medicine in two parts. One part finds a target on cells and carries a cancer drug to them.'],
+ [/MRI/i,'MRI','A scan that uses magnets and radio waves to make detailed pictures inside the body.'],
+ [/HER2-ultralow/i,'HER2-ultralow','A test found a very small amount of HER2 protein on the cancer cells. Your doctor can explain the result.'],
+ [/oestrogen receptors?|progesterone receptors?|receptors?/i,'Receptor','A protein that picks up signals. Some breast cancer cells use signals from hormones to grow.'],
  [/PD-L1/i,'PD-L1','A protein that can help cancer cells avoid the immune system. The level on a tumour sample can affect which treatments a study offers.'],
  [/infusions?/i,'Infusion','A medicine given slowly, often through a small tube in a vein.'],
  [/cycles?/i,'Treatment cycle','A block of time in a treatment plan. It may include days on treatment and days off.'],
  [/placebo/i,'Placebo','A look-alike treatment without the active study medicine. Other treatments may still be given.'],
  [/HER2-positive/i,'HER2-positive','The cancer cells have high levels of HER2 protein or extra copies of the HER2 gene. Some medicines target HER2.'],
- [/HER2-negative/i,'HER2-negative','The cancer does not meet the test criteria for HER2-positive disease. Your team can explain the exact score.'],
+ [/HER2-negative/i,'HER2-negative','The lab test did not show high enough levels of HER2 for a positive result. Your team can explain the exact score.'],
  [/HER2-low/i,'HER2-low','A small amount of HER2 protein was found on the cancer cells. Your team can check whether your result fits the study.'],
  [/HER2/i,'HER2','A protein involved in cell growth. A lab test on the cancer helps determine which treatments may be suitable.'],
  [/ER-positive|ER-negative|hormone-sensitive|low-ER|hormone receptors?|ER|PR/i,'Hormone receptors','These proteins can let hormones help cancer cells grow. ER refers to oestrogen receptors and PR to progesterone receptors.'],
@@ -537,6 +544,7 @@ const patientTerms=[
  [/docetaxel/i,'Docetaxel','A chemotherapy medicine usually given through a drip into a vein.'],
  [/biops(?:y|ies)/i,'Biopsy','A procedure to take a small sample of tissue or cells for testing.'],
  [/pathology report/i,'Pathology report','Lab results from tissue or cells removed during a biopsy or surgery. Your care team can give you a copy.'],
+ [/pathology/i,'Pathology','Lab tests on cells or tissue to find out more about a disease.'],
  [/biomarkers?/i,'Biomarker','A feature of a tumour or your body that can help doctors choose tests or treatments.'],
  [/mastectomy/i,'Mastectomy','Surgery to remove the breast.'],
  [/lumpectomy|breast-conserving surgery/i,'Breast-conserving surgery','Surgery to remove the cancer and some surrounding tissue while keeping most of the breast.'],

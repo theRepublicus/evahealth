@@ -101,8 +101,8 @@ page('/guide/','How to find a breast cancer clinical trial in Australia | Eva','
 <h2>Which studies should I look at?</h2><p>Choose <a href="/treatments/">new treatments</a> to see medicines and combinations being tested. Choose <a href="/research/">general research</a> for studies that may involve scans, surgery or how existing care is given. Ask what changes for you if you take part.</p>
 <h2>What if I don’t know my HER2 status?</h2><p>Choose “I’m not sure” to keep your results. Look for HER2 in the lab report from your biopsy or surgery. Ask your care team to explain the final result if the report says 2+ or equivocal.</p>
 <h2>Can I join if I match?</h2><p>Only the trial team can confirm. They may need your previous treatment dates, test results and other information. Save the study or bring its NCT number to your visit.</p>
-<p><a href="/resources/">Find breast cancer support</a> · <a href="/research/state-of-breast-cancer/">Read about treatment research</a></p><h2>What should I ask?</h2><p><a href="/tools/appointment-questions/">Make a question list</a> or <a href="/tools/travel-costs/">estimate your travel costs</a>.</p><ul><li>Is the nearest hospital still accepting participants?</li><li>Which tests, treatments and visits would be extra?</li><li>What are the possible risks and alternatives?</li><li>Do I need a referral, and who pays for travel?</li></ul><p>Use the contact details on the official registry record to reach the team.</p><p><a href="https://www.australianclinicaltrials.gov.au/">Australian Clinical Trials</a> · <a href="https://www.cancer.gov/types/breast/diagnosis/breast-cancer-biomarker-tests">HER2 information from the National Cancer Institute</a></p>''')
-page('/sources/','Where Eva gets trial information and how matching works','Understand the registry source, study categories, limitations of matching and how to check current availability.','Where does Eva get its information?',f'''<p>Eva helps people explore Australian breast cancer research. It does not determine eligibility or provide medical advice.</p>
+<p><a href="/resources/">Find breast cancer support</a> · <a href="/research/state-of-breast-cancer/">Read about treatment research</a></p><h2>What should I ask?</h2><p><a href="/tools/appointment-questions/">Make a question list</a> or <a href="/tools/travel-costs/">estimate your travel costs</a>.</p><ul><li>Is the nearest hospital still accepting participants?</li><li>Which tests, treatments and visits would be extra?</li><li>What are the possible risks and alternatives?</li><li>Do I need a referral, and who pays for travel?</li></ul><p>Find the study team’s contact details on ClinicalTrials.gov.</p><p><a href="https://www.australianclinicaltrials.gov.au/">Australian Clinical Trials</a> · <a href="https://www.cancer.gov/types/breast/diagnosis/breast-cancer-biomarker-tests">HER2 information from the National Cancer Institute</a></p>''')
+page('/sources/','Where Eva gets trial information and how matching works','Understand the registry source, study categories, limitations of matching and how to check current availability.','Where does Eva get its information?',f'''<p>Eva helps people explore Australian breast cancer research. Only the study team can say if you can join. Ask your doctor for medical advice.</p>
 <h2>What is included?</h2><p>The <a href="/studies/">directory</a> uses a {pretty} snapshot from <a href="https://clinicaltrials.gov/">ClinicalTrials.gov</a>. Eva looks for breast cancer studies at named Australian sites listed as open. We leave out disputed sites. Some trials include several cancer types.</p>
 <p>The finder checks for updates, so it may show newer results. Places can vary by hospital. Call before you travel.</p>
 <p>Eva may miss some trials. You can also search the <a href="https://www.anzctr.org.au/">Australian New Zealand Clinical Trials Registry</a>.</p>
@@ -147,9 +147,15 @@ mast=f'''<header class="evaNav"><a class="evaLogo" href="/" aria-label="Eva tria
 mast=mast.replace('</nav></header>',Path('patient-menu.html').read_text()+'</nav></header>',1)
 for asset in ('public-nav.css','public-nav.js'):
  shutil.copy(asset,root)
+import hashlib
+# Use the same definitions as the interactive finder.
+terms=Path('patient.js').read_text().split('const patientTerms=')[1].split('let definitionId=')[0]
+helpjs='(()=>{const patientTerms='+terms+Path('word-help.js').read_text()+'\nenableWordHelp(document.querySelector("main"))})()'
+(root/'public-words.js').write_text(helpjs)
+wordversion=hashlib.sha256(helpjs.encode()).hexdigest()[:12]
 for pagefile in root.glob('**/index.html'):
  if pagefile in (root/'index.html',root/'hospitals/index.html'):continue
- content=pagefile.read_text()
+ content=pagefile.read_text().replace('</head>',f'<script defer src="/public-words.js?v={wordversion}"></script></head>',1)
  original=re.search(r'<header[^>]*>.*?</header>',content,re.S)[0]
  extra=''.join(a for a in re.findall(r'<a [^>]+>[^<]+</a>',original) if '#saved' not in a and re.search(r'href="[^"]+"',a)[0] not in content.split('<footer>')[-1])
  content=content.replace(original,mast,1)

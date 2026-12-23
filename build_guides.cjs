@@ -36,7 +36,7 @@ for(const t of topics){
  <div class="grid" id="list">${rows.slice(0,6).map((s,i)=>guideCard(s,t.slug,i)).join('')}</div>
  <button id="more" ${rows.length<=6?'hidden':''}>Show ${Math.max(0,Math.min(6,rows.length-6))} more ↓</button>
  <noscript><p>Check for updates on ClinicalTrials.gov.</p>${rows.map(s=>`<p><a href="https://clinicaltrials.gov/study/${s.id}">${safe(s.name)} · ${s.id}</a></p>`).join('')}</noscript></section></div>
- <section id="guides" class="wrap"><h2>More patient guides</h2><div class="links">${links(topics.filter(i=>i!==t),'../')}<a href="../../#results">Browse all studies →</a></div><p class="note">Further reading · <a href="${source}">${t.label||'Breast cancer biomarker testing'}</a></p></section></main>
+ <section id="guides" class="wrap"><h2>More patient guides</h2><div class="links">${links(topics.filter(i=>i!==t),'../')}<a href="../../#results">Browse all studies →</a></div><p class="note">Further reading · <a href="${source}">${t.label||'Tests that guide breast cancer treatment'}</a></p></section></main>
  <footer><div class="wrap"><a href="../../">Eva trial finder</a><a href="https://clinicaltrials.gov/">ClinicalTrials.gov</a><a href="../../team.html">Study coordinator →</a></div></footer>
  <script type="application/json" id="guide-data">${json({topic:t.slug,initial:rows})}</script></body></html>`
  fs.mkdirSync(root+'/'+t.slug,{recursive:true})
@@ -71,7 +71,7 @@ for(const a of [null,...areas]){
  <div class="grid" id="cards">${rows.slice(0,6).map((s,i)=>cityCard(s,i,'')).join('')}</div><button id="expand" ${rows.length<=6?'hidden':''}>Show ${Math.max(0,Math.min(6,rows.length-6))} more ↓</button>
  <noscript>${rows.map(s=>`<p><a href="https://clinicaltrials.gov/study/${s.id}">${safe(s.name)} · ${s.id}</a></p>`).join('')}</noscript>
  </section></div></div>
- <section class="wrap" id="empty" ${rows.length?'hidden':''}><h2>No local studies listed right now</h2><small id="emptyDate">As of ${stamp}</small><p>Eva has no named recruiting site in the ${city} area in this search. Other studies may be available through your care team or the <a href="https://www.anzctr.org.au/">Australian New Zealand Clinical Trials Registry</a>.</p><nav><a class="pill" href="../">Check another city →</a><a href="../../#results">Browse all Australian trials</a></nav></section>
+ <section class="wrap" id="empty" ${rows.length?'hidden':''}><h2>No local studies listed right now</h2><small id="emptyDate">As of ${stamp}</small><p>Ask your care team about local trials or <a href="https://www.anzctr.org.au/">search Australian and New Zealand trials</a>.</p><nav><a class="pill" href="../">Check another city →</a><a href="../../#results">Browse all Australian trials</a></nav></section>
  <section class="wrap"><h2>Planning your visits</h2><p>Ask which visits need to happen at the trial hospital and whether you can have blood tests or scans closer to home. Check travel costs before booking.</p><div class="links"><a href="../../guides/travel/">Travel and accommodation →</a><a href="../../guides/referrals/">Asking for a referral →</a><a href="../">Other Australian cities →</a></div></section>`:
  `<section class="wrap" id="browse"><h2>Find your nearest centre</h2><p>Counts include named sites in each city and its surrounding suburbs. One study may appear in several cities.</p>${note}<div id="directory">${cityLinks(groups,'./')}</div></section>`
  const links=city?rows.map(s=>({name:s.name,url:'https://clinicaltrials.gov/study/'+s.id})):areas.map(t=>({name:t.name,url:canonical+t.slug+'/'}))

@@ -7,7 +7,7 @@
 <label><input type="checkbox">Do I need any more tests or a referral?</label>
 <label><input type="checkbox">What are my other treatment options?</label></fieldset>
 <fieldset><legend>Treatment and safety</legend>
-<label><input type="checkbox">How is my treatment group chosen? Could I receive a placebo?</label>
+<label><input type="checkbox">How is my treatment group chosen? Could I get a look-alike treatment without the study drug?</label>
 <label><input type="checkbox">What benefits and side effects are known, and what’s still uncertain?</label>
 <label><input type="checkbox">What happens if I decide to stop?</label></fieldset>
 <fieldset><legend>Visits and costs</legend>

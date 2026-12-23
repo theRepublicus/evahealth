@@ -20,6 +20,7 @@ function homePage(push=true){
   homeRoot=$('#patientHome').attachShadow({mode:'open'})
   homeRoot.append($('#homeTemplate').content.cloneNode(true))
  }
+ if(!homeRoot.wordHelp){enableWordHelp(homeRoot);homeRoot.wordHelp=true}
  const second=homeRoot.querySelector('.secondPortrait')
  const swap=()=>{
   if(second.isConnected&&!motionPreference.matches)second.setAttribute('href','./eva-sunlight.webp')
@@ -136,6 +137,7 @@ function refreshHome(){
   function fact(tag,key,text){
    const el=add(tag,text)
    el.className='fact'
+   if(tag==='p'){const copy=document.createElement('span');copy.textContent=text;el.replaceChildren(copy)}
    el.insertAdjacentHTML('afterbegin',studyIcon(key))
    return el
   }

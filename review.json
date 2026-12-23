@@ -308,7 +308,7 @@
    "who": "Early invasive breast cancer that is ER-positive, HER2-positive or both",
    "detail": "The team studies cancer returning in the same breast after surgery without radiation. Follow-up lasts up to ten years.",
    "ask": "Which MRI findings would allow me to skip radiation in this study?",
-   "participation": "The team reviews an MRI taken before surgery and your surgery results. People who meet the criteria skip radiation and have follow-up to check for cancer returning in the same breast.",
+   "participation": "The team reviews an MRI taken before surgery and your surgery results. If you can join, you skip radiation and have check-ups to see if cancer comes back in the same breast.",
    "what": "Can an MRI scan before surgery show who might safely skip radiation afterwards?"
   },
   "checks": [
@@ -541,7 +541,7 @@
    "goal": "Which hormone treatment works better as a first treatment for advanced disease?",
    "who": "Advanced ER-positive, HER2-negative breast cancer",
    "detail": "Everyone takes ribociclib. The hormone medicine is either palazestrant or letrozole.",
-   "ask": "Does treatment I had for early breast cancer count as prior treatment here?",
+   "ask": "Does treatment for early breast cancer count in this study?",
    "participation": "You would take ribociclib, one hormone medicine and a placebo. The placebo looks like the other hormone medicine but has no active drug.",
    "random": true,
    "what": "Researchers compare two hormone treatments, each taken with ribociclib."
@@ -681,7 +681,7 @@
    "goal": "Which HER2 medicine works better alongside chemotherapy?",
    "who": "HER2-positive breast cancer that has spread after earlier treatment",
    "detail": "The doctor chooses the chemotherapy. The other medicine is zanidatamab or trastuzumab.",
-   "ask": "Does the reason I stopped my last HER2 treatment affect eligibility?",
+   "ask": "Does it matter why I stopped my last HER2 treatment?",
    "participation": "The team checks whether your cancer grew during treatment with trastuzumab deruxtecan (T-DXd) or whether side effects meant you had to stop. You would then receive chemotherapy with one of two HER2 medicines.",
    "random": true,
    "what": "Researchers compare zanidatamab and trastuzumab, each given with chemotherapy."
@@ -863,7 +863,7 @@
   "card": "Testing doses of kesonotide, which targets a protein called vimentin.",
   "takeaways": {
    "goal": "How well do people tolerate increasing doses of kesonotide?",
-   "who": "People with solid tumours that are locally advanced or have spread to distant parts of the body (metastatic)",
+   "who": "People with solid tumours that are locally advanced or have spread to distant parts of the body",
    "detail": "The breast cancer group can include people whose cancer has spread only to the bones.",
    "ask": "How would the team assess a response if my cancer is only in bone?",
    "participation": "Early groups receive increasing doses of kesonotide. The team then studies the selected doses in more people.",
@@ -941,7 +941,7 @@
    "ask": "How soon after surgery would treatment start?",
    "participation": "One group has sacituzumab tirumotecan every two weeks and pembrolizumab every six weeks for 24 weeks. The other receives treatment chosen by the doctor.",
    "random": true,
-   "what": "Researchers test a targeted drug with immunotherapy after surgery to see if cancer returns less often. Immunotherapy helps the immune system fight cancer."
+   "what": "Researchers test a targeted drug with immunotherapy after surgery to see if cancer returns less often."
   },
   "checks": [
    [
@@ -1034,10 +1034,10 @@
    "goal": "Can a targeted drug with or without immunotherapy help people live longer than chemotherapy?",
    "who": "Triple-negative breast cancer that has returned and cannot be removed, or has spread",
    "detail": "The study looks at the first drug treatment for advanced disease and tracks how long the cancer stays under control.",
-   "ask": "Does chemotherapy I had for earlier disease affect eligibility?",
+   "ask": "Can I join if I had chemotherapy for breast cancer before?",
    "participation": "Two groups receive sacituzumab tirumotecan through a vein every two weeks, with or without pembrolizumab. The third receives chemotherapy chosen by the doctor.",
    "random": true,
-   "what": "Researchers compare chemotherapy with a targeted medicine given with or without immunotherapy. Immunotherapy helps the immune system fight cancer."
+   "what": "Researchers compare chemotherapy with a targeted medicine given with or without immunotherapy."
   },
   "checks": [
    [
@@ -1071,7 +1071,7 @@
  },
  "NCT06966700": {
   "date": "2026-12-14",
-  "title": "Immunotherapy combination for high-risk early breast cancer",
+  "title": "Testing two medicines for high-risk early breast cancer",
   "desc": "Researchers are testing a targeted medicine for high-risk early breast cancer, including triple-negative cancer and some cancers with low levels of hormone receptors.",
   "rule": "EL-",
   "breastOnly": true,
@@ -1083,7 +1083,7 @@
    "ask": "Do my tumour size and lymph node results meet the study definition of high risk?",
    "participation": "In one group, the first 12 weeks include sacituzumab tirumotecan every two weeks and pembrolizumab every three weeks through a vein. The other group starts with chemotherapy and immunotherapy.",
    "random": true,
-   "what": "Researchers test the targeted medicine sacituzumab tirumotecan with immunotherapy. Immunotherapy helps the immune system fight cancer."
+   "what": "Researchers test the targeted medicine sacituzumab tirumotecan with immunotherapy."
   },
   "checks": [
    [
@@ -2030,7 +2030,7 @@
   "takeaways": {
    "goal": "Does adding tersolisib help as a first treatment for advanced disease?",
    "who": "Advanced hormone-sensitive, HER2-negative breast cancer with a PIK3CA change",
-   "detail": "The study looks at first treatment for advanced disease. Earlier medicines may affect eligibility.",
+   "detail": "The study looks at first treatment for advanced disease. Earlier medicines may affect whether you can join.",
    "ask": "Would my previous hormone treatment affect which group I can join?",
    "participation": "You would take tersolisib or a look-alike treatment with no active drug (placebo) by mouth alongside a growth-blocking medicine and hormone treatment. The hormone treatment could be a tablet or injection.",
    "random": true,
@@ -2593,7 +2593,7 @@
    "goal": "What dose of BGB-43395 can people tolerate?",
    "who": "Several cancers, including hormone-sensitive breast cancer",
    "detail": "Some groups take BGB-43395 alone. Others add hormone therapy to test how well people tolerate the combination.",
-   "ask": "Does my hormone receptor report fit the combination group?",
+   "ask": "Do my hormone receptor results mean I could try the medicines together?",
    "participation": "Early groups take BGB-43395 alone or with hormone treatment. Researchers adjust the dose between groups based on the side effects they see.",
    "what": "Researchers test the experimental medicine BGB-43395 alone or with hormone therapy."
   },
@@ -2887,7 +2887,7 @@
    "who": "Women having a lump removed with no signs of cancer in nearby lymph nodes",
    "detail": "After chemotherapy and surgery, tests must show no invasive cancer left in the breast or nearby lymph nodes.",
    "ask": "What happens if surgery finds cancer in a lymph node?",
-   "participation": "The team checks your response to chemotherapy and the results of surgery. If you meet the criteria, they follow you after surgery without radiation.",
+   "participation": "The team checks your response to chemotherapy and the results of surgery. If you can join, you have check-ups after surgery without radiation.",
    "what": "Can some women safely skip radiation after surgery to remove a breast lump?"
   },
   "checks": [
@@ -2974,7 +2974,7 @@
    "goal": "How does ABBV-400 affect tumour growth?",
    "who": "Advanced cancers including triple-negative and hormone-sensitive, HER2-negative breast cancer",
    "detail": "Some groups receive ABBV-400 alone and others receive a combination. Researchers track changes in tumours.",
-   "ask": "Which treatment group is available for my receptor results?",
+   "ask": "Which study group could I join based on my test results?",
    "participation": "You would receive ABBV-400 through a vein. Regular hospital or clinic visits include blood tests, questionnaires and checks for side effects.",
    "what": "Researchers test the experimental medicine ABBV-400 alone or with other drugs."
   },
@@ -3122,7 +3122,7 @@
  },
  "NCT05633654": {
   "date": "2026-12-15",
-  "title": "Immunotherapy after surgery for triple-negative breast cancer",
+  "title": "Testing medicines after surgery for triple-negative breast cancer",
   "desc": "When surgery shows cancer remains after initial treatment, this study compares a drug plus immunotherapy with the doctor’s choice of treatment.",
   "rule": "EL-",
   "breastOnly": true,
@@ -3131,10 +3131,10 @@
    "goal": "Can adding immunotherapy to a targeted medicine reduce the risk of cancer returning?",
    "who": "Triple-negative breast cancer still present after initial treatment and surgery",
    "detail": "The study tests sacituzumab govitecan plus pembrolizumab against treatment chosen by the doctor.",
-   "ask": "Does my pathology report show enough remaining invasive cancer for this study?",
+   "ask": "Does my pathology report show how much invasive cancer was left? Is that enough to join?",
    "participation": "In the combination group, you would have medicines through a vein on days 1 and 8 of each three-week cycle. The study plans eight cycles. The comparison group receives treatment chosen by the doctor.",
    "random": true,
-   "what": "Researchers test sacituzumab govitecan with immunotherapy after surgery. Immunotherapy helps the immune system fight cancer."
+   "what": "Researchers test sacituzumab govitecan with immunotherapy after surgery."
   },
   "checks": [
    [
@@ -3216,7 +3216,7 @@
    "ask": "Which PD-L1 test and score does the study require?",
    "participation": "One group receives Dato-DXd alone, another receives it with durvalumab, and the third receives chemotherapy with pembrolizumab.",
    "random": true,
-   "what": "Researchers compare a targeted medicine, with or without immunotherapy, against chemotherapy plus immunotherapy. Immunotherapy helps the immune system fight cancer."
+   "what": "Researchers compare a targeted medicine, with or without immunotherapy, against chemotherapy plus immunotherapy."
   },
   "checks": [
    [

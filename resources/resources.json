@@ -31,7 +31,7 @@
     },
     {
       "org": "Breast Cancer Network Australia",
-      "title": "Living with metastatic breast cancer",
+      "title": "Living with breast cancer that has spread",
       "desc": "Explore treatment and support when breast cancer has spread to other parts of the body.",
       "url": "https://www.bcna.org.au/metastatic-breast-cancer/",
       "tags": [
@@ -68,7 +68,7 @@
     },
     {
       "org": "Breast Cancer Network Australia",
-      "title": "Understand your lab report (pathology)",
+      "title": "Understand your lab report",
       "desc": "Find the words that describe your cancer and the tests used to plan treatment.",
       "tags": [
         "diagnosis",
@@ -108,7 +108,7 @@
     {
       "org": "Breast Cancer Trials",
       "title": "Decide whether to join a trial",
-      "desc": "Explore reasons to consider a clinical trial before discussing possible benefits and risks with your oncologist.",
+      "desc": "Explore reasons to consider a clinical trial before discussing possible benefits and risks with your cancer doctor.",
       "url": "https://www.breastcancertrials.org.au/research/why-participate-in-a-clinical-trial/",
       "tags": [
         "trials",
@@ -253,7 +253,7 @@
     {
       "org": "Breast Cancer Trials",
       "title": "Ask about trial screening from home",
-      "desc": "If you live outside a major city, ask your oncologist about a referral for remote pre-screening for selected trials.",
+      "desc": "Outside a major city? Ask your cancer doctor if you can have a first study check from home.",
       "url": "https://www.breastcancertrials.org.au/research/remote-telehealth-pre-screening-process/",
       "tags": [
         "trials",

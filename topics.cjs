@@ -19,20 +19,20 @@ module.exports=[
  list:'Studies by HER2 result',note:'Choose a group to browse. This selection won’t change your saved health answers.'
 },
 {
- slug:'metastatic',short:'Metastatic breast cancer',title:'Metastatic breast cancer trials',accent:'in Australia',art:3,
+ slug:'metastatic',short:'Breast cancer that has spread',title:'Metastatic breast cancer trials',accent:'in Australia',art:3,
  intro:'Find studies for breast cancer that has spread to other parts of the body. Some also include people with locally advanced cancer.',
  heading:'What does metastatic mean?',
  text:'Metastatic breast cancer is also called stage 4 or secondary breast cancer. It has spread beyond the breast and nearby lymph nodes to another part of the body. Locally advanced breast cancer is different. Ask your team which description applies to you.',
  tips:[['Bring your latest results','Take a scan summary and your ER, PR and HER2 results if you have them.'],['List treatments in order','Include medicine names, when you started and stopped, and why treatment changed. Some studies count only treatments given after the cancer spread.'],['Ask about timing','Check when screening could happen and how it would fit with your current treatment. Discuss any changes with your team first.']],
- question:'Does this study accept the treatments I’ve already had for metastatic disease?',
+ question:'Does this study accept the treatments I’ve already had since the cancer spread?',
  list:'Studies for cancer that has spread',note:'A study may have several groups. Ask if the breast cancer group is open at your hospital.',
- source:'https://www.cancer.gov/types/breast/stages/metastatic-breast-cancer',label:'Metastatic breast cancer'
+ source:'https://www.cancer.gov/types/breast/stages/metastatic-breast-cancer',label:'Stage 4 breast cancer'
 },
 {
  slug:'after-surgery',short:'After breast cancer surgery',title:'Breast cancer trials',accent:'after surgery',art:0,
  intro:'Explore Australian studies of care after breast cancer surgery, including radiation and treatments that aim to reduce the chance of cancer returning.',
  heading:'Can I join after my operation?',
- text:'Some studies take people after surgery. Others need you to join before the operation, even if most visits come later. Ask about the enrolment window as soon as you have a surgery date.',
+ text:'Some studies take people after surgery. Others need you to join before the operation, even if most visits come later. Once you know your surgery date, ask when you need to join.',
  tips:[['Write down the operation date','Include whether you had a lumpectomy, also called breast-conserving surgery, or a mastectomy.'],['Bring the surgery report','The team may check the lymph nodes and whether any cancer remained after treatment before surgery.'],['Check your next appointment','Tell the team when radiation or another treatment is due to start. Ask if screening can happen before that date.']],
  question:'How long after surgery can I join, and do I need to apply before my next treatment?',
  list:'Studies involving care after surgery',note:'Check the timing with the study team. Some studies require screening before surgery.',
