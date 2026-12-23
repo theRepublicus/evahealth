@@ -118,6 +118,7 @@ async function load(){
  el('site').replaceChildren(...all.map(site=>new Option(site.name,site.key)))
  active=sites.get(king)
  el('site').value=king
+ setupReach(all)
  active.rows.sort((a,b)=>Number(confirmed.has(a.id))-Number(confirmed.has(b.id)))
  el('exampleStudy').textContent=active.rows.find(s=>confirmed.has(s.id))?.name||active.rows[0].name
  el('source').textContent='Eva Health directory · '+all.length+' hospitals and research sites · '+new Date(asOf+'T00:00:00Z').toLocaleDateString('en-AU',{dateStyle:'long',timeZone:'UTC'})+'. Only the four confirmed Kinghorn listings are marked as reviewed in this example.'
@@ -133,6 +134,7 @@ load().catch(()=>{
 el('viewAll').onclick=()=>{
  if(!sites.has(king))return
  el('site').value=king
+ setupReach(all)
  el('site').onchange()
 }
 el('copyLink').onclick=async()=>{
@@ -151,3 +153,32 @@ el('copyLink').onclick=async()=>{
 }
 el('privacyLink').onclick=()=>{el('privacy').open=true}
 el('referrals').onclick=()=>el('site').focus({preventScroll:true})
+
+function setupReach(all){
+ const hospital=el('reachSite'),trial=el('reachTrial')
+ hospital.replaceChildren(...all.map(site=>new Option(site.name,site.key)))
+ hospital.value=king
+ function showStudy(){
+  const site=sites.get(hospital.value)
+  const study=site.rows.find(s=>s.id===trial.value)
+  const location=study.locations.find(l=>l.hospital===site.key)
+  el('reachPlace').textContent=[site.name,location.state].filter(Boolean).join(' · ')
+  el('reachTitle').textContent=study.name
+  el('reachWho').textContent=study.who
+  el('reachAsk').textContent=study.ask
+  el('reachLink').href='/studies/'+study.id.toLowerCase()+'/'
+  el('reachLink').hidden=false
+ }
+ function showSite(){
+  trial.replaceChildren(...sites.get(hospital.value).rows.map(s=>new Option(s.name+' · '+s.id,s.id)))
+  showStudy()
+ }
+ hospital.onchange=showSite
+ trial.onchange=showStudy
+ hospital.disabled=trial.disabled=false
+ showSite()
+ el('manageSite').onclick=()=>{
+  el('site').value=hospital.value
+  el('site').onchange()
+ }
+}

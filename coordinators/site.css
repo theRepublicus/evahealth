@@ -211,3 +211,19 @@ footer .footgrid{padding:36px 0;grid-template-columns:1fr 1fr;gap:30px 12px}
 .footgrid a:not(.brand){font-size:14px;min-height:44px;line-height:1.35;display:flex;align-items:center;gap:4px}
 footer .footbase{align-items:start;flex-direction:column;gap:16px;font-size:13px}
 }
+.targeting{padding:clamp(46px,6vw,88px) 0}
+.targeting>div,.targeting .pick,.targeting .stage,.steps article{min-width:0}
+.pick{display:grid;gap:15px;margin-top:24px}
+.targeting .inside{padding:6%;overflow-wrap:anywhere}
+.targeting .inside h3{margin:12px 0 22px;font-size:clamp(20px,1.7vw,26px);line-height:1.2}
+.targeting .inside b{font-size:14px}
+.targeting .inside p,.journey p{font-size:16px;line-height:1.55;margin-top:6px}
+.targeting .inside p+b{display:block;margin-top:16px}
+.targeting .caption{line-height:1.55}
+.journey{padding:0 0 clamp(55px,6vw,88px)}
+.journey ol{display:grid;grid-template-columns:repeat(3,1fr);gap:5%;list-style:none;padding:0;margin:36px 0;counter-reset:step}
+.journey li{border-top:1px solid var(--rule);padding:18px 0 0;counter-increment:step}
+.journey li:before{content:"0" counter(step);display:block;color:#996041;letter-spacing:.1em;font-size:14px;margin-bottom:12px}
+.journey .privacyNote{background:#e8f2eb;color:#254d40;padding:15px 20px;border-radius:14px;font-size:14px}
+@media(min-width:761px){.steps article h3,.journey h3{min-height:2lh;text-wrap:balance}}
+@media(max-width:760px){.journey ol{grid-template-columns:1fr;gap:22px}.journey li:before{float:left;margin:4px 14px 0 0}.journey li p{clear:both}}

@@ -1264,6 +1264,25 @@ body .savedTools details.deviceInfo{align-self:center;padding:0;margin-block:0}
 body .savedTools details.deviceInfo summary{display:flex;align-items:center;gap:6px;min-height:44px;padding:0;list-style:none}
 .deviceInfo summary::before{content:"+"}
 .deviceInfo[open] summary::before{content:"−"}
+
+/* Stable result rows while hospital slides rotate. */
+body .cards>.trial .copy .siteSlide>div:last-child{min-width:0;flex:1;overflow-wrap:anywhere}
+body .cards>.trial .copy .siteSlide strong{display:block}
+body .cards>.trial .copy .siteSlide strong+br{display:none}
+@media(min-width:781px){
+ body .cards>.trial .copy .studyHeading{gap:10px;align-items:start}
+ body .cards>.trial .copy .studyHeading .land{width:56px;height:48px;object-fit:cover}
+ body .cards>.trial .copy .studyHeading h3.trialTitle{font-size:18px;line-height:1.32;min-height:2lh;text-wrap:pretty;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+ body .cards>.trial .copy .studyHeading h3.trialTitle:is(:hover,:focus-within){-webkit-line-clamp:unset;overflow:visible}
+ body .cards>.trial .copy .studyHeading h3.trialTitle:has(.openTitle:focus-visible){outline:2px solid var(--accent);outline-offset:3px}
+ body .cards>.trial .copy .locationStrip{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}
+ body .cards>.trial .copy .siteSlide strong{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;min-height:2lh}
+ body .cards>.trial .copy .siteSlide.active strong:hover{-webkit-line-clamp:unset}
+ body .cards>.trial .copy .siteSlide .hospitalThumb{width:46px;align-self:start}
+ body .cards>.trial .copy .siteNav button{padding-inline:2px}
+ body .cards>.trial .copy .siteNav{justify-items:end}
+ body .cards>.trial .copy .cardBrief{margin-top:2px}
+}
 </style><style>#patientMenu{position:relative;margin:0;padding:0;border:0;flex:none;background:none;color:#381c34;font:500 16px/1.35 system-ui,sans-serif}
 #patientMenu summary{display:flex!important;align-items:center;justify-content:center;gap:7px;min-height:44px;min-width:44px;margin:0;padding:0;border:0;cursor:pointer;color:inherit;list-style:none;font:600 15px system-ui}
 #patientMenu summary::-webkit-details-marker,#patientMenu summary:after,#patientMenu summary:before{display:none}
