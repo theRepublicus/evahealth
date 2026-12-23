@@ -725,3 +725,39 @@ body button.reviewRow{display:grid;grid-template-columns:1fr 1fr auto;align-item
 #eligibilitySummary .ok{background:#dcf1ea;color:#175842}
 #eligibilitySummary .warn{background:#ffead2;color:#813b08}
 #eligibilitySummary p{font-size:14px;color:#62545d;line-height:1.5;margin:8px 0}
+
+/* Stable locations and compact controls for scanning results */
+body .studyList{gap:0;background:white;border:1px solid #ebdfda;border-radius:18px}
+body .studyList article.trial.scanRow{display:grid;grid-template-columns:minmax(0,1fr) minmax(205px,23%) auto;align-items:center;gap:20px;padding:18px 22px;border:0;border-radius:0;border-bottom:1px solid #ebdfda;background:none;box-shadow:none;transform:none;overflow:visible}
+body .studyList .scanRow:last-child{border-bottom:0}
+.scanRow .rowMain,.scanRow .rowMatch{min-width:0;overflow-wrap:anywhere}
+body .studyList .scanRow h3{font-size:19px;line-height:1.26;letter-spacing:-.035em;margin:0}
+.scanRow .rowSite{color:#624f5d;font-size:14px;line-height:1.55;margin-top:5px}
+.scanRow .rowSite .siteSlide.active{display:inline;position:static}
+.scanRow details{margin:0;padding:0;border:none}
+.scanRow .rowSite details:not([open]){display:inline-block;margin-left:4px}
+.scanRow .rowSite p{font-size:14px;margin:4px 0}
+.scanRow .rowMeta,.scanRow .rowActions{display:flex;align-items:center;gap:12px}
+.scanRow .rowMeta{margin-top:5px;flex-wrap:wrap;gap:0 12px}
+.scanRow .rowMeta:has([open]){align-items:flex-start}
+.scanRow .rowSummary[open]{flex-basis:100%}
+.scanRow summary{font-weight:600;font-size:14px;color:var(--accent);cursor:pointer;line-height:2.15}
+.scanRow .rowSummary small{color:#655560}
+body .scanRow .rowMatch .fit{padding:0;background:none;display:block;border:none}
+.scanRow .rowMatch .fit>svg,.scanRow .rowMatch .fit>span,.scanRow .rowMatch .segments{display:none}
+.scanRow .rowMatch .matchReasons{margin:0;border:none;padding:0}
+body .scanRow .rowMatch .cardCheck{padding:8px 12px;border:none;min-height:42px;border-radius:12px;background:#eaf7f0;font-size:14px;margin:0;justify-content:space-between}
+body .scanRow .rowMatch .cardCheck:hover{background:#d6f0e1}
+.scanRow .rowMatch .scoreTitle,.scanRow .rowMatch .scorePanel>div:last-child{font-size:13px}
+body .scanRow .rowActions button{min-height:44px;margin:0;padding:10px 16px;white-space:nowrap;font-size:15px}
+body .scanRow .rowActions .saveAction{border:none;background:none;padding:6px;min-width:84px;justify-content:center}
+@media(max-width:1020px){
+ body .studyList article.trial.scanRow{grid-template-columns:minmax(0,1fr) 224px;gap:8px 16px}
+ .scanRow .rowMain{grid-row:span 2}
+ .scanRow .rowActions{justify-content:space-between;gap:4px}
+}
+@media(max-width:720px){
+ body .studyList article.trial.scanRow{display:flex;flex-direction:column;align-items:stretch;gap:10px;padding:16px}
+ .scanRow .rowActions .primary{flex:1}
+ .scanRow .rowMeta summary,.scanRow .rowSite summary{line-height:2.6}
+}

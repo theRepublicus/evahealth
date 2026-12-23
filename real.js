@@ -553,6 +553,7 @@ function draw(){
  const other=choices[1-category]
  $('#switchCategory').textContent='See '+other.toLowerCase()+(ready?' ('+p.filter(s=>s.type===other).length+')':'')
   $('#resultSort').value=sortBy
+ if(listLayout)limit=Math.max(9,limit)
  $('#viewSwitch').innerHTML=layoutButton()
  $('#resultTotal').textContent=ready?rows.length+(rows.length===1?' study':' studies'):'Loading…'
  $('#near').hidden=!!originCode()&&answers[5]>=0

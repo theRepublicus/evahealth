@@ -381,6 +381,11 @@ const pausedSites=new Set()
 function locationStrip(s){
  const sites=searchSites(s,cardSites(s),book?"":term).filter(l=>book||!limOnly||verifiedSite(s,l))
  const first=!book&&sortBy==='near'?sites[0]:sites.find(l=>l===chosen.get(s.id))||sites.find(l=>verifiedSite(s,l))||sites[0]
+ if(listLayout&&!book){
+  const label=l=>esc(siteLabel(l))+(unnamedSite(l)?'':' · '+esc([l.city,l.state].filter(Boolean).join(', ')))+' '+distanceBadge(l)
+  return `<div class="rowSite" data-rotation="${s.id}"><span class="siteSlide active" data-site="${s.sites.indexOf(first)}">${label(first)}</span>
+  ${sites.length>1?`<details><summary>+${sites.length-1} more</summary>${sites.filter(l=>l!==first).map(l=>`<p>${label(l)}</p>`).join('')}</details>`:''}</div>`
+ }
  const rest=sites.filter(l=>l!==first)
  if(!originCode())for(let i=rest.length-1;i>0;i--){
   const j=Math.floor(Math.random()*(i+1))
@@ -418,7 +423,18 @@ setInterval(()=>{
   if(rect.bottom>0&&rect.top<innerHeight)advanceSite(strip)
  })
 },5500)
+function studyRow(s){
+ return `<article class="trial scanRow" data-study="${s.id}">
+ <div class="rowMain"><h3 class="trialTitle"><button class="openTitle" aria-label="View study · ${esc(s.name)}" onclick="openTrial('${s.id}')"></button>${medicalText(s.name)}</h3>
+ ${locationStrip(s)}
+ <div class="rowMeta">${listingBadge(s.id,true)}<details class="rowSummary"><summary>Study summary</summary>
+ ${cardBrief(s)}<small>${live?'Recruiting':'Snapshot'} · ${s.id}</small></details></div></div>
+ <div class="rowMatch">${relevance(s)}</div>
+ <div class="rowActions"><button class="primary" onclick="openTrial('${s.id}')">View study →</button>${saveAction(s)}</div>
+ </article>`
+}
 function card(s){
+ if(listLayout&&!book)return studyRow(s)
  const compact=book&&section==='saved'
  const actions=`<div class="cardBottom"><button class="primary" onclick="openTrial('${s.id}')">View study →</button>${saveAction(s)}</div>`
  return `<article class="trial" data-study="${s.id}"><div class="copy">
