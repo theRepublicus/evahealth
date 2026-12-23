@@ -43,3 +43,8 @@ for s in records:
 assert 'noindex' in (root/'team.html').read_text()[:800]
 assert 'noindex' in (root/'finder.html').read_text()[:800]
 print(len(pages),'reachable unique URLs with canonical tags, unique titles and parsed JSON-LD;',len(records),'linked records')
+
+# Google checks the source markup for the homepage verification tag.
+home=file('/').read_text()
+assert home.count('name="google-site-verification"') == 1
+assert home.index('<head>') < home.index('<meta name="google-site-verification"') < home.index('</head>') < home.index('<body>')
