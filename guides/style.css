@@ -1,4 +1,4 @@
-@font-face{font-family:Eva;src:url(../fraunces.ttf);font-display:swap}
+@font-face{font-family:Eva;src:url(/fast/fraunces.woff2);font-display:swap}
 *{box-sizing:border-box}body{margin:0;background:#fffdf9;color:#351c32;font:17px/1.52 system-ui,sans-serif;--berry:#a51f50;--edge:#eadbd6}html{scroll-padding-top:26px}
 a,button{color:var(--berry);font-weight:650;text-underline-offset:4px}button,select{font:inherit;cursor:pointer}a:hover{text-decoration:underline}a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #7254bf;outline-offset:4px}
 .wrap{width:min(88%,1220px);margin:auto}header,nav,.bar,.actions,footer .wrap,.logo{display:flex;align-items:center;gap:22px;flex-wrap:wrap}header,.bar,footer .wrap{justify-content:space-between}header{min-height:82px;font-size:16px}header a,.actions a,.open,.links a{text-decoration:none}.logo{gap:5px;font:bold 45px/1 system-ui;letter-spacing:-4px;color:#351c32}

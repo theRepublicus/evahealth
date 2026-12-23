@@ -14,12 +14,20 @@ function homePage(push=true){
  if(push)history.pushState(null,'',location.pathname+(location.pathname.endsWith('finder.html')?'#home':''))
  book=false;mode='home';focused='';token++;homeCode='';editingAnswer=null
  document.body.classList.add('home')
- main.innerHTML='<div id="patientHome"></div>'
- homeRoot=$('#patientHome').attachShadow({mode:'open'})
- homeRoot.append($('#homeTemplate').content.cloneNode(true))
+ homeRoot=$('#patientHome')?.shadowRoot
+ if(!homeRoot){
+  main.innerHTML='<div id="patientHome"></div>'
+  homeRoot=$('#patientHome').attachShadow({mode:'open'})
+  homeRoot.append($('#homeTemplate').content.cloneNode(true))
+ }
+ const second=homeRoot.querySelector('.secondPortrait')
+ const swap=()=>{
+  if(second.isConnected&&!motionPreference.matches)second.setAttribute('href','./eva-sunlight.webp')
+ }
+ setTimeout(swap,2500)
  homeEl("faqArt").innerHTML=studyIllustration(1,true)
  homeEl('explore').onclick=()=>jumpHome('heading')
- homeEl('postcode').value=originCode()
+ if(!homeEl('postcode').value)homeEl('postcode').value=originCode()
  homeEl('search').onsubmit=e=>{
   e.preventDefault()
   const field=homeEl('postcode')
@@ -172,7 +180,7 @@ function setupTour(){
 function setupInstitutions(){
  const root=homeRoot, area=homeEl('institutions'),list=homeEl('instList')
  const entries=[
-  ['Breast Cancer Trials','bct.png'],['Peter MacCallum Cancer Centre','site-logo.png'],
+  ['Breast Cancer Trials','bct.webp'],['Peter MacCallum Cancer Centre','peter-mac.webp'],
   ['University of Sydney','usyd.svg'],['Sydney Adventist Hospital','sah.svg'],['Monash University'],['Westmead Hospital'],
   ['Royal North Shore Hospital'],['Linear Clinical Research'],['Macquarie University'],
   ['Princess Alexandra Hospital'],['Monash Health'],['Sir Charles Gairdner Hospital'],

@@ -1,4 +1,4 @@
-const {topic,notes,initial}=JSON.parse(document.querySelector('#guide-data').textContent)
+const {topic,initial}=JSON.parse(document.querySelector('#guide-data').textContent)
 let current=initial,limit=6
 const list=document.querySelector('#list'),picker=document.querySelector('#picker'),more=document.querySelector('#more'),stamp=document.querySelector('#stamp')
 function render(){
@@ -11,7 +11,8 @@ function render(){
 }
 picker?.addEventListener('change',()=>{limit=6;render()})
 more.onclick=()=>{const old=limit;limit+=6;render();list.children[old]?.querySelector('h3 a').focus()}
-function update(rows){
+async function update(rows){
+ const notes=await fetchNotes()
  const next=guideStudies(rows,topic,notes)
  const focused=list.contains(document.activeElement)?document.activeElement.closest('article')?.dataset.id:null
  const changed=JSON.stringify(next)!==JSON.stringify(current)

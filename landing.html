@@ -65,14 +65,10 @@ form:focus-within{box-shadow:0 0 0 4px #a51f5022,0 12px 28px #6e214619}
 .secondPortrait{opacity:0}
 @media(prefers-reduced-motion:no-preference){
  @keyframes portraitCycle{0%,40%,100%{opacity:0}50%,90%{opacity:1}}
- .secondPortrait{animation:portraitCycle 12s ease-in-out infinite}
- @keyframes arrive{from{opacity:0;transform:translateY(15px)}}
+ .secondPortrait[href]{animation:portraitCycle 12s ease-in-out infinite}
  @keyframes cue{50%{transform:translateY(4px)}}
  @keyframes glint{50%{opacity:.28}}
  @keyframes glide{from{transform:translate(-24px,14px)}}
- .intro>*,.art{animation:arrive .64s cubic-bezier(.2,.75,.25,1) backwards}
- .intro p{animation-delay:.08s}
- .intro #start{animation-delay:.14s}
  .skyBirds{animation:glide 3s ease-out}
  .art>path[fill="#fffdf4"]{animation:glint 2s ease-in-out 2}
  #explore svg{animation:cue 1.35s ease-in-out 3}
@@ -143,7 +139,6 @@ form:focus-within{box-shadow:0 0 0 4px #a51f5022,0 12px 28px #6e214619}
 @media(prefers-reduced-motion:no-preference){
  #how.tracking:after{content:"";display:block;height:var(--travel)}
  .tracking .pin{position:sticky;top:0;display:grid;align-items:center;min-height:100svh;padding:16px 0}
- .screen{animation:arrive .32s ease-out}
  .steps span{transition:background .3s,color .3s}
  #trySave[aria-pressed=true] svg{animation:cue .35s}
 }
@@ -219,8 +214,8 @@ form:focus-within{box-shadow:0 0 0 4px #a51f5022,0 12px 28px #6e214619}
 <path fill="#401d39" d="M760 364Q505 408 248 540H760Z"/>
 </g><defs><clipPath id="portrait"><rect x="235" y="53" width="346" height="530" rx="173"/></clipPath></defs>
 <g class="portrait"><rect x="227" y="45" width="362" height="546" rx="181" fill="#fff6de"/>
-<image href="./eva-rooftop.webp" x="-62" y="53" width="680" height="448" clip-path="url(#portrait)" preserveAspectRatio="xMidYMid slice"/>
-<image class="secondPortrait" href="./eva-sunlight.webp" x="235" y="53" width="346" height="448" clip-path="url(#portrait)" preserveAspectRatio="xMidYMid slice"/>
+<image class="primaryPortrait" x="-62" y="53" width="680" height="448" clip-path="url(#portrait)" preserveAspectRatio="xMidYMid slice"/>
+<image class="secondPortrait" x="235" y="53" width="346" height="448" clip-path="url(#portrait)" preserveAspectRatio="xMidYMid slice"/>
 </g><path fill="#5c2042" d="M190 443Q405 532 660 435L760 550H150Z"/>
 <g color="#9e3657"><use href="#stem" transform="translate(168 527) rotate(-27) scale(.89)"/><use href="#stem" transform="translate(696 434) rotate(-29) scale(.8)"/></g>
 <g color="#50213e"><use href="#stem" transform="translate(103 527) rotate(-19)"/><use href="#stem" transform="translate(713 427) rotate(-9) scale(1.22)"/><use href="#stem" transform="translate(510 540) rotate(-49) scale(.6)"/></g>
@@ -234,10 +229,10 @@ form:focus-within{box-shadow:0 0 0 4px #a51f5022,0 12px 28px #6e214619}
 </div></div>
 <button id=explore><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></span>Explore studies</button>
 </div>
-<section id="institutions" hidden aria-labelledby="instTitle">
+<section id="institutions" aria-labelledby="instTitle">
  <div class="wrap">
   <div class="instHead"><h2 id="instTitle">With studies from</h2>
-   <div class="instControls">
+   <div class="instControls" style="min-height:44px">
     <button id="instPause" aria-label="Pause institution rotation">Ⅱ</button>
    </div>
   </div>

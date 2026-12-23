@@ -1,4 +1,4 @@
-@font-face{font-family:EvaSerif;src:url('./fraunces.ttf') format('truetype');font-display:swap}
+@font-face{font-family:EvaSerif;src:url('/fast/fraunces.woff2') format('woff2');font-display:swap}
 body .homeNav,body.home .insideNav,body.home header .brand{display:none}
 body.home{background:#fffdf9;color:#351c32}
 body.home main{width:100%;max-width:none;display:block;padding:0;margin:0}

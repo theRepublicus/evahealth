@@ -17,6 +17,8 @@ shutil.copytree('hospitals',root/'hospitals')
 e=html.escape
 shutil.copytree('hospital-images',root/'hospital-images')
 shutil.copytree('institutions',root/'institutions')
+shutil.copytree('fast',root/'fast')
+shutil.copy('finder-app.js',root)
 pages={}
 def write(path,body):
  p=root/path.lstrip('/')
@@ -142,7 +144,20 @@ for pagefile in root.glob('**/index.html'):
  content=content.replace(original,mast,1)
  closing='</div></footer>' if '<footer><div class="wrap">' in content else '</footer>'
  content=content.replace(closing,extra+closing,1)
- content=content.replace('</head>','<link rel="stylesheet" href="/public-nav.css"><script defer src="/public-nav.js"></script></head>',1)
+ # These tiny styles are cheaper inline than a chain of blocking requests.
+ def critical_css(match):
+  css=(pagefile.parent/match[1] if not match[1].startswith('/') else root/match[1][1:]).read_text()
+  return '<style>'+css+'</style>'
+ content=re.sub(r'<link rel="stylesheet" href="([^"]+)">',critical_css,content)
+ content=content.replace('</head>','<style>'+Path('public-nav.css').read_text()+'</style></head>',1)
+ content=content.replace('</header>','</header><script>'+Path('public-nav.js').read_text()+'</script>',1)
+ content=content.replace('<meta charset="utf-8">','<meta charset="utf-8"><link rel="preload" as="font" type="font/woff2" href="/fast/fraunces.woff2" crossorigin>',1)
+ # Avoid mixing a cached script with a newer data schema.
+ def version_script(m):
+  import hashlib
+  version=hashlib.sha256((pagefile.parent/m[1]).read_bytes()).hexdigest()[:12]
+  return '<script src="'+m[1]+'?v='+version+'" defer>'
+ content=re.sub(r'<script src="([^"]+)" defer>',version_script,content)
  pagefile.write_text(content)
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{base+p}</loc></url>\n' for p in sorted(pages))+'</urlset>')
 write('robots.txt','User-agent: *\nAllow: /\n\nSitemap: '+base+'/sitemap.xml\n')

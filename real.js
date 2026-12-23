@@ -55,11 +55,10 @@ function about(){popup(`<h2>Data &amp; privacy</h2>
  <p>Eva checks <a href="https://clinicaltrials.gov/" target="_blank" rel="noreferrer">ClinicalTrials.gov</a> for breast cancer studies with an Australian site listed as recruiting. Your answers aren’t sent with these requests.</p>
  <p>Eva checks selected requirements only. Ask the team if the breast cancer group is open at your hospital.</p>
  <details><summary>How studies are listed</summary>
- <p>New treatments covers trials of therapies or combinations. General research includes scans, support, dose changes and studies awaiting review. The Kinghorn label means the study also appeared on <a href="${limDirectory}" target="_blank" rel="noreferrer">Professor Lim’s list</a> on 21 December 2026. It doesn’t confirm a vacancy.</p>
+ <p>New treatments covers trials of therapies or combinations. General research includes scans, support, dose changes and studies awaiting review. Kinghorn listings have been confirmed with the site. Ask the study team about current openings.</p>
  <p>Distances are straight-line estimates using <a href="https://www.geonames.org/" target="_blank" rel="noreferrer">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) and registry locations. Actual travel may be longer.</p>
  <a href="https://clinicaltrials.gov/about-site/terms-conditions" target="_blank" rel="noopener">Registry terms</a></details><p>${esc(statusText)}</p>`)}
-// NCT identifiers listed by Professor Lim on 21 Dec 2026. This identifies a listing only.
-const limDirectory='https://therepublicus.github.io/drlim-homepage-v1/clinical-trials.html'
+// Site-confirmed Kinghorn study listings. Availability is separate.
 const limIds=new Set(['NCT07173751','NCT04947189','NCT06926920','NCT06784193'])
 let limOnly=location.hash==='#verified'
 function seal(verified){
@@ -69,9 +68,9 @@ function listingBadge(id,onCard=false){
  const study=findStudy(id)
  const yes=onCard?cardSites(study).some(l=>verifiedSite(study,l)):verifiedSite(study,selected(study))
  const label=yes?'Kinghorn listing':'Registry listing'
- const note=yes?'Kinghorn Cancer Centre lists this trial on Professor Lim’s trials page. Confirm current openings and eligibility with the team.':'This hospital’s participation needs confirmation. Contact the study team to check whether this site is recruiting.'
+ const note=yes?'This listing has been confirmed with the site. Ask the Kinghorn team about current openings.':'This hospital’s participation needs confirmation. Contact the study team to check whether this site is recruiting.'
  return `<span class="listing ${yes?'confirmed':''}"><button class="statusTick" aria-label="${label}" aria-describedby="tip-${id}" aria-expanded="false" onclick="toggleTip(this)">${seal(yes)}${label}</button>
- <span popover="manual" class="tickTip" id="tip-${id}"><strong>${label}</strong>${note}<a href="${yes?limDirectory+'#'+id:'https://clinicaltrials.gov/study/'+id}" target="_blank" rel="noreferrer">${yes?'View Kinghorn listing':'View registry listing'}</a></span></span>`
+ <span popover="manual" class="tickTip" id="tip-${id}"><strong>${label}</strong>${note}${yes?'':'<a href="https://clinicaltrials.gov/study/'+id+'" target="_blank" rel="noreferrer">View registry listing</a>'}</span></span>`
 }
 function positionTip(tip){
  const rect=tip.previousElementSibling.getBoundingClientRect()
@@ -434,7 +433,7 @@ function toggleQuestions(){
  if(questionsHidden)$('#resumeQuestions')?.focus({preventScroll:true})
  else focusInline()
 }
-function nextFilter(rows){
+function nextFilter(rows,inProgress=false){
  const keys=[2,3,'cdk','pik','advancedRx','er','enhertu','fulv','chemoBefore','cps','brca','pdl','gene','tp','herLow','priorRT','trop','kat','cdk2','lineM','progressAI','plannedICI',1,0]
  const available=new Set(rows.flatMap(s=>tests(s).map(([i])=>i)))
  const editing=editingAnswer!==null
@@ -454,7 +453,7 @@ function nextFilter(rows){
  <input name="entry" value="${esc(inputValue)}" inputmode="numeric" required ${postcode?'aria-label="Postcode" autocomplete="postal-code" pattern="[0-9]{4}" maxlength="4" placeholder="Postcode"':'aria-label="Age in years" type="number" min="0" max="120" step="1" placeholder="Age in years"'} oninput="numberPreview(this,${next})">
  <button class="inlineChoice">Apply ${postcode?'postcode':'age'} <small aria-live="polite" ${inputValue===''?'hidden':''}>${trialTotal(rows.length)}</small></button></form>`:''
  return `<section class="filterNext" aria-labelledby="inlineQuestion">
- <div class="filterLabel"><span>${editing?(next in answers?'Change your answer':'Filter by location'):'Optional'}</span>${editing?`<button class="undoFilter" onclick="editInline(${next})">Cancel</button>`:`${undo}<button class="undoFilter" onclick="toggleQuestions()">Hide questions</button>`}</div>
+ <div class="filterLabel"><span>${editing?(next in answers?'Change your answer':'Filter by location'):'Optional'}</span>${editing?`<button class="undoFilter" onclick="editInline(${next})">Cancel</button>`:`${undo}<button class="undoFilter ${inProgress?'finishQuestions':''}" onclick="toggleQuestions()">${inProgress?"Show results":"Hide questions"}</button>`}</div>
  <h2 id="inlineQuestion" tabindex="-1">${medicalText(question)}</h2>
  <div class="inlineOptions${next===2||next===3?' shortOptions':''}">
  ${form||options.map(choice).join('')}
@@ -476,10 +475,22 @@ function applyNumber(input,i){
 function answerInline(i,value){
  if(i in answers&&editingAnswer!==i)return
  if(i===4||i===5)chosen.clear()
+ const sequence=editingAnswer===null&&i!==4&&i!==5
  lastInline={i,value,category,previous:answers[i]}
  answers[i]=value
  if(i===4)sortBy='near'
  editingAnswer=i===4&&!(5 in answers)?5:null
+ const panel=$('#hits section.filterNext')
+ if(sequence&&panel){
+  const rows=filtered()
+  const next=rows.length&&nextFilter(rows,true)
+  if(next&&next.includes('id="inlineQuestion"')){
+   persist()
+   panel.outerHTML=next
+   focusInline()
+   return
+  }
+ }
  redrawInline()
 }
 function undoInline(){
@@ -505,6 +516,7 @@ function focusInline(){
  if(box.top<0||box.bottom>innerHeight-80)heading.scrollIntoView({block:'start'})
 }
 function draw(){
+ if(mode==='list'&&modal.open&&modal.querySelector('.answerChoice'))return
  updateSaved()
  if(mode==='home')return refreshHome()
  refreshOptions()
@@ -560,6 +572,7 @@ function toggle(id){
 const sharedFields=['Age','Breast cancer stage','HER2 status','Hormone receptors','Postcode','Travel distance']
 
 const answerName=i=>i===4&&answers[i]===-1?'Skipped':answers[i]===-1?'I’m not sure':i===4?answers[i]:i===0?answers[i]+' years':quiz[i][1][answers[i]]
+let quizDirty=false
 function countText(){
  if(!ready)return 'Loading studies…'
  const n=filtered().length
@@ -574,19 +587,23 @@ function updateHint(){
  if(!hinted&&!modal.open&&!complete&&ready){hinted=true;btn.classList.add('prompt')}
 }
 modal.addEventListener('close',updateHint)
-function applyCardCheck(id,i,value){
+// Keep a study's answers private to the dialog until the last step or Show results.
+function applyCardChecks(id,draft){
  const study=findStudy(id)
  modal.close()
- if(mode!=='list'||!study||!tests(study).some(row=>row[0]===i))return toast('Study updated. Please check the latest requirements.')
+ const keys=Object.keys(draft)
+ if(!keys.length)return
+ if(mode!=='list'||!study||keys.some(k=>!tests(study).some(row=>row[0]===Number(k))))return toast('Study updated. Please check the latest requirements.')
  const cards=()=>Array.from(document.querySelectorAll('#hits [data-study]'))
  const original=cards().find(el=>el.dataset.study===id)
  const anchor=el=>el?.querySelector('.scorePanel,.cardCheck,.fit,.cardBottom')
  const y=anchor(original)?.getBoundingClientRect().top
  const index=cards().indexOf(original)
- const change={i,value,category,previous:answers[i]}
+ const previous=keys.map(k=>[k,answers[k]])
+ const change={draft}
  lastInline=change
  editingAnswer=null
- answers[i]=value
+ Object.assign(answers,draft)
  persist()
  draw()
  const list=cards(),same=list.find(el=>el.dataset.study===id)
@@ -602,27 +619,29 @@ function applyCardCheck(id,i,value){
  focus?.focus({preventScroll:true})
  const {matches,rows,failed}=checkResults(study)
  const message=failed.length?(same?'Saved study conflicts with this answer.':'This study no longer matches your answers.'):
-  value===-1?'Marked as unsure. No studies ruled out.':
+  keys.every(k=>draft[k]===-1)?'Marked as unsure. No studies ruled out.':
   `${matches.length} of ${rows.length} checks met. Matches updated across studies.`
  clearTimeout(timer)
  const note=$('#toast'),undo=document.createElement('button')
  undo.textContent='Undo'
  note.replaceChildren(message,' ',undo)
  undo.onclick=()=>{
-  if(lastInline!==change||answers[i]!==value)return toast('Review your current answers to make changes.')
-  if(change.previous===undefined)delete answers[i]
-  else answers[i]=change.previous
+  if(lastInline!==change||keys.some(k=>answers[k]!==draft[k]))return toast('Review your current answers to make changes.')
+  for(const [k,v] of previous){
+   if(v===undefined)delete answers[k]
+   else answers[k]=v
+  }
   lastInline=null;persist()
   if(mode==='list')draw()
   else if(findStudy(focused))updateCheck(findStudy(focused))
   const restored=cards().find(el=>el.dataset.study===id)?.querySelector('.cardCheck')
   restored?.focus({preventScroll:true})
   restored?.scrollIntoView({block:'center'})
-  toast('Answer restored.')
+  toast('Answers restored.')
  }
  timer=setTimeout(()=>note.replaceChildren(),8000)
 }
-function refine(id='',i=null,fromCard=false){
+function refine(id='',i=null,fromCard=false,draft={}){
  const t=all.find(s=>s.id===id),steps=t?tests(t).map(x=>x[0]):originCode()||!(4 in answers)?[4,5,0,1,2,3]:[4,0,1,2,3]
  if(book&&!id)browse()
  if(!t&&i!==null&&i<4&&!(4 in answers)){answers[4]=-1;steps.splice(1,1)}
@@ -633,7 +652,8 @@ function refine(id='',i=null,fromCard=false){
  if(i===5)return travelPrompt(true)
  const [q,opts]=quiz[i]
  const item=t&&tests(t).find(row=>row[0]===i)
- const answered=steps.filter(k=>k in answers).length
+ const answered=steps.filter(k=>k in answers||k in draft).length
+ const remaining=steps.filter(k=>k!==i&&!(k in answers)&&!(k in draft))
  const header=t?`<div class="studyProgress">
  <div><span class="kicker">Study check</span><span id="answeredLabel">${answered} of ${steps.length} answered</span></div>
  <progress aria-label="Questions answered" value="${answered}" max="${steps.length}"></progress></div>`:
@@ -642,20 +662,35 @@ function refine(id='',i=null,fromCard=false){
  popup(`${header}<h2 ${t?'aria-describedby="answeredLabel"':''}>${medicalText(q)}</h2>
  ${!t&&i===0?'<p class="introNote">Skip anything you’re unsure about.</p>':''}
  ${item?studyGuide(i,item):questionGuide(i)}
- ${i===0?`<form class="short row ageForm"><input id="ageAnswer" type="number" step="1" min="0" max="120" inputmode="numeric" required placeholder="Age in years" aria-label="Age in years" value="${answers[0]>=0?answers[0]:''}"><button class="primary">${fromCard?'Update matches':'Continue'} ${t?'':'<span class="answerTotal" id="ageCount" aria-live="polite"></span>'} →</button></form>`:opts.map(choice).join('')}
+ ${i===0?`<form class="short row ageForm"><input id="ageAnswer" type="number" step="1" min="0" max="120" inputmode="numeric" required placeholder="Age in years" aria-label="Age in years" value="${answers[0]>=0?answers[0]:''}"><button class="primary">${fromCard&&!remaining.length?'Show results':'Continue'} ${t?'':'<span class="answerTotal" id="ageCount" aria-live="polite"></span>'} →</button></form>`:opts.map(choice).join('')}
  ${choice('I’m not sure',-1)}
- <p class="feedback">${fromCard?'Your answer updates all studies that use this check.':t?'Only the study team can confirm eligibility.':'<span id="studyCount">'+countText()+'</span>'}</p>
- <div class="row"><button class="help" onclick="modal.close()">${fromCard?'Back to results':t?'Back to study':Object.keys(answers).length?'Show results':'Skip to trials'}</button>${fromCard?'':`<button class="help" onclick="review('${id}')">Review answers</button>`}</div>
+ <p class="feedback">${fromCard?'Your results update when you finish.':t?'Only the study team can confirm eligibility.':'<span id="studyCount">'+countText()+'</span>'}</p>
+ <div class="row"><button class="help" onclick="modal.close()">${fromCard?'Show results':t?'Back to study':Object.keys(answers).length?'Show results':'Skip to trials'}</button>${fromCard?'':`<button class="help" onclick="review('${id}')">Review answers</button>`}</div>
  ${t?`<div class="studyCriteria">${official(id,'Read the study criteria','#eligibility')}</div>`:''}`)
+ if(fromCard){
+  modal.querySelector('.row button.help').onclick=()=>applyCardChecks(id,draft)
+  modal.querySelector('.close').setAttribute('aria-label','Cancel study check')
+ }
  if(!t){
   if(i===0)$('#ageAnswer').oninput=refreshOptions
   refreshOptions()
  }
  window.pick=v=>{
- if(fromCard)return applyCardCheck(id,i,v)
+ if(fromCard){
+  draft[i]=v
+  if(remaining.length)return refine(id,remaining[0],true,draft)
+  return applyCardChecks(id,draft)
+ }
  answers[i]=v;lastInline=null;persist();limit=9
  const current=id&&findStudy(id)
- if(current)updateCheck(current);else draw()
+ if(current)updateCheck(current)
+ else{
+  if(!quizDirty)modal.addEventListener('close',()=>{
+   quizDirty=false
+   if(mode==='list')draw()
+  },{once:true})
+  quizDirty=true
+ }
  if(current&&(bad(current)||tests(current).every(([k])=>k in answers))){
   modal.close()
   const result=$('#check')
@@ -731,13 +766,13 @@ async function load(){
  if(checking)return
  checking=true
  if(!ready){
-  const seed=document.getElementById('initialTrials')
+  const seed=window.evaSnapshot
   try{
    if(seed){
-    const data=JSON.parse(seed.textContent)
+    const data=seed
     reviews=data.reviews
     showSnapshot(data.snapshot)
-    seed.remove()
+    delete window.evaSnapshot
    }else{
     const [editorial,snap]=await Promise.all([retrieve('./review.json').catch(()=>({})),retrieve('./au.json')])
     reviews=editorial
@@ -755,6 +790,7 @@ async function load(){
  })
  if(ready)performance.mark('eva-cached-results')
  const rows=await refreshRegistry().catch(()=>null)
+ if(modal.open&&modal.querySelector('.answerChoice'))await new Promise(resolve=>modal.addEventListener('close',resolve,{once:true}))
  checking=false;live=false
  if(rows){
   // Serialise before prepare adds UI data, functions and local site overrides.
@@ -775,6 +811,7 @@ async function load(){
  }
  }
  statusText=live?'ClinicalTrials.gov · Last updated '+new Date().toLocaleDateString('en-AU'):ready?'Saved data from '+date(stamp):'Registry unavailable'
+ if(mode==='list'&&$('#hits .filterNext .finishQuestions'))return
  if(mode==='detail'&&!all.some(s=>s.id===focused)){back();popup('<h2>Study no longer in this search</h2>')}
  else if(mode==='list'||mode==='home')draw();else if(focused){const y=scrollY;openTrial(focused);scrollTo(0,y)}
  if(!ready&&$('#hits'))$('#hits').innerHTML='<p>Couldn’t load studies. <button class="help" onclick="load()">Retry</button> or <a href="https://clinicaltrials.gov/search?cond=Breast%20Cancer&country=AU">search the registry</a>.</p>'

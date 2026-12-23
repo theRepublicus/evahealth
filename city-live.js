@@ -1,5 +1,5 @@
 const byId=id=>document.getElementById(id)
-const {slug,notes,initial,counts}=JSON.parse(byId('city-data').textContent)
+const {slug,initial,counts}=JSON.parse(byId('city-data').textContent)
 let rows=initial,filter='',limit=6
 const directory=byId('directory')
 function showResults(){
@@ -22,11 +22,12 @@ if(slug){
  byId('clear').onclick=()=>pick('')
  byId('expand').onclick=()=>{const i=limit;limit+=6;showResults();byId('cards').children[i]?.querySelector('h3 a').focus()}
 }
-function fresh(studies){
+async function fresh(studies){
+ const notes=await fetchNotes()
  const groups=cityData(studies,notes)
  if(slug){
   const next=groups[slug]
-  if(JSON.stringify(next)!==JSON.stringify(rows)){
+  if(JSON.stringify(next,(k,v)=>k==='image'?undefined:v)!==JSON.stringify(rows)){
    rows=next
    if(filter&&!rows.some(s=>s.sites.some(l=>l.name===filter)))filter=''
    byId('sites').innerHTML=siteButtons(rows)

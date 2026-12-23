@@ -1,4 +1,4 @@
-const {slug,facility,notes}=JSON.parse(document.getElementById('location-data').textContent)
+const {slug,facility}=JSON.parse(document.getElementById('location-data').textContent)
 const stampNode=document.getElementById('updated')
 async function updateHospital(){
  let data=[],token='',expected
@@ -10,6 +10,7 @@ async function updateHospital(){
   if(data.length>5000)throw Error()
  }while(token)
  if(!expected||expected!==data.length)throw Error()
+ const notes=await fetchNotes()
  const rows=cityData(normalize(data),notes)[slug].filter(s=>s.sites.some(l=>l.name===facility))
  const list=document.getElementById('list')
  const markup=hospitalCards(rows,facility,contactData(data))

@@ -2,9 +2,12 @@ const fs=require('fs'), read=f=>fs.readFileSync(f,'utf8'),topics=require('./topi
 const prod=process.argv.includes('--production'), root=prod?'public/guides':'guides'
 const snapshot=JSON.parse(read('au.json')),reviews=JSON.parse(read('review.json'))
 const notes=Object.fromEntries(Object.entries(reviews).map(([id,v])=>[id,{title:v.title,who:v.takeaways?.who,ask:v.takeaways?.ask,date:v.date,previousDate:v.previousDate,rule:v.rule||'',treatment:v.breastCancerCategory==='New treatments'}]))
+const notesData=JSON.stringify(notes)
+const revision=require('crypto').createHash('sha256').update(notesData).digest('hex').slice(0,16)
+fs.writeFileSync(prod?'public/study-notes.json':'study-notes.json',notesData)
 const patient=read('patient.js')
 const publishedIds=prod?JSON.parse(read('public/studies.json')).studies.map(s=>s.id):[]
-const shared=['const publishedIds='+JSON.stringify(publishedIds)+';',read('registry.js'),patient.slice(patient.indexOf('const localSites='),patient.indexOf('// Wikimedia Commons')),read('real.js').match(/const limIds=.*/)[0],patient.slice(patient.indexOf('function verifiedSite'),patient.indexOf('function verifiedFirst')),read(fs.existsSync('illustrations.js')?'illustrations.js':'demo.js').split('// A single illustration family')[1].split('\n').slice(1).join('\n'),read('guide-model.js')].join('\n')
+const shared=['const publishedIds='+JSON.stringify(publishedIds)+';',`const fetchNotes=()=>retrieve('./../../study-notes.json?v=${revision}')`,read('registry.js'),patient.slice(patient.indexOf('const localSites='),patient.indexOf('// Wikimedia Commons')),read('real.js').match(/const limIds=.*/)[0],patient.slice(patient.indexOf('function verifiedSite'),patient.indexOf('function verifiedFirst')),read(fs.existsSync('illustrations.js')?'illustrations.js':'demo.js').split('// A single illustration family')[1].split('\n').slice(1).join('\n'),read('guide-model.js')].join('\n')
 const {safe,guideCard,guideStudies,studyIllustration}=new Function(shared+';return {safe,guideCard,guideStudies,studyIllustration}')()
 const logo=read('finder.template.html').match(/class="logo"[^>]+>(<svg.*?<\/svg>)/)[1]
 const path=t=>'/guides/'+t.slug+'/'
@@ -35,7 +38,7 @@ for(const t of topics){
  <noscript><p>Check current status in the registry.</p>${rows.map(s=>`<p><a href="https://clinicaltrials.gov/study/${s.id}">${safe(s.name)} · ${s.id}</a></p>`).join('')}</noscript></section></div>
  <section id="guides" class="wrap"><h2>More patient guides</h2><div class="links">${links(topics.filter(i=>i!==t),'../')}<a href="../../#results">Browse all studies →</a></div><p class="note">Further reading · <a href="${source}">${t.label||'Breast cancer biomarker testing'}</a></p></section></main>
  <footer><div class="wrap"><a href="../../">Eva trial finder</a><a href="https://clinicaltrials.gov/">ClinicalTrials.gov</a><a href="../../team.html">Study coordinator →</a></div></footer>
- <script type="application/json" id="guide-data">${json({topic:t.slug,notes,initial:rows})}</script></body></html>`
+ <script type="application/json" id="guide-data">${json({topic:t.slug,initial:rows})}</script></body></html>`
  fs.mkdirSync(root+'/'+t.slug,{recursive:true})
  fs.writeFileSync(root+'/'+t.slug+'/index.html',prod?html.replace(/<a href="[^"]*team.html">Study coordinator →<\/a>/g,''):html)
  console.log(t.slug,rows.length)
@@ -77,7 +80,7 @@ for(const a of [null,...areas]){
  const meta=prod&&(!city||rows.length)?'':'<meta name="robots" content="noindex,follow">'
  const html=`<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><link rel="icon" sizes="32x32" href="/favicon.png"><link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">${meta}<title>${title} | Eva</title><meta name="description" content="${intro}"><link rel="canonical" href="${canonical}"><meta property="og:title" content="${title}"><meta property="og:url" content="${canonical}"><meta property="og:description" content="${intro}"><meta property="og:image" content="https://evahealth.com.au/eva-rooftop.webp"><script type="application/ld+json">${jsonCity(schema)}</script><link rel="stylesheet" href="${up}guides/style.css"><link rel="stylesheet" href="${assets}style.css"><script src="${assets}app.js" defer></script></head>
  <body>${header}<main>${hero}${body}</main><footer><div class="wrap"><a href="${up}">Eva trial finder</a><a href="${up}hospitals/">Photo credits</a><a href="https://clinicaltrials.gov/">ClinicalTrials.gov</a><a href="${up}team.html">Study coordinator →</a></div></footer>
- <script type="application/json" id="city-data">${jsonCity({slug,notes,counts,initial:rows})}</script></body></html>`
+ <script type="application/json" id="city-data">${jsonCity({slug,counts:slug?undefined:counts,initial:rows.map(s=>({...s,sites:s.sites.map(({image,...site})=>site)}))})}</script></body></html>`
  fs.writeFileSync(dest+'/index.html',prod?html.replace(/<a href="[^"]*team.html">Study coordinator →<\/a>/g,''):html)
 }
 if(!prod)fs.appendFileSync('guide-links.html','<section class="wrap" id="cities"><h2>Trials by city</h2><div class="reading">'+areas.slice(0,8).map(a=>'<a href="./cities/'+a.slug+'/">'+a.name+' →</a>').join('')+'<a href="./cities/">All Australian cities →</a></div></section>')

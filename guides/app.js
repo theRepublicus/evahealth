@@ -1,4 +1,5 @@
 const publishedIds=["NCT06966700","NCT04802759","NCT05417516","NCT06757634","NCT07861932","NCT05866458","NCT07545122","NCT07085767","NCT06618287","NCT05563220","NCT06790693","NCT04895709","NCT06982521","NCT03424005","NCT04889924","NCT06445738","NCT06172478","NCT06465069","NCT06841354","NCT07413939","NCT06380751","NCT05696626","NCT06103864","NCT06084481","NCT06435429","NCT06726148","NCT05872295","NCT06120283","NCT07222267","NCT07661641","NCT07623369","NCT07174336","NCT07368998","NCT05633654","NCT06393374","NCT07524855","NCT07608848","NCT06401304","NCT06533332","NCT04585750","NCT06784193","NCT07072728","NCT07527819","NCT07341737","NCT06305962","NCT04606446","NCT07100106","NCT07492641","NCT07060807","NCT06756932","NCT07358377","NCT07062965","NCT05706129","NCT06910657","NCT05592938","NCT07339176","NCT05216432","NCT06400472","NCT06926075","NCT06242470","NCT07173751","NCT07369505","NCT06827236","NCT05072314","NCT05184790","NCT05735080","NCT04947189","NCT06926920"];
+const fetchNotes=()=>retrieve('./../../study-notes.json?v=70013ce25049fa25')
 const apiURL='https://clinicaltrials.gov/api/v2/studies?query.cond=Breast%20Cancer&query.locn=Australia&filter.overallStatus=RECRUITING&pageSize=100&countTotal=true&fields=NCTId,BriefTitle,Condition,OverallStatus,LastUpdatePostDate,LocationFacility,LocationCity,LocationState,LocationZip,LocationCountry,LocationStatus,StudyType,Phase,DesignPrimaryPurpose,MinimumAge,MaximumAge,Sex,EligibilityCriteria,BriefSummary,LeadSponsorName,StartDate,StartDateType'
 const regions={'New South Wales':'NSW',Queensland:'QLD',Victoria:'VIC',Tasmania:'TAS','South Australia':'SA','Western Australia':'WA','Australian Capital Territory':'ACT','Northern Territory':'NT'}
 function region(l){
@@ -186,7 +187,7 @@ function guideCard(s,topic,index,filter=''){
  return `<article data-id="${s.id}"><div class="cover">${studyIllustration(index,s.research)}</div><div class="copy"><small>${s.known?s.research?'General research':'New treatments':'Registry listing'} · ${s.id}</small><h3><a href="${target}">${safe(s.name)}</a></h3><p><strong>${topic==='referrals'?'Ask your oncologist':'Who it’s for'}</strong> · ${safe(line)}</p><p class="site">${safe(site.name)}<br>${safe([site.city,site.state].filter(Boolean).join(', '))}${sites.length>1?' · +'+(sites.length-1)+' more':''}</p><a class="open" href="${target}" aria-label="View study ${s.id}">View study →</a> ${check}</div></article>`
 }
 
-const {topic,notes,initial}=JSON.parse(document.querySelector('#guide-data').textContent)
+const {topic,initial}=JSON.parse(document.querySelector('#guide-data').textContent)
 let current=initial,limit=6
 const list=document.querySelector('#list'),picker=document.querySelector('#picker'),more=document.querySelector('#more'),stamp=document.querySelector('#stamp')
 function render(){
@@ -199,7 +200,8 @@ function render(){
 }
 picker?.addEventListener('change',()=>{limit=6;render()})
 more.onclick=()=>{const old=limit;limit+=6;render();list.children[old]?.querySelector('h3 a').focus()}
-function update(rows){
+async function update(rows){
+ const notes=await fetchNotes()
  const next=guideStudies(rows,topic,notes)
  const focused=list.contains(document.activeElement)?document.activeElement.closest('article')?.dataset.id:null
  const changed=JSON.stringify(next)!==JSON.stringify(current)

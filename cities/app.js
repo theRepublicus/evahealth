@@ -1,4 +1,5 @@
 const publishedIds=["NCT06966700","NCT04802759","NCT05417516","NCT06757634","NCT07861932","NCT05866458","NCT07545122","NCT07085767","NCT06618287","NCT05563220","NCT06790693","NCT04895709","NCT06982521","NCT03424005","NCT04889924","NCT06445738","NCT06172478","NCT06465069","NCT06841354","NCT07413939","NCT06380751","NCT05696626","NCT06103864","NCT06084481","NCT06435429","NCT06726148","NCT05872295","NCT06120283","NCT07222267","NCT07661641","NCT07623369","NCT07174336","NCT07368998","NCT05633654","NCT06393374","NCT07524855","NCT07608848","NCT06401304","NCT06533332","NCT04585750","NCT06784193","NCT07072728","NCT07527819","NCT07341737","NCT06305962","NCT04606446","NCT07100106","NCT07492641","NCT07060807","NCT06756932","NCT07358377","NCT07062965","NCT05706129","NCT06910657","NCT05592938","NCT07339176","NCT05216432","NCT06400472","NCT06926075","NCT06242470","NCT07173751","NCT07369505","NCT06827236","NCT05072314","NCT05184790","NCT05735080","NCT04947189","NCT06926920"];
+const fetchNotes=()=>retrieve('./../../study-notes.json?v=70013ce25049fa25')
 const apiURL='https://clinicaltrials.gov/api/v2/studies?query.cond=Breast%20Cancer&query.locn=Australia&filter.overallStatus=RECRUITING&pageSize=100&countTotal=true&fields=NCTId,BriefTitle,Condition,OverallStatus,LastUpdatePostDate,LocationFacility,LocationCity,LocationState,LocationZip,LocationCountry,LocationStatus,StudyType,Phase,DesignPrimaryPurpose,MinimumAge,MaximumAge,Sex,EligibilityCriteria,BriefSummary,LeadSponsorName,StartDate,StartDateType'
 const regions={'New South Wales':'NSW',Queensland:'QLD',Victoria:'VIC',Tasmania:'TAS','South Australia':'SA','Western Australia':'WA','Australian Capital Territory':'ACT','Northern Territory':'NT'}
 function region(l){
@@ -217,7 +218,7 @@ function hospitalImage(l,deferPhoto=false){
  if(unnamedSite(l))return `<span class="locationPin" aria-hidden="true">${icon('pin',22)}</span>`
  const key=(l.name+' '+l.city).toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()
  const photo=l.local?[null,l.local.photo]:/moorabbin|east melbourne|mount kuring gai|mount druitt/.test(key)?null:hospitalPhotos.find(([pattern])=>pattern.test(key))
- return `<span class="hospitalThumb" aria-hidden="true"><svg viewBox="0 0 64 52" fill="none"><path fill="#d1e1f6" d="M0 0h64v52H0z"/><circle cx="51" cy="11" r="6" fill="#fff3c9"/><path fill="#7589ac" d="M6 23h52v23H6z"/><path fill="#fff" d="M20 10h24v36H20z"/><path stroke="#be3563" stroke-width="3" d="M32 14v10m-5-5h10"/><path stroke="#badef5" stroke-width="4" stroke-dasharray="5 3" d="M9 30h48M9 37h48"/><path fill="#455478" d="M27 38h10v9H27z"/><path stroke="#8296ab" stroke-width="2" d="M0 47h64"/></svg>${photo?`<img loading="lazy" alt="" ${deferPhoto?'data-src':'src'}="./hospitals/${photo[1]}.jpg" onerror="this.remove()">`:''}</span>`
+ return `<span class="hospitalThumb" aria-hidden="true"><svg viewBox="0 0 64 52" fill="none"><path fill="#d1e1f6" d="M0 0h64v52H0z"/><circle cx="51" cy="11" r="6" fill="#fff3c9"/><path fill="#7589ac" d="M6 23h52v23H6z"/><path fill="#fff" d="M20 10h24v36H20z"/><path stroke="#be3563" stroke-width="3" d="M32 14v10m-5-5h10"/><path stroke="#badef5" stroke-width="4" stroke-dasharray="5 3" d="M9 30h48M9 37h48"/><path fill="#455478" d="M27 38h10v9H27z"/><path stroke="#8296ab" stroke-width="2" d="M0 47h64"/></svg>${photo?`<img loading="lazy" alt="" ${deferPhoto?'data-src':'src'}="/fast/thumb-${photo[1]}.webp" onerror="this.remove()">`:''}</span>`
 }
 
 // Locality groups, not whole states or distance radii. Only use named sites.
@@ -297,7 +298,7 @@ function cityData(rows,notes){
    const name=displayFacility(l),sites=byArea.get(area)||[]
    if(sites.some(x=>x.name===name))continue
    const city=l.city==='QLD'?'South Brisbane':l.city==='Mount Kuring-Gai'&&/kinghorn/i.test(name)?'Sydney':l.city
-   sites.push({name,city,state:area.state,verified:verifiedSite(s,l),image:hospitalImage(l).replace('./hospitals/','../../hospitals/'),key:encodeURIComponent(JSON.stringify([l.name,l.city,l.zip]))})
+   sites.push({name,city,state:area.state,verified:verifiedSite(s,l),image:hospitalImage(l),key:encodeURIComponent(JSON.stringify([l.name,l.city,l.zip]))})
    byArea.set(area,sites)
   }
   for(const [a,sites] of byArea){
@@ -340,7 +341,7 @@ function cityLinks(groups,prefix,exclude){
 
 const sitePages=["The Kinghorn Cancer Centre","Liverpool Hospital","Macquarie University Clinical Trials Unit","Westmead Hospital","Blacktown Hospital","Royal North Shore Hospital","Chris O’Brien Lifehouse","Macquarie University","Concord Repatriation General Hospital","UNSW Sydney, St Vincent's Hospital Sydney","Macarthur Cancer Therapy Centre, Campbelltown Hospital","Mater Hospital Sydney","Sydney Adventist Hospital","Crown Princess Mary Cancer Centre Westmead Hospital","St Vincent’s Hospital Sydney","Macquarie University Health","Scientia Clinical Research","GenesisCare St Leonards","GenesisCare Frenchs Forest","St George Private Hospital","South Western Sydney Local Health District","Southside Cancer Centre","Nepean Hospital","Blacktown Mount Druitt Hospital","St George Hospital","Prince of Wales Hospital","GenesisCare Darlinghurst","GenesisCare Hurstville","GenesisCare Mater Hospital","Westmead Breast Cancer Institute","GenesisCare North Shore","GenesisCare Norwest","Macquarie University-MQ Health Clinical Trials Unit","Macquarie University Hospital","Mind Medicine Australia Clinic","Neurocentrix","Ramsay Northside Clinic","Paratus Clinical Research Melbourne","Eastern Health","Peter MacCallum Cancer Centre","Monash Health","Maroondah Hospital","Box Hill Hospital","Peninsula & South Eastern Haematology and Oncology Group","Monash Medical Centre","Frankston Hospital","Monash Medical Centre – Moorabbin","Royal Melbourne Hospital","Olivia Newton John Cancer Centre","The Alfred","Cabrini Hospital - Malvern","St Vincent’s Hospital Melbourne","Western Health-Sunshine & Footscray Hospitals","Austin Health","Sunshine Hospital","Victorian Breast & Oncology Care (VBOC)","Melbourne Theranostic Innovation Center","Icon Cancer Centre Chermside","Mater Misericordiae Ltd, South Brisbane","Princess Alexandra Hospital","The Prince Charles Hospital","Mater Cancer Care Centre","ICON Cancer Centre Wesley","Icon Cancer Centre South Brisbane","Mater Hospital","Royal Brisbane and Women’s Hospital","Empax Centre","Sir Charles Gairdner Hospital","Breast Cancer Research Centre WA","St John of God Subiaco Hospital","Fiona Stanley Hospital","Linear Clinical Research","One Clinical Research","Bentley Health Service","Royal Perth Hospital","GenesisCare Wembley","GenesisCare Fiona Stanley Hospital","GenesisCare Hollywood","GenesisCare St John of God Hospital Murdoch","GenesisCare St John of God Hospital","Icon Cancer Centre Hollywood","Southern Oncology Clinical Research Unit (SOCRU)","Lyell McEwin Hospital","HPS Pharmacies - Adelaide","Cancer Research SA","Flinders Medical Centre","Icon Cancer Centre Adelaide","Icon Cancer Centre Kurralta Park","GenesisCare St Andrew’s · 337 South Terrace","GenesisCare St Andrew’s · 321 South Terrace","GenesisCare Bedford Park","The Queen Elizabeth Hospital","Icon Cancer Centre Hobart","Royal Hobart Hospital","John Flynn Private Hospital","Tasman Health Care","Tasman Oncology Research","GenesisCare Southport","GenesisCare Tugun","Gold Coast University Hospital","Icon Cancer Centre Southport","Calvary Mater Newcastle","Lake Macquarie Private Hospital","Wollongong Hospital","Sunshine Coast University Private Hospital","Barwon Health","Icon Cancer Centre Townsville","Townsville University Hospital","Cairns Hospital","Ballarat Health Services","Ballarat Base Hospital","Ballarat Oncology & Haematology Clinical Research Fund","Bendigo Cancer Centre","Bendigo Health","GenesisCare Bundaberg","GenesisCare Hervey Bay","Coffs Harbour Health Campus","Port Macquarie Base Hospital","Orange Health Services","Southern Highlands Private Hospital","Tweed Valley Hospital","Goulburn Valley Health","Latrobe Regional Health"]
 const byId=id=>document.getElementById(id)
-const {slug,notes,initial,counts}=JSON.parse(byId('city-data').textContent)
+const {slug,initial,counts}=JSON.parse(byId('city-data').textContent)
 let rows=initial,filter='',limit=6
 const directory=byId('directory')
 function showResults(){
@@ -363,11 +364,12 @@ if(slug){
  byId('clear').onclick=()=>pick('')
  byId('expand').onclick=()=>{const i=limit;limit+=6;showResults();byId('cards').children[i]?.querySelector('h3 a').focus()}
 }
-function fresh(studies){
+async function fresh(studies){
+ const notes=await fetchNotes()
  const groups=cityData(studies,notes)
  if(slug){
   const next=groups[slug]
-  if(JSON.stringify(next)!==JSON.stringify(rows)){
+  if(JSON.stringify(next,(k,v)=>k==='image'?undefined:v)!==JSON.stringify(rows)){
    rows=next
    if(filter&&!rows.some(s=>s.sites.some(l=>l.name===filter)))filter=''
    byId('sites').innerHTML=siteButtons(rows)

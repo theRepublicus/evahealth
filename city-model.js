@@ -75,7 +75,7 @@ function cityData(rows,notes){
    const name=displayFacility(l),sites=byArea.get(area)||[]
    if(sites.some(x=>x.name===name))continue
    const city=l.city==='QLD'?'South Brisbane':l.city==='Mount Kuring-Gai'&&/kinghorn/i.test(name)?'Sydney':l.city
-   sites.push({name,city,state:area.state,verified:verifiedSite(s,l),image:hospitalImage(l).replace('./hospitals/','../../hospitals/'),key:encodeURIComponent(JSON.stringify([l.name,l.city,l.zip]))})
+   sites.push({name,city,state:area.state,verified:verifiedSite(s,l),image:hospitalImage(l),key:encodeURIComponent(JSON.stringify([l.name,l.city,l.zip]))})
    byArea.set(area,sites)
   }
   for(const [a,sites] of byArea){

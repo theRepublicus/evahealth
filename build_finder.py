@@ -15,17 +15,15 @@ if '--bundle-only' not in sys.argv:
         shutil.copytree(root,source,ignore=shutil.ignore_patterns('.git','public','cities','guides','studies'))
         subprocess.run([sys.executable,'build.py'],cwd=source,check=True)
         subprocess.run([sys.executable,'check.py'],cwd=source,check=True)
+        subprocess.run([sys.executable,'performance.py'],cwd=source,check=True)
         shutil.copytree(source/'public',root,dirs_exist_ok=True)
     sys.exit(0)
 subprocess.run(['node','build_guides.cjs'],cwd=root,check=True)
 html=read('finder.template.html').replace('<body>','<body><template id="homeTemplate">'+read('landing.html').replace('<!--GUIDES-->',read('guide-links.html'))+'</template>')
 html=re.sub('<link rel="preload"[^>]+>', '',html)
 html=re.sub(r'<link rel="stylesheet" href="./([^"]+)">',lambda m:'<style>'+read(m[1])+'</style>',html)
-def embed(m):
-    source=read(m[1])
-    assert '</script' not in source.lower()
-    return '<script>\n'+source+'\n</script>'
-html=re.sub(r'<script defer src="./([^"]+)"></script>',embed,html)
+scripts=re.findall(r'<script defer src="./([^"]+)"></script>',html)
+html=re.sub(r'<script defer src="./([^"]+)"></script>', '',html)
 # Preserve evidence for each reviewed question using the same normalisation as
 # studyChecks. Full registry text is only needed for study details and PDFs.
 snapshot=json.loads(read('au.json'))
@@ -36,8 +34,14 @@ for study in snapshot['studies']:
     checks=reviews.get(study['id'],{}).get('checks',[])
     study['anchors']=[c[4] for c in checks if c[4].lower() in text]
 data=json.dumps(dict(snapshot=snapshot,reviews=reviews),ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')
-payload='<script type="application/json" id="initialTrials">'+data+'</script>'
-html=html.replace('<body>','<body>'+payload)
+import hashlib
+bundle='window.evaSnapshot='+data+';\n'+'\n;\n'.join(read(name) for name in scripts)
+version=hashlib.sha256(bundle.encode()).hexdigest()[:16]
+(root/'finder-app.js').write_text(bundle)
+startup='<script data-app="./finder-app.js?v='+version+'">'+read('start.js')+'</script>'
+html=html.replace('</body>',startup+'</body>')
 (root/'finder.html').write_text(html)
-
-(root/'index.html').write_text(html)
+preload='<link rel="preload" as="font" type="font/woff2" href="/fast/fraunces.woff2" crossorigin>'
+for size,condition in [('small','max-width: 750px'),('large','min-width: 751px')]:
+    preload+=f'<link rel="preload" as="image" fetchpriority="high" media="({condition})" href="/fast/portrait-{size}.webp">'
+(root/'index.html').write_text(html.replace('<style>',preload+'<style>',1))

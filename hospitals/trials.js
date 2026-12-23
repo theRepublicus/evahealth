@@ -1,4 +1,5 @@
 const publishedIds=["NCT06966700","NCT04802759","NCT05417516","NCT06757634","NCT07861932","NCT05866458","NCT07545122","NCT07085767","NCT06618287","NCT05563220","NCT06790693","NCT04895709","NCT06982521","NCT03424005","NCT04889924","NCT06445738","NCT06172478","NCT06465069","NCT06841354","NCT07413939","NCT06380751","NCT05696626","NCT06103864","NCT06084481","NCT06435429","NCT06726148","NCT05872295","NCT06120283","NCT07222267","NCT07661641","NCT07623369","NCT07174336","NCT07368998","NCT05633654","NCT06393374","NCT07524855","NCT07608848","NCT06401304","NCT06533332","NCT04585750","NCT06784193","NCT07072728","NCT07527819","NCT07341737","NCT06305962","NCT04606446","NCT07100106","NCT07492641","NCT07060807","NCT06756932","NCT07358377","NCT07062965","NCT05706129","NCT06910657","NCT05592938","NCT07339176","NCT05216432","NCT06400472","NCT06926075","NCT06242470","NCT07173751","NCT07369505","NCT06827236","NCT05072314","NCT05184790","NCT05735080","NCT04947189","NCT06926920"];
+const fetchNotes=()=>retrieve('./../../study-notes.json?v=70013ce25049fa25')
 const apiURL='https://clinicaltrials.gov/api/v2/studies?query.cond=Breast%20Cancer&query.locn=Australia&filter.overallStatus=RECRUITING&pageSize=100&countTotal=true&fields=NCTId,BriefTitle,Condition,OverallStatus,LastUpdatePostDate,LocationFacility,LocationCity,LocationState,LocationZip,LocationCountry,LocationStatus,StudyType,Phase,DesignPrimaryPurpose,MinimumAge,MaximumAge,Sex,EligibilityCriteria,BriefSummary,LeadSponsorName,StartDate,StartDateType'
 const regions={'New South Wales':'NSW',Queensland:'QLD',Victoria:'VIC',Tasmania:'TAS','South Australia':'SA','Western Australia':'WA','Australian Capital Territory':'ACT','Northern Territory':'NT'}
 function region(l){
@@ -217,7 +218,7 @@ function hospitalImage(l,deferPhoto=false){
  if(unnamedSite(l))return `<span class="locationPin" aria-hidden="true">${icon('pin',22)}</span>`
  const key=(l.name+' '+l.city).toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()
  const photo=l.local?[null,l.local.photo]:/moorabbin|east melbourne|mount kuring gai|mount druitt/.test(key)?null:hospitalPhotos.find(([pattern])=>pattern.test(key))
- return `<span class="hospitalThumb" aria-hidden="true"><svg viewBox="0 0 64 52" fill="none"><path fill="#d1e1f6" d="M0 0h64v52H0z"/><circle cx="51" cy="11" r="6" fill="#fff3c9"/><path fill="#7589ac" d="M6 23h52v23H6z"/><path fill="#fff" d="M20 10h24v36H20z"/><path stroke="#be3563" stroke-width="3" d="M32 14v10m-5-5h10"/><path stroke="#badef5" stroke-width="4" stroke-dasharray="5 3" d="M9 30h48M9 37h48"/><path fill="#455478" d="M27 38h10v9H27z"/><path stroke="#8296ab" stroke-width="2" d="M0 47h64"/></svg>${photo?`<img loading="lazy" alt="" ${deferPhoto?'data-src':'src'}="./hospitals/${photo[1]}.jpg" onerror="this.remove()">`:''}</span>`
+ return `<span class="hospitalThumb" aria-hidden="true"><svg viewBox="0 0 64 52" fill="none"><path fill="#d1e1f6" d="M0 0h64v52H0z"/><circle cx="51" cy="11" r="6" fill="#fff3c9"/><path fill="#7589ac" d="M6 23h52v23H6z"/><path fill="#fff" d="M20 10h24v36H20z"/><path stroke="#be3563" stroke-width="3" d="M32 14v10m-5-5h10"/><path stroke="#badef5" stroke-width="4" stroke-dasharray="5 3" d="M9 30h48M9 37h48"/><path fill="#455478" d="M27 38h10v9H27z"/><path stroke="#8296ab" stroke-width="2" d="M0 47h64"/></svg>${photo?`<img loading="lazy" alt="" ${deferPhoto?'data-src':'src'}="/fast/thumb-${photo[1]}.webp" onerror="this.remove()">`:''}</span>`
 }
 
 // Locality groups, not whole states or distance radii. Only use named sites.
@@ -297,7 +298,7 @@ function cityData(rows,notes){
    const name=displayFacility(l),sites=byArea.get(area)||[]
    if(sites.some(x=>x.name===name))continue
    const city=l.city==='QLD'?'South Brisbane':l.city==='Mount Kuring-Gai'&&/kinghorn/i.test(name)?'Sydney':l.city
-   sites.push({name,city,state:area.state,verified:verifiedSite(s,l),image:hospitalImage(l).replace('./hospitals/','../../hospitals/'),key:encodeURIComponent(JSON.stringify([l.name,l.city,l.zip]))})
+   sites.push({name,city,state:area.state,verified:verifiedSite(s,l),image:hospitalImage(l),key:encodeURIComponent(JSON.stringify([l.name,l.city,l.zip]))})
    byArea.set(area,sites)
   }
   for(const [a,sites] of byArea){
@@ -372,7 +373,7 @@ function hospitalCards(rows,facility,contacts){
  }).join('')||'<p>No recruiting studies listed here right now. <a href="../../cities/">Explore other sites →</a></p>'
 }
 
-const {slug,facility,notes}=JSON.parse(document.getElementById('location-data').textContent)
+const {slug,facility}=JSON.parse(document.getElementById('location-data').textContent)
 const stampNode=document.getElementById('updated')
 async function updateHospital(){
  let data=[],token='',expected
@@ -384,6 +385,7 @@ async function updateHospital(){
   if(data.length>5000)throw Error()
  }while(token)
  if(!expected||expected!==data.length)throw Error()
+ const notes=await fetchNotes()
  const rows=cityData(normalize(data),notes)[slug].filter(s=>s.sites.some(l=>l.name===facility))
  const list=document.getElementById('list')
  const markup=hospitalCards(rows,facility,contactData(data))
