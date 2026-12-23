@@ -131,7 +131,6 @@ body dialog .answerChoice{gap:9px;align-items:center}
 #interestAction .interest:not(.registered){background:#ac2050;color:white}
 .myInterest,.registered{background:#e0f4e9;color:#12603e}
 .myInterest{margin:14px 0 0;width:fit-content}
-.demoInfo{background:#f4f4f7;border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.5;overflow-wrap:anywhere;margin:12px 0}
 .shareLine{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:5px 12px;padding:10px 0;border-top:1px solid #e6e6eb;font-size:14px;overflow-wrap:anywhere}
 .shareLine b{font-weight:600}
 #interestForm label{display:block;margin-top:12px;font-size:14px;font-weight:600}
@@ -149,8 +148,6 @@ body:has(main>.logo){
 body>main:has(>.logo) a{border:1px solid #fff;background:#ffffffeb;box-shadow:var(--lift)}
 body>main:has(>.logo) a:hover{border-color:#d39bb4;box-shadow:0 12px 30px #72345818}
 body:has(header){background:radial-gradient(ellipse 86% 420px at 4% 0,#fff1f6,transparent),radial-gradient(ellipse 74% 450px at 98% 0,#ebeaff,transparent),#f6f6fa}
-body :is(.registrationTable,.capacity) tbody tr:hover{background-color:#faf6fc}
-body :is(.registrationTable,.capacity) td{font-variant-numeric:tabular-nums}
 @media(prefers-reduced-motion:no-preference){
  @keyframes evaEnter{from{opacity:.52;translate:0 8px}to{opacity:1;translate:0 0}}
  @keyframes evaBloom{from{rotate:-28deg;scale:.75}65%{scale:1.09}to{rotate:0deg;scale:1}}
@@ -161,8 +158,6 @@ body :is(.registrationTable,.capacity) td{font-variant-numeric:tabular-nums}
  body>main>.logo~a:first-of-type{animation-delay:.07s}
  body>main>.logo~a:nth-of-type(2){animation-delay:.14s}
  body dialog[open]::backdrop{animation:evaFade .2s ease-out}
- .registrations.detail #record{animation:evaDrawer .32s var(--ease-out)}
- body :is(.registrationTable,.capacity) tbody tr{transition:background-color .18s}
  body :is(button,.action,main>.logo~a){transition:scale .16s var(--ease-out),box-shadow .2s,border-color .2s,background-color .2s,color .2s}
  body :is(button:enabled,.action,main>.logo~a):active{scale:.975}
  @media(hover:hover){

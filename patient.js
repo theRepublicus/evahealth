@@ -832,22 +832,22 @@ function opportunities(){
 function savedTools(){
  return `<div class="savedTools">
  <button class="help" onclick="review()">Review answers</button>
- <button class="help" onclick="accountForm()">${account?'Profile settings':'Create demo profile'}</button>
+ <button class="help" onclick="accountForm()">${account?'Profile settings':'Create profile'}</button>
  </div><p class="deviceNote">Anyone using this browser can see your progress.</p>`
 }
 function accountForm(){
  const updating=!!account
- popup(`<div class="accountForm"><div class="eyebrow">My Eva · Demo</div>
- <h2>${updating?'Profile settings':'Create a demo profile'}</h2>
+ popup(`<div class="accountForm"><div class="eyebrow">My Eva · This browser only</div>
+ <h2>${updating?'Profile settings':'Create a profile'}</h2>
  ${updating?'':`<div class="benefits"><div><b>♡</b><span><strong>Remember your preferences</strong>Choose the type of studies you’d like to see.</span></div><div><b>✦</b><span><strong>Find targeted opportunities</strong>See other studies based on your interests, answers and travel range.</span></div></div>`}
- <form id="createAccount"><label>Demo nickname<input name="nickname" required maxlength="32" autocomplete="off" value="${esc(account?.name||'Alex')}"></label>
+ <form id="createAccount"><label>Nickname<input name="nickname" required maxlength="32" autocomplete="off" value="${esc(account?.name||'')}"></label>
  <fieldset><legend>Show me opportunities for</legend>
  ${choices.map((label,i)=>`<label><input type="radio" name="focus" value="${i}" ${(account?.type??category)===i?'checked':''}>${label}</label>`).join('')}</fieldset>
  <label class="rememberChoice"><input name="remember" type="checkbox" ${remember?'checked':''}>Remember my postcode and health answers</label>
  <small>Anyone using this browser can see saved data. Leave this off to keep answers for this visit only.</small>
  <p id="accountError" role="alert"></p>
- <button class="primary">${updating?'Save changes':'Create demo profile →'}</button></form>
- <button class="help" onclick="${updating?'deleteAccount()':'modal.close()'}">${updating?'Delete demo profile':'Cancel'}</button></div>`)
+ <button class="primary">${updating?'Save changes':'Create profile →'}</button></form>
+ <button class="help" onclick="${updating?'deleteAccount()':'modal.close()'}">${updating?'Delete profile':'Cancel'}</button></div>`)
  $('#createAccount').onsubmit=e=>{
  e.preventDefault()
  const f=new FormData(e.target)
@@ -864,7 +864,7 @@ function accountForm(){
  }
 }
 function deleteAccount(){
- if(!confirm('Delete this demo profile, saved studies and remembered answers?'))return
+ if(!confirm('Delete this profile, saved trials and remembered answers from this browser?'))return
  try{for(const key of [profileKey,savedKey,accountKey,progressKey])localStorage.removeItem(key)}
  catch{toast('Clear site storage in your browser to finish deletion.');return}
  trialProgress={};account=null;remember=false;saved.clear();answers={};chosen.clear();modal.close();shortlist()
