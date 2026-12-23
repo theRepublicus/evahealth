@@ -24,7 +24,7 @@ function homePage(push=true){
   e.preventDefault()
   const field=homeEl('postcode')
   if(!/^\d{4}$/.test(field.value)||!postalPoints[field.value]){
-   homeEl('error').textContent='Enter a four-digit Australian postcode or try a nearby suburb.'
+   homeEl('error').textContent='Enter a valid 4-digit Australian postcode.'
    field.setAttribute('aria-invalid','true');field.focus();return
   }
   homeCode=field.value
@@ -52,11 +52,11 @@ function homePage(push=true){
  draw();scrollTo(0,0)
 }
 function homeSearch(code,range,type){
- category=type;term='';locationFilter='';limOnly=false;chosen.clear()
+ category=type;term='';lastInline=null;locationFilter='';limOnly=false;chosen.clear()
  answers[4]=code||-1
  if(code&&range!==undefined)answers[5]=range
  else delete answers[5]
- sortBy='verified';limit=innerWidth<700?3:9
+ sortBy=code?'near':'verified';limit=innerWidth<700?3:9
  persist()
  history.pushState(null,'',location.pathname+'#results')
  showList()
@@ -64,7 +64,10 @@ function homeSearch(code,range,type){
  $('.categoryHeading h1').focus({preventScroll:true})
 }
 function refreshHome(){
- if(mode==='home'&&ready)setupTour()
+ if(mode==='home'&&ready){
+  setupTour()
+  if(homeRoot.institutionData!==all){homeRoot.institutionData=all;setupInstitutions()}
+ }
  if(mode!=='home')return
  const candidates=all.filter(s=>!bad(s,answers))
  if(homeCode){
@@ -82,11 +85,11 @@ function refreshHome(){
  })
 
  const active=rows[homeType]
- homeEl('scope').textContent=ready&&!live?'Saved studies from '+date(stamp):homeType?'Scans, support and other research.':'New treatments and combinations for breast cancer.'
+ homeEl('scope').textContent=ready&&!live?'Trial data from '+date(stamp):homeType?'Scans, support and other research.':'New treatments and combinations for breast cancer.'
  const cards=homeEl('cards')
  const focus=homeRoot.activeElement?.dataset.trial
  cards.replaceChildren()
- for(const [position,s] of active.slice().sort(verifiedFirst).slice(0,3).entries()){
+ for(const [position,s] of active.slice().sort((a,b)=>originCode()?Math.min(...a.sites.map(l=>siteKm(l)))-Math.min(...b.sites.map(l=>siteKm(l))):verifiedFirst(a,b)).slice(0,3).entries()){
   const l=s.sites.filter(l=>siteKm(l)<=radius()).sort((a,b)=>siteKm(a)-siteKm(b))[0]
   const box=document.createElement('article')
   box.innerHTML=studyIllustration([1,0,3][position],!!homeType)
@@ -105,14 +108,12 @@ function refreshHome(){
   link.setAttribute('aria-label','View study · '+s.name)
   link.onclick=e=>{
    if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
-   e.preventDefault();category=homeType
-   history.pushState({study:s.id,fromHome:true},'',link.href)
-   openTrial(s.id)
+   e.preventDefault();chosen.set(s.id,l);openHomeStudy(s)
   }
   cards.append(box)
   if(focus===s.id)link.focus({preventScroll:true})
  }
- if(!active.length)cards.textContent=ready?'No studies match these answers. Open the finder to review your filters.':checking?'Loading studies…':'Studies are temporarily unavailable.'
+ if(!active.length)cards.textContent=ready?'Try a wider distance or review your answers.':checking?'Loading studies…':'Studies are temporarily unavailable.'
  homeEl('more').textContent=active.length?'See all '+active.length+' '+(active.length===1?'study':'studies')+' →':'Open trial finder →'
 }
 
@@ -129,7 +130,7 @@ function setupTour(){
  const site=study.sites.slice().sort((a,b)=>siteKm(a,'2000')-siteKm(b,'2000'))[0]
  const age=tests(study).find(t=>t[0]===0)
  const buttons=[...area.querySelectorAll('.steps button')], screens=area.querySelectorAll('.screen')
- const hints=['Enter your postcode and choose how far you can travel. Here’s one study near Sydney.','Answer what you know. Only the study team can confirm if you can join.','Find saved studies in My trials. Saving a study doesn’t sign you up.']
+ const hints=['Choose a postcode and travel distance.','Answer what you know. Only the study team can confirm if you can join.','Saving a study doesn’t enrol you.']
  el('tourArt').innerHTML=studyIllustration(study.art)
  el('tourName').textContent=study.name
  el('tourSite').textContent=siteLabel(site)+' · '+kmLabel(siteKm(site,'2000'))
@@ -160,34 +161,98 @@ function setupTour(){
   buttons.forEach((b,j)=>{b.setAttribute('aria-pressed',i===j);screens[j].hidden=i!==j})
   if(i===2)savedState()
  }
- const pin=area.querySelector('.pin'),layout=area.querySelector('.tourLayout')
- function distance(){return area.offsetHeight-pin.offsetHeight}
- function follow(){
-  if(!area.classList.contains('tracking'))return
-  const d=distance()
-  if(d>0)show(Math.max(0,Math.min(2,Math.round(-area.getBoundingClientRect().top*2/d))))
- }
- function go(i){
-  show(i)
-  if(area.classList.contains('tracking'))scrollBy({top:area.getBoundingClientRect().top+distance()*i/2,behavior:'instant'})
-  else if(layout.getBoundingClientRect().top<0)layout.scrollIntoView({block:'start'})
- }
+ function go(i){show(i)}
  buttons.forEach((b,i)=>b.onclick=()=>go(i))
  el('tryCheck').onclick=()=>{go(1);el('tryAnswers').firstChild.focus({preventScroll:true})}
  el('toSave').onclick=()=>{go(2);el('trySave').focus({preventScroll:true})}
  el('tourStart').onclick=()=>jumpHome(el('travel').hidden?'postcode':'ask')
  show(0)
- const controller=new AbortController(),options={signal:controller.signal,passive:true}
- function resize(){
-  area.classList.toggle('tracking',!motionPreference.matches&&innerHeight>=(innerWidth<360?740:innerWidth<=800?650:620))
-  follow()
+}
+// Only display institutions represented in the current Australian study records.
+function setupInstitutions(){
+ const root=homeRoot, area=homeEl('institutions'),list=homeEl('instList')
+ const entries=[
+  ['Breast Cancer Trials','bct.png'],['Peter MacCallum Cancer Centre','site-logo.png'],
+  ['University of Sydney'],['Monash University'],['Westmead Hospital'],
+  ['Royal North Shore Hospital'],['Linear Clinical Research'],['Macquarie University'],
+  ['Princess Alexandra Hospital'],['Monash Health'],['Sir Charles Gairdner Hospital'],
+  ['Liverpool Hospital'],['Sydney Adventist Hospital'],['Blacktown Hospital']
+ ].map(([name,image])=>({name,image,studies:all.filter(s=>[s.sponsor,...s.sites.map(siteLabel)].some(v=>v.toLowerCase().includes(name.toLowerCase())))})).filter(e=>e.studies.length)
+ area.dispose?.()
+ area.hidden=!entries.length
+ if(!entries.length)return
+ const pause=homeEl('instPause'),prev=homeEl('instPrev'),next=homeEl('instNext')
+ let start=0,paused=false
+ function render(step=0){
+  const count=parseInt(getComputedStyle(list).getPropertyValue('--columns'))||2
+  start=(start+step+entries.length)%entries.length
+  pause.parentElement.hidden=count>=entries.length
+  pause.hidden=motionPreference.matches
+  pause.setAttribute('aria-label',(paused?'Resume':'Pause')+' institution rotation')
+  pause.innerHTML='<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="'+(paused?'M4 2L14 8L4 14Z':'M3 2h4v12H3zM9 2h4v12H9z')+'"/></svg>'
+  list.replaceChildren()
+  for(let i=0;i<Math.min(count,entries.length);i++){
+   const {name,image,studies}=entries[(start+i)%entries.length]
+   const button=document.createElement('button')
+   button.setAttribute('aria-label','View studies from '+name)
+   button.innerHTML=image?'<img alt="'+name+'" src="./institutions/'+image+'">':
+    '<svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="'+(name.includes('University')?'M2 11L16 4l14 7H2ZM6 15v10m7-10v10m6-10v10m7-10v10M2 28h28':'M6 28V5h20v23ZM12 28v-7h8v7M16 9v8m-4-4h8')+'"/></svg><span>'+name+'</span>'
+   button.onclick=()=>{
+    popup('<h2>'+name+'</h2><p>Listed as a sponsor or study site in Australia.</p>'+studies.map(s=>'<button class="option institutionStudy" data-id="'+s.id+'">'+esc(s.name)+' →</button>').join(''))
+    modal.querySelectorAll('.institutionStudy').forEach(b=>b.onclick=()=>{
+     modal.close()
+     const s=findStudy(b.dataset.id)
+     if(!s)return unavailableStudy(b.dataset.id)
+     const site=ordered(s).find(l=>siteLabel(l).toLowerCase().includes(name.toLowerCase()))
+     if(site)chosen.set(s.id,site);else chosen.delete(s.id)
+     openHomeStudy(s)
+    })
+   }
+   list.append(button)
+   if(step&&!motionPreference.matches)button.animate([{opacity:.25,transform:'translateX('+(step*12)+'px)'},{opacity:1,transform:'none'}],{duration:400,easing:'ease-out'})
+  }
  }
- addEventListener('scroll',follow,options)
- addEventListener('resize',resize,options)
- motionPreference.addEventListener('change',resize,options)
- const watch=new MutationObserver(()=>{
-  if(!root.host.isConnected){controller.abort();watch.disconnect()}
- })
- watch.observe(main,{childList:true})
- resize()
+ prev.onclick=()=>render(-1)
+ next.onclick=()=>render(1)
+ pause.onclick=()=>{paused=!paused;render()}
+ render()
+ const media=()=>render()
+ let width=area.clientWidth
+ const observer=new ResizeObserver(()=>{if(width!==area.clientWidth){width=area.clientWidth;render()}})
+ observer.observe(area)
+ motionPreference.addEventListener('change',media)
+ const timer=setInterval(()=>{
+  if(!root.host.isConnected)return area.dispose()
+  const box=area.getBoundingClientRect()
+  if(!paused&&!motionPreference.matches&&!document.hidden&&!modal.open&&!pause.parentElement.hidden&&box.top<innerHeight&&box.bottom>0&&!list.matches(':focus-within')&&!(matchMedia('(hover:hover)').matches&&list.matches(':hover')))render(1)
+ },4800)
+ area.dispose=()=>{clearInterval(timer);observer.disconnect();motionPreference.removeEventListener('change',media)}
+}
+function openHomeStudy(s){
+ category=choices.indexOf(s.type)
+ history.replaceState({...history.state,homeScroll:scrollY},'',location.href)
+ history.pushState({study:s.id,fromHome:true},'',location.pathname+'#'+s.id)
+ openTrial(s.id)
+}
+
+function homeSection(id){
+ if(mode!=='home')homePage()
+ jumpHome(id)
+}
+function profileAccess(){
+ popup('<h2>My Eva</h2><p>Eva saves your profile in this browser only. Online login and syncing between devices aren’t available.</p><button class="primary" id="openSaved">Open My trials →</button><button class="help short" id="localProfile"></button>')
+ $('#openSaved').onclick=()=>{modal.close();shortlist()}
+ $('#localProfile').textContent=account?'Profile settings':'Create a profile on this device'
+ $('#localProfile').onclick=accountForm
+}
+function startQuiz(){
+ if(mode==='home'){
+  const code=homeEl('postcode').value.trim()
+  if(code&&(!/^\d{4}$/.test(code)||!postalPoints[code])){homeEl('search').requestSubmit();return}
+  homeSearch(code,code===originCode()&&answers[5]!=null?answers[5]:distances.length-1,homeType)
+ }
+ else if(mode!=='list'||book)browse()
+ const next=[0,1,2,3].find(i=>!(i in answers))
+ if(next===undefined)return review()
+ refine('',next)
 }

@@ -34,15 +34,23 @@ const quiz=[
 let all=[],reviews={},locationFilter='',term='',category=0,limit=innerWidth<700?3:9,answers={},book=false,mode='list',stamp='',ready=false,statusText='',live=false,scrollAt=0,seen=0,token=0,focused='',timer
 const date=s=>s?new Date(s+'T00:00:00Z').toLocaleDateString('en-AU',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}):'Not stated'
 function updateSaved(){
+ $('.footSearch').hidden=mode==='list'&&!book
+ $('.footSaved').hidden=mode==='list'&&book
+ $('#saved').setAttribute('aria-label','My trials'+(saved.size?' ('+saved.size+')':''))
+
  $("#saved").hidden=book&&(mode==="list"||mode==="detail")
  $(".insideNav").hidden=!book&&(mode==="list"||mode==="detail"&&!history.state?.fromHome)
  $('#saved').innerHTML=icon('heart',17,saved.size?'#fda6ba':'none')+' My trials'+(saved.size?' ('+saved.size+')':'')}
 function toast(s){clearTimeout(timer);$('#toast').textContent=s;timer=setTimeout(()=>$('#toast').textContent='',3500)}
 function popup(html){modal.innerHTML='<button aria-label="Close" class="close" onclick="modal.close()">'+icon('close')+'</button>'+html;if(!modal.open)modal.showModal();modal.scrollTop=0;const heading=modal.querySelector('h2');if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true})}}
-function about(){popup(`<h2>About this finder</h2><p>Eva checks <a href="${apiURL}" target="_blank" rel="noreferrer">ClinicalTrials.gov</a> when you open this page. The same Australia-wide search runs for everyone. The registry is maintained by the US National Library of Medicine. Study sponsors provide the records.</p><p>We include studies that list a breast-related condition, overall recruiting status and a recruiting Australian location. Studies covering several cancers may have different openings at each hospital. Confirm the breast cancer group directly with the team.</p>
- <p>A green verification tick means the trial ID was also listed on <a href="${limDirectory}" target="_blank" rel="noreferrer">Professor Lim’s trials page</a> on 21 Dec 2026. An unverified study has no matching ID on that page. The ticks describe listing sources only. The team must confirm openings and eligibility.</p><p>Eva summarises studies in plain language and keeps the original wording in each overview. Eva groups studies by purpose and checks published age ranges. Individual studies can also check stage, tumour tests, past treatments and selected exclusions. An unanswered question stays open. Changes to those records disable these extra filters pending review. Clinical staff have not validated this tool. It cannot determine eligibility.</p>
- <p>New treatments covers studies testing a new cancer therapy or combination for breast cancer. General research includes scans, supportive care, comparisons of existing treatments, dose or schedule changes and listings awaiting review. Verified studies appear first by default. Distances are straight-line estimates using postcode and suburb coordinates derived from <a href="https://download.geonames.org/export/zip/" target="_blank" rel="noreferrer">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) and ClinicalTrials.gov. Otherwise we order by breast cancer relevance and site coverage.</p>
- <p>Quiz answers stay in memory unless you opt in to remembering them on this browser. Your saved trials, nickname and preferences stay in this browser. You can remove your local profile in My trials. Contact lookup requests the selected record from ClinicalTrials.gov. No quiz answers go with that request. Don’t save on shared devices.</p><p>${esc(statusText)}</p><a href="https://clinicaltrials.gov/about-site/terms-conditions" target="_blank" rel="noopener">Registry terms of use</a>`)}
+function about(){popup(`<h2>Data &amp; privacy</h2>
+ <p>Saved trials, your profile and any answers you choose to remember stay in this browser. Anyone using it can see them. Avoid saving on shared devices.</p>
+ <p>Eva checks <a href="https://clinicaltrials.gov/" target="_blank" rel="noreferrer">ClinicalTrials.gov</a> for breast cancer studies with an Australian site listed as recruiting. Your answers aren’t sent with these requests.</p>
+ <p>Eva checks selected requirements only. Ask the team if the breast cancer group is open at your hospital.</p>
+ <details><summary>How studies are listed</summary>
+ <p>New treatments covers trials of therapies or combinations. General research includes scans, support, dose changes and studies awaiting review. The Kinghorn label means the study also appeared on <a href="${limDirectory}" target="_blank" rel="noreferrer">Professor Lim’s list</a> on 21 December 2026. It doesn’t confirm a vacancy.</p>
+ <p>Distances are straight-line estimates using <a href="https://www.geonames.org/" target="_blank" rel="noreferrer">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) and registry locations. Actual travel may be longer.</p>
+ <a href="https://clinicaltrials.gov/about-site/terms-conditions" target="_blank" rel="noopener">Registry terms</a></details><p>${esc(statusText)}</p>`)}
 // NCT identifiers listed by Professor Lim on 21 Dec 2026. This identifies a listing only.
 const limDirectory='https://therepublicus.github.io/drlim-homepage-v1/clinical-trials.html'
 const limIds=new Set(['NCT07173751','NCT04947189','NCT06926920','NCT06784193'])
@@ -53,7 +61,7 @@ function seal(verified){
 function listingBadge(id,onCard=false){
  const study=findStudy(id)
  const yes=onCard?cardSites(study).some(l=>verifiedSite(study,l)):verifiedSite(study,selected(study))
- const label=yes?(onCard&&study.sites.length>1?'Verified at Kinghorn':'Verified'):'Unverified'
+ const label=yes?'Kinghorn listing':'Registry listing'
  const note=yes?'Kinghorn Cancer Centre lists this trial on Professor Lim’s trials page. Confirm current openings and eligibility with the team.':'This hospital’s participation needs confirmation. Contact the study team to check whether this site is recruiting.'
  return `<span class="listing ${yes?'confirmed':''}"><button class="statusTick" aria-label="${label}" aria-describedby="tip-${id}" aria-expanded="false" onclick="toggleTip(this)">${seal(yes)}${label}</button>
  <span popover="manual" class="tickTip" id="tip-${id}"><strong>${label}</strong>${note}<a href="${yes?limDirectory+'#'+id:'https://clinicaltrials.gov/study/'+id}" target="_blank" rel="noreferrer">${yes?'View Kinghorn listing':'View registry listing'}</a></span></span>`
@@ -221,10 +229,10 @@ function updateDistances(){
  list.querySelectorAll('.rangeChoice').forEach((btn,i)=>{
   const n=totals[i],extra=i?n-totals[i-1]:0
   btn.querySelector('.total').textContent=ready?n+(n===1?' trial':' trials'):'…'
-  btn.querySelector('.gain').textContent=extra>0?'+'+extra:''
+  btn.querySelector('.gain').textContent=''
   btn.style.setProperty('--amount',ready?100*n/max+'%':'0%')
  })
- $('#rangeNote').textContent=!ready?(checking?'Loading trial counts…':'Counts unavailable. You can still choose a distance.'):'+ shows extra trials compared with the shorter distance.'
+ $('#rangeNote').textContent=ready?'':checking?'Counting trials…':'Choose a distance to continue.'
 }
 function travelPrompt(continueQuiz=false){
  if(!originCode())return locationPrompt(!continueQuiz)
@@ -236,7 +244,7 @@ function travelPrompt(continueQuiz=false){
  </div>
  <p id="rangeNote" class="subtle" role="status"></p>
  <p class="subtle distanceNote">Straight-line estimates. Road distances may be longer.</p>
- <button class="help short" id="skipRange">I’m not sure · All distances <span id="allDistances" class="answerTotal"></span></button>`)
+ <button class="help short" id="skipRange">Skip distance <span id="allDistances" class="answerTotal"></span></button>`)
  refreshOptions()
  updateDistances()
  $('#changeOrigin').onclick=()=>locationPrompt(!continueQuiz)
@@ -262,11 +270,11 @@ function locationPrompt(standalone=false,nearest=false){
  <button class="primary">Choose travel distance ${icon('arrow')}</button>
  </form>
  <button class="help short" id="skipPost">${standalone&&originCode()?'Clear postcode':'Skip to trials'} <span class="answerTotal" id="skipPostCount"></span></button>
- <details class="short"><summary>How distances work</summary><p>We estimate straight-line distances between postcode areas or suburbs. Hospital names can help resolve ambiguous registry addresses. Travel distances can be longer, especially in rural areas. Only a distance limit hides sites, including those with unknown distances.</p></details>`)
+ <details class="short"><summary>How distances work</summary><p>Distances are straight-line estimates. Travel can be longer. Choose all distances to include sites with unknown distances.</p></details>`)
  $('#postcode').oninput=()=>{$('#postalError').textContent='';refreshOptions()}
  refreshOptions()
  const finish=v=>{
-  if(nearest&&v!==-1)sortBy='near'
+  if(v!==-1)sortBy='near'
   chosen.clear();answers[4]=v;delete answers[5];persist();limit=9;draw()
 
   if(originCode())travelPrompt(!standalone);else modal.close()
@@ -314,11 +322,11 @@ function switchCat(i){editingAnswer=null;category=i;limit=9;draw()}
 function clearAll(){
  if(pillIndices().length&&!confirm('Clear your location and health answers across all trials? Saved trials will stay.'))return
  modal.close();lastInline=null;chosen.clear();limOnly=false;term='';locationFilter='';answers={};persist();limit=9;browse()}
-function browse(){history.replaceState(null,'',location.pathname+'#results');book=false;showList()}
+function browse(){if(mode==='list'&&!book)history.replaceState(null,'','#results');else history.pushState(null,'','#results');book=false;showList()}
 const dashboardTabs=["saved","recommended"]
 function shortlist(tab='saved'){
  section=tab;limit=9
- if(mode==='home')history.pushState(null,'','#'+tab)
+ if(mode!=='list'||!book)history.pushState(null,'','#'+tab)
  else history.replaceState(null,'','#'+tab)
  book=true;showList()
 }
@@ -332,12 +340,12 @@ function filterPanel(){
  <button class="edit" onclick="locationPrompt(true)">Postcode <span>${originCode()||'Add postcode'} →</span></button>
  <button class="edit" onclick="travelPrompt()">Travel distance <span>${isFinite(radius())?radius()+' km':'Anywhere'} →</span></button>
  <label>State or territory<select id="region" onchange="locationFilter=this.value;chosen.clear();limit=9;draw();$('#region').focus()"><option value="">All Australia</option>${Object.entries(regions).map(([n,c])=>`<option value="${c}" ${c===locationFilter?'selected':''}>${n}</option>`).join('')}</select></label>
- <label><input id="limOnly" type="checkbox" ${limOnly?'checked':''} onchange="limOnly=this.checked;history.replaceState(null,'',limOnly?'#verified':location.pathname);limit=9;draw();$('#limOnly').focus()">Kinghorn listings only (${count})</label>
- <small>Also listed by Kinghorn. Other hospitals may offer the same study.</small>
- <button class="edit" onclick="${health!=null?'refine(&quot;&quot;,'+health+')':'review()'}">${health!=null?'Refine with health questions':'Review my answers'}<span>→</span></button>
- ${more?'<button class="edit" onclick="extra()">Highlight by treatment history<span>→</span></button>':''}
+ <label><input id="limOnly" type="checkbox" ${limOnly?'checked':''} onchange="limOnly=this.checked;history.replaceState(null,'',limOnly?'#verified':'#results');limit=9;draw();$('#limOnly').focus()">Kinghorn listings only (${count})</label>
+ <small>Other hospitals may also offer these trials.</small>
+ <button class="edit" onclick="${health!=null?'refine(&quot;&quot;,'+health+')':'review()'}">${health!=null?'Health questions':'Review my answers'}<span>→</span></button>
+ ${more?'<button class="edit" onclick="extra()">Treatment history<span>→</span></button>':''}
  <button class="primary" onclick="modal.close()">Show ${trialTotal(rows.length)}</button>
- <button id="reset" class="help" onclick="clearAll()">Reset search and answers</button>
+ <button id="reset" class="help" onclick="clearAll()">Clear all filters and answers</button>
  </div>`)
 }
 function showList(initial=false){
@@ -348,16 +356,16 @@ function showList(initial=false){
  main.innerHTML=`<section class="wide results">
  ${book?'<div class="myTrialsHeading vista"><h1>My trials</h1><span class="vistaArt" aria-hidden="true">'+studyIllustration(1)+'</span></div>':`
  <div class="categoryHeading vista"><h1></h1><span class="vistaArt" aria-hidden="true"></span><button id="switchCategory" onclick="switchCat(1-category)"></button></div>
- <div class="searchRow"><label>${icon('search',19)}<input id="query" type="search" aria-label="Search studies by treatment, hospital, suburb or ID" placeholder="Search studies" value="${esc(term)}" oninput="term=this.value;limit=9;draw()"></label>
+ <div class="searchRow"><label>${icon('search',19)}<input id="query" type="search" aria-label="Search by treatment, hospital, suburb or trial ID" placeholder="Search trials" value="${esc(term)}" oninput="term=this.value;limit=9;draw()"></label>
  <button class="primary" id="refine" onclick="filterPanel()">${icon('filter',18)} <span>Add filters</span></button></div>
  <div class="summaryRow"><span id="resultTotal" tabindex="-1" role="status"></span><button class="nearButton" id="near" onclick="editInline(originCode()?5:4)"></button>
  <button id="activeScope" onclick="filterPanel()"></button><div class="viewTools"><label class="sortControl">Sort by
  <select id="resultSort" onchange="changeSort(this.value)">
- <option value="verified">Verified first</option><option value="match">Highest % match</option><option value="near">Closest hospital</option>
+ <option value="verified">Kinghorn first</option><option value="match">Highest % matched</option><option value="near">Closest hospital</option>
  </select></label><button id="viewSwitch" onclick="toggleLayout()"></button></div></div>`}
  <div id="hits"></div>
- <div class="registryStatus" ${book?'hidden':''}><span id="source" role="status"></span><button onclick="about()">How this works</button></div></section>`
- if(!initial){draw();scrollTo(0,0)}
+ <div class="registryStatus" ${book?'hidden':''}><span id="source" role="status"></span><button onclick="about()">Data &amp; privacy</button></div></section>`
+ if(!initial){draw();scrollTo(0,0);const h=main.querySelector('h1');h.tabIndex=-1;h.focus({preventScroll:true})}
 }
 let lastInline=null,editingAnswer=null,questionsHidden=false
 function pillIndices(){
@@ -426,8 +434,8 @@ function nextFilter(rows){
  const next=editingAnswer??keys.map(key=>typeof key==='number'?key:questionIndex.get(key)).find(i=>available.has(i)&&!(i in answers))
  const undo=lastInline&&lastInline.category===category&&answers[lastInline.i]===lastInline.value?
   '<button class="undoFilter" aria-label="Undo last answer" onclick="undoInline()">Undo</button>':''
- if(next===undefined)return undo?`<div class="filterNext filterDone" tabindex="-1">${rows.length?'Results updated.':'No trials match these answers.'} ${undo}</div>`:''
- if(!editing&&questionsHidden)return '<button id="resumeQuestions" class="help" onclick="toggleQuestions()">Show optional questions</button>'
+ if(next===undefined)return undo?`<div class="filterNext filterDone" tabindex="-1">${rows.length?'Results updated.':'Try changing a filter.'} ${undo}</div>`:''
+ if(!editing&&questionsHidden)return '<button id="resumeQuestions" class="help" onclick="toggleQuestions()">Narrow results with questions</button>'
  const [question,options]=quiz[next]
  const choice=(label,v)=>{
   const n=next===5?matching(distances[v]??Infinity).length:previewCount(next,v)
@@ -444,7 +452,7 @@ function nextFilter(rows){
  <div class="inlineOptions${next===2||next===3?' shortOptions':''}">
  ${form||options.map(choice).join('')}
  ${next===4||next===5?'':choice('I’m not sure',-1)}</div>
- ${questionGuide(next)}
+ ${next===0||next===4||next===5?'':`<details class="answerHelp"><summary>Help with this question</summary>${questionGuide(next)}</details>`}
  </section>`
 }
 function numberPreview(input,i){
@@ -463,6 +471,7 @@ function answerInline(i,value){
  if(i===4||i===5)chosen.clear()
  lastInline={i,value,category,previous:answers[i]}
  answers[i]=value
+ if(i===4)sortBy='near'
  editingAnswer=i===4&&!(5 in answers)?5:null
  redrawInline()
 }
@@ -483,7 +492,7 @@ function redrawInline(){
  focusInline()
 }
 function focusInline(){
- const heading=$('#inlineQuestion')||$('.filterDone')||$('#resumeQuestions')||$('#resultTotal')
+ const heading=$('#inlineQuestion')||(!$('.trial')&&$('.moreOptions'))||$('.filterDone')||$('#resumeQuestions')||$('#resultTotal')
  heading.focus({preventScroll:true})
  const box=heading.getBoundingClientRect()
  if(box.top<0||box.bottom>innerHeight-80)heading.scrollIntoView({block:'start'})
@@ -497,6 +506,7 @@ function draw(){
  if(modal.open&&$('.filterPanel'))filterPanel()
  if(book){dashboard();return}
 
+ if(!originCode()&&sortBy==='near')sortBy='verified'
  const p=pool(),rows=filtered()
  const title=$('.categoryHeading h1')
  if(title.textContent!==choices[category]){
@@ -504,9 +514,8 @@ function draw(){
   $('.categoryHeading .vistaArt').innerHTML=studyIllustration(category?2:0,category===1)
  }
  const other=choices[1-category]
- $('#switchCategory').textContent='View '+other.toLowerCase()+(ready?' ('+p.filter(s=>s.type===other).length+')':'')
- if(!originCode()&&sortBy==='near')sortBy='verified'
- $('#resultSort').value=sortBy
+ $('#switchCategory').textContent='See '+other.toLowerCase()+(ready?' ('+p.filter(s=>s.type===other).length+')':'')
+  $('#resultSort').value=sortBy
  $('#viewSwitch').innerHTML=layoutButton()
  $('#resultTotal').textContent=ready?rows.length+(rows.length===1?' study':' studies'):'Loading…'
  $('#near').hidden=!!originCode()&&answers[5]>=0
@@ -520,9 +529,9 @@ function draw(){
  if(count)count.textContent=countText()
  updateHint()
  $('#hits').innerHTML=`<div class="sr" role="status">${countText()}</div>
- ${!checking&&!live&&ready?`<div class="cacheNote">Data from ${date(stamp)} · Check openings. <button class="help" onclick="load()">Refresh</button></div>`:''}
+ ${!checking&&!live&&ready?`<div class="cacheNote">As of ${date(stamp)} · Confirm openings. <button class="help" onclick="load()">Refresh</button></div>`:''}
  ${answerPills()}
- ${nextFilter(rows)}
+ ${rows.length||editingAnswer!==null?nextFilter(rows):''}
  ${rows.length?`<div class="${listLayout?'studyList':'cards'}">${rows.slice(0,limit).map(card).join('')}</div>`:ready?'':checking?'Loading studies…':'Unable to load studies.'}
  ${rows.length>limit?`<button class="pill more" onclick="showMore()">Show ${Math.min(9,rows.length-limit)} more · ${rows.length-limit} left ↓</button>`:ready?moreOptions(rows,p):''}
 `
@@ -621,10 +630,10 @@ function refine(id='',i=null,fromCard=false){
  const header=t?`<div class="studyProgress">
  <div><span class="kicker">Study check</span><span id="answeredLabel">${answered} of ${steps.length} answered</span></div>
  <progress aria-label="Questions answered" value="${answered}" max="${steps.length}"></progress></div>`:
- `<div class="kicker">${i>5?'Edit answer':'Optional health question'}</div>`
+ `<div class="kicker">${i>5?'Edit answer':'Optional'}</div>`
  const choice=(label,value)=>`<button class="option answerChoice" onclick="pick(${value})"><span>${esc(label)}</span>${t?'':`<span class="answerTotal" data-question="${i}" data-answer="${value}"></span>`}${icon(answers[i]===value?'check':'next')}</button>`
  popup(`${header}<h2 ${t?'aria-describedby="answeredLabel"':''}>${medicalText(q)}</h2>
- ${!t&&i===0?'<p class="introNote">Optional health questions help narrow your trial list. You can see results at any time.</p>':''}
+ ${!t&&i===0?'<p class="introNote">Skip anything you’re unsure about.</p>':''}
  ${item?studyGuide(i,item):questionGuide(i)}
  ${i===0?`<form class="short row ageForm"><input id="ageAnswer" type="number" step="1" min="0" max="120" inputmode="numeric" required placeholder="Age in years" aria-label="Age in years" value="${answers[0]>=0?answers[0]:''}"><button class="primary">${fromCard?'Update matches':'Continue'} ${t?'':'<span class="answerTotal" id="ageCount" aria-live="polite"></span>'} →</button></form>`:opts.map(choice).join('')}
  ${choice('I’m not sure',-1)}
@@ -690,7 +699,7 @@ async function contacts(id,message=''){
  }).join('')
  const local=c.locations.find(l=>l.country==='Australia'&&l.status==='RECRUITING'&&l.facility===site.name&&l.city===site.city)
  info.innerHTML=local?(group(siteLabel(site),local.contacts)||'<p>No direct site contact listed. Quote the location and study ID when you enquire.</p>')+group('Central study team',c.centralContacts):'This site could not be confirmed. Check the official contacts before travelling.'
-  }catch{info.textContent='Contact lookup unavailable. Use the official contacts link below.'}
+  }catch{info.textContent='Contact details couldn’t load.'}
 }
 const registryCache='eva.public.au.v1'
 function readSnapshot(fallback){
@@ -731,7 +740,7 @@ async function load(){
  }
  draw()
  const linked=location.hash.slice(1)
- if(mode==='list'&&findStudy(linked)){history.replaceState(null,'',location.pathname);openTrial(linked)}
+ if(mode==='list'&&findStudy(linked)){category=choices.indexOf(findStudy(linked).type);history.replaceState(null,'','#results');openTrial(linked)}
  // Give the cached results a paint before any registry traffic or parsing.
  if(ready&&!document.hidden)await new Promise(resolve=>{
   const timeout=setTimeout(resolve,350)
@@ -770,11 +779,11 @@ function unavailableStudy(id){
 }
 window.onpopstate=()=>{
  if(modal.open)modal.close()
- if(onHomeRoute())return homePage(false)
+ if(onHomeRoute()){const y=mode==='detail'&&history.state?.homeScroll!=null?history.state.homeScroll:0;homePage(false);scrollTo(0,y);return}
  const hash=location.hash.slice(1)
  const id=history.state?.study||hash
  if(/^NCT\d{8}$/.test(id)){
-  if(findStudy(id)){mode='detail';openTrial(id)}
+  if(findStudy(id)){book=!!history.state?.book;mode='detail';openTrial(id)}
   else if(!checking)unavailableStudy(id)
   return
  }
@@ -785,17 +794,12 @@ window.onpopstate=()=>{
 quiz.push(...followUps);sharedFields.push('Breast surgery','Current hormone treatment','PIK3CA change','Recurrence','Prior chemotherapy')
 registerQuestions()
 restoreProfile()
+if(originCode())sortBy='near'
 book=dashboardTabs.includes(location.hash.slice(1));if(book)section=location.hash.slice(1);if(onHomeRoute())homePage(false);else showList(true);
 load().then(()=>{
  const id=location.hash.slice(1)
  if(mode!=='list'||!/^NCT\d{8}$/.test(id))return
- if(findStudy(id)){history.replaceState(null,'',location.pathname);openTrial(id)}
+ if(findStudy(id)){history.replaceState(null,'','#results');openTrial(id)}
  else unavailableStudy(id)
 })
 
-if(mode==='list'&&!location.hash){
- const key='eva.registry.intro.3'
- let first=true
- try{first=!localStorage.getItem(key);if(first)localStorage.setItem(key,'seen')}catch{}
- if(first&&!remember){refine();updateHint()}
-}

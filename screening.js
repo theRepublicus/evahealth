@@ -487,7 +487,7 @@ function studyGuide(i,item){
  const reason=quiz[i][3]==='docetaxel'?'This study uses docetaxel, a chemotherapy drug.':item[2]
  return `<ul class="studyGuide">
  <li><b>${quiz[i][3]==='docetaxel'?'Why we ask':'Study requirement'}</b> ${medicalText(reason)}</li>
- <li class="${i===2?'reportArea':''}"><b>Where to check</b> ${esc(answerSource(i))}${i===2?her2Example():''}</li>
+ ${i===0?'':`<li class="${i===2?'reportArea':''}"><b>Where to check</b> ${esc(answerSource(i))}${i===2?her2Example():''}</li>`}
  </ul>`
 }
 function questionGuide(i,reason=medicalText(quiz[i][2])){

@@ -1,4 +1,4 @@
-<!doctype html><html lang="en-AU"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Australian breast cancer trials · Eva</title>
+<!doctype html><html lang="en-AU"><meta charset="utf-8"><link rel="icon" sizes="32x32" href="./favicon.png"><link rel="icon" type="image/svg+xml" sizes="any" href="./favicon.svg"><link rel="apple-touch-icon" href="./apple-touch-icon.png"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Australian breast cancer trials · Eva</title>
 <link rel="preload" href="./review.json" as="fetch" crossorigin fetchpriority="low">
 <link rel="preload" href="./au.json" as="fetch" crossorigin fetchpriority="low">
 <style>
@@ -23,9 +23,24 @@ main:has(.dash){display:block;padding:32px 0 45px}.dash{--ink:#401c38;--wine:#a4
 @media(max-width:780px){.welcome>svg{height:66%;right:-20px;mask-image:linear-gradient(to right,transparent 0%,transparent 38%,black 69%)}.welcome h1{font-size:clamp(24px,7vw,32px)}.welcome p{max-width:65%}header{padding:0 4%}header nav{gap:10px}header #saved{padding:8px 10px;font-size:13px}header .num{font-size:12px;padding:2px 6px}header .logo{font-size:36px}header .logo svg{width:27px}.inrow .mTop{gap:5px}.filters button{font-size:clamp(10px,3.15vw,14px)}}
 @media(max-width:380px){header #saved svg{display:none}header nav{font-size:12px}.filters button{padding:10px 3px}.reg>svg:last-child{display:none}.reg .badge{width:33px;height:33px}.reg b{font-size:15px}.mTop time{font-size:11px}.mTop{font-size:13px}.inrow{gap:7px}.dh h2{font-size:21px}.dash .av{width:32px;height:32px;font-size:13px}}
 </style><link rel="stylesheet" href="./real.css"><link rel="stylesheet" href="./interface.css"><meta name="referrer" content="no-referrer"><link rel="stylesheet" href="./patient.css"><link rel="stylesheet" href="./landing.css"><link rel="stylesheet" href="./journey.css"><body>
-<header><div class="inline"><button class="logo" onclick="homePage()" aria-label="Eva trial finder"><svg width="39" height="39" viewBox="-24 -24 48 48" fill="#f15b72"><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(0)"/><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(45)"/><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(90)"/><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(135)"/><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(180)"/><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(225)"/><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(270)"/><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(315)"/><circle r="5" fill="#ffbf64"/></svg>eva</button><span class="brand">Breast cancer trial finder</span></div><nav><button class="homeNav" onclick="jumpHome('how')">How it works</button><button class="homeNav faqNav" onclick="jumpHome('questions')">FAQs</button><button class="insideNav" onclick="browse()">Find trials</button><button class="pill" id="saved" onclick="shortlist()">Saved</button></nav></header>
+<header><div class="inline"><button class="logo" onclick="homePage()" aria-label="Eva trial finder"><svg width="39" height="39" viewBox="-24 -24 48 48" fill="#f15b72"><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(0)"/><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(45)"/><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(90)"/><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(135)"/><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(180)"/><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(225)"/><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(270)"/><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(315)"/><circle r="5" fill="#ffbf64"/></svg>eva</button><span class="brand">Breast cancer trial finder</span></div><nav><button class="homeNav" onclick="jumpHome('how')">How it works</button><button class="homeNav faqNav" onclick="jumpHome('questions')">FAQs</button><button class="insideNav" onclick="browse()">Find trials</button><button class="pill" id="saved" onclick="shortlist()">Saved</button><button class="homeAction logLink" onclick="profileAccess()">Log in</button><button class="homeAction quizLink" onclick="startQuiz()">Take the Quiz</button></nav></header>
 <main><section class="wide"><h1>Australian breast cancer trials</h1><p>Checking studies…</p><a href="https://clinicaltrials.gov/search?cond=Breast%20Cancer&amp;locStr=Australia&amp;country=AU">Search ClinicalTrials.gov</a></section></main>
-<footer><span>Source · <a href="https://clinicaltrials.gov/" target="_blank" rel="noopener">ClinicalTrials.gov</a></span><a href="./hospitals/" target="_blank" rel="noopener">Photo credits</a><button onclick="about()">Data &amp; privacy</button></footer>
+<footer id="evaFooter">
+ <div class="closing">
+  <h2>Find a trial near you</h2>
+  <p>Answer a few questions to narrow your search.</p>
+  <div><button class="quizLink" onclick="startQuiz()">Take the Quiz</button><button class="logLink" onclick="profileAccess()">Log in</button></div>
+ </div>
+ <div class="footLinks">
+  <div><button class="footBrand" onclick="homePage()" aria-label="Eva home"><img src="./favicon.svg" alt="" width="38" height="38">eva</button>
+   <p>Breast cancer trials across Australia.</p></div>
+  <div><h3>Trials</h3><button onclick="browse()" class="footSearch">Find trials</button><button class="footSaved" onclick="shortlist()">My trials</button><button onclick="startQuiz()" class="footQuiz">Take the Quiz</button></div>
+  <div><h3>Help</h3><button onclick="homeSection('how')">How it works</button><button onclick="homeSection('questions')">FAQs</button></div>
+  <div><h3>About Eva</h3><button onclick="about()">Data &amp; privacy</button><a href="./hospitals/">Photo credits</a></div>
+  <div><h3>Study source</h3><a href="https://clinicaltrials.gov/" target="_blank" rel="noopener noreferrer">ClinicalTrials.gov ↗</a></div>
+ </div>
+</footer>
+
 <dialog></dialog><div id="toast" role="status"></div><script defer src="./postcodes.js"></script><script defer src="./registry.js"></script><script defer src="./illustrations.js"></script><script defer src="./screening.js"></script><script defer src="./patient.js"></script><script defer src="./landing.js"></script><script defer src="./real.js"></script></body></html>
 <!-- Copyright 2018 The Fraunces Project Authors (https://github.com/undercasetype/Fraunces)
 
