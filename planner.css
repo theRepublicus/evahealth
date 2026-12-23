@@ -1,0 +1,18 @@
+.planner{display:grid;grid-template-columns:1.2fr 1fr;align-items:start;gap:24px;margin:28px 0}
+.planner>*{min-width:0;padding:clamp(16px,3vw,28px);background:white;border:1px solid #eddede;border-radius:22px}
+.planner .plan{background:#fff0e6;position:sticky;top:98px;overflow-wrap:anywhere}
+.plan h2{margin:0 0 16px}
+.plan strong{font:36px Eva,serif;color:#971744}
+.plan li{margin-bottom:12px}
+.plan ol{padding-left:22px}
+.planner label{display:flex;gap:12px;padding:12px 0;align-items:baseline;cursor:pointer}
+.planner input{font:inherit;accent-color:#a51f50}
+.planner input[type=number]{width:108px;flex:none;margin-left:auto;padding:10px;border:1px solid #bc9eaa;border-radius:12px;color:inherit}
+.planner input[type=checkbox]{flex:none;width:20px;height:20px;margin:0;transform:translateY(4px)}
+.planner fieldset{border:0;min-width:0;margin:0;padding:0}
+.planner legend{font-weight:700;color:#971744}
+.planner fieldset+fieldset{margin-top:24px}
+.plan button{font-weight:600;border:none;cursor:pointer}
+.plan button:disabled{opacity:.55;cursor:default}
+@media(max-width:760px){.planner{grid-template-columns:1fr;gap:14px}.planner .plan{position:static}.planner label{font-size:16px}}
+@media print{body{background:white}header,footer,main>p,main>h2,#questionsPlan .inputs,.plan button,#count{display:none!important}.planner{display:block}.planner .plan{position:static}main{padding:0}.planner>*{padding:10px;border:0}.plan li{break-inside:avoid}}

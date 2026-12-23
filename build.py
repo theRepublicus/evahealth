@@ -16,6 +16,8 @@ for f in 'favicon.png favicon.svg apple-touch-icon.png directory.css au.json rev
 shutil.copytree('hospitals',root/'hospitals')
 e=html.escape
 shutil.copytree('hospital-images',root/'hospital-images')
+shutil.copy('planner.css',root)
+shutil.copy('planner.js',root)
 shutil.copytree('institutions',root/'institutions')
 shutil.copytree('fast',root/'fast')
 shutil.copy('finder-app.js',root)
@@ -99,7 +101,7 @@ page('/guide/','How to find a breast cancer clinical trial in Australia | Eva','
 <h2>Which studies should I look at?</h2><p>Choose <a href="/treatments/">new treatments</a> to see medicines and combinations being tested. Choose <a href="/research/">general research</a> for studies that may involve scans, surgery or how existing care is given. Ask what changes for you if you take part.</p>
 <h2>What if I don’t know my HER2 status?</h2><p>Choose “I’m not sure”. This keeps studies in your results. Your breast biopsy or surgery pathology report may list HER2. Ask your care team to explain the final result if the report says 2+ or equivocal.</p>
 <h2>Can I join if I match?</h2><p>Only the trial team can confirm. They may need your previous treatment dates, test results and other information. Save a study or take its registry number to your appointment.</p>
-<h2>What should I ask?</h2><ul><li>Is the nearest hospital still accepting participants?</li><li>Which tests, treatments and visits would be extra?</li><li>What are the possible risks and alternatives?</li><li>Do I need a referral, and who pays for travel?</li></ul><p>Use the contact details on the official registry record to reach the team.</p><p><a href="https://www.australianclinicaltrials.gov.au/">Australian Clinical Trials</a> · <a href="https://www.cancer.gov/types/breast/diagnosis/breast-cancer-biomarker-tests">HER2 information from the National Cancer Institute</a></p>''')
+<h2>What should I ask?</h2><p><a href="/tools/appointment-questions/">Make a question list</a> or <a href="/tools/travel-costs/">estimate your travel costs</a>.</p><ul><li>Is the nearest hospital still accepting participants?</li><li>Which tests, treatments and visits would be extra?</li><li>What are the possible risks and alternatives?</li><li>Do I need a referral, and who pays for travel?</li></ul><p>Use the contact details on the official registry record to reach the team.</p><p><a href="https://www.australianclinicaltrials.gov.au/">Australian Clinical Trials</a> · <a href="https://www.cancer.gov/types/breast/diagnosis/breast-cancer-biomarker-tests">HER2 information from the National Cancer Institute</a></p>''')
 page('/sources/','Where Eva gets trial information and how matching works','Understand the registry source, study categories, limitations of matching and how to check current availability.','Where does Eva get its information?',f'''<p>Eva helps people explore Australian breast cancer research. It does not determine eligibility or provide medical advice.</p>
 <h2>What is included?</h2><p>The <a href="/studies/">directory</a> uses a {pretty} snapshot from <a href="https://clinicaltrials.gov/">ClinicalTrials.gov</a>. Eva checks for a breast cancer condition and Australian sites marked as recruiting. Eva omits unnamed or disputed sites. Some trials include several cancer types.</p>
 <p>The finder checks for newer records in the background. The directory can differ from the finder. A study may stop recruiting at one hospital while remaining open elsewhere. Check the registry record and ask the hospital before making plans.</p>
@@ -107,6 +109,12 @@ page('/sources/','Where Eva gets trial information and how matching works','Unde
 <h2>How should I read the percentage?</h2><p>Eva counts how many of its selected checks your answers meet. For example, 2 out of 5 checks is 40%. This does not estimate your chance of joining or benefiting. Unknown answers leave a check open. A conflicting answer can remove a study from results.</p>
 <h2>What is saved?</h2><p>Saved studies stay in this browser. Remembering answers is optional. Other people using this browser may see saved information.</p>
 <p><a href="/studies.json">Download the public study directory (JSON)</a></p>''')
+# Standalone patient tools also work without a saved profile.
+for slug,title,description in [
+ ('travel-costs','Clinical trial travel cost calculator','Estimate the cost of travelling to a clinical trial in Australia, including transport, parking and overnight stays.'),
+ ('appointment-questions','Questions to ask about a breast cancer trial','Build a printable list of questions for your oncologist about eligibility, treatment choices, risks, visits and costs.')]:
+ body=Path(slug+'.inc').read_text()
+ page('/tools/'+slug+'/',title+' | Eva',description,title,body)
 home=Path('index.html').read_text()
 metadata='<meta name="google-site-verification" content="GxI8U2J7UZjBO3RSmOK1_ZuJ-TR4UqdBWFrZwX8Vsv8" />'+head('/','Breast cancer clinical trials near you in Australia | Eva','Search Australian breast cancer trials by postcode. Find hospitals, check study requirements and save trials to discuss with your oncologist.',{'@type':'WebSite','name':'Eva','alternateName':'Eva Health'})
 home=re.sub('<meta name="robots"[^>]*><title>.*?</title>',lambda _:metadata,home,count=1)

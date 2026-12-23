@@ -1613,33 +1613,18 @@ function homeLocations(box,row,sites,studyLink,id,position){
   return label
  })
  row.append(stack)
- let index=0,paused=false
- const next=document.createElement('button'),pause=document.createElement('button')
+ let index=0
  function show(i){
   index=i
   labels.forEach((label,n)=>label.setAttribute('aria-hidden',String(n!==index)))
   const site=sites[index]
   studyLink.href='#'+id+'~'+encodeURIComponent(JSON.stringify([site.name,site.city,site.zip||'']))
-  next.textContent=(index+1)+' / '+sites.length+' ›'
-  next.setAttribute('aria-label','Next hospital, showing '+(index+1)+' of '+sites.length)
  }
  show(0)
  if(sites.length>1){
-  const controls=document.createElement('span')
-  controls.className='hospitalControls'
-  controls.append(next,pause)
-  row.append(controls)
-  function setPaused(value){
-   paused=value
-   pause.setAttribute('aria-label',(paused?'Resume':'Pause')+' hospital rotation')
-   pause.innerHTML=paused?'&#9654;':'<i></i><i></i>'
-  }
-  setPaused(false)
-  next.onclick=()=>{setPaused(true);show((index+1)%sites.length)}
-  pause.onclick=()=>setPaused(!paused)
   const timer=setInterval(()=>{
    if(!box.isConnected)return clearInterval(timer)
-   if(paused||motionPreference.matches||document.hidden||modal.open||box.matches(':focus-within')||
+   if(motionPreference.matches||document.hidden||modal.open||box.matches(':focus-within')||
       (matchMedia('(hover:hover)').matches&&box.matches(':hover')))return
    const bounds=row.getBoundingClientRect()
    if(bounds.top<innerHeight&&bounds.bottom>0)show((index+1)%sites.length)
