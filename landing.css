@@ -2,7 +2,7 @@
 body .homeNav,body.home .insideNav,body.home header .brand{display:none}
 body.home{background:#fffdf9;color:#351c32}
 body.home main{width:100%;max-width:none;display:block;padding:0;margin:0}
-body.home header{position:static;background:#fffdf9;border:none;box-shadow:none;padding:0 6%}
+body.home header{position:absolute;inset:0 0 auto;z-index:5;background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;border:none;box-shadow:none;padding:0 6%}
 body.home header nav button.homeNav{display:inline-flex;align-items:center;min-height:44px}
 body.home header #saved{background:transparent;border:1px solid #d6c2c7;color:#351c32}
 body.home footer{background:#381c34;color:white;width:100%;padding:22px 6%;flex-wrap:wrap}

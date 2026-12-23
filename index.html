@@ -992,7 +992,7 @@ body button.reviewRow{display:grid;grid-template-columns:1fr 1fr auto;align-item
 body .homeNav,body.home .insideNav,body.home header .brand{display:none}
 body.home{background:#fffdf9;color:#351c32}
 body.home main{width:100%;max-width:none;display:block;padding:0;margin:0}
-body.home header{position:static;background:#fffdf9;border:none;box-shadow:none;padding:0 6%}
+body.home header{position:absolute;inset:0 0 auto;z-index:5;background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;border:none;box-shadow:none;padding:0 6%}
 body.home header nav button.homeNav{display:inline-flex;align-items:center;min-height:44px}
 body.home header #saved{background:transparent;border:1px solid #d6c2c7;color:#351c32}
 body.home footer{background:#381c34;color:white;width:100%;padding:22px 6%;flex-wrap:wrap}
@@ -1150,7 +1150,7 @@ section.wrap{padding:58px 0}.toggle{border:1px solid #eadeda;border-radius:40px;
 #cards .fact{display:flex;gap:10px;align-items:flex-start}
 #cards .fact svg{width:19px;height:19px;flex:none;border-radius:0;color:#a51f50;margin-top:2px}
 #cards a{align-self:flex-start;padding-block:4px}
-.hero{min-height:calc(100vh - var(--mast));min-height:calc(100svh - var(--mast));display:flex;flex-direction:column}
+.hero{min-height:100vh;min-height:100svh;padding-top:var(--mast);display:flex;flex-direction:column}
 .hero>.wrap{margin:auto;position:relative}
 .intro{padding:48px 0 88px}
 #explore{position:absolute;bottom:24px;left:max(6%,(100% - 1320px)/2);display:flex;align-items:center;gap:12px;font-size:15px;min-height:46px}
@@ -1159,7 +1159,7 @@ section.wrap{padding:58px 0}.toggle{border:1px solid #eadeda;border-radius:40px;
 form:focus-within{box-shadow:0 0 0 4px #a51f5022,0 12px 28px #6e214619}
 #heading{scroll-margin-top:42px}
 @media(min-width:751px){
- .art{max-height:73vw;background:linear-gradient(#ffdfdc,#ffcd97)}
+ .art{height:calc(100% - var(--mast));max-height:73vw;mask-image:linear-gradient(transparent,#000 8%);background:linear-gradient(#ffdfdc,#ffcd97)}
  .hero{background:linear-gradient(to right,#fff1e8 45%,#ffdfdc)}
 }
 @media(max-width:750px){
@@ -1194,7 +1194,10 @@ form:focus-within{box-shadow:0 0 0 4px #a51f5022,0 12px 28px #6e214619}
  .intro p{font-size:15px;margin:8px 0}
  .intro .note{font-size:12px}
 }
+.secondPortrait{opacity:0}
 @media(prefers-reduced-motion:no-preference){
+ @keyframes portraitCycle{0%,40%,100%{opacity:0}50%,90%{opacity:1}}
+ .secondPortrait{animation:portraitCycle 12s ease-in-out infinite}
  @keyframes arrive{from{opacity:0;transform:translateY(15px)}}
  @keyframes cue{50%{transform:translateY(4px)}}
  @keyframes glint{50%{opacity:.28}}
@@ -1298,6 +1301,7 @@ form:focus-within{box-shadow:0 0 0 4px #a51f5022,0 12px 28px #6e214619}
 </g><defs><clipPath id="portrait"><rect x="235" y="53" width="346" height="530" rx="173"/></clipPath></defs>
 <g class="portrait"><rect x="227" y="45" width="362" height="546" rx="181" fill="#fff6de"/>
 <image href="./eva-rooftop.webp" x="-62" y="53" width="680" height="448" clip-path="url(#portrait)" preserveAspectRatio="xMidYMid slice"/>
+<image class="secondPortrait" href="./eva-sunlight.webp" x="235" y="53" width="346" height="448" clip-path="url(#portrait)" preserveAspectRatio="xMidYMid slice"/>
 </g><path fill="#5c2042" d="M190 443Q405 532 660 435L760 550H150Z"/>
 <g color="#9e3657"><use href="#stem" transform="translate(168 527) rotate(-27) scale(.89)"/><use href="#stem" transform="translate(696 434) rotate(-29) scale(.8)"/></g>
 <g color="#50213e"><use href="#stem" transform="translate(103 527) rotate(-19)"/><use href="#stem" transform="translate(713 427) rotate(-9) scale(1.22)"/><use href="#stem" transform="translate(510 540) rotate(-49) scale(.6)"/></g>
