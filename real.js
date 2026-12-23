@@ -810,3 +810,11 @@ load().then(()=>{
  else unavailableStudy(id)
 })
 
+
+// Links from guides and directories enter the same homepage controls.
+if(mode==='home' && ['#how','#questions','#quiz'].includes(location.hash)){
+ const action=location.hash.slice(1)
+ history.replaceState(null,'',location.pathname)
+ if(action==='quiz')startQuiz()
+ else requestAnimationFrame(()=>jumpHome(action))
+}

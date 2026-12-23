@@ -2,7 +2,7 @@
 let homeRoot,homeType=0,homeCode=''
 const homeEl=id=>homeRoot.getElementById(id)
 function onHomeRoute(){
- return location.hash==='#home'||(!location.hash&&!location.pathname.endsWith('finder.html'))
+ return ['#how','#questions','#quiz','#home'].includes(location.hash)||(!location.hash&&!location.pathname.endsWith('finder.html'))
 }
 function jumpHome(id){
  const target=homeEl(id)

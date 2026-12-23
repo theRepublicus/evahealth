@@ -3036,7 +3036,7 @@ function brief(ids){
 let homeRoot,homeType=0,homeCode=''
 const homeEl=id=>homeRoot.getElementById(id)
 function onHomeRoute(){
- return location.hash==='#home'||(!location.hash&&!location.pathname.endsWith('finder.html'))
+ return ['#how','#questions','#quiz','#home'].includes(location.hash)||(!location.hash&&!location.pathname.endsWith('finder.html'))
 }
 function jumpHome(id){
  const target=homeEl(id)
@@ -4097,6 +4097,14 @@ load().then(()=>{
  else unavailableStudy(id)
 })
 
+
+// Links from guides and directories enter the same homepage controls.
+if(mode==='home' && ['#how','#questions','#quiz'].includes(location.hash)){
+ const action=location.hash.slice(1)
+ history.replaceState(null,'',location.pathname)
+ if(action==='quiz')startQuiz()
+ else requestAnimationFrame(()=>jumpHome(action))
+}
 
 </script></body></html>
 <!-- Copyright 2018 The Fraunces Project Authors (https://github.com/undercasetype/Fraunces)

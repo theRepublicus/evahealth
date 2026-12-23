@@ -103,6 +103,24 @@ for city in list((root/'cities').rglob('index.html'))+list((root/'hospitals').gl
  html=city.read_text()
  if 'content="noindex' not in html:
   pages['/'+city.parent.relative_to(root).as_posix()+'/']=html.split('<title>')[1].split('</title>')[0]
+# Reuse the patient app's flower and heart on every public entry page.
+flower=re.search(r'class="logo"[^>]*>(<svg.*?</svg>)',home)[1]
+heart=re.search(r"heart:'([^']+)'",Path('real.js').read_text())[1]
+mast=f'''<header class="evaNav"><a class="evaLogo" href="/" aria-label="Eva trial finder">{flower}eva</a>
+<nav aria-label="Main"><a href="/#how">How it works</a><a href="/#questions">FAQs</a><a class="evaAction" href="/#quiz">Take the Quiz</a>
+<a class="evaAction" href="/#saved" hidden><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" fill="#fda6ba"><path d="{heart}"/></svg><span>My trials</span></a></nav></header>'''
+for asset in ('public-nav.css','public-nav.js'):
+ shutil.copy(asset,root)
+for pagefile in root.glob('**/index.html'):
+ if pagefile in (root/'index.html',root/'hospitals/index.html'):continue
+ content=pagefile.read_text()
+ original=re.search(r'<header[^>]*>.*?</header>',content,re.S)[0]
+ extra=''.join(a for a in re.findall(r'<a [^>]+>[^<]+</a>',original) if '#saved' not in a and re.search(r'href="[^"]+"',a)[0] not in content.split('<footer>')[-1])
+ content=content.replace(original,mast,1)
+ closing='</div></footer>' if '<footer><div class="wrap">' in content else '</footer>'
+ content=content.replace(closing,extra+closing,1)
+ content=content.replace('</head>','<link rel="stylesheet" href="/public-nav.css"><script defer src="/public-nav.js"></script></head>',1)
+ pagefile.write_text(content)
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{base+p}</loc></url>\n' for p in sorted(pages))+'</urlset>')
 write('robots.txt','User-agent: *\nAllow: /\n\nSitemap: '+base+'/sitemap.xml\n')
 write('llms.txt',f'''# Eva Health
