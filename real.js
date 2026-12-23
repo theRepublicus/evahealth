@@ -35,10 +35,17 @@ let all=[],reviews={},locationFilter='',term='',category=0,limit=innerWidth<700?
 const date=s=>s?new Date(s+'T00:00:00Z').toLocaleDateString('en-AU',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}):'Not stated'
 function updateSaved(){
  $('.footSearch').hidden=mode==='list'&&!book
- $('.footSaved').hidden=mode==='list'&&book
+ // A browser profile is a navigation preference only, never proof of identity.
+ const hasProfile=!!account
+ const home=mode==='home'
+ document.querySelectorAll('header .homeAction, .closing .logLink, .closing .quizLink:not(.myTrialsLink)').forEach(button=>button.hidden=hasProfile)
+ $('.myTrialsLink').hidden=!hasProfile
+ $('.closing h2').textContent=hasProfile?'Pick up where you left off':'Find a trial near you'
+ $('.closing p').hidden=hasProfile
+ $('.footSaved').hidden=home||(mode==='list'&&book)
  $('#saved').setAttribute('aria-label','My trials'+(saved.size?' ('+saved.size+')':''))
 
- $("#saved").hidden=book&&(mode==="list"||mode==="detail")
+ $("#saved").hidden=home?!hasProfile:book
  $(".insideNav").hidden=!book&&(mode==="list"||mode==="detail"&&!history.state?.fromHome)
  $('#saved').innerHTML=icon('heart',17,saved.size?'#fda6ba':'none')+' My trials'+(saved.size?' ('+saved.size+')':'')}
 function toast(s){clearTimeout(timer);$('#toast').textContent=s;timer=setTimeout(()=>$('#toast').textContent='',3500)}
