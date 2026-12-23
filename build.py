@@ -38,10 +38,10 @@ states={'NSW':'New South Wales','VIC':'Victoria','QLD':'Queensland','WA':'Wester
 states={k:v for k,v in states.items() if any(l['state']==k for s in rows for l in s['locations'])}
 def stateurl(k):return '/studies/'+k.lower()+'/'
 nav='<nav>'+''.join(f'<a href="{stateurl(k)}">{v}</a>' for k,v in states.items())+'</nav>'
-notice=f'<p>ClinicalTrials.gov listed these studies as recruiting at Australian sites on {pretty}. Check with the team before travelling. A listing does not guarantee a place.</p>'
+notice=f'<p class="recordNote">Recruiting in Australia as of {pretty} · ClinicalTrials.gov. Confirm places before travelling.</p>'
 def collection(path,name,desc,selected,region=None):
  listing=[]
- body=f'<p>{e(desc)}</p>'+notice+'<a class="cta" href="/">Search by postcode →</a>'
+ body=f'<p>{e(desc)}</p><a class="cta" href="/">Search by postcode →</a>'+notice
  if not region:body+='<nav><a href=/treatments/>New treatments</a><a href=/research/>General research</a></nav><h2>Browse by state</h2>'+nav
  else:body+='<p><a href="/studies/">See all Australian studies</a></p>'
  for group in ['New treatments','General research']:
@@ -50,11 +50,11 @@ def collection(path,name,desc,selected,region=None):
   body+=f'<h2>{group} ({len(studies)})</h2><div class="grid">'
   for s in studies:
    places=', '.join(sorted({l['city'] if region else l['state'] for l in s['locations'] if not region or l['state']==region}))
-   body+=f'<article><a href="{url(s)}">{e(s["name"])}</a><small>{e(places)} · {s["id"]}</small>{e(s["who"])}</article>'
+   body+=f'<article><h3><a href="{url(s)}">{e(s["name"])}</a></h3><small>{e(places)} · {s["id"]}</small>{e(s["who"])}</article>'
    listing.append({'@type':'ListItem','position':len(listing)+1,'url':base+url(s),'name':s['name']})
   body+='</div>'
  page(path,name+' | Eva',desc,name,body,{'@type':'CollectionPage','mainEntity':{'@type':'ItemList','itemListElement':listing}})
-collection('/studies/','Breast cancer clinical trials in Australia','Explore treatment trials and general research by state. Compare who each study is for, what it involves and where you could take part.',rows)
+collection('/studies/','Breast cancer clinical trials in Australia','Find a study by postcode, state or type of research.',rows)
 for k,v in states.items():
  sub=[s for s in rows if any(l['state']==k for l in s['locations'])]
  cities=sorted({l['city'] for s in sub for l in s['locations'] if l['state']==k})
@@ -79,20 +79,20 @@ for s in rows:
  n=s['id']
  assert re.fullmatch('NCT[0-9]{8}',n)
  s['url']=base+url(s)
- body=f'''<small>{s["category"]} · {n}</small><p>{e(s["what"])}</p><aside><strong>Who is this study for?</strong><p>{e(s["who"].rstrip("."))}.</p>Only the study team can confirm eligibility.</aside>
- <a class="cta" href="/finder.html#{n}">Open study and check eligibility →</a>
- <h2>What does taking part involve?</h2><p>{e(s["participation"])}</p>
- <h2>Where is the study listed?</h2><p>These Australian sites were listed as recruiting on {pretty}. Confirm availability with the site before travelling.</p><ul>'''
+ body=f'''<div class="studyLabel">{s["category"]}</div><p class="studyIntro">{e(s["what"])}</p><aside class="audience"><h2>Who it’s for</h2><p>{e(s["who"].rstrip("."))}.</p><small>Only the study team can confirm eligibility.</small></aside>
+ <div class="studyLinks"><a class="cta" href="/finder.html#{n}">Check eligibility →</a><a href="#locations">View locations ↓</a></div>
+ <h2>What’s involved</h2><p>{e(s["participation"])}</p>
+ <h2 id="locations">Australian locations</h2><p class="recordNote">Listed as recruiting on {pretty}. Confirm availability before travelling.</p><ul>'''
  for l in sorted(s['locations'],key=lambda l:(l['state'],l['city'])):
   name=e(l['name'])
   if l.get('hospital'):name=f'<a href="{e(l["hospital"])}">{name}</a>'
   location=name+' · '+e(l['city'])
   body+=f'<li>{location}, <a href="{stateurl(l["state"])}">{l["state"]}</a>'+(' · <a href="'+e(l['source'])+'">Site source</a>' if l.get('source') else '')+'</li>'
- body+=f'''</ul><h2>A question for your oncologist</h2><p>{e(s["ask"])}</p><h2>Registry record</h2><p>{e(s["title"])}</p><p>Sponsor · {e(s["sponsor"])}</p><a href="{s["registry"]}">Check current status and criteria on ClinicalTrials.gov ↗</a><small>{n} · Record updated {s["updated"]}</small>'''
+ body+=f'''</ul><h2>A question for your oncologist</h2><p>{e(s["ask"])}</p><details class="recordDetail"><summary>Registry details · {n}</summary><p>{e(s["title"])}</p><p>Sponsor · {e(s["sponsor"])}</p><a href="{s["registry"]}">Check current status and criteria on ClinicalTrials.gov ↗</a><small>{n} · Record updated {s["updated"]}</small></details>'''
  category='treatments' if s['category']=='New treatments' else 'research'
  body+='<h2>Related studies</h2><div class="grid">'
  for t in related(s):
-  body+=f'<article><a href="{url(t)}">{e(t["name"])}</a><small>{t["id"]}</small>{e(t["who"])}</article>'
+  body+=f'<article><h3><a href="{url(t)}">{e(t["name"])}</a></h3><small>{t["id"]}</small>{e(t["who"])}</article>'
  body+=f'</div><p><a href="/{category}/">Browse all {s["category"].lower()} →</a></p>'
  page(url(s),s['name']+' | '+n+' | Eva',s['what']+' See Australian sites and criteria for '+n+'.',s['name'],body,{'@type':'MedicalWebPage','citation':s['registry'],'mainEntity':{'@type':'MedicalStudy','name':s['title'],'identifier':n,'sameAs':s['registry'],'description':s['what'],'studyLocation':[{'@type':'Place','name':l['name']+', '+l['city']+', '+l['state']} for l in s['locations']]}})
 for category,path,desc in [('New treatments','treatments','Explore studies testing breast cancer treatments or new combinations. The study team can explain the risks, alternatives and how treatments are assigned.'),('General research','research','Explore breast cancer research on imaging, surgery, radiation and other questions about care. These studies may involve procedures or changes to treatment.')]:
@@ -111,8 +111,8 @@ page('/sources/','Where Eva gets trial information and how matching works','Unde
 <p><a href="/studies.json">Download the public study directory (JSON)</a></p>''')
 # Standalone patient tools also work without a saved profile.
 for slug,title,description in [
- ('travel-costs','Clinical trial travel cost calculator','Estimate the cost of travelling to a clinical trial in Australia, including transport, parking and overnight stays.'),
- ('appointment-questions','Questions to ask about a breast cancer trial','Build a printable list of questions for your oncologist about eligibility, treatment choices, risks, visits and costs.')]:
+ ('travel-costs','Estimate trial travel costs','Estimate the cost of travelling to a clinical trial in Australia, including transport, parking and overnight stays.'),
+ ('appointment-questions','Questions for your trial visit','Build a printable list of questions for your oncologist about eligibility, treatment choices, risks, visits and costs.')]:
  body=Path(slug+'.inc').read_text()
  page('/tools/'+slug+'/',title+' | Eva',description,title,body)
 home=Path('index.html').read_text()
@@ -160,7 +160,7 @@ for pagefile in root.glob('**/index.html'):
   css=(pagefile.parent/match[1] if not match[1].startswith('/') else root/match[1][1:]).read_text()
   return '<style>'+css+'</style>'
  content=re.sub(r'<link rel="stylesheet" href="([^"]+)">',critical_css,content)
- content=content.replace('</head>','<style>'+Path('public-nav.css').read_text()+Path('patient-menu.css').read_text()+'</style></head>',1)
+ content=content.replace('</head>','<style>'+Path('public-nav.css').read_text()+Path('patient-menu.css').read_text()+Path('reading.css').read_text()+'</style></head>',1)
  content=content.replace('</header>','</header><script>'+Path('public-nav.js').read_text()+'</script>',1)
  content=content.replace('<meta charset="utf-8">','<meta charset="utf-8"><link rel="preload" as="font" type="font/woff2" href="/fast/fraunces.woff2" crossorigin>',1)
  # Avoid mixing a cached script with a newer data schema.

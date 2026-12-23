@@ -1121,7 +1121,7 @@ function recruitmentTiming(s,compact=false){
  return compact?'Start date unavailable':status+' '
 }
 const briefIcon='<svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.5 4c1.2 5.9 2.4 7.1 8 8.5-5.6 1.2-6.8 2.5-8 8.5-1.3-6-2.4-7.3-8.5-8.5C7.1 11.1 8.2 9.9 9.5 4ZM18 0c.6 3.4 1.5 4.2 5 5-3.5.7-4.4 1.6-5 5-.7-3.4-1.5-4.3-5-5 3.5-.8 4.3-1.6 5-5ZM19 15c.6 2.7 1.3 3.4 4 4-2.7.6-3.4 1.3-4 4-.6-2.7-1.3-3.4-4-4 2.7-.6 3.4-1.3 4-4Z"/></svg>'
-const briefTitle='Study summary'
+const briefTitle='Eva Summary'
 function cardBrief(s){
  return `<div class="cardBrief">
  <div><b>What it is</b> · ${medicalText(s.takeaways?.what||s.shortPlan)}</div>
@@ -1500,7 +1500,7 @@ function dashboard(){
  const tabs=["Saved","Recommended"]
  $('#hits').innerHTML=`<div class="dashTabs">${tabs.map(t=>`<button aria-pressed="${section===t.toLowerCase()}" onclick="shortlist('${t.toLowerCase()}')">${t==='Recommended'?'For you':t} ${t==='Saved'?saved.size:''}</button>`).join('')}</div>
  ${savedTools(rows,recommend)}
- ${rows.length?`<div class="${recommend?'cards':'savedRows'}">${rows.slice(0,limit).map(card).join('')}</div>${rows.length>limit?'<button class="pill more" onclick="limit+=9;draw()">Show more studies</button>':''}`:!recommend&&saved.size?'':'<div class="sheet">'+(recommend?'Review your answers or browse all trials.':'Select Save on a trial to keep it here.')+' <button class="help" onclick="browse()">Find trials →</button></div>'}
+ ${rows.length?`<h2 class="sr">${recommend?"Suggested studies":"Saved studies"}</h2><div class="${recommend?'cards':'savedRows'}">${rows.slice(0,limit).map(card).join('')}</div>${rows.length>limit?'<button class="pill more" onclick="limit+=9;draw()">Show more studies</button>':''}`:!recommend&&saved.size?'':'<div class="sheet">'+(recommend?'Review your answers or browse all trials.':'Select Save on a trial to keep it here.')+' <button class="help" onclick="browse()">Find trials →</button></div>'}
  ${recommend?'':[...saved].filter(id=>!findStudy(id)).map(id=>`<section class="sheet pastTrial"><strong>${esc(reviews[id]?.title||id)}</strong><p>${official(id,id)} · Outside current results. Check availability with the team.</p><div class="stepTrack" aria-hidden="true">${[true,trialProgress[id]&1,trialProgress[id]&2].map(v=>`<i class="${v?'isDone':''}"></i>`).join('')}</div><p>${['Saved',trialProgress[id]&1?'Shared':'Sharing not marked',trialProgress[id]&2?'Referral discussed':'Referral not marked'].join(' · ')}</p><button class="help" onclick="toggle('${id}')">Remove</button></section>`).join('')}`
 }
 function brief(ids){
@@ -2221,7 +2221,7 @@ function showList(initial=false){
  main.innerHTML=`<section class="wide results">
  ${book?'<div class="myTrialsHeading vista"><h1>My trials</h1><span class="vistaArt" aria-hidden="true">'+studyIllustration(1)+'</span></div>':`
  <div class="categoryHeading vista"><h1></h1><span class="vistaArt" aria-hidden="true"></span><button id="switchCategory" onclick="switchCat(1-category)"></button></div>
- <div class="searchRow"><label>${icon('search',19)}<input id="query" type="search" aria-label="Search by treatment, hospital, suburb or trial ID" placeholder="Treatment, hospital or suburb" value="${esc(term)}" oninput="searchTrials(this.value)"></label>
+ <div class="searchRow"><label>${icon('search',19)}<input id="query" type="search" aria-label="Search by treatment, hospital, suburb or trial ID" placeholder="Search trials" value="${esc(term)}" oninput="searchTrials(this.value)"></label>
  <button class="primary" id="refine" onclick="filterPanel()">${icon('filter',18)} <span>Add filters</span></button></div>
  <div class="summaryRow"><span id="resultTotal" tabindex="-1" role="status"></span><button class="nearButton" id="near" onclick="editInline(originCode()?5:4)"></button>
  <button id="activeScope" onclick="filterPanel()"></button><div class="viewTools"><label class="sortControl">Sort by
@@ -2411,7 +2411,7 @@ function draw(){
  ${!checking&&!live&&ready?`<div class="cacheNote">As of ${date(stamp)} · Confirm openings. <button class="help" onclick="load()">Refresh</button></div>`:''}
  ${answerPills()}
  ${rows.length||editingAnswer!==null?nextFilter(rows):''}
- ${rows.length?`<div class="${listLayout?'studyList':'cards'}">${rows.slice(0,limit).map(card).join('')}</div>`:ready?'':checking?'Loading studies…':'Unable to load studies.'}
+ ${rows.length?`<h2 class="sr">Study results</h2><div class="${listLayout?'studyList':'cards'}">${rows.slice(0,limit).map(card).join('')}</div>`:ready?'':checking?'Loading studies…':'Unable to load studies.'}
  ${rows.length>limit?`<button class="pill more" onclick="showMore()">Show ${Math.min(9,rows.length-limit)} more · ${rows.length-limit} left ↓</button>`:ready?moreOptions(rows,p):''}
 `
 }

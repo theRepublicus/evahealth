@@ -380,7 +380,7 @@ function showList(initial=false){
  main.innerHTML=`<section class="wide results">
  ${book?'<div class="myTrialsHeading vista"><h1>My trials</h1><span class="vistaArt" aria-hidden="true">'+studyIllustration(1)+'</span></div>':`
  <div class="categoryHeading vista"><h1></h1><span class="vistaArt" aria-hidden="true"></span><button id="switchCategory" onclick="switchCat(1-category)"></button></div>
- <div class="searchRow"><label>${icon('search',19)}<input id="query" type="search" aria-label="Search by treatment, hospital, suburb or trial ID" placeholder="Treatment, hospital or suburb" value="${esc(term)}" oninput="searchTrials(this.value)"></label>
+ <div class="searchRow"><label>${icon('search',19)}<input id="query" type="search" aria-label="Search by treatment, hospital, suburb or trial ID" placeholder="Search trials" value="${esc(term)}" oninput="searchTrials(this.value)"></label>
  <button class="primary" id="refine" onclick="filterPanel()">${icon('filter',18)} <span>Add filters</span></button></div>
  <div class="summaryRow"><span id="resultTotal" tabindex="-1" role="status"></span><button class="nearButton" id="near" onclick="editInline(originCode()?5:4)"></button>
  <button id="activeScope" onclick="filterPanel()"></button><div class="viewTools"><label class="sortControl">Sort by
@@ -570,7 +570,7 @@ function draw(){
  ${!checking&&!live&&ready?`<div class="cacheNote">As of ${date(stamp)} · Confirm openings. <button class="help" onclick="load()">Refresh</button></div>`:''}
  ${answerPills()}
  ${rows.length||editingAnswer!==null?nextFilter(rows):''}
- ${rows.length?`<div class="${listLayout?'studyList':'cards'}">${rows.slice(0,limit).map(card).join('')}</div>`:ready?'':checking?'Loading studies…':'Unable to load studies.'}
+ ${rows.length?`<h2 class="sr">Study results</h2><div class="${listLayout?'studyList':'cards'}">${rows.slice(0,limit).map(card).join('')}</div>`:ready?'':checking?'Loading studies…':'Unable to load studies.'}
  ${rows.length>limit?`<button class="pill more" onclick="showMore()">Show ${Math.min(9,rows.length-limit)} more · ${rows.length-limit} left ↓</button>`:ready?moreOptions(rows,p):''}
 `
 }

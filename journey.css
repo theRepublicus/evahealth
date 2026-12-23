@@ -272,3 +272,21 @@ body .cards>.trial .copy .siteSlide strong+br{display:none}
  body .cards>.trial .copy .siteNav{justify-items:end}
  body .cards>.trial .copy .cardBrief{margin-top:2px}
 }
+
+/* Keep the study title above the optional checks and supporting details. */
+@media screen {
+ body .results .vista h1,body .navigator .studyTitle h1{font-size:clamp(1.875rem,1.45rem + 2vw,3rem);line-height:1.11;letter-spacing:-.035em;text-wrap:pretty;overflow-wrap:anywhere}
+ body .navigator .sheet h2,body .navigator #check h2,body .results .sheet h2:not(.sr){font-size:clamp(1.35rem,1.16rem + .7vw,1.65rem);line-height:1.22;letter-spacing:-.025em}
+ body .results #inlineQuestion{font-size:clamp(1.1875rem,1rem + .55vw,1.45rem);line-height:1.28;letter-spacing:-.02em}
+ body .results h2.sr{margin:0;padding:0}
+ body .navigator .sheet p,body .navigator .evaBrief li,body dialog p{max-width:66ch;line-height:1.52}
+ body .navigator .evaBrief li{font-size:1rem}
+ body .navigator .evaBrief summary b{font-size:1.1875rem}
+ body .navigator .briefSource,body .trial .sources,body .trial .cardBrief>div:last-child,body .results .deviceInfo p{font-size:.875rem;line-height:1.45;color:#654e5c}
+ body .trial .cardBrief>div:not(:last-child){font-size:1rem;line-height:1.48;color:#503c49}
+ body .trial .cardBrief b,body .navigator .evaBrief li b{font-weight:650;color:#351c32}
+ body .savedRows .trial .copy .studyHeading h3{font-size:clamp(1.1875rem,1rem + .5vw,1.375rem);line-height:1.26}
+ body dialog h2{font-size:clamp(1.45rem,1.2rem + 1vw,1.875rem);line-height:1.22;text-wrap:pretty}
+ body #evaFooter .closing h2{font-size:clamp(1.75rem,3vw,2.625rem)}
+ body .cards>.trial .copy .studyHeading h3.trialTitle{display:block;overflow:visible;font-size:clamp(1.1875rem,1rem + .4vw,1.3125rem);line-height:1.28}
+}

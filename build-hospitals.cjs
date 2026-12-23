@@ -29,7 +29,7 @@ module.exports=({prod,code,groups,areas,logo,notes,stamp,jsonCity})=>{
  <p>${safe(place)}${addr?'<br>'+safe(addr):''}<br><a href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(name+' '+(addr||place)+' Australia')}">View map ↗</a>${phone?'<br>Reception · '+phoneLink(phone):''}</p>
  <div class="actions"><a class="pill" href="#studies">See studies &amp; contacts ↓</a>${url?'<a href="'+safe(url)+'">Site website ↗</a>':''}</div></div>
  <div class="scene">${w>=500?image:studyIllustration(a.art)+image}</div></div></div>
- <section id="studies" class="wrap"><h2>Recruiting breast cancer studies</h2><p>Contact the study team to check availability and eligibility before travelling.</p>
+ <section id="studies" class="wrap"><h2>Breast cancer trials</h2><p>Check eligibility and available places with the study team before travelling.</p>
  <p class="note"><strong aria-live="polite" id="count">${totalText(rows.length)}</strong> · ClinicalTrials.gov · <span id="updated">Saved data from ${stamp}</span></p>
  <div class="grid" id="list">${hospitalCards(rows,name,contacts)}</div></section>
  <div class="band"><section class="wrap"><h2>Looking for more options?</h2><div class="links"><a href="../../cities/${a.slug}/">More in ${a.name} →</a><a href="../../">Search by postcode →</a><a href="../../guides/referrals/">How referrals work →</a></div></section></div></main>

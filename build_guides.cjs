@@ -61,7 +61,7 @@ for(const a of [null,...areas]){
  const dest=cityRoot+(slug?'/'+slug:'')
  const canonical='https://evahealth.com.au/cities/'+(slug?slug+'/':'')
  const title='Breast cancer clinical trials '+(city?'in '+city:'by Australian city')
- const intro=city?'Explore breast cancer studies at hospitals and research centres in the '+city+' area. Choose a hospital to see its studies.':'Choose a city to see local hospitals, research centres and breast cancer trials across Australia.'
+ const intro=city?'Choose a hospital to see its trials, or browse all studies in '+city+'.':'Choose a city to see local hospitals, research centres and breast cancer trials across Australia.'
  const header=`<header class="wrap"><a class="logo" href="${up}" aria-label="Eva home">${logo}eva</a><nav><a href="${up}guides/travel/">Travel guide</a><a class="pill" href="${up}#saved">♡ My trials</a></nav></header>`
  const hero=`<div class="hero"><div class="wrap">${city?'<div class="citynav"><a href="../">All cities</a> &nbsp; / &nbsp; '+a.state+'</div>':''}<h1>Breast cancer clinical trials <em>${city?'in '+city:'by city'}</em></h1><p>${intro}</p><div class="actions"><a id="jump" class="pill" href="${city?rows.length?'#studies':'#empty':'#browse'}">${city?rows.length?'See local studies':'Other options':'Choose a city'} ↓</a><a href="${up}">Search by postcode</a></div></div>${studyIllustration(a?.art??1)}</div>`
  const note=`<p class="note">ClinicalTrials.gov · <span id="updated">Saved data from ${stamp}</span></p>`

@@ -200,6 +200,9 @@ form:focus-within{box-shadow:0 0 0 4px #a51f5022,0 12px 28px #6e214619}
  .hospitalStack [aria-hidden=false]{animation:hospitalIn .42s ease-out}
  @keyframes hospitalIn{from{opacity:0;transform:translateY(5px)}}
 }
+#ask{font:650 22px/1.25 var(--system),Arial,sans-serif;margin:0 0 12px;letter-spacing:-.025em}
+#heading,#tourHeading,#questions h2,.readingTitle{font-size:clamp(30px,3.5vw,48px);line-height:1.12}
+#cards h3{font-size:clamp(18px,1.55vw,21px);line-height:1.3}
 </style>
 <div class=hero><svg class="art" viewBox="0 0 760 540" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
 <defs>
@@ -232,7 +235,7 @@ form:focus-within{box-shadow:0 0 0 4px #a51f5022,0 12px 28px #6e214619}
 <h1>Find breast cancer<br>trials <em>near you.</em></h1>
 <p>Search Australian hospitals for treatments and research.</p>
 <div id=start><form id=search novalidate><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="10" r="3"/><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/></svg><input id=postcode aria-describedby="error" required inputmode=numeric maxlength=4 autocomplete=postal-code aria-label="Australian postcode" placeholder="Your postcode"><button class=cta>Find trials <span aria-hidden=true>→</span></button></form><div id=error role=alert></div><button class=browse id=any>Browse across Australia</button><span class=note>Your postcode stays on this device.</span></div>
-<div id=travel hidden><h3 tabindex="-1" id=ask>How far can you travel?</h3><div class=radii id=ranges></div><button class=link id=change>Change postcode</button></div>
+<div id=travel hidden><h2 tabindex="-1" id=ask>How far can you travel?</h2><div class=radii id=ranges></div><button class=link id=change>Change postcode</button></div>
 </div></div>
 <button id=explore><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></span>Explore studies</button>
 </div>
@@ -287,7 +290,7 @@ form:focus-within{box-shadow:0 0 0 4px #a51f5022,0 12px 28px #6e214619}
   </div>
  </div>
 </section>
-<section class="wrap"><h2>Patient resources</h2><div class="reading">
+<section class="wrap"><h2 class="readingTitle">Patient resources</h2><div class="reading">
 <a href="/resources/">Find breast cancer support →</a>
 <a href="/research/state-of-breast-cancer/">Where treatment is heading →</a>
 <a href="/tools/travel-costs/">Estimate trial travel costs →</a>

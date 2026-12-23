@@ -17,7 +17,7 @@ class Links(HTMLParser):
    u=urlparse(urljoin(base+path,a['href']))
    if u.netloc=='evahealth.com.au':
     assert file(u.path).is_file(),u
-    if u.path in pages:edges[path].add(u.path)
+    if u.path in pages and not (u.path==path and u.fragment):edges[path].add(u.path)
  def handle_data(self,d):
   if getattr(self,'schema',False):
    self.schema=False

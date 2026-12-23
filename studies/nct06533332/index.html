@@ -33,6 +33,47 @@ body header nav:has(#patientMenu){gap:6px!important}
 body header nav #saved svg,.evaNav .evaAction svg{display:none}
 }
 body:not(.home) header:has(#patientMenu[open]){position:relative;z-index:501}
+/* Page title, section, item and supporting text share a scale across patient pages. */
+@media screen{
+body main h1,body main .hero h1{
+ font-size:clamp(2rem,1.55rem + 2.35vw,3.375rem);line-height:1.1;letter-spacing:-.039em;
+ text-wrap:balance;overflow-wrap:anywhere
+}
+body main>h1{margin:0 0 16px;max-width:30ch}
+body main h2{font-size:clamp(1.5rem,1.15rem + 1.22vw,2rem);line-height:1.18;letter-spacing:-.028em;text-wrap:pretty;max-width:36ch}
+body main>h2,body main .reader section h2{margin:1.25em 0 .42em}
+body main h3,body main .services h2,body main .grid article h3{font:650 clamp(1.125rem,1rem + .36vw,1.3rem)/1.3 system-ui,sans-serif;letter-spacing:-.023em;margin:0 0 8px;text-wrap:pretty}
+body main .grid article h3 a{font:inherit;letter-spacing:inherit}
+body main>p,body main .reader p,body main>ul{max-width:68ch;line-height:1.55;text-wrap:pretty}
+body main>p{margin:0 0 1em}
+body main .hero .wrap{padding-block:clamp(28px,4vw,60px)}
+body main .hero p{font-size:clamp(1.0625rem,1rem + .18vw,1.1875rem);line-height:1.5;margin:14px 0 20px}
+body main .hero .scene{max-height:310px}
+body main section.wrap{padding-block:clamp(26px,3vw,44px)}
+body main .note,body main small,body main .recordNote{font-size:.9375rem;line-height:1.5;color:#674e5d}
+body main .recordNote{margin-top:12px}
+body main .cta,body main .actions .pill{font-weight:650;line-height:1.35}
+body main .studyIntro{font-size:1.125rem;margin:0 0 14px}
+body main .audience{margin:0 0 16px;max-width:70ch;padding:18px 20px}
+body main .audience h2{margin:0 0 6px;font:650 1.125rem/1.32 system-ui,sans-serif;letter-spacing:-.02em}
+body main .audience p{margin:0;line-height:1.5}
+body main .audience small{margin:8px 0 0}
+body main .studyLinks{display:flex;align-items:center;flex-wrap:wrap;gap:6px 22px}
+body main .studyLinks a{display:inline-flex;align-items:center;min-height:44px}
+body main .studyLabel{font-weight:600;font-size:.9375rem;color:#92204b;margin-bottom:9px}
+body main .recordDetail{max-width:68ch;margin:24px 0;border-block:1px solid #ebdbd5;padding:10px 0}
+body main .recordDetail summary{padding:10px 0;font-weight:650;color:#90234d;cursor:pointer}
+body main :target{scroll-margin-block-start:80px}
+body main .reader .answer{font-size:1.125rem;line-height:1.5;margin:12px 0}
+@media(max-width:760px){
+ body main .hero h1{margin-top:12px}
+ body main .hero .scene{max-height:148px}
+ body main .hero .wrap:has(.scene){gap:18px}
+ body main .audience{padding:14px 16px}
+ body main .studyIntro{font-size:1.0625rem}
+ body main .grid article{padding:16px}
+}
+}
 </style></head><body><header class="evaNav"><a class="evaLogo" href="/" aria-label="Eva trial finder"><svg width="39" height="39" viewBox="-24 -24 48 48" fill="#f15b72"><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(0)"/><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(45)"/><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(90)"/><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(135)"/><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(180)"/><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(225)"/><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(270)"/><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(315)"/><circle r="5" fill="#ffbf64"/></svg>eva</a>
 <nav aria-label="Main"><a href="/#how">How it works</a><a href="/#questions">FAQs</a><a class="evaAction" href="/#quiz">Find trials</a>
 <a class="evaAction" href="/#saved" hidden><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" fill="#fda6ba"><path d="M12 21 3 12C-3 5 6 -1 12 6C18 -1 27 5 21 12Z"/></svg><span>My trials</span></a><details id="patientMenu">
@@ -83,7 +124,7 @@ body:not(.home) header:has(#patientMenu[open]){position:relative;z-index:501}
  addEventListener('pageshow',sync)
  addEventListener('storage',sync)
 })()
-</script><main><h1>New medicine for advanced cancer after earlier treatment</h1><small>New treatments · NCT06533332</small><p>A safety trial of an experimental medicine called ERX-315.</p><aside><strong>Who is this study for?</strong><p>Advanced cancers that cannot be removed or have spread after previous treatment.</p>Only the study team can confirm eligibility.</aside>
- <a class="cta" href="/finder.html#NCT06533332">Open study and check eligibility →</a>
- <h2>What does taking part involve?</h2><p>Before treatment, the team checks which medicines you have already tried. The main aim of this early study is to learn about side effects of ERX-315.</p>
- <h2>Where is the study listed?</h2><p>These Australian sites were listed as recruiting on 23 December 2026. Confirm availability with the site before travelling.</p><ul><li><a href="/hospitals/macquarie-university-health/">Macquarie University Health</a> · Ryde, <a href="/studies/nsw/">NSW</a></li><li><a href="/hospitals/the-kinghorn-cancer-centre/">The Kinghorn Cancer Center</a> · Sydney, <a href="/studies/nsw/">NSW</a></li><li><a href="/hospitals/westmead-hospital/">Westmead Hospital</a> · Westmead, <a href="/studies/nsw/">NSW</a></li><li><a href="/hospitals/cancer-research-sa/">Cancer Research SA</a> · Adelaide, <a href="/studies/sa/">SA</a></li><li><a href="/hospitals/icon-cancer-centre-adelaide/">Icon Cancer Centre Adelaide</a> · Adelaide, <a href="/studies/sa/">SA</a></li></ul><h2>A question for your oncologist</h2><p>Which earlier treatments would I need to have tried before ERX-315?</p><h2>Registry record</h2><p>A Phase 1 Trial of ERX-315 in Participants With Advanced Solid Tumors</p><p>Sponsor · EtiraRx Australia Pty Ltd</p><a href="https://clinicaltrials.gov/study/NCT06533332">Check current status and criteria on ClinicalTrials.gov ↗</a><small>NCT06533332 · Record updated 2026-05-29</small><h2>Related studies</h2><div class="grid"><article><a href="/studies/nct06400472/">New medicine safety in advanced triple-negative breast cancer</a><small>NCT06400472</small>Several advanced cancers, including triple-negative breast cancer</article><article><a href="/studies/nct06435429/">HER2 treatment for metastatic cancer after Enhertu</a><small>NCT06435429</small>HER2-positive breast cancer that has spread after earlier treatment</article><article><a href="/studies/nct07413939/">Treatment for advanced HER2-positive breast cancer</a><small>NCT07413939</small>HER2-positive cancer that has spread or cannot be removed with surgery</article></div><p><a href="/treatments/">Browse all new treatments →</a></p></main><footer><a href="/">Find nearby trials</a><a href="/sources/">Sources and matching</a><a href="/studies/">Study directory</a><a href="/guide/">Patient guide</a></footer></body></html>
+</script><main><h1>New medicine for advanced cancer after earlier treatment</h1><div class="studyLabel">New treatments</div><p class="studyIntro">A safety trial of an experimental medicine called ERX-315.</p><aside class="audience"><h2>Who it’s for</h2><p>Advanced cancers that cannot be removed or have spread after previous treatment.</p><small>Only the study team can confirm eligibility.</small></aside>
+ <div class="studyLinks"><a class="cta" href="/finder.html#NCT06533332">Check eligibility →</a><a href="#locations">View locations ↓</a></div>
+ <h2>What’s involved</h2><p>Before treatment, the team checks which medicines you have already tried. The main aim of this early study is to learn about side effects of ERX-315.</p>
+ <h2 id="locations">Australian locations</h2><p class="recordNote">Listed as recruiting on 23 December 2026. Confirm availability before travelling.</p><ul><li><a href="/hospitals/macquarie-university-health/">Macquarie University Health</a> · Ryde, <a href="/studies/nsw/">NSW</a></li><li><a href="/hospitals/the-kinghorn-cancer-centre/">The Kinghorn Cancer Center</a> · Sydney, <a href="/studies/nsw/">NSW</a></li><li><a href="/hospitals/westmead-hospital/">Westmead Hospital</a> · Westmead, <a href="/studies/nsw/">NSW</a></li><li><a href="/hospitals/cancer-research-sa/">Cancer Research SA</a> · Adelaide, <a href="/studies/sa/">SA</a></li><li><a href="/hospitals/icon-cancer-centre-adelaide/">Icon Cancer Centre Adelaide</a> · Adelaide, <a href="/studies/sa/">SA</a></li></ul><h2>A question for your oncologist</h2><p>Which earlier treatments would I need to have tried before ERX-315?</p><details class="recordDetail"><summary>Registry details · NCT06533332</summary><p>A Phase 1 Trial of ERX-315 in Participants With Advanced Solid Tumors</p><p>Sponsor · EtiraRx Australia Pty Ltd</p><a href="https://clinicaltrials.gov/study/NCT06533332">Check current status and criteria on ClinicalTrials.gov ↗</a><small>NCT06533332 · Record updated 2026-05-29</small></details><h2>Related studies</h2><div class="grid"><article><h3><a href="/studies/nct06400472/">New medicine safety in advanced triple-negative breast cancer</a></h3><small>NCT06400472</small>Several advanced cancers, including triple-negative breast cancer</article><article><h3><a href="/studies/nct06435429/">HER2 treatment for metastatic cancer after Enhertu</a></h3><small>NCT06435429</small>HER2-positive breast cancer that has spread after earlier treatment</article><article><h3><a href="/studies/nct07413939/">Treatment for advanced HER2-positive breast cancer</a></h3><small>NCT07413939</small>HER2-positive cancer that has spread or cannot be removed with surgery</article></div><p><a href="/treatments/">Browse all new treatments →</a></p></main><footer><a href="/">Find nearby trials</a><a href="/sources/">Sources and matching</a><a href="/studies/">Study directory</a><a href="/guide/">Patient guide</a></footer></body></html>
