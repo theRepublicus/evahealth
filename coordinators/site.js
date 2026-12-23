@@ -168,12 +168,19 @@ function setupReach(all){
   el('reachAsk').textContent=study.ask
   el('reachLink').href='/studies/'+study.id.toLowerCase()+'/'
   el('reachLink').hidden=false
+  planner.study(site,study,location.state)
  }
- function showSite(){
+ function showSite(studyId){
   trial.replaceChildren(...sites.get(hospital.value).rows.map(s=>new Option(s.name+' · '+s.id,s.id)))
+  if(studyId)trial.value=studyId
   showStudy()
  }
- hospital.onchange=showSite
+ el('planStudy').onclick=()=>{
+  el('editor').close('cancel')
+  hospital.value=editing.site.key
+  showSite(editing.s.id)
+ }
+ hospital.onchange=()=>showSite()
  trial.onchange=showStudy
  hospital.disabled=trial.disabled=false
  showSite()
@@ -182,3 +189,154 @@ function setupReach(all){
   el('site').onchange()
  }
 }
+
+// These fictional groups are independent of the finder and its browser storage.
+const planner=(()=>{
+ const groups=[
+  ['Location',{NSW:'NSW',VIC:'VIC',QLD:'QLD',WA:'WA',SA:'SA',TAS:'TAS',ACT:'ACT',NT:'NT'}],
+  ['Breast cancer subtype',{hr:'HR+ / HER2−',her2:'HER2+',tn:'Triple-negative',other:'Other'}],
+  ['Biomarkers',{er:'ER+',pr:'PR+',her2pos:'HER2+',her2low:'HER2-low',brca:'BRCA1/2 variant',pik3ca:'PIK3CA variant'}],
+  ['Previous treatments',{chemo:'Chemotherapy',endocrine:'Endocrine therapy',antiher2:'HER2-targeted therapy',cdk:'CDK4/6 inhibitor',immune:'Immunotherapy',surgery:'Surgery',radiation:'Radiotherapy',none:'None'}]
+ ]
+ const header='state,subtype,markers,treatments,count'
+ const sample=[]
+ for(const [i,state] of Object.keys(groups[0][1]).entries()){
+  const sets=[
+   ['hr','er+pr','endocrine+surgery'],['hr','er+her2low+pik3ca','cdk+endocrine'],
+   ['hr','er+pr+brca','chemo+endocrine+radiation'],['hr','er','none'],
+   ['her2','her2pos','antiher2+chemo'],['her2','her2pos+er','antiher2+endocrine+surgery'],
+   ['her2','her2pos','none'],['tn','brca','chemo+immune'],['tn','unknown','chemo+surgery'],
+   ['other','unknown','unknown']
+  ]
+  sets.forEach((row,j)=>sample.push([state,...row,10+Math.floor((8-i)*[21,10,8,7,9,7,4,5,8,3][j]/2)]))
+ }
+ const example=[header,...sample.map(r=>r.join(','))].join('\n')
+ el('template').href='data:text/csv;charset=utf-8,'+encodeURIComponent(example)
+ function parse(text){
+  const [head,...lines]=text.trim().split(/\r?\n/)
+  if(head!==header||!lines.length||lines.length>10000)throw Error('Use the sample header and 1–10,000 aggregate rows.')
+  const keys=new Set()
+  return lines.map((line,n)=>{
+   const fields=line.split(',').map(x=>x.trim())
+   const fail=()=>{throw Error('Check row '+(n+2)+'. Use valid codes, unique groups and whole counts of 10–10,000,000.')}
+   if(fields.length!==5||!/^\d{2,8}$/.test(fields[4])||+fields[4]<10||+fields[4]>10000000)fail()
+   const values=groups.map(([,options],i)=>{
+    const arr=fields[i].split('+').sort()
+    if(new Set(arr).size!==arr.length||arr.some(v=>!Object.hasOwn(options,v))||
+     (arr.length>1&&(i<2||arr.includes('none')||arr.includes('unknown'))))fail()
+    return arr
+   })
+   const key=JSON.stringify(values)
+   if(keys.has(key))fail()
+   keys.add(key)
+   return {values,count:+fields[4]}
+  })
+ }
+ const inputs=groups.map(([name,options],i)=>{
+  options.unknown='Unknown'
+  const field=node('fieldset','',''),list=node('div','','')
+  field.append(node('legend','',name),list)
+  el('criteria').append(field)
+  el('codes').append(node('p','',name+' — '+Object.keys(options).join(', ')))
+  return Object.entries(options).map(([code,label])=>{
+   const input=document.createElement('input'),wrap=document.createElement('label')
+   input.type='checkbox'
+   input.value=code
+   input.onchange=update
+   wrap.append(input,node('span','',label))
+   list.append(wrap)
+   return input
+  })
+ })
+ const initialRows=parse(example)
+ let rows=initialRows,currentSite,currentStudy,revision=0
+ const fmt=n=>n.toLocaleString('en-AU')
+ const sum=list=>list.reduce((total,row)=>total+row.count,0)
+ function update(){
+  const synthetic=rows===initialRows
+  const total=sum(rows)
+  let subset=rows
+  const description=[]
+  el('bars').replaceChildren()
+  inputs.forEach((boxes,i)=>{
+   const selected=boxes.filter(b=>b.checked).map(b=>b.value)
+   if(selected.length){
+    subset=subset.filter(row=>row.values[i].some(v=>selected.includes(v)))
+    description.push(groups[i][0]+' — '+selected.map(v=>groups[i][1][v]).join(' or '))
+   }
+   const count=sum(subset)
+   const label=node('div','barLabel','')
+   label.append(node('span','',groups[i][0]),node('b','',fmt(count)))
+   const track=node('div','track',''),fill=node('div','','')
+   fill.style.width=(100*count/total)+'%'
+   track.append(fill)
+   el('bars').append(label,track)
+  })
+  const count=sum(subset)
+  el('origin').textContent=synthetic?'Illustrative data':'Local aggregate data'
+  el('restore').hidden=synthetic
+  el('total').textContent=fmt(count)
+  el('reachLabel').textContent=(synthetic?'sample patients':'people in supplied groups')+' matching filters out of '+fmt(total)
+  el('scope').textContent=(synthetic?'Fictional counts for planning only. ':'Based only on your supplied totals. ')+(count?'Filters apply in sequence. Study eligibility and contactability are unverified.':'No matching groups in this dataset. Try removing a filter.')
+  el('audienceRecap').textContent=(synthetic?'Illustrative audience':'Local aggregate audience')+' · '+fmt(count)+' of '+fmt(total)+' match. '+(count?'':'No matching audience. ')
+  el('selectedCriteria').textContent=description.join(' · ')||'All groups included'
+  el('clearFilters').disabled=!description.length
+ }
+ function reset(){
+  el('subject').value='A breast cancer study to explore'
+  el('introText').value='You can learn about this research study and discuss it with your care team. If you’re interested, ask the study team about local openings.'
+  write()
+ }
+ function write(){
+  el('mailSubject').textContent=el('subject').value.trim()||'(No subject)'
+  el('mailIntro').textContent=el('introText').value
+ }
+ el('subject').oninput=el('introText').oninput=write
+ el('resetCopy').onclick=reset
+ el('clearFilters').onclick=()=>{inputs.flat().forEach(b=>b.checked=false);update()}
+ el('previewCampaign').onclick=()=>{
+  el('campaign').hidden=false
+  el('draftHeading').focus({preventScroll:true})
+  el('campaign').scrollIntoView({block:'start'})
+ }
+ el('restore').onclick=()=>{
+  revision++
+  rows=initialRows
+  el('aggregate').value=''
+  el('importNote').textContent='Local totals removed. Showing fictional counts.'
+  update()
+ }
+ el('aggregate').onchange=async event=>{
+  const file=event.target.files[0]
+  if(!file)return
+  const token=++revision
+  try{
+   if(file.size>1000000)throw Error('Choose a CSV under 1 MB.')
+   const parsed=parse(await file.text())
+   if(token!==revision)return
+   rows=parsed
+   el('importNote').textContent='Using '+rows.length+' local groups.'
+   update()
+  }catch(error){
+   if(token===revision)el('importNote').textContent=error.message+' Previous data remains selected.'
+  }finally{if(token===revision)event.target.value=''}
+ }
+ update()
+ return {study(site,study,state){
+  if(currentSite!==site){
+   inputs[0].forEach(b=>b.checked=b.value===state)
+   currentSite=site
+  }
+  if(currentStudy!==study){
+   currentStudy=study
+   reset()
+   el('campaign').hidden=true
+  }
+  el('mailStudy').textContent=study.name
+  el('mailSite').textContent=el('reachPlace').textContent
+  el('mailWho').textContent=study.who
+  el('mailLink').href=el('reachLink').href
+  el('previewCampaign').disabled=false
+  update()
+ }}
+})()

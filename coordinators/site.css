@@ -227,3 +227,55 @@ footer .footbase{align-items:start;flex-direction:column;gap:16px;font-size:13px
 .journey .privacyNote{background:#e8f2eb;color:#254d40;padding:15px 20px;border-radius:14px;font-size:14px}
 @media(min-width:761px){.steps article h3,.journey h3{min-height:2lh;text-wrap:balance}}
 @media(max-width:760px){.journey ol{grid-template-columns:1fr;gap:22px}.journey li:before{float:left;margin:4px 14px 0 0}.journey li p{clear:both}}
+.plan{background:white;border:1px solid var(--rule);border-radius:24px;margin-top:30px;box-shadow:0 15px 40px #153e3410}
+.choose,.plannerBody,#campaign:not([hidden]){display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:4%}
+.choose{grid-template-columns:2fr 3fr;border-bottom:1px solid var(--rule);padding:24px 3%}
+.plannerBody{padding:3%}
+.planHead,.barLabel{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.planHead button,.selectors summary{font-size:14px;text-decoration:underline;text-underline-offset:4px;min-height:38px;cursor:pointer}
+.targeting .plan p,.composer p,.targeting .inside p{font-size:15px;line-height:1.5;margin:6px 0 12px}
+#criteria fieldset{padding:15px 0;border:0;margin:0;min-width:0;border-top:1px solid var(--rule)}
+#criteria legend{float:left;width:100%;margin-bottom:10px;padding:0;font-weight:600}
+#criteria fieldset>div{clear:both;display:flex;flex-wrap:wrap;gap:7px}
+#criteria label{cursor:pointer;font-weight:500;position:relative}
+#criteria input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+#criteria span{display:block;border-radius:30px;border:1px solid #cbdbd4;padding:9px 14px;line-height:20px}
+#criteria input:checked+span{background:#d9f4b7;border-color:#477558;color:#123e39}
+#criteria input:checked+span:before{content:"✓ ";font-weight:700}
+#criteria input:focus-visible+span{outline:3px solid #ba592d;outline-offset:2px}
+#dataInfo{border-top:1px solid var(--rule);padding-top:14px;overflow-wrap:anywhere}
+#dataInfo summary{padding:6px 0}
+#aggregate{display:block;width:100%;margin-top:8px}
+.resultsPanel{align-self:start;min-width:0}
+.meter{background:#123e39;color:white;border-radius:18px;padding:6%;font-size:14px}
+.meter .planHead strong{background:#d9f4b7;color:#123e39;border-radius:20px;padding:4px 12px;font-size:13px}
+.meter button:hover{color:#d9f4b7}
+#total{display:block;font:400 clamp(52px,5vw,80px)/1.1 var(--serif);margin-top:14px;letter-spacing:-.04em}
+#bars{margin:22px 0 16px}
+.barLabel{margin-top:10px;font-size:13px}
+.track{height:6px;background:#40605c;border-radius:12px;margin-top:5px}
+.track div{height:100%;background:#cff49d;border-radius:inherit}
+.targeting #scope{font-size:13px;color:#cce0d8;margin:0}
+.targetBrief{padding:22px 0;overflow-wrap:anywhere}
+.targetBrief h3{margin:9px 0 14px;font-size:21px}
+.targetBrief b,.targetBrief a,.manage{font-size:14px}
+#previewCampaign{width:100%}
+#campaign{margin:48px 0 12px;align-items:center}
+.composer label{margin:16px 0 0}
+.composer input,.composer textarea{display:block;border:1px solid #b8cec3;border-radius:12px;padding:12px;margin-top:6px;width:100%;font:400 16px/1.5 Arial,sans-serif;color:inherit;resize:vertical}
+#draftHeading{font-size:clamp(32px,3.2vw,48px)}
+#campaign .stage{padding:6%;min-width:0}
+#mailIntro,#mailSubject{white-space:pre-line}
+#campaign .inside small{display:block;line-height:1.5;color:var(--muted);margin-top:17px}
+#campaign .pill{margin:10px 0 0;font-size:14px;padding:10px 16px;white-space:normal}
+#campaign .inside h3{margin-top:0}
+#selectedCriteria{overflow-wrap:anywhere}
+.manage{margin-top:22px}
+@media(max-width:850px){
+ .choose,.plannerBody,#campaign:not([hidden]){grid-template-columns:minmax(0,1fr);gap:20px}
+ .choose,.plannerBody{padding:18px 5%}
+ #criteria span{padding:11px 12px}
+ .planHead h3{font-size:19px}
+ .meter{padding:18px}
+ .targeting .stage{width:100%}
+}

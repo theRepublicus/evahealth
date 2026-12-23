@@ -9,8 +9,8 @@
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="preload" href="/fast/fraunces.woff2" as="font" crossorigin>
-<link rel="stylesheet" href="site.css?v=3">
-<script defer src="site.js?v=3"></script>
+<link rel="stylesheet" href="site.css?v=4">
+<script defer src="site.js?v=4"></script>
 </head>
 <body>
 <header class="wrap"><a class="brand" href="./"><img src="mark.svg" width="35" height="35" alt="">Trialwise</a>
@@ -28,24 +28,58 @@
 </section>
 <div class="wrap reach"><div><b>Inside Eva Health</b><small>Australian trial directory</small></div>
 <div><strong id="studyTotal">—</strong> Breast cancer studies</div><div><strong id="siteTotal">—</strong> Research sites</div><a class="under" href="/studies/">Browse the directory <svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11"/></svg></a></div>
-<section class="wrap split targeting" id="audience">
-<div><div class="eyebrow"><i></i> Audience preview</div>
-<h2>Who could find <em>your trial?</em></h2>
-<p>Choose a hospital and study to see who it’s for and what patients can ask your team.</p>
-<div class="pick"><label>Hospital<select id="reachSite" disabled></select></label>
+<section class="wrap targeting" id="audience">
+<div class="eyebrow"><i></i> Recruitment planner</div>
+<h2>Build your <em>trial audience.</em></h2>
+<p>Choose a study, refine your audience and preview the invitation. Live Eva patient counts are unavailable.</p>
+<div class="plan">
+<div class="choose"><label>Hospital<select id="reachSite" disabled></select></label>
 <label>Study<select id="reachTrial" disabled></select></label></div>
-<a class="under" id="manageSite" href="#workspace">Manage this hospital’s listings ↓</a></div>
-<div class="stage"><div class="sample"><div class="sampletop"><span><img alt="" src="/favicon.svg">eva</span><small>Patient view</small></div>
-<div class="inside" aria-live="polite"><div class="caption" id="reachPlace">Loading studies…</div>
+<div class="plannerBody">
+<div class="selectors">
+<div class="planHead"><h3>Audience filters</h3><button id="clearFilters">Clear filters</button></div>
+<p>Choose any option within a group. Patients must match every group you use.</p>
+<div id="criteria"></div>
+<details id="dataInfo"><summary>Use your own aggregate counts</summary>
+<p>Use approved, de-identified totals for people who opted in to recruitment contact. Include each person in exactly one group. Never include individual records. Counts stay in this tab.</p>
+<p>Use one row per unique combination with at least 10 people. Separate multiple marker or treatment codes with +. Use unknown for missing data. Include only groups cleared for reporting.</p>
+<a class="under" id="template" download="trialwise-sample.csv">Sample CSV ↓</a>
+<details><summary>Accepted codes</summary><div id="codes"></div></details>
+<label>Local CSV file<input id="aggregate" type="file" accept=".csv,text/csv"></label>
+<p id="importNote" role="status"></p></details>
+</div>
+<div class="resultsPanel">
+<div class="meter"><div class="planHead"><strong id="origin">Sample data</strong><button id="restore" hidden>Remove data</button></div>
+<div role="status"><strong id="total">—</strong><span id="reachLabel">Loading…</span></div>
+<div id="bars"></div><p id="scope"></p></div>
+<div class="targetBrief"><div class="caption" id="reachPlace">Loading studies…</div>
 <h3 id="reachTitle"></h3><b>Who it’s for</b><p id="reachWho"></p>
+<a id="reachLink" class="under" hidden>View public study <svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11"/></svg></a>
+</div>
+<button class="pill" id="previewCampaign" disabled>Preview campaign ↓</button>
+</div></div></div>
+<div id="campaign" hidden>
+<div class="composer"><div class="eyebrow"><i></i> Email preview only</div>
+<h2 tabindex="-1" id="draftHeading">Recruitment invitation</h2>
+<p id="audienceRecap"></p><p id="selectedCriteria"></p>
+<label>Subject<input id="subject" maxlength="100" autocomplete="off"></label>
+<label>Opening message<textarea id="introText" rows="4" maxlength="450" autocomplete="off"></textarea></label>
+<p>Use general wording. Keep personal details out of the draft.</p>
+<button class="under" id="resetCopy">Reset wording</button></div>
+<div class="stage"><article class="sample"><div class="sampletop"><span><img alt="" src="/favicon.svg">eva</span><small>Draft · Unsent</small></div>
+<div class="inside"><h3 id="mailSubject"></h3><p id="mailIntro"></p>
+<b id="mailStudy"></b><p id="mailSite"></p><p id="mailWho"></p>
 <b>Ask the study team</b><p id="reachAsk"></p>
-<a id="reachLink" class="under" hidden>View public study <svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11"/></svg></a></div></div></div>
+<a id="mailLink" class="pill" target="_blank" rel="noopener">Read about the study <svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11"/></svg></a>
+<small>Taking part is voluntary. The study team can confirm eligibility and local availability.</small></div></article></div>
+</div>
+<a class="under manage" id="manageSite" href="#workspace">Manage this hospital’s listings ↓</a>
 </section>
 <section class="wrap journey"><h2>How patients find you</h2>
 <ol><li><h3>Find a nearby site</h3><p>Eva uses a postcode to show patients how far they’d travel to your hospital.</p></li>
 <li><h3>Compare study criteria</h3><p>Patients see which checks their answers meet, such as HER2 status or prior treatment, and what still needs review.</p></li>
 <li><h3>Start a conversation</h3><p>Patients decide whether to contact your team. Your team confirms local openings and eligibility.</p></li></ol>
-<p class="privacyNote">Matching happens in the patient’s browser. This preview uses public trial descriptions. It shows no patient profiles or audience counts and sends no messages.</p>
+<p class="privacyNote">Matching happens in the patient’s browser. This preview uses public trial descriptions. The planner uses sample or locally supplied aggregate counts. It cannot access Eva answers or send messages.</p>
 </section>
 <section class="workflow wrap" id="products">
 <div class="eyebrow"><i></i> Trialwise products</div><h2>Manage recruitment at your site.</h2>
@@ -90,26 +124,26 @@
 <small id="source"></small>
 </section>
 <section id="faq" class="wrap faq"><h2>Common questions</h2><div>
-<details><summary>Can I target a specific patient group?</summary><p>Eva uses the criteria listed for your study to help people find relevant trials. You can share a study link with referring clinicians. Coordinators cannot browse individual answers or send targeted messages through this preview.</p></details>
+<details><summary>Can I target a specific patient group?</summary><p>Filter by state or territory, subtype, biomarkers and past treatments to plan an invitation. The filters are independent of the protocol. Check them against your study criteria. You can share a study link with referring clinicians. Coordinators cannot browse individual answers or send targeted messages through this preview.</p></details>
 <details><summary>How do patients find my studies?</summary><p>Eva Health lets people search breast cancer studies by postcode and check individual study requirements. You can share your hospital’s public page with a referring clinician. Patient answers aren’t shared with this workspace.</p></details>
 <details><summary>Does this update the live Eva Health site?</summary><p>No. You can try changes and export a CSV for review. Nothing is sent to a hospital, registry or patient.</p></details>
 <details><summary>What does “Listing confirmed” mean?</summary><p>The site has confirmed that it lists the trial. This doesn’t establish whether it has an open place or whether a patient can join. “To review” means this example has no site confirmation on file.</p></details>
-<details><summary>Can I use Trialwise alongside our CTMS?</summary><p>The preview focuses on public listings. It doesn’t handle clinical records, scheduling or billing. You can compare the exported changes with your clinical trial management system. There’s no automatic sync.</p></details>
-<details id="privacy"><summary>Do I need patient information?</summary><p>No. This workspace uses public study and hospital information. There are no patient records, contact forms or account requirements.</p></details>
+<details><summary>Can I use Trialwise alongside our CTMS?</summary><p>Use the planner for recruitment scenarios and the workspace for public listings. It doesn’t handle clinical records, scheduling or billing. You can compare the exported changes with your clinical trial management system. There’s no automatic sync.</p></details>
+<details id="privacy"><summary>Do I need patient information?</summary><p>No. The planner works with sample counts or approved aggregate totals. There are no patient records, contact forms or account requirements.</p></details>
 </div></section>
 </main>
 <footer>
 <div class="wrap closer"><div><div class="eyebrow"><i></i> Trialwise for research sites</div><h2>What will patients find <em>at your hospital?</em></h2></div><a class="pill" href="#workspace">Find your hospital <svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11"/></svg></a></div>
 <div class="wrap footgrid">
 <div><a class="brand" href="#community"><img src="mark.svg" alt="">Trialwise</a><p>Breast cancer trial recruitment tools for Australian study teams.</p></div>
-<div><h3>Products</h3><a href="#audience">Audience preview</a><a href="#workspace">Coordinator workspace</a><a href="/#quiz">Trial matching</a><a href="/cities/">Hospital directory</a><a href="#eva">Patient preview</a></div>
+<div><h3>Products</h3><a href="#audience">Recruitment planner</a><a href="#workspace">Coordinator workspace</a><a href="/#quiz">Trial matching</a><a href="/cities/">Hospital directory</a><a href="#eva">Patient preview</a></div>
 <div><h3>For study teams</h3><a href="#workflow">Review listings</a><a href="#workspace" id="referrals">Share a hospital page</a><a href="#faq">Common questions</a><a href="#privacy" id="privacyLink">Data and privacy</a></div>
 <div><h3>Eva Health</h3><a href="/">Patient trial finder <svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11"/></svg></a><a href="/studies/">All studies</a><a href="/guides/referrals/">Referral guide</a><a href="/guides/travel/">Travel guide</a></div>
 </div>
 <div class="wrap footbase"><span>© 2026 Trialwise</span><a href="/sources/">Study sources and matching</a><a href="#community">Back to top ↑</a></div>
 </footer>
 <dialog id="editor" aria-labelledby="title"><form method="dialog"><div class="top"><span class="caption">Edit example listing</span><button value="cancel" aria-label="Close">×</button></div>
-<h2 id="title"></h2><p id="meta"></p>
+<h2 id="title"></h2><p id="meta"></p><a id="planStudy" class="under" href="#audience">Plan recruitment for this study</a>
 <details class="brief"><summary>Patient summary</summary><p id="who"></p><b>Question for the team</b><p id="ask"></p><a id="studyLink" class="under" target="_blank" rel="noopener">View study on Eva <svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11"/></svg></a></details>
 <label>Local status<select id="status"></select></label>
 <div class="patient"><div class="evabar"><strong><img src="/favicon.svg" alt="">eva</strong> Patient preview</div><div id="preview" class="message" aria-live="polite"></div></div>
