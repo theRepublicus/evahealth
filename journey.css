@@ -87,7 +87,7 @@ body .thread {padding:20px}
  body .navigator .studyTitle .vistaArt {display:none}
  body .navigator .studyTitle h1 {font-size:clamp(26px,6.8vw,34px)}
  body .trial .copy .studyHeading h3 {font-size:20px}
- body .dashTabs {display:grid;width:100%;grid-template-columns:repeat(4,1fr);border-radius:22px;gap:2px}
+ body .dashTabs {display:grid;width:100%;grid-template-columns:repeat(2,1fr);border-radius:22px;gap:2px}
  body .dashTabs button {padding:8px 6px;font-size:14px}
  body .searchRow label {height:48px;padding-inline:12px}
  body .navigator .navline {margin-bottom:10px}
@@ -114,3 +114,4 @@ body .navigator .intro .evaBrief{margin-top:0;border-color:var(--edge);border-ra
  body .savedRows .trial .copy .cardBottom{grid-area:buttons;margin:0}
  body .savedRows .trial .sources{grid-area:source;align-self:center;margin:0}
 }
+body header nav button[hidden]{display:none!important}

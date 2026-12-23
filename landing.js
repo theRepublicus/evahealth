@@ -17,6 +17,7 @@ function homePage(push=true){
  main.innerHTML='<div id="patientHome"></div>'
  homeRoot=$('#patientHome').attachShadow({mode:'open'})
  homeRoot.append($('#homeTemplate').content.cloneNode(true))
+ homeEl("faqArt").innerHTML=studyIllustration(1,true)
  homeEl('explore').onclick=()=>jumpHome('heading')
  homeEl('postcode').value=originCode()
  homeEl('search').onsubmit=e=>{

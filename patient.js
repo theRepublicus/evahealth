@@ -1,4 +1,4 @@
-// Local preferences are opt-in. The demo registration store has separate consent.
+// Local preferences are opt-in.
 const profileKey='eva.finder.preferences.v1',chosen=new Map()
 let remember=false,section='saved',hinted=false
 const findStudy=id=>all.find(s=>s.id===id)
@@ -26,7 +26,7 @@ function persist(){
 }
 function memoryBox(){
  return `<div class="memory"><label><input type="checkbox" ${remember?'checked':''} onchange="setMemory(this)"> Remember my answers on this device</label>
- <small>Anyone using this browser can see your saved health answers and postcode. Untick to delete this copy. Demo registrations stay separate.</small></div>`
+ <small>Anyone using this browser can see your saved health answers and postcode. Untick to delete this copy.</small></div>`
 }
 function setMemory(input){
  remember=input.checked
@@ -692,7 +692,6 @@ function openTrial(id){
  ${takeaways(s)}</div>
  <section class="sheet" id="check" tabindex="-1" aria-live="polite"></section>
  <aside class="station"><div class="sheet"><h2>Where can I take part?</h2><div id="studySites">${sitePanel(s)}</div><div class="sources" id="siteStatus">${listingBadge(id)}<span>${id}</span></div>
- <div id="interestAction"></div>
  <div class="applyDock"><button class="primary" id="contact" onclick="enquiry('${id}')"></button>
  <small id="contactHint"></small></div></div>
  <section class="sheet trialSteps">${stepGraphic(id)}</section></aside>
@@ -711,14 +710,11 @@ function openTrial(id){
  updateCheck(s);scheduleSite(s);scrollTo(0,0)
 }
 function updateContact(s){
- const registered=registrationFor(s.id)
- const direct=verifiedSite(s,selected(s))&&(registered||canRegister(s))
  const failed=bad(s)
  const contact=$('#contact')
- contact.textContent=direct&&registered?'View demo registration →':direct?'Register interest · Demo →':'Contact study team →'
- contact.onclick=()=>direct?openInterest(s.id):enquiry(s.id)
- $('#contactHint').textContent=direct?'Kinghorn only · No details sent to the hospital.':failed?'Ask the team about the requirement above.':'Get contact details for this site.'
- $('#interestAction').innerHTML=direct?`<button class="help realContact" onclick="enquiry('${s.id}')">Contact the real team at this site →</button>`:''
+ contact.textContent="Contact study team →"
+ contact.onclick=()=>enquiry(s.id)
+ $("#contactHint").textContent=failed?"Ask the team about the requirement above.":"Get contact details for this site."
 }
 function showCriteria(s,{rows,matches,failed,conditional}){
  const panel=$('#eligibilitySummary')
@@ -751,12 +747,10 @@ function updateCheck(s){
  const known=answers[i]!==-1&&!needsApproval,good=known&&ok(answers[i])
  return `<li class="${!known?'pending':good?'fits':'outside'}"><span class="mark" aria-hidden="true">${!known?'?':good?'✓':'✕'}</span><div><strong>${labels[i]} · ${!known?'Ask the team':good?'Meets requirement':'Doesn’t meet requirement'}</strong><small>${needsApproval?'Ages 12–17 require Safety Review Committee approval.':known?'You · '+esc(answerName(i)):'You chose “I’m not sure”'}<br>Study requires · ${medicalText(req)}</small></div></li>`
  }).join('')
- const registered=registrationFor(s.id)
  updateContact(s)
  $('#check').innerHTML=`${matches.length&&!failed.length?'<h2>How do my answers fit?</h2>'+scorePanel(result,s.id):`<h2 class="${colour}">${failed.length||clear?`<span class="mark" aria-hidden="true">${clear?'✓':'✕'}</span>`:''}${title}</h2>`}
  ${summary?`<ul class="matches">${summary}</ul>`:`<p>${rows.length?"Answer a few questions to see which requirements you meet. Choose “I’m not sure” if you don’t know.":"Ask the team which requirements apply to you."}</p>`}
  ${missing.length&&!failed.length?`<button class="checkNext" onclick="refine('${s.id}')">${scored.length||unsure.length?'Continue eligibility check':'Check eligibility'} <span>${missing.length} ${missing.length===1?'question':'questions'} →</span></button>`:''}
- ${changedCheck(s,registered)?`<button class="help" onclick="reviewUpdate('${s.id}')">Share updated answers with the demo co-ordinator →</button>`:''}
  <div class="checkFoot">${failed.length?'Removed from your filtered results. ':''}${!missing.length||failed.length?'Only the study team can confirm eligibility. ':''}${summary?`<button class="help" onclick="review('${s.id}')">Review answers</button>`:''}</div>`
 }
 function revealResults(previous=[]){
@@ -850,7 +844,7 @@ function accountForm(){
  <fieldset><legend>Show me opportunities for</legend>
  ${choices.map((label,i)=>`<label><input type="radio" name="focus" value="${i}" ${(account?.type??category)===i?'checked':''}>${label}</label>`).join('')}</fieldset>
  <label class="rememberChoice"><input name="remember" type="checkbox" ${remember?'checked':''}>Remember my postcode and health answers</label>
- <small>Anyone using this browser can see saved data. Leave this off to keep answers for this visit only. Demo registrations have separate consent.</small>
+ <small>Anyone using this browser can see saved data. Leave this off to keep answers for this visit only.</small>
  <p id="accountError" role="alert"></p>
  <button class="primary">${updating?'Save changes':'Create demo profile →'}</button></form>
  <button class="help" onclick="${updating?'deleteAccount()':'modal.close()'}">${updating?'Delete demo profile':'Cancel'}</button></div>`)
@@ -870,7 +864,7 @@ function accountForm(){
  }
 }
 function deleteAccount(){
- if(!confirm('Delete this demo profile, saved studies and remembered answers? Demo registrations and messages stay in My trials until deleted separately.'))return
+ if(!confirm('Delete this demo profile, saved studies and remembered answers?'))return
  try{for(const key of [profileKey,savedKey,accountKey,progressKey])localStorage.removeItem(key)}
  catch{toast('Clear site storage in your browser to finish deletion.');return}
  trialProgress={};account=null;remember=false;saved.clear();answers={};chosen.clear();modal.close();shortlist()
@@ -889,17 +883,13 @@ addEventListener('storage',e=>{
 
 
 function dashboard(){
- const regs=demoRows(),recommend=section==='recommended'
+ const recommend=section==='recommended'
  const rows=recommend?opportunities():all.filter(s=>saved.has(s.id)).sort(verifiedFirst)
- const tabs=['Saved','Recommended','Enquiries','Messages']
- const isMessage=section==='messages'
- const unread=regs.filter(r=>r.patientUnread).length
- $('#hits').innerHTML=`<div class="dashTabs">${tabs.map(t=>`<button aria-pressed="${section===t.toLowerCase()}" onclick="shortlist('${t.toLowerCase()}')">${t==='Recommended'?'For you':t==='Enquiries'?'Registrations':t} ${t==='Saved'?saved.size:t==='Enquiries'?regs.length:t==='Messages'&&unread?unread+' new':''}</button>`).join('')}</div>
- ${recommend||section==='saved'?savedTools():''}
- ${recommend||section==='saved'?`
+ const tabs=["Saved","Recommended"]
+ $('#hits').innerHTML=`<div class="dashTabs">${tabs.map(t=>`<button aria-pressed="${section===t.toLowerCase()}" onclick="shortlist('${t.toLowerCase()}')">${t==='Recommended'?'For you':t} ${t==='Saved'?saved.size:''}</button>`).join('')}</div>
+ ${savedTools()}
  ${rows.length?`<div class="${recommend?'cards':'savedRows'}">${rows.slice(0,limit).map(card).join('')}</div>${rows.length>limit?'<button class="pill more" onclick="limit+=9;draw()">Show more studies</button>':''}`:'<div class="sheet">'+(recommend?'No additional studies in this range. Try a wider distance.':'Use the heart on a study to save it here.')+' <button class="help" onclick="browse()">Find trials →</button></div>'}
- ${recommend?'':[...saved].filter(id=>!findStudy(id)).map(id=>`<section class="sheet pastTrial"><strong>${esc(reviews[id]?.title||id)}</strong><p>${official(id,id)} · Outside current results. Check availability with the team.</p><div class="stepTrack" aria-hidden="true">${[true,trialProgress[id]&1,trialProgress[id]&2].map(v=>`<i class="${v?'isDone':''}"></i>`).join('')}</div><p>${['Saved',trialProgress[id]&1?'Shared':'Sharing not marked',trialProgress[id]&2?'Referral discussed':'Referral not marked'].join(' · ')}</p><button class="help" onclick="toggle('${id}')">Remove</button></section>`).join('')}`:
- `<p>Demo only · Stored in this browser. No information goes to hospitals.</p>${regs.map(r=>`<button class="thread" onclick="openInterest('${r.nct}')"><strong>${esc(registrationTitle(r))}</strong><span>${demoStatuses[r.stage]} ${r.changed?' · Updated':''} ${r.patientUnread?' · New reply':''}</span><small>${isMessage?(r.chat.at(-1)?.out?'Team · ':'You · ')+esc(r.chat.at(-1)?.body||'Open conversation'):'Kinghorn Cancer Centre · Darlinghurst'}</small></button>`).join('')||'No demo '+(isMessage?'messages':'registrations')+' yet.'}`}`
+ ${recommend?'':[...saved].filter(id=>!findStudy(id)).map(id=>`<section class="sheet pastTrial"><strong>${esc(reviews[id]?.title||id)}</strong><p>${official(id,id)} · Outside current results. Check availability with the team.</p><div class="stepTrack" aria-hidden="true">${[true,trialProgress[id]&1,trialProgress[id]&2].map(v=>`<i class="${v?'isDone':''}"></i>`).join('')}</div><p>${['Saved',trialProgress[id]&1?'Shared':'Sharing not marked',trialProgress[id]&2?'Referral discussed':'Referral not marked'].join(' · ')}</p><button class="help" onclick="toggle('${id}')">Remove</button></section>`).join('')}`
 }
 function brief(ids){
  const studies=ids.map(findStudy).filter(Boolean)

@@ -34,15 +34,15 @@ const quiz=[
 let all=[],reviews={},locationFilter='',term='',category=0,limit=innerWidth<700?3:9,answers={},book=false,mode='list',stamp='',ready=false,statusText='',live=false,scrollAt=0,seen=0,token=0,focused='',timer
 const date=s=>s?new Date(s+'T00:00:00Z').toLocaleDateString('en-AU',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}):'Not stated'
 function updateSaved(){
- $('#saved').setAttribute('aria-current',book&&mode==='list'?'page':'false')
- $('.insideNav').setAttribute('aria-current',!book&&mode==='list'?'page':'false')
- $('#saved').innerHTML=icon('heart',17,saved.size?'#fda6ba':'none')+' My trials'+(demoRows().some(r=>r.patientUnread||r.changed)?' •':saved.size?' ('+saved.size+')':'')}
+ $("#saved").hidden=book&&(mode==="list"||mode==="detail")
+ $(".insideNav").hidden=!book&&(mode==="list"||mode==="detail"&&!history.state?.fromHome)
+ $('#saved').innerHTML=icon('heart',17,saved.size?'#fda6ba':'none')+' My trials'+(saved.size?' ('+saved.size+')':'')}
 function toast(s){clearTimeout(timer);$('#toast').textContent=s;timer=setTimeout(()=>$('#toast').textContent='',3500)}
 function popup(html){modal.innerHTML='<button aria-label="Close" class="close" onclick="modal.close()">'+icon('close')+'</button>'+html;if(!modal.open)modal.showModal();modal.scrollTop=0;const heading=modal.querySelector('h2');if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true})}}
 function about(){popup(`<h2>About this finder</h2><p>Eva checks <a href="${apiURL}" target="_blank" rel="noreferrer">ClinicalTrials.gov</a> when you open this page. The same Australia-wide search runs for everyone. The registry is maintained by the US National Library of Medicine. Study sponsors provide the records.</p><p>We include studies that list a breast-related condition, overall recruiting status and a recruiting Australian location. Studies covering several cancers may have different openings at each hospital. Confirm the breast cancer group directly with the team.</p>
  <p>A green verification tick means the trial ID was also listed on <a href="${limDirectory}" target="_blank" rel="noreferrer">Professor Lim’s trials page</a> on 21 Dec 2026. An unverified study has no matching ID on that page. The ticks describe listing sources only. The team must confirm openings and eligibility.</p><p>Eva summarises studies in plain language and keeps the original wording in each overview. Eva groups studies by purpose and checks published age ranges. Individual studies can also check stage, tumour tests, past treatments and selected exclusions. An unanswered question stays open. Changes to those records disable these extra filters pending review. Clinical staff have not validated this tool. It cannot determine eligibility.</p>
  <p>New treatments covers studies testing a new cancer therapy or combination for breast cancer. General research includes scans, supportive care, comparisons of existing treatments, dose or schedule changes and listings awaiting review. Verified studies appear first by default. Distances are straight-line estimates using postcode and suburb coordinates derived from <a href="https://download.geonames.org/export/zip/" target="_blank" rel="noreferrer">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) and ClinicalTrials.gov. Otherwise we order by breast cancer relevance and site coverage.</p>
- <p>Quiz answers stay in memory unless you opt in to remembering them on this browser or register demo interest. Registration copies relevant answers, demo contact details and messages into browser storage, visible to both roles until deleted. Saved study IDs, demo nickname and preferences stay in this browser. You can remove your local profile in My trials. Contact lookup requests the selected record from ClinicalTrials.gov. No quiz answers go with that request. Don’t save on shared devices.</p><p>${esc(statusText)}</p><a href="https://clinicaltrials.gov/about-site/terms-conditions" target="_blank" rel="noopener">Registry terms of use</a>`)}
+ <p>Quiz answers stay in memory unless you opt in to remembering them on this browser. Saved study IDs, demo nickname and preferences stay in this browser. You can remove your local profile in My trials. Contact lookup requests the selected record from ClinicalTrials.gov. No quiz answers go with that request. Don’t save on shared devices.</p><p>${esc(statusText)}</p><a href="https://clinicaltrials.gov/about-site/terms-conditions" target="_blank" rel="noopener">Registry terms of use</a>`)}
 // NCT identifiers listed by Professor Lim on 21 Dec 2026. This identifies a listing only.
 const limDirectory='https://therepublicus.github.io/drlim-homepage-v1/clinical-trials.html'
 const limIds=new Set(['NCT07173751','NCT04947189','NCT06926920','NCT06784193'])
@@ -312,10 +312,10 @@ function filtered(){
 }
 function switchCat(i){editingAnswer=null;category=i;limit=9;draw()}
 function clearAll(){
- if(pillIndices().length&&!confirm('Clear your location and health answers across all trials? Saved trials and registrations will stay.'))return
+ if(pillIndices().length&&!confirm('Clear your location and health answers across all trials? Saved trials will stay.'))return
  modal.close();lastInline=null;chosen.clear();limOnly=false;term='';locationFilter='';answers={};persist();limit=9;browse()}
 function browse(){history.replaceState(null,'',location.pathname+'#results');book=false;showList()}
-const dashboardTabs=['saved','recommended','enquiries','messages']
+const dashboardTabs=["saved","recommended"]
 function shortlist(tab='saved'){
  section=tab;limit=9
  if(mode==='home')history.pushState(null,'','#'+tab)
@@ -355,7 +355,7 @@ function showList(initial=false){
  <select id="resultSort" onchange="changeSort(this.value)">
  <option value="verified">Verified first</option><option value="match">Highest % match</option><option value="near">Closest hospital</option>
  </select></label><button id="viewSwitch" onclick="toggleLayout()"></button></div></div>`}
- <div id="myInterests"></div><div id="hits"></div>
+ <div id="hits"></div>
  <div class="registryStatus" ${book?'hidden':''}><span id="source" role="status"></span><button onclick="about()">How this works</button></div></section>`
  if(!initial){draw();scrollTo(0,0)}
 }
@@ -496,7 +496,6 @@ function draw(){
  if(mode!=='list')return
  if(modal.open&&$('.filterPanel'))filterPanel()
  if(book){dashboard();return}
- $('#myInterests').innerHTML=demoRows().some(r=>r.patientUnread||r.changed)?'<button class="myInterest" onclick="shortlist(&quot;messages&quot;)">My trials · New update →</button>':''
 
  const p=pool(),rows=filtered()
  const title=$('.categoryHeading h1')
@@ -542,110 +541,7 @@ function toggle(id){
  }
  if(stored)toast(saved.has(id)?'Saved to My trials':'Removed from My trials')
 }
-const demoStatuses=['Interest registered','Under review','Contacted','Screening','Enrolled','Not eligible','Withdrawn']
 const sharedFields=['Age','Breast cancer stage','HER2 status','Hormone receptors','Postcode','Travel distance']
-const registrationFor=id=>EvaDemo.getAll().find(r=>r?.nct===id&&!r.example)
-function registrationTitle(r){return findStudy(r.nct)?.name||reviews[r.nct]?.title||EvaDemo.directory[r.nct].name}
-function demoRows(){
- return EvaDemo.getAll().filter(r=>r?.nct&&!r.example&&limIds.has(r.nct)).sort((a,b)=>b.time-a.time)
-}
-function canRegister(s){
- return !!s&&!bad(s)&&(verifiedSite(s,selected(s))||cardSites(s).some(l=>verifiedSite(s,l)))
-}
-function refreshInterest(){
- updateSaved()
- if(mode==='list')draw()
- else if(findStudy(focused)){
- updateCheck(findStudy(focused))
- }
-}
-function sharedCheck(s){
- const fields=[4,5,...tests(s).map(t=>t[0])].filter(i=>i in answers&&!(i===4&&answers[i]===-1)).map(i=>[sharedFields[i],answerName(i)])
- const {conditional}=checkResults(s)
- const checks=tests(s).map(([i,,requirement,ok])=>[sharedFields[i],requirement,!(i in answers)?'missing':answers[i]===-1||conditional.some(row=>row[0]===i)?'unsure':ok(answers[i])?'match':'conflict'])
- return {fields,checks}
-}
-function changedCheck(s,r){
- return s&&r&&!r.example&&(!r.checks||JSON.stringify(sharedCheck(s).fields)!==JSON.stringify(r.fields))
-}
-function reviewUpdate(id){
- const s=findStudy(id),r=registrationFor(id)
- if(!s||!r)return
- const {fields,checks}=sharedCheck(s)
- popup(`<h2>Share updated answers?</h2><strong>${esc(s.name)}</strong>
- <p>This replaces the answers on your demo registration. Only the demo co-ordinator in this browser can see them.</p>
- ${fields.map(([k,v])=>`<div class="shareLine"><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('')||'<p>No answers selected. Your previous answers will be cleared.</p>'}
- <button class="primary" id="shareUpdate">Share updated answers</button> <button class="help" onclick="modal.close()">Cancel</button>`)
- $('#shareUpdate').onclick=()=>{
-  if(!registrationFor(id)||!EvaDemo.change(r.id,row=>Object.assign(row,{fields,checks,answersUpdated:Date.now()})))return popup('<p>Could not update this registration. Check browser storage.</p>')
-  refreshInterest();showInterest(registrationFor(id))
- }
-}
-function openInterest(id){
- if(!limIds.has(id))return
- const existing=registrationFor(id)
- if(existing)return showInterest(existing)
- const s=all.find(t=>t.id===id)
- if(!canRegister(s))return popup('<h2>Review this study</h2><p>This study is no longer in the list or conflicts with your answers.</p>'+official(id))
- const {fields,checks}=sharedCheck(s)
- const previous=demoRows()[0]
- popup(`<div class="kicker">Kinghorn · Darlinghurst</div><h2>Register interest · Demo</h2>
- <strong>${esc(s.name)}</strong>
- <p class="demoInfo">Use fictional details only. Nothing goes to the hospital. ${official(id,'Contact the real study team','#contacts-and-locations')}</p>
- <form id="interestForm">
- <label>Demo name<input required maxlength="70" name="person" autocomplete="off" value="${esc(previous?.name||'Alex Demo')}"></label>
- <label>Demo email<input required type="email" maxlength="120" name="email" autocomplete="off" value="${esc(previous?.email||'alex@example.com')}"></label>
- ${fields.length?`<details class="sharedPreview"><summary>Review answers to share (${fields.length})</summary>
- ${fields.map(([label,value])=>`<div class="shareLine"><span>${label}</span><b>${esc(value)}</b></div>`).join('')}
- </details>`:'<p class="subtle">No answers to share yet. You can still register.</p>'}<label>Message (optional)<textarea name="note" maxlength="1000" rows="2" placeholder="I’d like to discuss the study visits."></textarea></label>
- <label class="agree"><input type="checkbox" required name="consent"><span>Share my fictional details and answers with the demo co-ordinator on this browser.</span></label>
- <p id="submitError" class="no" role="alert"></p>
- <button class="primary" type="submit">Save demo registration</button></form>`)
- $('#interestForm').onsubmit=e=>{
-  e.preventDefault()
-  const data=new FormData(e.target),person=data.get('person').trim(),email=data.get('email').trim()
-  if(!person){$('#submitError').textContent='Add a demo name.';return}
-  if(registrationFor(id))return showInterest(registrationFor(id))
-  if(!canRegister(all.find(t=>t.id===id))){$('#submitError').textContent='Study availability has changed. Check the official listing.';return}
-  const message=data.get('note').trim()||'I would like to register my interest in this study.'
-  if(!EvaDemo.register(id,person,email,fields,message,checks)){$('#submitError').textContent='Unable to save the registration. Check browser storage.';return}
-  refreshInterest();showInterest(registrationFor(id),true)
- }
-}
-function showInterest(r,created=false){
- if(!r)return modal.close()
- if(r.patientUnread||r.changed)EvaDemo.change(r.id,x=>{x.patientUnread=false;x.changed=false})
- popup(`<div class="kicker">Demo · ${r.nct}</div><h2>${created?'Demo registration saved':'My demo registration'}</h2>
- <strong>${esc(registrationTitle(r))}</strong><p class="feedback">Status · ${demoStatuses[r.stage]}</p>
- <p class="demoInfo">Saved in this browser only. To ask about joining, ${official(r.nct,'contact the study team','#contacts-and-locations')}.</p>
- <button class="teamJump" onclick="modal.close();shortlist('enquiries')">My registrations →</button>
- ${changedCheck(findStudy(r.nct),r)?`<button class="help" onclick="reviewUpdate('${r.nct}')">Review and share updated answers →</button>`:''}
- <details class="short"><summary>Shared answers (${r.fields.length})</summary>${r.fields.map(([k,v])=>`<div class="shareLine"><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('')}</details>
- <h3>Demo messages</h3><div id="interestChat">${r.chat.map(m=>`<div class="demoInfo"><b>${m.out?'Demo co-ordinator':'You'}</b><br>${esc(m.body)}</div>`).join('')}</div>
- <form id="sendReply" data-row="${r.id}"><textarea aria-label="Demo reply" maxlength="1000" rows="2" required placeholder="Write a demo reply"></textarea>
- <button class="primary">Send reply</button></form>
- <button class="help short" id="deleteInterest">Delete demo registration</button>`)
- $('#sendReply').onsubmit=e=>{
-  e.preventDefault();const message=e.target.querySelector('textarea').value.trim()
-  if(message&&EvaDemo.send(r.id,message,false))showInterest(EvaDemo.getAll()[r.id])
- }
- if(r.example)$('#deleteInterest').hidden=true
- $('#deleteInterest').onclick=()=>{
-  if(confirm('Delete this demo registration, answers and conversation from both dashboards?')){
-   EvaDemo.removeRegistration(r.id);modal.close();refreshInterest()
-  }
- }
-}
-EvaDemo.listen(()=>{
- refreshInterest()
- const form=$('#sendReply')
- if(modal.open&&form){
-  const message=form.querySelector('textarea').value
-  showInterest(EvaDemo.getAll()[form.dataset.row])
-  if(modal.open)$('#sendReply textarea').value=message
- }
-})
-modal.addEventListener('close',()=>{if($('#sendReply'))refreshInterest()})
 
 const answerName=i=>i===4&&answers[i]===-1?'Skipped':answers[i]===-1?'I’m not sure':i===4?answers[i]:i===0?answers[i]+' years':quiz[i][1][answers[i]]
 function countText(){
@@ -778,7 +674,7 @@ function review(id=''){
  ${group('Still to answer',pending)}
  ${memoryBox()}
  <button class="pill" id="forget">Clear answers for all studies</button></div>`)
- $('#forget').onclick=()=>{if(!confirm('Clear all your answers? Saved trials and registrations will stay.'))return;lastInline=null;answers={};chosen.clear();persist();modal.close();if(id)openTrial(id);else showList()}
+ $('#forget').onclick=()=>{if(!confirm('Clear all your answers? Saved trials will stay.'))return;lastInline=null;answers={};chosen.clear();persist();modal.close();if(id)openTrial(id);else showList()}
 }
 function back(){showList();scrollTo(0,scrollAt)}
 async function contacts(id,message=''){
@@ -890,11 +786,6 @@ quiz.push(...followUps);sharedFields.push('Breast surgery','Current hormone trea
 registerQuestions()
 restoreProfile()
 book=dashboardTabs.includes(location.hash.slice(1));if(book)section=location.hash.slice(1);if(onHomeRoute())homePage(false);else showList(true);
-if(/^#example-\d+$/.test(location.hash)){
- const sample=EvaDemo.getAll()[Number(location.hash.slice(9))]
- if(sample?.example)showInterest(sample)
-}
-if(location.hash.startsWith('#interest-')&&registrationFor(location.hash.slice(10)))openInterest(location.hash.slice(10))
 load().then(()=>{
  const id=location.hash.slice(1)
  if(mode!=='list'||!/^NCT\d{8}$/.test(id))return
