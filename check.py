@@ -40,6 +40,14 @@ records=json.loads((root/'studies.json').read_text())['studies']
 for s in records:
  p=s['url'].removeprefix(base)
  assert p in pages and s['registry'] in file(p).read_text() and s['locations']
+ hospitals={l['hospital'] for l in s['locations'] if l.get('hospital')}
+ assert hospitals=={h for h in edges[p] if h.startswith('/hospitals/')},p
+ assert hospitals=={h for h in pages if h.startswith('/hospitals/') and p in edges[h]},p
+ related={t for t in edges[p] if t.startswith('/studies/nct')}
+ assert p not in related and len(related)==min(3,sum(t['category']==s['category'] for t in records)-1),p
+for h in pages:
+ if h.startswith('/hospitals/'):
+  assert any(t.startswith('/studies/nct') for t in edges[h]),h
 assert 'noindex' in (root/'team.html').read_text()[:800]
 assert 'noindex' in (root/'finder.html').read_text()[:800]
 print(len(pages),'reachable unique URLs with canonical tags, unique titles and parsed JSON-LD;',len(records),'linked records')

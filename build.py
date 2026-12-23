@@ -55,6 +55,22 @@ for k,v in states.items():
  sub=[s for s in rows if any(l['state']==k for l in s['locations'])]
  cities=sorted({l['city'] for s in sub for l in s['locations'] if l['state']==k})
  collection(stateurl(k),'Breast cancer clinical trials in '+v,'Find studies with sites in '+v+'. Locations include '+', '.join(cities[:4])+'. Open a study for hospital names and eligibility information.',sub,k)
+# Weight distinctive terms (e.g. medicine names and receptor subtypes)
+# above phrases common to most of the directory.
+from collections import Counter
+def topics(s):
+ text=' '.join(s[k] for k in ('name','what','who')).lower()
+ return set(re.findall(r'[a-z0-9]+(?:-[a-z0-9]+)*',text))-set(
+  'a an the is in at of this with for to has and or by as after before are who it have had be can that on people study trial testing whether breast cancer new medicine'.split())
+terms={s['id']:topics(s) for s in rows}
+frequency=Counter(word for words in terms.values() for word in words)
+def related(s):
+ def score(t):
+  overlap=terms[s['id']] & terms[t['id']]
+  return sum(1/frequency[w] for w in sorted(overlap))
+ candidates=[t for t in rows if t['category']==s['category'] and t['id']!=s['id']]
+ return sorted(candidates,key=lambda t:(-score(t),t['id']))[:3]
+
 for s in rows:
  n=s['id']
  assert re.fullmatch('NCT[0-9]{8}',n)
@@ -64,9 +80,16 @@ for s in rows:
  <h2>What does taking part involve?</h2><p>{e(s["participation"])}</p>
  <h2>Where is the study listed?</h2><p>These Australian sites were listed as recruiting on {pretty}. Confirm availability with the site before travelling.</p><ul>'''
  for l in sorted(s['locations'],key=lambda l:(l['state'],l['city'])):
-  location=e(l['name']+' · '+l['city'])
+  name=e(l['name'])
+  if l.get('hospital'):name=f'<a href="{e(l["hospital"])}">{name}</a>'
+  location=name+' · '+e(l['city'])
   body+=f'<li>{location}, <a href="{stateurl(l["state"])}">{l["state"]}</a>'+(' · <a href="'+e(l['source'])+'">Site source</a>' if l.get('source') else '')+'</li>'
  body+=f'''</ul><h2>A question for your oncologist</h2><p>{e(s["ask"])}</p><h2>Registry record</h2><p>{e(s["title"])}</p><p>Sponsor · {e(s["sponsor"])}</p><a href="{s["registry"]}">Check current status and criteria on ClinicalTrials.gov ↗</a><small>{n} · Record updated {s["updated"]}</small>'''
+ category='treatments' if s['category']=='New treatments' else 'research'
+ body+='<h2>Related studies</h2><div class="grid">'
+ for t in related(s):
+  body+=f'<article><a href="{url(t)}">{e(t["name"])}</a><small>{t["id"]}</small>{e(t["who"])}</article>'
+ body+=f'</div><p><a href="/{category}/">Browse all {s["category"].lower()} →</a></p>'
  page(url(s),s['name']+' | '+n+' | Eva',s['what']+' See Australian sites and criteria for '+n+'.',s['name'],body,{'@type':'MedicalWebPage','citation':s['registry'],'mainEntity':{'@type':'MedicalStudy','name':s['title'],'identifier':n,'sameAs':s['registry'],'description':s['what'],'studyLocation':[{'@type':'Place','name':l['name']+', '+l['city']+', '+l['state']} for l in s['locations']]}})
 for category,path,desc in [('New treatments','treatments','Explore studies testing breast cancer treatments or new combinations. The study team can explain the risks, alternatives and how treatments are assigned.'),('General research','research','Explore breast cancer research on imaging, surgery, radiation and other questions about care. These studies may involve procedures or changes to treatment.')]:
  collection('/'+path+'/',category+' for breast cancer in Australia',desc,[s for s in rows if s['category']==category])

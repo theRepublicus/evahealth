@@ -3,7 +3,8 @@ const prod=process.argv.includes('--production'), root=prod?'public/guides':'gui
 const snapshot=JSON.parse(read('au.json')),reviews=JSON.parse(read('review.json'))
 const notes=Object.fromEntries(Object.entries(reviews).map(([id,v])=>[id,{title:v.title,who:v.takeaways?.who,ask:v.takeaways?.ask,date:v.date,previousDate:v.previousDate,rule:v.rule||'',treatment:v.breastCancerCategory==='New treatments'}]))
 const patient=read('patient.js')
-const shared=[read('registry.js'),patient.slice(patient.indexOf('const localSites='),patient.indexOf('// Wikimedia Commons')),read('real.js').match(/const limIds=.*/)[0],patient.slice(patient.indexOf('function verifiedSite'),patient.indexOf('function verifiedFirst')),read(fs.existsSync('illustrations.js')?'illustrations.js':'demo.js').split('// A single illustration family')[1].split('\n').slice(1).join('\n'),read('guide-model.js')].join('\n')
+const publishedIds=prod?JSON.parse(read('public/studies.json')).studies.map(s=>s.id):[]
+const shared=['const publishedIds='+JSON.stringify(publishedIds)+';',read('registry.js'),patient.slice(patient.indexOf('const localSites='),patient.indexOf('// Wikimedia Commons')),read('real.js').match(/const limIds=.*/)[0],patient.slice(patient.indexOf('function verifiedSite'),patient.indexOf('function verifiedFirst')),read(fs.existsSync('illustrations.js')?'illustrations.js':'demo.js').split('// A single illustration family')[1].split('\n').slice(1).join('\n'),read('guide-model.js')].join('\n')
 const {safe,guideCard,guideStudies,studyIllustration}=new Function(shared+';return {safe,guideCard,guideStudies,studyIllustration}')()
 const logo=read('finder.template.html').match(/class="logo"[^>]+>(<svg.*?<\/svg>)/)[1]
 const path=t=>'/guides/'+t.slug+'/'

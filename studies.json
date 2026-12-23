@@ -15,21 +15,25 @@
       "locations": [
         {
           "name": "Chris O'Brien Lifehouse ( Site 1206)",
+          "hospital": "/hospitals/chris-obrien-lifehouse/",
           "city": "Camperdown",
           "state": "NSW"
         },
         {
           "name": "Macquarie University ( Site 1203)",
+          "hospital": "/hospitals/macquarie-university/",
           "city": "North Ryde",
           "state": "NSW"
         },
         {
           "name": "Westmead Hospital ( Site 1200)",
+          "hospital": "/hospitals/westmead-hospital/",
           "city": "Westmead",
           "state": "NSW"
         },
         {
           "name": "Monash Health ( Site 1201)",
+          "hospital": "/hospitals/monash-health/",
           "city": "Clayton",
           "state": "VIC"
         }
@@ -51,21 +55,25 @@
       "locations": [
         {
           "name": "Flinders Medical Centre",
+          "hospital": "/hospitals/flinders-medical-centre/",
           "city": "Bedford Park",
           "state": "SA"
         },
         {
           "name": "Peninsula Health-Frankston Hospital",
+          "hospital": "/hospitals/frankston-hospital/",
           "city": "Frankston",
           "state": "VIC"
         },
         {
           "name": "Peter Maccallum Cancer Centre",
+          "hospital": "/hospitals/peter-maccallum-cancer-centre/",
           "city": "Melbourne",
           "state": "VIC"
         },
         {
           "name": "Linear Clinical Research Limited",
+          "hospital": "/hospitals/linear-clinical-research/",
           "city": "Nedlands",
           "state": "WA"
         }
@@ -87,62 +95,74 @@
       "locations": [
         {
           "name": "GenesisCare Darlinghurst",
+          "hospital": "/hospitals/genesiscare-darlinghurst/",
           "city": "Darlinghurst",
           "state": "NSW"
         },
         {
           "name": "GenesisCare Hurstville",
+          "hospital": "/hospitals/genesiscare-hurstville/",
           "city": "Hurstville",
           "state": "NSW"
         },
         {
           "name": "GenesisCare Mater Hospital",
+          "hospital": "/hospitals/genesiscare-mater-hospital/",
           "city": "North Sydney",
           "state": "NSW"
         },
         {
           "name": "GenesisCare Bundaberg",
+          "hospital": "/hospitals/genesiscare-bundaberg/",
           "city": "Bundaberg",
           "state": "QLD"
         },
         {
           "name": "GenesisCare Southport",
+          "hospital": "/hospitals/genesiscare-southport/",
           "city": "Southport",
           "state": "QLD"
         },
         {
           "name": "GenesisCare Tugun",
+          "hospital": "/hospitals/genesiscare-tugun/",
           "city": "Tugun",
           "state": "QLD"
         },
         {
           "name": "GenesisCare Hervey Bay",
+          "hospital": "/hospitals/genesiscare-hervey-bay/",
           "city": "Urraween",
           "state": "QLD"
         },
         {
           "name": "GenesisCare St Andrew’s · 337 South Terrace",
+          "hospital": "/hospitals/genesiscare-st-andrews-337-south-terrace/",
           "city": "Adelaide",
           "state": "SA",
           "source": "https://www.genesiscare.com/au/clinical-trials/listings/rapid-2"
         },
         {
           "name": "GenesisCare Bedford Park",
+          "hospital": "/hospitals/genesiscare-bedford-park/",
           "city": "Bedford Park",
           "state": "SA"
         },
         {
           "name": "GenesisCare Wembley",
+          "hospital": "/hospitals/genesiscare-wembley/",
           "city": "Wembley",
           "state": "WA"
         },
         {
           "name": "GenesisCare Fiona Stanley Hospital",
+          "hospital": "/hospitals/genesiscare-fiona-stanley-hospital/",
           "city": "Murdoch",
           "state": "WA"
         },
         {
           "name": "GenesisCare Hollywood",
+          "hospital": "/hospitals/genesiscare-hollywood/",
           "city": "Nedlands",
           "state": "WA"
         }
@@ -164,32 +184,38 @@
       "locations": [
         {
           "name": "GenesisCare St Andrew’s · 321 South Terrace",
+          "hospital": "/hospitals/genesiscare-st-andrews-321-south-terrace/",
           "city": "Adelaide",
           "state": "SA",
           "source": "https://www.genesiscare.com/au/clinical-trials/listings/viktoria-2"
         },
         {
           "name": "Breast Cancer Research Centre",
+          "hospital": "/hospitals/breast-cancer-research-centre-wa/",
           "city": "Nedlands",
           "state": "WA"
         },
         {
           "name": "Icon Cancer Centre Southport",
+          "hospital": "/hospitals/icon-cancer-centre-southport/",
           "city": "Southport",
           "state": "QLD"
         },
         {
           "name": "Sydney Adventist Hospital",
+          "hospital": "/hospitals/sydney-adventist-hospital/",
           "city": "Wahroonga",
           "state": "NSW"
         },
         {
           "name": "Westmead Hospital",
+          "hospital": "/hospitals/westmead-hospital/",
           "city": "Westmead",
           "state": "NSW"
         },
         {
           "name": "The Queen Elizabeth Hospital",
+          "hospital": "/hospitals/the-queen-elizabeth-hospital/",
           "city": "Woodville",
           "state": "SA"
         }
@@ -211,11 +237,13 @@
       "locations": [
         {
           "name": "Scientia Clinical Research",
+          "hospital": "/hospitals/scientia-clinical-research/",
           "city": "Randwick",
           "state": "NSW"
         },
         {
           "name": "Linear Clinical Research",
+          "hospital": "/hospitals/linear-clinical-research/",
           "city": "Nedlands",
           "state": "WA"
         }
@@ -237,81 +265,97 @@
       "locations": [
         {
           "name": "Tweed Valley Hospital",
+          "hospital": "/hospitals/tweed-valley-hospital/",
           "city": "Cudgen",
           "state": "NSW"
         },
         {
           "name": "Liverpool Hospital",
+          "hospital": "/hospitals/liverpool-hospital/",
           "city": "Liverpool",
           "state": "NSW"
         },
         {
           "name": "Mater Hospital Sydney",
+          "hospital": "/hospitals/mater-hospital-sydney/",
           "city": "North Sydney",
           "state": "NSW"
         },
         {
           "name": "Orange Health Services",
+          "hospital": "/hospitals/orange-health-services/",
           "city": "Orange",
           "state": "NSW"
         },
         {
           "name": "Westmead Hospital",
+          "hospital": "/hospitals/westmead-hospital/",
           "city": "Westmead",
           "state": "NSW"
         },
         {
           "name": "Royal Brisbane and Women's Hospital",
+          "hospital": "/hospitals/royal-brisbane-and-womens-hospital/",
           "city": "Herston",
           "state": "QLD"
         },
         {
           "name": "Princess Alexandra Hospital",
+          "hospital": "/hospitals/princess-alexandra-hospital/",
           "city": "Woolloongabba",
           "state": "QLD"
         },
         {
           "name": "Monash Medical Centre -Moorabbin",
+          "hospital": "/hospitals/monash-medical-centre-moorabbin/",
           "city": "Bentleigh East",
           "state": "VIC"
         },
         {
           "name": "Victorian Breast & Oncology Care (VBOC)",
+          "hospital": "/hospitals/victorian-breast-oncology-care-vboc/",
           "city": "East Melbourne",
           "state": "VIC"
         },
         {
           "name": "Peter MacCallum Cancer Centre",
+          "hospital": "/hospitals/peter-maccallum-cancer-centre/",
           "city": "Melbourne",
           "state": "VIC"
         },
         {
           "name": "St. Vincent's Hospital Melbourne",
+          "hospital": "/hospitals/st-vincents-hospital-melbourne/",
           "city": "Melbourne",
           "state": "VIC"
         },
         {
           "name": "Sir Charles Gairdner Hospital",
+          "hospital": "/hospitals/sir-charles-gairdner-hospital/",
           "city": "Nedlands",
           "state": "WA"
         },
         {
           "name": "Maroondah Hospital",
+          "hospital": "/hospitals/maroondah-hospital/",
           "city": "Box Hill",
           "state": "VIC"
         },
         {
           "name": "Royal Perth Hospital",
+          "hospital": "/hospitals/royal-perth-hospital/",
           "city": "Perth",
           "state": "WA"
         },
         {
           "name": "Prince of Wales Hospital",
+          "hospital": "/hospitals/prince-of-wales-hospital/",
           "city": "Randwick",
           "state": "NSW"
         },
         {
           "name": "Latrobe Regional Health",
+          "hospital": "/hospitals/latrobe-regional-health/",
           "city": "Traralgon",
           "state": "VIC"
         }
@@ -333,31 +377,37 @@
       "locations": [
         {
           "name": "Sydney Adventist Hospital",
+          "hospital": "/hospitals/sydney-adventist-hospital/",
           "city": "Wahroonga",
           "state": "NSW"
         },
         {
           "name": "Crown Princess Mary Cancer Centre Westmead Hospital",
+          "hospital": "/hospitals/crown-princess-mary-cancer-centre-westmead-hospital/",
           "city": "Westmead",
           "state": "NSW"
         },
         {
           "name": "Tasman Oncology Research",
+          "hospital": "/hospitals/tasman-oncology-research/",
           "city": "Gold Coast",
           "state": "QLD"
         },
         {
           "name": "Calvary Mater Hospital Newcastle",
+          "hospital": "/hospitals/calvary-mater-newcastle/",
           "city": "Newcastle",
           "state": "QLD"
         },
         {
           "name": "Olivia Newton John Cancer Centre",
+          "hospital": "/hospitals/olivia-newton-john-cancer-centre/",
           "city": "Heidelberg",
           "state": "VIC"
         },
         {
           "name": "Linear Clinical Research",
+          "hospital": "/hospitals/linear-clinical-research/",
           "city": "Perth",
           "state": "WA"
         }
@@ -379,12 +429,14 @@
       "locations": [
         {
           "name": "Barwon Health – University Hospital Geelong",
+          "hospital": "/hospitals/barwon-health/",
           "city": "Geelong",
           "state": "VIC",
           "source": "https://trials.cancervic.org.au/details/vctl_nct07085767"
         },
         {
           "name": "Breast Cancer Research Centre – WA",
+          "hospital": "/hospitals/breast-cancer-research-centre-wa/",
           "city": "Nedlands",
           "state": "WA",
           "source": "https://bcrc-wa.com.au/open-clinical-trials/"
@@ -407,21 +459,25 @@
       "locations": [
         {
           "name": "Liverpool Hospital",
+          "hospital": "/hospitals/liverpool-hospital/",
           "city": "Liverpool",
           "state": "NSW"
         },
         {
           "name": "Princess Alexandra Hospital",
+          "hospital": "/hospitals/princess-alexandra-hospital/",
           "city": "Woolloongabba",
           "state": "QLD"
         },
         {
           "name": "Peter MacCallum Cancer Centre",
+          "hospital": "/hospitals/peter-maccallum-cancer-centre/",
           "city": "Melbourne",
           "state": "VIC"
         },
         {
           "name": "St. John of God Subiaco Hospital",
+          "hospital": "/hospitals/st-john-of-god-subiaco-hospital/",
           "city": "Subiaco",
           "state": "WA"
         }
@@ -443,6 +499,7 @@
       "locations": [
         {
           "name": "Macquarie University",
+          "hospital": "/hospitals/macquarie-university/",
           "city": "Sydney",
           "state": "NSW"
         }
@@ -464,26 +521,31 @@
       "locations": [
         {
           "name": "Blacktown Hospital",
+          "hospital": "/hospitals/blacktown-hospital/",
           "city": "Blacktown",
           "state": "NSW"
         },
         {
           "name": "Royal North Shore Hospital",
+          "hospital": "/hospitals/royal-north-shore-hospital/",
           "city": "St Leonards",
           "state": "NSW"
         },
         {
           "name": "Lyell McEwin Hospital",
+          "hospital": "/hospitals/lyell-mcewin-hospital/",
           "city": "Elizabeth Vale",
           "state": "SA"
         },
         {
           "name": "Monash Health",
+          "hospital": "/hospitals/monash-health/",
           "city": "Clayton",
           "state": "VIC"
         },
         {
           "name": "Maroondah hospital;Oncology clinical trials",
+          "hospital": "/hospitals/maroondah-hospital/",
           "city": "Ringwood",
           "state": "VIC"
         }
@@ -505,31 +567,37 @@
       "locations": [
         {
           "name": "Blacktown Hospital",
+          "hospital": "/hospitals/blacktown-hospital/",
           "city": "Blacktown",
           "state": "NSW"
         },
         {
           "name": "Liverpool Hospital",
+          "hospital": "/hospitals/liverpool-hospital/",
           "city": "Liverpool",
           "state": "NSW"
         },
         {
           "name": "Princess Alexandra Hospital",
+          "hospital": "/hospitals/princess-alexandra-hospital/",
           "city": "Brisbane",
           "state": "QLD"
         },
         {
           "name": "Cabrini Hospital - Malvern",
+          "hospital": "/hospitals/cabrini-hospital-malvern/",
           "city": "Malvern",
           "state": "VIC"
         },
         {
           "name": "St Vincent's Hospital",
+          "hospital": "/hospitals/st-vincents-hospital-melbourne/",
           "city": "Melbourne",
           "state": "VIC"
         },
         {
           "name": "One Clinical Research",
+          "hospital": "/hospitals/one-clinical-research/",
           "city": "Nedlands",
           "state": "WA"
         }
@@ -551,51 +619,61 @@
       "locations": [
         {
           "name": "St. Vincent's Hospital Sydney",
+          "hospital": "/hospitals/st-vincents-hospital-sydney/",
           "city": "Darlinghurst",
           "state": "NSW"
         },
         {
           "name": "Lake Macquarie Hospital",
+          "hospital": "/hospitals/lake-macquarie-private-hospital/",
           "city": "Gateshead",
           "state": "NSW"
         },
         {
           "name": "Mater Hospital Sydney",
+          "hospital": "/hospitals/mater-hospital-sydney/",
           "city": "North Sydney",
           "state": "NSW"
         },
         {
           "name": "Sydney Adventist Hospital",
+          "hospital": "/hospitals/sydney-adventist-hospital/",
           "city": "Wahroonga",
           "state": "NSW"
         },
         {
           "name": "Monash Health",
+          "hospital": "/hospitals/monash-health/",
           "city": "Clayton",
           "state": "VIC"
         },
         {
           "name": "Barwon Health",
+          "hospital": "/hospitals/barwon-health/",
           "city": "Geelong",
           "state": "VIC"
         },
         {
           "name": "Peter MacCallum Cancer Center",
+          "hospital": "/hospitals/peter-maccallum-cancer-centre/",
           "city": "Melbourne",
           "state": "VIC"
         },
         {
           "name": "Bayside Health (Alfred)",
+          "hospital": "/hospitals/the-alfred/",
           "city": "Melbourne",
           "state": "VIC"
         },
         {
           "name": "Sunshine Hospital",
+          "hospital": "/hospitals/sunshine-hospital/",
           "city": "Saint Albans",
           "state": "VIC"
         },
         {
           "name": "Ballarat Oncology & Haematology Clinical Research Fund",
+          "hospital": "/hospitals/ballarat-oncology-haematology-clinical-research-fund/",
           "city": "Wendouree",
           "state": "VIC"
         }
@@ -617,11 +695,13 @@
       "locations": [
         {
           "name": "Peter MacCallum Cancer Centre-East Melbourne",
+          "hospital": "/hospitals/peter-maccallum-cancer-centre/",
           "city": "Melbourne",
           "state": "VIC"
         },
         {
           "name": "Fiona Stanley Hospital - Medical Oncology",
+          "hospital": "/hospitals/fiona-stanley-hospital/",
           "city": "Murdoch",
           "state": "WA"
         }
@@ -643,41 +723,49 @@
       "locations": [
         {
           "name": "GenesisCare Mater",
+          "hospital": "/hospitals/genesiscare-mater-hospital/",
           "city": "Sydney",
           "state": "NSW"
         },
         {
           "name": "GenesisCare North Shore",
+          "hospital": "/hospitals/genesiscare-north-shore/",
           "city": "Sydney",
           "state": "NSW"
         },
         {
           "name": "GenesisCare Frenchs Forest",
+          "hospital": "/hospitals/genesiscare-frenchs-forest/",
           "city": "Sydney",
           "state": "NSW"
         },
         {
           "name": "GenesisCare Norwest",
+          "hospital": "/hospitals/genesiscare-norwest/",
           "city": "Sydney",
           "state": "NSW"
         },
         {
           "name": "GenesisCare Fiona Stanley Hospital",
+          "hospital": "/hospitals/genesiscare-fiona-stanley-hospital/",
           "city": "Murdoch",
           "state": "WA"
         },
         {
           "name": "GenesisCare St John of God Hospital Murdoch",
+          "hospital": "/hospitals/genesiscare-st-john-of-god-hospital-murdoch/",
           "city": "Murdoch",
           "state": "WA"
         },
         {
           "name": "GenesisCare Hollywood Private Hospital",
+          "hospital": "/hospitals/genesiscare-hollywood/",
           "city": "Nedlands",
           "state": "WA"
         },
         {
           "name": "GenesisCare Wembley",
+          "hospital": "/hospitals/genesiscare-wembley/",
           "city": "Wembley",
           "state": "WA"
         }
@@ -699,16 +787,19 @@
       "locations": [
         {
           "name": "Mater Hospital, Sydney",
+          "hospital": "/hospitals/mater-hospital-sydney/",
           "city": "North Sydney",
           "state": "NSW"
         },
         {
           "name": "Monash Cancer Centre (MMC Moorabbin)",
+          "hospital": "/hospitals/monash-medical-centre-moorabbin/",
           "city": "Clayton",
           "state": "VIC"
         },
         {
           "name": "The Royal Melbourne Hospital",
+          "hospital": "/hospitals/royal-melbourne-hospital/",
           "city": "Melbourne",
           "state": "VIC"
         }
@@ -730,26 +821,31 @@
       "locations": [
         {
           "name": "Chris O'Brien Lifehouse",
+          "hospital": "/hospitals/chris-obrien-lifehouse/",
           "city": "Camperdown",
           "state": "NSW"
         },
         {
           "name": "Icon Cancer Centre Chermside",
+          "hospital": "/hospitals/icon-cancer-centre-chermside/",
           "city": "Chermside",
           "state": "QLD"
         },
         {
           "name": "Monash Medical Centre Clayton",
+          "hospital": "/hospitals/monash-health/",
           "city": "Clayton",
           "state": "VIC"
         },
         {
           "name": "Icon Cancer Centre Hobart",
+          "hospital": "/hospitals/icon-cancer-centre-hobart/",
           "city": "Hobart",
           "state": "TAS"
         },
         {
           "name": "Icon Cancer Centre Townsville",
+          "hospital": "/hospitals/icon-cancer-centre-townsville/",
           "city": "Hyde Park",
           "state": "QLD"
         }
@@ -771,11 +867,13 @@
       "locations": [
         {
           "name": "St Vincent's Hospital",
+          "hospital": "/hospitals/st-vincents-hospital-sydney/",
           "city": "Darlinghurst",
           "state": "NSW"
         },
         {
           "name": "Linear Clinical Research",
+          "hospital": "/hospitals/linear-clinical-research/",
           "city": "Nedlands",
           "state": "WA"
         }
@@ -797,11 +895,13 @@
       "locations": [
         {
           "name": "Blacktown Hospital ( Site 5500)",
+          "hospital": "/hospitals/blacktown-hospital/",
           "city": "Blacktown",
           "state": "NSW"
         },
         {
           "name": "Peninsula Health Frankston Hospital ( Site 5501)",
+          "hospital": "/hospitals/frankston-hospital/",
           "city": "Frankston",
           "state": "VIC"
         }
@@ -823,36 +923,43 @@
       "locations": [
         {
           "name": "Blacktown Hospital",
+          "hospital": "/hospitals/blacktown-hospital/",
           "city": "Blacktown",
           "state": "NSW"
         },
         {
           "name": "Macquarie University Hospital",
+          "hospital": "/hospitals/macquarie-university-hospital/",
           "city": "Macquarie Park",
           "state": "NSW"
         },
         {
           "name": "Monash Health",
+          "hospital": "/hospitals/monash-health/",
           "city": "Clayton",
           "state": "VIC"
         },
         {
           "name": "Barwon Health",
+          "hospital": "/hospitals/barwon-health/",
           "city": "Geelong",
           "state": "VIC"
         },
         {
           "name": "Peter MacCallum Cancer Centre",
+          "hospital": "/hospitals/peter-maccallum-cancer-centre/",
           "city": "Melbourne",
           "state": "VIC"
         },
         {
           "name": "Sunshine Hospital",
+          "hospital": "/hospitals/sunshine-hospital/",
           "city": "St Albans",
           "state": "VIC"
         },
         {
           "name": "Sir Charles Gairdner Hospital",
+          "hospital": "/hospitals/sir-charles-gairdner-hospital/",
           "city": "Perth",
           "state": "WA"
         }
@@ -874,6 +981,7 @@
       "locations": [
         {
           "name": "Peter MacCallum Cancer Centre",
+          "hospital": "/hospitals/peter-maccallum-cancer-centre/",
           "city": "Melbourne",
           "state": "VIC",
           "source": "https://www.petermac.org/patients-and-carers/clinical-trials-information-for-patients/looking-for-a-clinical-trial/solid-cancer-clinical-trials/breast-cancer-clinical-trials"
@@ -896,16 +1004,19 @@
       "locations": [
         {
           "name": "Blacktown Hospital",
+          "hospital": "/hospitals/blacktown-hospital/",
           "city": "Blacktown",
           "state": "NSW"
         },
         {
           "name": "Concord Repatriation General Hospital",
+          "hospital": "/hospitals/concord-repatriation-general-hospital/",
           "city": "Concord",
           "state": "NSW"
         },
         {
           "name": "Mater Misericordiae Ltd, South Brisbane",
+          "hospital": "/hospitals/mater-misericordiae-ltd-south-brisbane/",
           "city": "South Brisbane",
           "state": "QLD"
         }
@@ -927,6 +1038,7 @@
       "locations": [
         {
           "name": "Peter MacCallum Cancer Centre",
+          "hospital": "/hospitals/peter-maccallum-cancer-centre/",
           "city": "Melbourne",
           "state": "VIC",
           "source": "https://www.petermac.org/patients-and-carers/clinical-trials-information-for-patients/looking-for-a-clinical-trial/solid-cancer-clinical-trials/breast-cancer-clinical-trials"
@@ -949,11 +1061,13 @@
       "locations": [
         {
           "name": "Chris O'Brien Lifehouse /ID# 262765",
+          "hospital": "/hospitals/chris-obrien-lifehouse/",
           "city": "Camperdown",
           "state": "NSW"
         },
         {
           "name": "Austin Health /ID# 256635",
+          "hospital": "/hospitals/austin-health/",
           "city": "Heidelberg",
           "state": "VIC"
         }
@@ -975,31 +1089,37 @@
       "locations": [
         {
           "name": "Sunshine Coast University Private Hospital",
+          "hospital": "/hospitals/sunshine-coast-university-private-hospital/",
           "city": "Birtinya",
           "state": "QLD"
         },
         {
           "name": "Box Hill Hospital",
+          "hospital": "/hospitals/box-hill-hospital/",
           "city": "Melbourne",
           "state": "VIC"
         },
         {
           "name": "Peninsula and South Eastern Haematology and Oncology Group",
+          "hospital": "/hospitals/peninsula-south-eastern-haematology-and-oncology-group/",
           "city": "Mount Waverly",
           "state": "VIC"
         },
         {
           "name": "HPS Pharmacies - Adelaide",
+          "hospital": "/hospitals/hps-pharmacies-adelaide/",
           "city": "Adelaide",
           "state": "SA"
         },
         {
           "name": "The Kinghorn Cancer Centre",
+          "hospital": "/hospitals/the-kinghorn-cancer-centre/",
           "city": "Mount Kuring-Gai",
           "state": "NSW"
         },
         {
           "name": "St John of God Hospital Subiaco",
+          "hospital": "/hospitals/st-john-of-god-subiaco-hospital/",
           "city": "Subiaco",
           "state": "WA"
         }
@@ -1021,12 +1141,14 @@
       "locations": [
         {
           "name": "Monash Health – Clayton",
+          "hospital": "/hospitals/monash-health/",
           "city": "Clayton",
           "state": "VIC",
           "source": "https://trials.cancervic.org.au/details/vctl_nct06726148"
         },
         {
           "name": "The Alfred Hospital",
+          "hospital": "/hospitals/the-alfred/",
           "city": "Melbourne",
           "state": "VIC",
           "source": "https://trials.cancervic.org.au/details/vctl_nct06726148"
@@ -1049,31 +1171,37 @@
       "locations": [
         {
           "name": "Concord Repatriation General Hospital Medical Oncology Clinical Trials Unit",
+          "hospital": "/hospitals/concord-repatriation-general-hospital/",
           "city": "Concord",
           "state": "NSW"
         },
         {
           "name": "Macquarie University",
+          "hospital": "/hospitals/macquarie-university/",
           "city": "Sydney",
           "state": "NSW"
         },
         {
           "name": "Westmead Hospital",
+          "hospital": "/hospitals/westmead-hospital/",
           "city": "Westmead",
           "state": "NSW"
         },
         {
           "name": "Peninsula & South Eastern Haematology and Oncology Group (PSEHOG)",
+          "hospital": "/hospitals/peninsula-south-eastern-haematology-and-oncology-group/",
           "city": "Frankston",
           "state": "VIC"
         },
         {
           "name": "Alfred Health",
+          "hospital": "/hospitals/the-alfred/",
           "city": "Melbourne",
           "state": "VIC"
         },
         {
           "name": "Linear Clinical Research",
+          "hospital": "/hospitals/linear-clinical-research/",
           "city": "Nedlands",
           "state": "WA"
         }
@@ -1095,37 +1223,44 @@
       "locations": [
         {
           "name": "Blacktown Cancer and Haematology Centre",
+          "hospital": "/hospitals/blacktown-hospital/",
           "city": "Blacktown",
           "state": "NSW"
         },
         {
           "name": "Southern Highlands Private Hospital",
+          "hospital": "/hospitals/southern-highlands-private-hospital/",
           "city": "Bowral",
           "state": "NSW"
         },
         {
           "name": "Concord Repatriation General Hospital",
+          "hospital": "/hospitals/concord-repatriation-general-hospital/",
           "city": "Concord",
           "state": "NSW"
         },
         {
           "name": "Macquarie University",
+          "hospital": "/hospitals/macquarie-university/",
           "city": "North Ryde",
           "state": "NSW"
         },
         {
           "name": "Townsville University Hospital",
+          "hospital": "/hospitals/townsville-university-hospital/",
           "city": "Douglas",
           "state": "QLD"
         },
         {
           "name": "GenesisCare St Andrew’s · 337 South Terrace",
+          "hospital": "/hospitals/genesiscare-st-andrews-337-south-terrace/",
           "city": "Adelaide",
           "state": "SA",
           "source": "https://www.genesiscare.com/au/clinical-trials/listings/bgb-43395-101"
         },
         {
           "name": "Peter Maccallum Cancer Centre",
+          "hospital": "/hospitals/peter-maccallum-cancer-centre/",
           "city": "Melbourne",
           "state": "VIC"
         }
@@ -1147,26 +1282,31 @@
       "locations": [
         {
           "name": "Blacktown Cancer and Haematology Centre",
+          "hospital": "/hospitals/blacktown-hospital/",
           "city": "Blacktown",
           "state": "NSW"
         },
         {
           "name": "Chris Obrien Lifehouse",
+          "hospital": "/hospitals/chris-obrien-lifehouse/",
           "city": "Camperdown",
           "state": "NSW"
         },
         {
           "name": "Cancer Research South Australia",
+          "hospital": "/hospitals/cancer-research-sa/",
           "city": "Adelaide",
           "state": "SA"
         },
         {
           "name": "Austin Health",
+          "hospital": "/hospitals/austin-health/",
           "city": "Heidelberg",
           "state": "VIC"
         },
         {
           "name": "Peter Maccallum Cancer Centre",
+          "hospital": "/hospitals/peter-maccallum-cancer-centre/",
           "city": "Melbourne",
           "state": "VIC"
         }
@@ -1188,6 +1328,7 @@
       "locations": [
         {
           "name": "Melbourne Theranostic Innovation Center",
+          "hospital": "/hospitals/melbourne-theranostic-innovation-center/",
           "city": "Melbourne N.",
           "state": "VIC"
         }
@@ -1209,11 +1350,13 @@
       "locations": [
         {
           "name": "Calvary Mater Newcastle",
+          "hospital": "/hospitals/calvary-mater-newcastle/",
           "city": "Waratah",
           "state": "NSW"
         },
         {
           "name": "Tasman Health Care",
+          "hospital": "/hospitals/tasman-health-care/",
           "city": "Southport",
           "state": "QLD"
         }
@@ -1235,46 +1378,55 @@
       "locations": [
         {
           "name": "Ballarat Health Services",
+          "hospital": "/hospitals/ballarat-health-services/",
           "city": "Ballarat Central",
           "state": "VIC"
         },
         {
           "name": "The Prince Charles Hospital",
+          "hospital": "/hospitals/the-prince-charles-hospital/",
           "city": "Brisbane",
           "state": "QLD"
         },
         {
           "name": "St Vincent's Hospital",
+          "hospital": "/hospitals/st-vincents-hospital-sydney/",
           "city": "Darlinghurst",
           "state": "NSW"
         },
         {
           "name": "Peter MacCallum Cancer Centre",
+          "hospital": "/hospitals/peter-maccallum-cancer-centre/",
           "city": "Melbourne",
           "state": "VIC"
         },
         {
           "name": "Lake Macquarie Private Hospital",
+          "hospital": "/hospitals/lake-macquarie-private-hospital/",
           "city": "Newcastle",
           "state": "NSW"
         },
         {
           "name": "Macquarie University",
+          "hospital": "/hospitals/macquarie-university/",
           "city": "North Ryde",
           "state": "NSW"
         },
         {
           "name": "Goulburn Valley Health",
+          "hospital": "/hospitals/goulburn-valley-health/",
           "city": "Shepparton",
           "state": "VIC"
         },
         {
           "name": "St. John of God Subiaco Hospital",
+          "hospital": "/hospitals/st-john-of-god-subiaco-hospital/",
           "city": "Subiaco",
           "state": "WA"
         },
         {
           "name": "The Townsville Hospital",
+          "hospital": "/hospitals/townsville-university-hospital/",
           "city": "Townsville",
           "state": "QLD"
         }
@@ -1296,21 +1448,25 @@
       "locations": [
         {
           "name": "Blacktown Hospital",
+          "hospital": "/hospitals/blacktown-hospital/",
           "city": "Blacktown",
           "state": "NSW"
         },
         {
           "name": "Coffs Harbour Health Campus",
+          "hospital": "/hospitals/coffs-harbour-health-campus/",
           "city": "Coffs Harbour",
           "state": "NSW"
         },
         {
           "name": "Bendigo Cancer Centre",
+          "hospital": "/hospitals/bendigo-cancer-centre/",
           "city": "Bendigo",
           "state": "VIC"
         },
         {
           "name": "Sir Charles Gairdner Hospital",
+          "hospital": "/hospitals/sir-charles-gairdner-hospital/",
           "city": "Perth",
           "state": "WA"
         }
@@ -1332,51 +1488,61 @@
       "locations": [
         {
           "name": "Macarthur Cancer Therapy Centre, Campbelltown Hospital",
+          "hospital": "/hospitals/macarthur-cancer-therapy-centre-campbelltown-hospital/",
           "city": "Campbelltown",
           "state": "NSW"
         },
         {
           "name": "Lake Macquarie Private Hospital",
+          "hospital": "/hospitals/lake-macquarie-private-hospital/",
           "city": "Gateshead",
           "state": "NSW"
         },
         {
           "name": "Port Macquarie Base Hospital",
+          "hospital": "/hospitals/port-macquarie-base-hospital/",
           "city": "Port Macquarie",
           "state": "NSW"
         },
         {
           "name": "Cairns Hospital",
+          "hospital": "/hospitals/cairns-hospital/",
           "city": "Cairns",
           "state": "QLD"
         },
         {
           "name": "Townsville University Hospital",
+          "hospital": "/hospitals/townsville-university-hospital/",
           "city": "Douglass",
           "state": "QLD"
         },
         {
           "name": "Princess Alexandra Hospital",
+          "hospital": "/hospitals/princess-alexandra-hospital/",
           "city": "Woolloongabba",
           "state": "QLD"
         },
         {
           "name": "Cancer Research SA",
+          "hospital": "/hospitals/cancer-research-sa/",
           "city": "Adelaide",
           "state": "SA"
         },
         {
           "name": "Bendigo Health",
+          "hospital": "/hospitals/bendigo-health/",
           "city": "Bendigo",
           "state": "VIC"
         },
         {
           "name": "Monash Medical Centre",
+          "hospital": "/hospitals/monash-medical-centre/",
           "city": "Clayton",
           "state": "VIC"
         },
         {
           "name": "Fiona Stanley Hospital",
+          "hospital": "/hospitals/fiona-stanley-hospital/",
           "city": "Murdoch",
           "state": "WA"
         }
@@ -1398,21 +1564,25 @@
       "locations": [
         {
           "name": "Macquarie University-MQ Health Clinical Trials Unit ( Site 2703)",
+          "hospital": "/hospitals/macquarie-university-mq-health-clinical-trials-unit/",
           "city": "Macquarie University",
           "state": "NSW"
         },
         {
           "name": "Westmead Hospital ( Site 2700)",
+          "hospital": "/hospitals/westmead-hospital/",
           "city": "Westmead",
           "state": "NSW"
         },
         {
           "name": "Royal Brisbane and Women's Hospital-Medical Oncology Clinical Trials Unit, Cancer Care Services ( Site 2701)",
+          "hospital": "/hospitals/royal-brisbane-and-womens-hospital/",
           "city": "Brisbane",
           "state": "QLD"
         },
         {
           "name": "Frankston Hospital-Oncology and Haematology ( Site 2704)",
+          "hospital": "/hospitals/frankston-hospital/",
           "city": "Frankston",
           "state": "VIC"
         }
@@ -1434,6 +1604,7 @@
       "locations": [
         {
           "name": "Cancer Research SA",
+          "hospital": "/hospitals/cancer-research-sa/",
           "city": "Adelaide",
           "state": "SA"
         }
@@ -1455,6 +1626,7 @@
       "locations": [
         {
           "name": "Icon Cancer Centre Hollywood",
+          "hospital": "/hospitals/icon-cancer-centre-hollywood/",
           "city": "Perth",
           "state": "WA"
         }
@@ -1476,6 +1648,7 @@
       "locations": [
         {
           "name": "Westmead Breast Cancer Institute",
+          "hospital": "/hospitals/westmead-breast-cancer-institute/",
           "city": "Sydney",
           "state": "NSW"
         }
@@ -1497,26 +1670,31 @@
       "locations": [
         {
           "name": "Macquarie University Health",
+          "hospital": "/hospitals/macquarie-university-health/",
           "city": "Ryde",
           "state": "NSW"
         },
         {
           "name": "The Kinghorn Cancer Center",
+          "hospital": "/hospitals/the-kinghorn-cancer-centre/",
           "city": "Sydney",
           "state": "NSW"
         },
         {
           "name": "Westmead Hospital",
+          "hospital": "/hospitals/westmead-hospital/",
           "city": "Westmead",
           "state": "NSW"
         },
         {
           "name": "Cancer Research SA",
+          "hospital": "/hospitals/cancer-research-sa/",
           "city": "Adelaide",
           "state": "SA"
         },
         {
           "name": "Icon Cancer Centre Adelaide",
+          "hospital": "/hospitals/icon-cancer-centre-adelaide/",
           "city": "Adelaide",
           "state": "SA"
         }
@@ -1538,26 +1716,31 @@
       "locations": [
         {
           "name": "Chris O'Brien Lifehouse Hospital",
+          "hospital": "/hospitals/chris-obrien-lifehouse/",
           "city": "Camperdown",
           "state": "NSW"
         },
         {
           "name": "Mater Cancer Care Centre",
+          "hospital": "/hospitals/mater-cancer-care-centre/",
           "city": "South Brisbane",
           "state": "QLD"
         },
         {
           "name": "Flinders Medical Center",
+          "hospital": "/hospitals/flinders-medical-centre/",
           "city": "Bedford Park",
           "state": "SA"
         },
         {
           "name": "Monash Medical Centre",
+          "hospital": "/hospitals/monash-medical-centre/",
           "city": "Clayton",
           "state": "VIC"
         },
         {
           "name": "Linear Clinical Research",
+          "hospital": "/hospitals/linear-clinical-research/",
           "city": "Nedlands",
           "state": "WA"
         }
@@ -1579,21 +1762,25 @@
       "locations": [
         {
           "name": "The Kinghorn Cancer Centre",
+          "hospital": "/hospitals/the-kinghorn-cancer-centre/",
           "city": "Darlinghurst",
           "state": "NSW"
         },
         {
           "name": "Liverpool Hospital",
+          "hospital": "/hospitals/liverpool-hospital/",
           "city": "Liverpool",
           "state": "NSW"
         },
         {
           "name": "Macquarie University Clinical Trials Unit",
+          "hospital": "/hospitals/macquarie-university-clinical-trials-unit/",
           "city": "Macquarie",
           "state": "NSW"
         },
         {
           "name": "Cancer Research South Australia",
+          "hospital": "/hospitals/cancer-research-sa/",
           "city": "Adelaide",
           "state": "SA"
         }
@@ -1615,26 +1802,31 @@
       "locations": [
         {
           "name": "Mind Medicine Australia Clinic",
+          "hospital": "/hospitals/mind-medicine-australia-clinic/",
           "city": "Abbotsford",
           "state": "VIC"
         },
         {
           "name": "Neurocentrix",
+          "hospital": "/hospitals/neurocentrix/",
           "city": "Melbourne",
           "state": "VIC"
         },
         {
           "name": "Ramsay Northside Clinic",
+          "hospital": "/hospitals/ramsay-northside-clinic/",
           "city": "Melbourne",
           "state": "VIC"
         },
         {
           "name": "Paratus Clinical Research Melbourne",
+          "hospital": "/hospitals/paratus-clinical-research-melbourne/",
           "city": "Northcote",
           "state": "VIC"
         },
         {
           "name": "Empax Centre",
+          "hospital": "/hospitals/empax-centre/",
           "city": "Leederville",
           "state": "WA"
         }
@@ -1656,16 +1848,19 @@
       "locations": [
         {
           "name": "Icon Cancer Centre",
+          "hospital": "/hospitals/icon-cancer-centre-hobart/",
           "city": "Hobart",
           "state": "TAS"
         },
         {
           "name": "Eastern Health",
+          "hospital": "/hospitals/eastern-health/",
           "city": "Box Hill",
           "state": "VIC"
         },
         {
           "name": "Peter MacCallum Cancer Centre",
+          "hospital": "/hospitals/peter-maccallum-cancer-centre/",
           "city": "Melbourne",
           "state": "VIC"
         }
@@ -1687,6 +1882,7 @@
       "locations": [
         {
           "name": "The Southern Oncology Clinical Research Unit (SOCRU)",
+          "hospital": "/hospitals/southern-oncology-clinical-research-unit-socru/",
           "city": "Adelaide",
           "state": "SA"
         }
@@ -1708,21 +1904,25 @@
       "locations": [
         {
           "name": "Nepean Hospital",
+          "hospital": "/hospitals/nepean-hospital/",
           "city": "Kingswood",
           "state": "NSW"
         },
         {
           "name": "Wollongong Hospital",
+          "hospital": "/hospitals/wollongong-hospital/",
           "city": "Wollongong",
           "state": "NSW"
         },
         {
           "name": "Gold Coast University Hospital",
+          "hospital": "/hospitals/gold-coast-university-hospital/",
           "city": "Southport",
           "state": "QLD"
         },
         {
           "name": "GenesisCare St John of God Hospital",
+          "hospital": "/hospitals/genesiscare-st-john-of-god-hospital/",
           "city": "Murdoch",
           "state": "WA",
           "source": "https://www.genesiscare.com/au/clinical-trials/listings/rad204"
@@ -1745,26 +1945,31 @@
       "locations": [
         {
           "name": "Cancer Research South Australia",
+          "hospital": "/hospitals/cancer-research-sa/",
           "city": "Adelaide",
           "state": "SA"
         },
         {
           "name": "Peter MacCallum Cancer Centre",
+          "hospital": "/hospitals/peter-maccallum-cancer-centre/",
           "city": "Melbourne",
           "state": "VIC"
         },
         {
           "name": "Royal Melbourne Hospital",
+          "hospital": "/hospitals/royal-melbourne-hospital/",
           "city": "Parkville",
           "state": "VIC"
         },
         {
           "name": "Western Health-Sunshine & Footscray Hospitals",
+          "hospital": "/hospitals/western-health-sunshine-footscray-hospitals/",
           "city": "St Albans",
           "state": "VIC"
         },
         {
           "name": "St. John of God Subiaco Hospital",
+          "hospital": "/hospitals/st-john-of-god-subiaco-hospital/",
           "city": "Subiaco",
           "state": "WA"
         }
@@ -1786,11 +1991,13 @@
       "locations": [
         {
           "name": "St Vincent's Hospital Sydney",
+          "hospital": "/hospitals/st-vincents-hospital-sydney/",
           "city": "Darlinghurst",
           "state": "NSW"
         },
         {
           "name": "Cancer Research SA",
+          "hospital": "/hospitals/cancer-research-sa/",
           "city": "Adelaide",
           "state": "SA"
         }
@@ -1812,41 +2019,49 @@
       "locations": [
         {
           "name": "Blacktown Cancer and Haematology Centre",
+          "hospital": "/hospitals/blacktown-hospital/",
           "city": "Blacktown",
           "state": "NSW"
         },
         {
           "name": "Liverpool Hospital",
+          "hospital": "/hospitals/liverpool-hospital/",
           "city": "Liverpool",
           "state": "NSW"
         },
         {
           "name": "Wollongong Hospital",
+          "hospital": "/hospitals/wollongong-hospital/",
           "city": "Wollongong",
           "state": "NSW"
         },
         {
           "name": "Sunshine Coast University Private Hospital",
+          "hospital": "/hospitals/sunshine-coast-university-private-hospital/",
           "city": "Birtinya",
           "state": "QLD"
         },
         {
           "name": "Townsville University Hospital",
+          "hospital": "/hospitals/townsville-university-hospital/",
           "city": "Douglas",
           "state": "QLD"
         },
         {
           "name": "Peter Maccallum Cancer Centre",
+          "hospital": "/hospitals/peter-maccallum-cancer-centre/",
           "city": "Melbourne",
           "state": "VIC"
         },
         {
           "name": "Fiona Stanley Hospital",
+          "hospital": "/hospitals/fiona-stanley-hospital/",
           "city": "Murdoch",
           "state": "WA"
         },
         {
           "name": "One Clinical Research",
+          "hospital": "/hospitals/one-clinical-research/",
           "city": "Nedlands",
           "state": "WA"
         }
@@ -1868,26 +2083,31 @@
       "locations": [
         {
           "name": "Blacktown Hospital-Blacktown Cancer and Haematology Centre - Medical Oncology ( Site 2300)",
+          "hospital": "/hospitals/blacktown-hospital/",
           "city": "Blacktown",
           "state": "NSW"
         },
         {
           "name": "Chris O'Brien Lifehouse ( Site 2302)",
+          "hospital": "/hospitals/chris-obrien-lifehouse/",
           "city": "Camperdown",
           "state": "NSW"
         },
         {
           "name": "Monash Medical Centre ( Site 2301)",
+          "hospital": "/hospitals/monash-medical-centre/",
           "city": "Clayton",
           "state": "VIC"
         },
         {
           "name": "The Alfred Hospital ( Site 2305)",
+          "hospital": "/hospitals/the-alfred/",
           "city": "Melbourne",
           "state": "VIC"
         },
         {
           "name": "Sir Charles Gairdner Hospital ( Site 2304)",
+          "hospital": "/hospitals/sir-charles-gairdner-hospital/",
           "city": "Nedlands",
           "state": "WA"
         }
@@ -1909,26 +2129,31 @@
       "locations": [
         {
           "name": "Calvary Mater Newcastle",
+          "hospital": "/hospitals/calvary-mater-newcastle/",
           "city": "Waratah",
           "state": "NSW"
         },
         {
           "name": "Sunshine Coast University Private Hospital",
+          "hospital": "/hospitals/sunshine-coast-university-private-hospital/",
           "city": "Birtinya",
           "state": "QLD"
         },
         {
           "name": "Peter Maccallum Cancer Centre",
+          "hospital": "/hospitals/peter-maccallum-cancer-centre/",
           "city": "Melbourne",
           "state": "VIC"
         },
         {
           "name": "Western Health Sunshine Hospital",
+          "hospital": "/hospitals/sunshine-hospital/",
           "city": "St Albans",
           "state": "VIC"
         },
         {
           "name": "Linear Clinical Research",
+          "hospital": "/hospitals/linear-clinical-research/",
           "city": "Nedlands",
           "state": "WA"
         }
@@ -1950,31 +2175,37 @@
       "locations": [
         {
           "name": "Southern Highlands Private Hospital",
+          "hospital": "/hospitals/southern-highlands-private-hospital/",
           "city": "Bowral",
           "state": "NSW"
         },
         {
           "name": "GenesisCare St Leonards",
+          "hospital": "/hospitals/genesiscare-st-leonards/",
           "city": "Sydney",
           "state": "NSW"
         },
         {
           "name": "GenesisCare Frenchs Forest",
+          "hospital": "/hospitals/genesiscare-frenchs-forest/",
           "city": "Sydney",
           "state": "NSW"
         },
         {
           "name": "Lyell McEwin Hospital",
+          "hospital": "/hospitals/lyell-mcewin-hospital/",
           "city": "Elizabeth Vale",
           "state": "SA"
         },
         {
           "name": "Ballarat Base Hospital",
+          "hospital": "/hospitals/ballarat-base-hospital/",
           "city": "Ballarat",
           "state": "VIC"
         },
         {
           "name": "Frankston Hospital",
+          "hospital": "/hospitals/frankston-hospital/",
           "city": "Frankston",
           "state": "VIC"
         }
@@ -1996,26 +2227,31 @@
       "locations": [
         {
           "name": "Princess Alexandra Hospital",
+          "hospital": "/hospitals/princess-alexandra-hospital/",
           "city": "Woolloongabba",
           "state": "QLD"
         },
         {
           "name": "Cancer Research SA Pty Ltd",
+          "hospital": "/hospitals/cancer-research-sa/",
           "city": "Adelaide",
           "state": "SA"
         },
         {
           "name": "ICON Cancer Centre - Kurralta Park",
+          "hospital": "/hospitals/icon-cancer-centre-kurralta-park/",
           "city": "Kurralta Park",
           "state": "SA"
         },
         {
           "name": "Peter MacCallum Cancer Centre",
+          "hospital": "/hospitals/peter-maccallum-cancer-centre/",
           "city": "Melbourne",
           "state": "VIC"
         },
         {
           "name": "Western Health-Sunshine & Footscray Hospitals",
+          "hospital": "/hospitals/western-health-sunshine-footscray-hospitals/",
           "city": "St Albans",
           "state": "VIC"
         }
@@ -2037,11 +2273,13 @@
       "locations": [
         {
           "name": "Peter MacCallum Cancer Centre",
+          "hospital": "/hospitals/peter-maccallum-cancer-centre/",
           "city": "Melbourne",
           "state": "VIC"
         },
         {
           "name": "UNSW Sydney, St Vincent's Hospital Sydney",
+          "hospital": "/hospitals/unsw-sydney-st-vincents-hospital-sydney/",
           "city": "Sydney",
           "state": "NSW"
         }
@@ -2063,11 +2301,13 @@
       "locations": [
         {
           "name": "Westmead Hospital",
+          "hospital": "/hospitals/westmead-hospital/",
           "city": "Westmead",
           "state": "NSW"
         },
         {
           "name": "The Alfred Hospital",
+          "hospital": "/hospitals/the-alfred/",
           "city": "Melbourne",
           "state": "VIC"
         }
@@ -2089,6 +2329,7 @@
       "locations": [
         {
           "name": "Peter MacCallum Cancer Centre",
+          "hospital": "/hospitals/peter-maccallum-cancer-centre/",
           "city": "Melbourne",
           "state": "VIC"
         }
@@ -2110,16 +2351,19 @@
       "locations": [
         {
           "name": "Calvary Mater Hospital",
+          "hospital": "/hospitals/calvary-mater-newcastle/",
           "city": "Newcastle",
           "state": "NSW"
         },
         {
           "name": "Westmead Hospital",
+          "hospital": "/hospitals/westmead-hospital/",
           "city": "Westmead",
           "state": "NSW"
         },
         {
           "name": "Peter MacCallum Cancer Centre (PMCC)",
+          "hospital": "/hospitals/peter-maccallum-cancer-centre/",
           "city": "Melbourne",
           "state": "VIC"
         }
@@ -2141,16 +2385,19 @@
       "locations": [
         {
           "name": "St Vincents Hospital",
+          "hospital": "/hospitals/st-vincents-hospital-sydney/",
           "city": "Sydney",
           "state": "NSW"
         },
         {
           "name": "Peter MacCallum Cancer Center",
+          "hospital": "/hospitals/peter-maccallum-cancer-centre/",
           "city": "Melbourne",
           "state": "VIC"
         },
         {
           "name": "The Alfred Hospital",
+          "hospital": "/hospitals/the-alfred/",
           "city": "Melbourne",
           "state": "VIC"
         }
@@ -2172,11 +2419,13 @@
       "locations": [
         {
           "name": "Cancer Research SA",
+          "hospital": "/hospitals/cancer-research-sa/",
           "city": "Adelaide",
           "state": "SA"
         },
         {
           "name": "Icon Cancer Centre South Brisbane",
+          "hospital": "/hospitals/icon-cancer-centre-south-brisbane/",
           "city": "QLD",
           "state": "QLD"
         }
@@ -2198,16 +2447,19 @@
       "locations": [
         {
           "name": "St George Private Hospital",
+          "hospital": "/hospitals/st-george-private-hospital/",
           "city": "Kogarah",
           "state": "NSW"
         },
         {
           "name": "South Western Sydney Local Health District",
+          "hospital": "/hospitals/south-western-sydney-local-health-district/",
           "city": "Liverpool",
           "state": "NSW"
         },
         {
           "name": "Southside Cancer Centre",
+          "hospital": "/hospitals/southside-cancer-centre/",
           "city": "Miranda",
           "state": "NSW"
         }
@@ -2229,16 +2481,19 @@
       "locations": [
         {
           "name": "ICON Cancer Centre Wesley",
+          "hospital": "/hospitals/icon-cancer-centre-wesley/",
           "city": "Auchenflower",
           "state": "QLD"
         },
         {
           "name": "ICON Cancer Centre Kurralta Park",
+          "hospital": "/hospitals/icon-cancer-centre-kurralta-park/",
           "city": "Kurralta Park",
           "state": "SA"
         },
         {
           "name": "Austin Health- Olivia Newton John Cancer Center",
+          "hospital": "/hospitals/austin-health/",
           "city": "Heidelberg",
           "state": "VIC"
         }
@@ -2260,32 +2515,38 @@
       "locations": [
         {
           "name": "St Vincent's Hospital - The Kinghorn Cancer Centre",
+          "hospital": "/hospitals/the-kinghorn-cancer-centre/",
           "city": "Darlinghurst",
           "state": "NSW"
         },
         {
           "name": "GenesisCare St Andrew’s · 321 South Terrace",
+          "hospital": "/hospitals/genesiscare-st-andrews-321-south-terrace/",
           "city": "Adelaide",
           "state": "SA",
           "source": "https://www.genesiscare.com/au/clinical-trials/listings/bnt327-05-rosetta-breast-01"
         },
         {
           "name": "Peninsula & South Eastern Hematology and Oncology Group",
+          "hospital": "/hospitals/peninsula-south-eastern-haematology-and-oncology-group/",
           "city": "Frankston",
           "state": "VIC"
         },
         {
           "name": "Peter MacCallum Cancer Centre",
+          "hospital": "/hospitals/peter-maccallum-cancer-centre/",
           "city": "Melbourne",
           "state": "VIC"
         },
         {
           "name": "Monash University - Monash Medical Centre (MMC) - Clayton",
+          "hospital": "/hospitals/monash-health/",
           "city": "Melbourne",
           "state": "VIC"
         },
         {
           "name": "Westmead Hospital",
+          "hospital": "/hospitals/westmead-hospital/",
           "city": "Westmead",
           "state": "NSW"
         }
@@ -2307,6 +2568,7 @@
       "locations": [
         {
           "name": "SOCRU",
+          "hospital": "/hospitals/southern-oncology-clinical-research-unit-socru/",
           "city": "Adelaide",
           "state": "SA"
         }
@@ -2328,21 +2590,25 @@
       "locations": [
         {
           "name": "Cancer Research SA",
+          "hospital": "/hospitals/cancer-research-sa/",
           "city": "Adelaide",
           "state": "SA"
         },
         {
           "name": "Box Hill Hospital",
+          "hospital": "/hospitals/box-hill-hospital/",
           "city": "Box Hill",
           "state": "VIC"
         },
         {
           "name": "St Vincent s Hospital Melbourne",
+          "hospital": "/hospitals/st-vincents-hospital-melbourne/",
           "city": "Fitzroy",
           "state": "VIC"
         },
         {
           "name": "Peter MacCallum Cancer Centre",
+          "hospital": "/hospitals/peter-maccallum-cancer-centre/",
           "city": "Melbourne",
           "state": "VIC"
         }
@@ -2364,71 +2630,85 @@
       "locations": [
         {
           "name": "Nepean Hospital",
+          "hospital": "/hospitals/nepean-hospital/",
           "city": "Kingswood",
           "state": "NSW"
         },
         {
           "name": "Blacktown Mount Druitt Hospital",
+          "hospital": "/hospitals/blacktown-mount-druitt-hospital/",
           "city": "Mount Druitt",
           "state": "NSW"
         },
         {
           "name": "Royal North Shore Hospital",
+          "hospital": "/hospitals/royal-north-shore-hospital/",
           "city": "Sydney",
           "state": "NSW"
         },
         {
           "name": "St George Hospital",
+          "hospital": "/hospitals/st-george-hospital/",
           "city": "Sydney",
           "state": "NSW"
         },
         {
           "name": "Princess Alexandra Hospital",
+          "hospital": "/hospitals/princess-alexandra-hospital/",
           "city": "Woolloongabba",
           "state": "QLD"
         },
         {
           "name": "Flinders Medical Centre",
+          "hospital": "/hospitals/flinders-medical-centre/",
           "city": "Bedford Park",
           "state": "SA"
         },
         {
           "name": "Royal Hobart Hospital",
+          "hospital": "/hospitals/royal-hobart-hospital/",
           "city": "Hobart",
           "state": "TAS"
         },
         {
           "name": "Barwon Health - University Hospital Geelong",
+          "hospital": "/hospitals/barwon-health/",
           "city": "Geelong",
           "state": "VIC"
         },
         {
           "name": "The Alfred",
+          "hospital": "/hospitals/the-alfred/",
           "city": "Melbourne",
           "state": "VIC"
         },
         {
           "name": "St Vincent's Hospital Melbourne",
+          "hospital": "/hospitals/st-vincents-hospital-melbourne/",
           "city": "Melbourne",
           "state": "VIC"
         },
         {
           "name": "Maroondah Hospital - Eastern Health",
+          "hospital": "/hospitals/maroondah-hospital/",
           "city": "Ringwood East",
           "state": "VIC"
         },
         {
           "name": "Bentley Health Service",
+          "hospital": "/hospitals/bentley-health-service/",
           "city": "Bentley",
           "state": "WA"
         },
         {
           "name": "Royal Perth Hospital",
+          "hospital": "/hospitals/royal-perth-hospital/",
           "city": "Perth",
           "state": "WA"
         },
         {
           "name": "St John of God Subiaco",
+          "hospital": "/hospitals/st-john-of-god-subiaco-hospital/",
           "city": "Perth",
           "state": "WA"
         }
@@ -2450,6 +2730,7 @@
       "locations": [
         {
           "name": "Royal North Shore Hospital",
+          "hospital": "/hospitals/royal-north-shore-hospital/",
           "city": "Saint Leonards",
           "state": "NSW"
         }
@@ -2471,16 +2752,19 @@
       "locations": [
         {
           "name": "Peninsula and South Eastern Haematology & Oncology Group",
+          "hospital": "/hospitals/peninsula-south-eastern-haematology-and-oncology-group/",
           "city": "Frankston",
           "state": "VIC"
         },
         {
           "name": "Peter MacCallum Cancer Center",
+          "hospital": "/hospitals/peter-maccallum-cancer-centre/",
           "city": "Parkville",
           "state": "VIC"
         },
         {
           "name": "Mater Hospital",
+          "hospital": "/hospitals/mater-hospital/",
           "city": "South Brisbane",
           "state": "QLD"
         }
@@ -2502,6 +2786,7 @@
       "locations": [
         {
           "name": "Kinghorn Cancer Centre",
+          "hospital": "/hospitals/the-kinghorn-cancer-centre/",
           "city": "Darlinghurst",
           "state": "NSW"
         }
@@ -2523,16 +2808,19 @@
       "locations": [
         {
           "name": "St. Vincent's Hospital - Kinghorn Cancer Center",
+          "hospital": "/hospitals/the-kinghorn-cancer-centre/",
           "city": "Darlinghurst",
           "state": "NSW"
         },
         {
           "name": "Sunshine Coast University Private Hospital",
+          "hospital": "/hospitals/sunshine-coast-university-private-hospital/",
           "city": "Birtinya",
           "state": "QLD"
         },
         {
           "name": "John Flynn Private Hospital",
+          "hospital": "/hospitals/john-flynn-private-hospital/",
           "city": "Tugun",
           "state": "QLD"
         }
