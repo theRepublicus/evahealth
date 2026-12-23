@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trialwise · Study coordination for research sites</title>
+<meta name="description" content="Review trial listings for your hospital, update local recruitment status and preview the patient experience with Trialwise.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="preload" href="/fast/fraunces.woff2" as="font" crossorigin>
+<link rel="stylesheet" href="site.css">
+<script defer src="site.js"></script>
+</head>
+<body>
+<header class="wrap"><a class="brand" href="./"><img src="mark.svg" width="35" height="35" alt="">Trialwise</a>
+<nav><a href="#workflow">How it works</a><a href="#eva">Eva Health</a><a href="#faq">FAQs</a></nav>
+<a class="pill" href="#workspace">Try the workspace <span><svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11"/></svg></span></a></header>
+<main>
+<section class="hero wrap">
+<div class="intro"><div class="eyebrow"><i></i> For study coordinators</div>
+<h1>Keep your trial listings <em>up to date.</em></h1>
+<p>Show patients which trials are taking enquiries at your hospital. Preview every change first.</p>
+<div class="actions"><a class="pill" href="#workspace">Try the workspace <span><svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11"/></svg></span></a><a class="under" href="#eva">See the Eva example ↓</a></div></div>
+<div class="stage" aria-label="Interactive example of a study dashboard">
+<svg class="lines" viewBox="0 0 600 540" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#fff" opacity=".55"><ellipse cx="520" cy="95" rx="240" ry="165" transform="rotate(-42 520 95)"/><ellipse cx="520" cy="95" rx="262" ry="187" transform="rotate(-42 520 95)"/><ellipse cx="520" cy="95" rx="284" ry="209" transform="rotate(-42 520 95)"/><circle cx="50" cy="550" r="172"/><circle cx="50" cy="550" r="195"/><circle cx="50" cy="550" r="218"/></g></svg>
+<div class="sample"><div class="sampletop"><span><img src="mark.svg" alt="">Trialwise</span><small>Example workspace</small></div>
+<div class="inside"><div class="caption">Site overview</div>
+<h2>The Kinghorn Cancer Centre</h2>
+<div id="stats" class="stats"></div>
+<div class="tablehead"><b>Study listings</b><a id="viewAll" href="#workspace">View all <svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11"/></svg></a></div>
+<div id="short" aria-live="polite">Loading Eva Health listings…</div>
+</div></div></div>
+</section>
+<section class="workflow wrap" id="workflow">
+<div class="eyebrow"><i></i> How it works</div><h2>One review, three steps.</h2>
+<div class="steps">
+<article><svg viewBox="0 0 32 32"><rect x="4" y="5" width="24" height="22" rx="4"/><path d="M4 12H28M11 12V27M15 17H23M15 22H20"/></svg><h3>Review your studies</h3><p>Choose a hospital to see its trial listings together. Start with the ones that still need a site check.</p></article>
+<article><svg viewBox="0 0 32 32"><path d="M5 9H27M5 23H27"/><circle cx="12" cy="9" r="4"/><circle cx="21" cy="23" r="4"/></svg><h3>Set local availability</h3><p>Mark a trial as open to enquiries, paused or closed at your hospital. Other sites stay unchanged.</p></article>
+<article><svg viewBox="0 0 32 32"><path d="M2 16Q16 -4 30 16Q16 36 2 16Z"/><circle cx="16" cy="16" r="5"/></svg><h3>Check the wording</h3><p>Preview the patient message, then download your changes for the team to review.</p></article>
+</div></section>
+<section class="example" id="eva"><div class="wrap split">
+<div><div class="eyebrow"><i></i> Eva Health example</div><h2>Is this trial open <em>at my hospital?</em></h2><p>A breast cancer trial may be recruiting nationally while one hospital has paused enquiries. Try changing the status to see how Eva Health could explain that difference.</p><a class="under" href="/hospitals/the-kinghorn-cancer-centre/">See the public Eva Health page <svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11"/></svg></a></div>
+<div class="exampleBox"><label for="scenario">Example site status</label><select id="scenario"><option value="paused">Enquiries paused</option><option value="open">Open to enquiries</option><option value="closed">Closed to enquiries</option></select>
+<div class="patient"><div class="evabar"><strong><img src="/favicon.svg" alt="">eva</strong> Patient preview</div><h3 id="exampleStudy"></h3><p>The Kinghorn Cancer Centre</p><div class="message" id="meaning" aria-live="polite"></div></div>
+<small>Illustrative only. No change to Eva Health.</small></div>
+</div></section>
+<section class="wrap workspace" id="workspace">
+<div class="eyebrow"><i></i> Interactive preview</div><h2>Explore a site’s studies.</h2>
+<p>Select a study to try an update. Changes stay in this tab until you reload.</p>
+<div class="desk">
+<div class="tools"><label>Hospital<select id="site"></select></label>
+<label>Filter<select id="filter"><option value="all">All studies</option><option value="review">To review</option><option value="listed">Listing confirmed</option><option value="changed">Your changes</option></select></label>
+<button class="pill" id="download" disabled>Export changes ↓</button></div>
+<div class="count"><span id="counter" role="status"></span><button id="reset" hidden>Reset changes</button></div>
+<div id="rows"></div></div>
+<small id="source"></small>
+</section>
+<section id="faq" class="wrap faq"><h2>Common questions</h2><div>
+<details><summary>Does this update the live Eva Health site?</summary><p>No. You can try changes and export a CSV for review. Nothing is sent to a hospital, registry or patient.</p></details>
+<details><summary>What does “Listing confirmed” mean?</summary><p>The site has confirmed that it lists the trial. This doesn’t establish whether it has an open place or whether a patient can join. “To review” means this example has no site confirmation on file.</p></details>
+<details><summary>Can I use Trialwise alongside our CTMS?</summary><p>The preview focuses on public listings. It doesn’t handle clinical records, scheduling or billing. You can compare the exported changes with your clinical trial management system. There’s no automatic sync.</p></details>
+<details><summary>Do I need patient information?</summary><p>No. This workspace uses public study and hospital information. There are no patient records, contact forms or account requirements.</p></details>
+</div></section>
+</main>
+<footer><div class="wrap"><a class="brand" href="./"><img src="mark.svg" alt="">Trialwise</a><a href="/">Eva Health <svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11"/></svg></a><a href="#workspace">Try the workspace ↑</a></div></footer>
+<dialog id="editor" aria-labelledby="title"><form method="dialog"><div class="top"><span class="caption">Edit example listing</span><button value="cancel" aria-label="Close">×</button></div>
+<h2 id="title"></h2><p id="meta"></p>
+<label>Local status<select id="status"></select></label>
+<div class="patient"><div class="evabar"><strong><img src="/favicon.svg" alt="">eva</strong> Patient preview</div><div id="preview" class="message" aria-live="polite"></div></div>
+<div class="actions"><button id="apply" value="apply" class="pill">Apply to preview</button><button value="cancel">Cancel</button></div>
+<small>Nothing will be published.</small></form></dialog>
+</body></html>
