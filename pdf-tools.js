@@ -89,12 +89,12 @@ async function downloadReal(studies,labels,sites){
  line([siteLabel(l),l.city,l.state].join(' · '),14,bold)
  line(url(s.id));line(statusText+'  |  Record updated '+date(s.updated))
  for(const [key,value] of facts(s))line(key+' · '+value,11)
- line('Selected criteria for team review',14,bold)
+ line('Study rules to check with the team',14,bold)
  for(const [,label,req] of tests(s))line(label+' · '+req,11)
  if(labels.length){line('Answers I chose to share',14,bold);labels.forEach(v=>line(v,11))}
- line('Questions for my oncologist',14,bold)
+ line('Questions for my cancer doctor',14,bold)
  line('Is this group open at my hospital? Would I need a referral? Which tests and visits would I need?')
- line('Only the study team can confirm eligibility. Check current openings before travelling.',10)
+ line('Only the study team can say if you can join. Check current openings before travelling.',10)
  }
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([await doc.save()],{type:'application/pdf'}));a.download=studies.length>1?'Eva-appointment.pdf':'Eva-'+studies.map(s=>s.id).join('-')+'.pdf';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
 }

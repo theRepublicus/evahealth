@@ -44,7 +44,7 @@
     {
       "org": "Cancer Council Australia",
       "title": "Get help with costs and travel",
-      "desc": "Check what support may be available for transport, accommodation, money or legal concerns. Services vary by location.",
+      "desc": "Find local help with travel, a place to stay, money or legal issues.",
       "url": "https://www.cancer.org.au/support-and-services/financial-assistance",
       "tags": [
         "costs",
@@ -68,7 +68,7 @@
     },
     {
       "org": "Breast Cancer Network Australia",
-      "title": "Read your pathology report",
+      "title": "Understand your lab report (pathology)",
       "desc": "Find the words that describe your cancer and the tests used to plan treatment.",
       "tags": [
         "diagnosis",
@@ -148,7 +148,7 @@
     {
       "org": "Counterpart",
       "title": "Peer support for women in Victoria with advanced cancer",
-      "desc": "Women living or receiving care in Victoria can speak with a trained volunteer. Some volunteers also live with metastatic cancer.",
+      "desc": "Women living or receiving care in Victoria can speak with a trained volunteer. Some also have cancer that has spread.",
       "tags": [
         "advanced",
         "support",
@@ -243,7 +243,7 @@
     {
       "org": "Breast Cancer Trials",
       "title": "Explore open breast cancer trials",
-      "desc": "Browse studies run by Breast Cancer Trials. Check with each study team about locations, openings and eligibility.",
+      "desc": "Browse studies run by Breast Cancer Trials. Ask where you can take part and who can join.",
       "url": "https://www.breastcancertrials.org.au/research/open-clinical-trials/",
       "tags": [
         "trials"
@@ -498,7 +498,7 @@
     {
       "org": "Cancer Council Tasmania",
       "title": "Find local support in Tasmania",
-      "desc": "Choose Supportive care in Tasmania to find services. Ask about transport and financial assistance referrals.",
+      "desc": "Choose Supportive care in Tasmania to find services. Ask about travel and help with costs.",
       "tags": [
         "support",
         "access",
@@ -564,7 +564,7 @@
     {
       "org": "Breast Cancer Network Australia",
       "title": "Check swelling after treatment",
-      "desc": "Learn about lymphoedema, signs to watch for and where to get help for swelling.",
+      "desc": "Learn to spot swelling called lymphoedema and where to get help.",
       "tags": [
         "life",
         "treatment"

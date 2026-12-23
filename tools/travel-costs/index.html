@@ -143,20 +143,20 @@ body main .reader .answer{font-size:1.125rem;line-height:1.5;margin:12px 0}
 @media(max-width:760px){.planner{grid-template-columns:1fr;gap:14px}.planner .plan{position:static}.planner label{font-size:16px}}
 @media print{body{background:white}header,footer,main>p,main>h2,#questionsPlan .inputs,.plan button,#count{display:none!important}.planner{display:block}.planner .plan{position:static}main{padding:0}.planner>*{padding:10px;border:0}.plan li{break-inside:avoid}}
 </style>
-<p>Enter the number of hospital visits and your costs in Australian dollars. Ask the study team how often you’ll need to travel.</p>
+<p>Ask how many visits you’ll need. Enter costs in Australian dollars.</p>
 <div class="planner" id="travel">
 <div class="inputs">
 <label>Hospital visits<input id="visits" type="number" min="1" step="1" value="1" required inputmode="numeric"></label>
-<label>Return travel per visit ($)<input id="trip" type="number" min="0" step=".01" placeholder="0" inputmode="decimal"></label>
+<label>Travel both ways per visit ($)<input id="trip" type="number" min="0" step=".01" placeholder="0" inputmode="decimal"></label>
 <label>Parking per visit ($)<input id="parking" type="number" min="0" step=".01" placeholder="0" inputmode="decimal"></label>
 <label>Total nights away<input id="nights" type="number" min="0" step="1" placeholder="0" inputmode="numeric"></label>
 <label>Cost per night ($)<input id="hotel" type="number" min="0" step=".01" placeholder="0" inputmode="decimal"></label>
 </div>
 <section class="plan"><h2>Estimated total</h2><div role="status"><strong id="total"></strong><div id="breakdown"></div></div>
-<p>Leave unused costs blank. This estimate excludes meals, lost income and reimbursements.</p>
+<p>Leave unused costs blank. The total leaves out meals, lost pay and any money you get back.</p>
 <button class="cta" id="printPlan" disabled>Print or save PDF</button></section></div>
 <noscript>Multiply visits by the return fare plus parking. Add the number of nights multiplied by the cost per night.</noscript>
-<h2>Before you book</h2><p>Ask which visits can happen closer to home, what the trial pays for and which receipts you’ll need. Check any travel assistance with your hospital social worker.</p>
+<h2>Before you book</h2><p>Ask which visits can happen closer to home, what the trial pays for and which receipts you’ll need. Ask a hospital social worker about help with travel costs.</p>
 <p><a href="/tools/appointment-questions/">Prepare questions for your appointment →</a></p>
 <script src="../../planner.js?v=9449991060bd" defer></script>
 </main><footer><a href="/">Find nearby trials</a><a href="/sources/">Sources and matching</a><a href="/studies/">Study directory</a><a href="/guide/">Patient guide</a></footer></body></html>

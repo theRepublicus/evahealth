@@ -37,7 +37,7 @@ function setMemory(input){
 }
 const followUps=[
  ['Have you had surgery to remove breast cancer?', ['Yes','No'],'Some studies take place after surgery. We can flag those for you.'],
- ['Are you taking hormone therapy for breast cancer now?', ['Yes','No'],'Some studies involve hormone therapy. Ask your oncologist how participation might affect your treatment.'],
+ ['Are you taking hormone therapy for breast cancer now?', ['Yes','No'],'Some studies involve hormone therapy. Ask your cancer doctor how participation might affect your treatment.'],
  ['Has a tumour or blood test found a PIK3CA gene change?', ['Yes','No'],'Some trials test medicines for cancers with a PIK3CA gene change.'],
  ['Has your breast cancer returned after treatment?', ['Yes','No'],'Some studies focus on cancer that has returned or grown again.'],
  ['Have you had chemotherapy for breast cancer before?', ['Yes','No'],'Some study groups have specific requirements about earlier chemotherapy.']
@@ -88,14 +88,14 @@ const schedule={
 function facts(s){
  const timing=s.current&&schedule[s.id]||[]
  const data=s.current&&detailsById[s.id]||[]
- return [['Who it’s for',audience(s)],['Study plan',s.takeaways?.participation||s.blurb+(data[1]&&s.id!=='NCT05417516'?' '+data[1]:'')],['Visits',timing[0]||'Ask how often you would attend and which visits can happen closer to home.'],['Duration',timing[1]||data[2]||'Ask about the study length and follow-up schedule.'],['Costs','Ask about out-of-pocket costs and travel reimbursement.'],['Current treatment','Ask your oncologist whether your treatment would need to change.']]
+ return [['Who it’s for',audience(s)],['Study plan',s.takeaways?.participation||s.blurb+(data[1]&&s.id!=='NCT05417516'?' '+data[1]:'')],['Visits',timing[0]||'Ask how often you would attend and which visits can happen closer to home.'],['Duration',timing[1]||data[2]||'Ask about the study length and follow-up schedule.'],['Costs','Ask about out-of-pocket costs and travel reimbursement.'],['Current treatment','Ask your cancer doctor whether your treatment would need to change.']]
 }
 function readable(x){return x==='HER2'?x:x==='Disease extent'?'stage':x.toLowerCase()}
 function evidence(s){
  if(bad(s))return 'An answer conflicts with a listed criterion'
  const rows=tests(s),met=rows.filter(([i])=>answers[i]>=0).map(r=>r[1]),missing=rows.filter(([i])=>!(answers[i]>=0)).map(r=>r[1])
  if(!met.length&&rows.some(([i])=>answers[i]===-1)&&rows.every(([i])=>i in answers))return 'Ask the team to check '+rows.map(r=>readable(r[1])).join(', ')
- if(!met.length)return rows.length?'Check '+rows.map(r=>readable(r[1])).join(', '):'Ask the team to review eligibility'
+ if(!met.length)return rows.length?'Check '+rows.map(r=>readable(r[1])).join(', '):'Ask the team if you can join'
  return met.join(', ')+(met.length===1?' fits':' fit')+' · '+(missing.length?'Confirm '+missing.map(readable).join(', '):'Other criteria need review')
 }
 function ordered(s){
@@ -309,14 +309,14 @@ function scorePanel({rows,matches,failed,conditional},id){
  const n=matches.length,total=rows.length,pending=total-n,percent=Math.round(n/total*100)
  const unsure=conditional.length+rows.filter(([i])=>answers[i]===-1).length
  const remaining=[pending>unsure?(pending-unsure)+' unanswered':'',unsure?unsure+' to confirm with your team':''].filter(Boolean).join(' · ')
- const explanation=total===1?'Eva can check one requirement for this study. Your answer meets it.':`Your answers meet ${n} of ${total} checks (${percent}%). Each check counts equally. Unanswered and unsure responses stay open. Location doesn’t affect your score.`
+ const explanation=total===1?'Eva can check one requirement for this study. Your answer meets it.':`You meet ${n} of ${total} checks. The score can’t predict whether you’ll be accepted. Unsure answers stay open. Distance doesn’t count.`
  return `<div class="scorePanel"><div class="scoreTitle"><span class="scoreValue"><b>${total===1?'1 check met':percent+'%'}</b><span class="listing scoreInfo">
  <button type="button" class="statusTick scoreHelp" aria-label="How your match is calculated" aria-describedby="score-tip-${id}" aria-expanded="false" onclick="toggleTip(this)">
  <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><path d="M10 9v5" stroke-linecap="round"/><circle cx="10" cy="6" r="1" fill="currentColor" stroke="none"/></svg></button>
- <span class="tickTip" id="score-tip-${id}" role="tooltip" popover="manual"><strong>How your match is calculated</strong>${explanation} Only the study team can confirm eligibility.</span>
+ <span class="tickTip" id="score-tip-${id}" role="tooltip" popover="manual"><strong>How your match is calculated</strong>${explanation} Only the study team can confirm you can join.</span>
  </span></span>${total===1?'':' of Eva’s checks matched'}</div>
  <div class="segments" aria-hidden="true">${rows.map((_,j)=>`<i class="${j<n?'met':''}"></i>`).join('')}</div>
- <div>${total===1?'Only one check available':n+' of '+total+' met'} · ${remaining||'Team review needed'}</div>
+ <div>${total===1?'One check available':n+' of '+total+' met'} · ${remaining||'Team review needed'}</div>
  </div>`
 }
 function saveAction(s,detail=false){
@@ -356,7 +356,7 @@ function relevance(s){
   const relatedTopics=flags(s)
   if(!relatedTopics.length)return action?`<div class="fit startCheck">${action}</div>`:''
   const context=relatedTopics.map(t=>'Related to your answers · '+t)
-  return `<div class="fit context"><span aria-hidden="true">ⓘ</span><div class="fitBody"><strong>Why you’re seeing this</strong><ul>${context.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>${action}</div></div>`
+  return `<div class="fit context"><span aria-hidden="true">ⓘ</span><div class="fitBody"><strong>Why this appears</strong><ul>${context.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>${action}</div></div>`
  }
  const reasons=matches.map(([i])=>`<li><span aria-hidden="true">✓</span>${esc(matchText(s,i))}</li>`)
  const list=`<details class="matchReasons" onpointerenter="previewReasons(this,event)" onpointerleave="endPreview(this)">
@@ -469,7 +469,7 @@ function enquiry(id){
  const message=`Hello, I’m interested in study ${id} at ${place}. Is the breast cancer group open here? ${s.takeaways?.ask||'Could you tell me how often I would need to visit?'} How can I apply and do I need a referral?`
  popup(`<div class="enquiry"><div class="kicker">Study ${id}</div><h2>Contact the study team</h2>
  <strong>${esc(place)}</strong>
- <p>Ask if this hospital is accepting patients.</p>
+ <p>Ask if this hospital has places open. Contacting the team doesn’t sign you up.</p>
  <div id="info" role="status"></div>
  <a class="official" href="${url(id)}#contacts-and-locations" target="_blank" rel="noopener noreferrer">View official contacts →</a>
  <details><summary>What to ask</summary><p>${esc(message)}</p><button class="pill" id="copyMessage">Copy enquiry</button></details></div>`)
@@ -489,7 +489,7 @@ function recruitmentTiming(s,compact=false){
  const when=month?monthNames[+month-1]+' '+year:year
  if(compact&&start.type==='ACTUAL')return 'Started · '+when
  if(compact&&start.type==='ESTIMATED')return 'Estimated study start · '+when
- if(start.type==='ACTUAL')return status+' First enrolment · '+when+'.'
+ if(start.type==='ACTUAL')return status+' First person joined in '+when+'.'
  if(start.type==='ESTIMATED')return status+' Estimated study start · '+when+'.'
  return compact?'Start date unavailable':status+' '
 }
@@ -510,8 +510,8 @@ function takeaways(s){
  <span><b>${briefTitle}</b></span><span class="fold"></span></summary>
  <ul><li><b>What it is</b> · ${medicalText(t.what)}</li>
  <li><b>Who it’s for</b> · ${medicalText(t.who)}.</li>
- <li><b>Recruitment</b> · ${esc(recruitmentTiming(s))}</li></ul>
- <div class="briefSource">Based on the ${official(s.id,'registry record')} · Check details with the team.</div></details>`
+ <li><b>Study status</b> · ${esc(recruitmentTiming(s))}</li></ul>
+ <div class="briefSource">Source · ${official(s.id,'ClinicalTrials.gov')}</div></details>`
 }
 const patientTerms=[
  [/PD-L1/i,'PD-L1','A protein that can help cancer cells avoid the immune system. The level on a tumour sample can affect which treatments a study offers.'],
@@ -656,8 +656,8 @@ function stepGraphic(id,compact=false){
  const flags=trialProgress[id]||0
  const done=[saved.has(id),!!(flags&1),!!(flags&2)]
  const count=done.filter(Boolean).length,current=done.indexOf(false)
- const titles=['Save this trial','Share with your oncologist','Ask if you need a referral']
- const complete=['Saved to My trials','Shared with your oncologist','Referral discussed']
+ const titles=['Save this trial','Share with your cancer doctor','Ask if you need a referral']
+ const complete=['Saved to My trials','Shared with your cancer doctor','Referral discussed']
  const symbols=['M6 3h12v18l-6-4-6 4z','M12 15V3m-5 5 5-5 5 5M5 12H3v9h18v-9h-2','M8 4H5v17h14V4h-3M9 2h6v4H9zM12 10v7m-3.5-3.5h7']
  return `<div class="stepsHead">${compact?'<h4>Next steps</h4>':'<h2>Next steps</h2>'}<span role="status">${count} of 3 complete</span></div>
  <div class="stepTrack" aria-hidden="true">${done.map(v=>`<i class="${v?'isDone':''}"></i>`).join('')}</div>
@@ -717,7 +717,7 @@ function openTrial(id){
  <div class="sources">${official(id,id)} · ${live?'Recruiting':'Snapshot only'} · ${esc(s.phase)} · Updated ${date(s.updated)}</div>
  <section id="eligibilitySummary"></section>
  <details><summary>${studyIcon("file")} Original study overview</summary><h3>${esc(s.title)}</h3><p>Lead sponsor · ${esc(s.sponsor)}</p><div class="bodyCopy">${medicalText(s.summary??"Loading overview…")}</div></details>
- <details><summary>${studyIcon("layers")} Full registry eligibility criteria</summary><p>Sex listed · ${esc(s.sex)}</p><div class="bodyCopy">${medicalText(s.criteria??"Loading criteria…")}</div>${official(id)}</details></section>
+ <details><summary>${studyIcon("layers")} Full study rules from ClinicalTrials.gov</summary><p>Sex listed · ${esc(s.sex)}</p><div class="bodyCopy">${medicalText(s.criteria??"Loading criteria…")}</div>${official(id)}</details></section>
  </div></section>`
  if(s.criteria===undefined){
   const [overview,criteria]=main.querySelectorAll('.registry details .bodyCopy')
@@ -747,10 +747,10 @@ function showCriteria(s,{rows,matches,failed,conditional}){
   return `<li><div><strong>${esc(label)}</strong><span class="criteriaState ${conflict?'warn':met?'ok':''}">${state}</span></div>
    <span>Study · ${esc(requirement)}</span><span>You · ${value}</span></li>`
  }).join('')
- panel.innerHTML=`<h3>${studyIcon('list')} Eligibility criteria</h3>
+ panel.innerHTML=`<h3>${studyIcon('list')} Who can join</h3>
  ${rows.length?`<ul>${items}</ul><button type="button" class="help" onclick="review('${s.id}')">Review or add answers →</button>`:'<p>No criteria are available for automatic comparison.</p>'}
  ${s.conditionalAge?'<p>Your team will also check previous treatment, disease progression, organ function and the requirements for each study group.</p>':''}
- <p>Only the study team can confirm eligibility after reviewing all criteria.</p>`
+ <p>The study team checks the full rules before you can join.</p>`
 }
 function updateCheck(s){
  const result=checkResults(s)
@@ -760,7 +760,7 @@ function updateCheck(s){
  const unsure=rows.filter(([i])=>answers[i]===-1).concat(conditional)
  const labels=sharedFields
  const clear=rows.length>0&&scored.length===rows.length&&!failed.length
- const title=failed.length?`${labels[failed[0][0]]} requirement not met`:clear?`You meet ${rows.length===1?'the checked requirement':rows.length===2?'both checked requirements':'all '+rows.length+' checked requirements'}`:scored.length?`${scored.length} of ${rows.length} listed requirements met so far`:unsure.length?'The team needs to check':'Could this study suit you?'
+ const title=failed.length?`${labels[failed[0][0]]} requirement not met`:clear?`You meet ${rows.length===1?'the checked requirement':rows.length===2?'both checked requirements':'all '+rows.length+' checked requirements'}`:scored.length?`${scored.length} of ${rows.length} listed requirements met so far`:unsure.length?'The team needs to check':'Could I join?'
  const colour=failed.length?'outside':clear?'fits':'pending'
  const summary=[...failed,...matches,...unsure].map(([i,,req,ok])=>{
  const needsApproval=conditional.some(row=>row[0]===i)
@@ -769,9 +769,9 @@ function updateCheck(s){
  }).join('')
  updateContact(s)
  $('#check').innerHTML=`${matches.length&&!failed.length?'<h2>How do my answers fit?</h2>'+scorePanel(result,s.id):`<h2 class="${colour}">${failed.length||clear?`<span class="mark" aria-hidden="true">${clear?'✓':'✕'}</span>`:''}${title}</h2>`}
- ${summary?`<ul class="matches">${summary}</ul>`:`<p>${rows.length?"You can skip questions you’re unsure about.":"Ask the team which requirements apply to you."}</p>`}
- ${missing.length&&!failed.length?`<button class="checkNext" onclick="refine('${s.id}')">${scored.length||unsure.length?'Continue eligibility check':'Check eligibility'} <span>${missing.length} ${missing.length===1?'question':'questions'} →</span></button>`:''}
- <div class="checkFoot">${failed.length?'Removed from your filtered results. ':''}${!missing.length||failed.length?'Only the study team can confirm eligibility. ':''}${summary?`<button class="help" onclick="review('${s.id}')">Review answers</button>`:''}</div>`
+ ${summary?`<ul class="matches">${summary}</ul>`:`<p>${rows.length?"Choose “I’m not sure” to keep this study in your results.":"Ask the team which requirements apply to you."}</p>`}
+ ${missing.length&&!failed.length?`<button class="checkNext" onclick="refine('${s.id}')">${scored.length||unsure.length?'Continue check':'Start check'} <span>${missing.length} ${missing.length===1?'question':'questions'} →</span></button>`:''}
+ <div class="checkFoot">${failed.length?'Removed from your filtered results. ':''}${!missing.length||failed.length?'Only the study team can confirm you can join. ':''}${summary?`<button class="help" onclick="review('${s.id}')">Review answers</button>`:''}</div>`
 }
 function revealResults(previous=[]){
  const cards=Array.from(document.querySelectorAll('#hits [data-study]'))
@@ -873,7 +873,7 @@ function dashboard(){
  const tabs=["Saved","Recommended"]
  $('#hits').innerHTML=`<div class="dashTabs">${tabs.map(t=>`<button aria-pressed="${section===t.toLowerCase()}" onclick="shortlist('${t.toLowerCase()}')">${t==='Recommended'?'For you':t} ${t==='Saved'?saved.size:''}</button>`).join('')}</div>
  ${savedTools(rows,recommend)}
- ${rows.length?`<h2 class="sr">${recommend?"Suggested studies":"Saved studies"}</h2><div class="${recommend?'cards':'savedRows'}">${rows.slice(0,limit).map(card).join('')}</div>${rows.length>limit?'<button class="pill more" onclick="limit+=9;draw()">Show more studies</button>':''}`:!recommend&&saved.size?'':'<div class="sheet">'+(recommend?'Review your answers or browse all trials.':'Select Save on a trial to keep it here.')+' <button class="help" onclick="browse()">Find trials →</button></div>'}
+ ${rows.length?`<h2 class="sr">${recommend?"Suggested studies":"Saved studies"}</h2><div class="${recommend?'cards':'savedRows'}">${rows.slice(0,limit).map(card).join('')}</div>${rows.length>limit?'<button class="pill more" onclick="limit+=9;draw()">Show more studies</button>':''}`:!recommend&&saved.size?'':'<div class="sheet">'+(recommend?'Review your answers or browse all trials.':'Choose Save on a study to find it here on this browser.')+' <button class="help" onclick="browse()">Find trials →</button></div>'}
  ${recommend?'':[...saved].filter(id=>!findStudy(id)).map(id=>`<section class="sheet pastTrial"><strong>${esc(reviews[id]?.title||id)}</strong><p>${official(id,id)} · Outside current results. Check availability with the team.</p><div class="stepTrack" aria-hidden="true">${[true,trialProgress[id]&1,trialProgress[id]&2].map(v=>`<i class="${v?'isDone':''}"></i>`).join('')}</div><p>${['Saved',trialProgress[id]&1?'Shared':'Sharing not marked',trialProgress[id]&2?'Referral discussed':'Referral not marked'].join(' · ')}</p><button class="help" onclick="toggle('${id}')">Remove</button></section>`).join('')}`
 }
 function brief(ids){
@@ -881,7 +881,7 @@ function brief(ids){
  const studies=ids.map(findStudy).filter(Boolean)
  const sites=new Map(studies.map(s=>[s.id,selected(s)]))
  const fields=Object.keys(answers).filter(i=>studies.some(s=>tests(s).some(r=>r[0]===+i)))
- popup(`<h2>For my oncologist</h2>
+ popup(`<h2>For my cancer doctor</h2>
  <p>${multiple?'Choose trials for one PDF. ':''}Hospital details are included. Nothing is sent automatically.</p>
  ${studies.map(s=>`<label class="pdfTrial">${multiple?`<input type="checkbox" name="trial" value="${s.id}" checked>`:''}<span><b>${esc(s.name)}</b><br>${esc(siteText(sites.get(s.id)))}</span></label>`).join('')}
  ${fields.length?`<details class="pdfAnswers"><summary>Include my answers (optional)</summary>${fields.map(i=>`<label class="shareAnswer"><input type="checkbox" name="answer" value="${i}"> ${esc(sharedFields[i]||quiz[i][0])} · ${esc(answerName(+i))}</label>`).join('')}</details>`:''}

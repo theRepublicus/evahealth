@@ -6,7 +6,7 @@ const screeningQuestions={
  ],
  "nodes": [
   "Underarm lymph nodes",
-  "At diagnosis, before any treatment, did your team confirm that the lymph nodes under your arm were clear?"
+  "Before treatment, did your team say the lymph nodes under your arm were clear of cancer at diagnosis?"
  ],
  "brca": [
   "BRCA result",
@@ -14,7 +14,7 @@ const screeningQuestions={
  ],
  "size": [
   "Tumour size",
-  "Was the largest tumour measurement on your pathology report 3 cm or smaller?"
+  "On your lab report, was the largest tumour measurement 3 cm or less?"
  ],
  "advancedRx": [
   "Treatment for advanced cancer",
@@ -22,7 +22,7 @@ const screeningQuestions={
  ],
  "fulv": [
   "Fulvestrant",
-  "Have you ever received fulvestrant (Faslodex)?"
+  "Have you ever had fulvestrant (Faslodex)?"
  ],
  "ovaries": [
   "Ovarian surgery or ablation",
@@ -38,7 +38,7 @@ const screeningQuestions={
  ],
  "response": [
   "Response at surgery",
-  "After drug treatment before surgery, did your surgery report show invasive cancer remaining in the breast or nearby lymph nodes?"
+  "After drug treatment before surgery, did surgery find invasive cancer left in your breast or nearby lymph nodes?"
  ],
  "cdk": [
   "CDK4/6 treatment",
@@ -74,7 +74,7 @@ const screeningQuestions={
  ],
  "measure": [
   "Measurable cancer",
-  "Has your team confirmed that at least one tumour can be measured on scans using the study’s RECIST rules?"
+  "Did your team say they can measure at least one tumour on scans using the study’s rules (RECIST)?"
  ],
  "immuno": [
   "PD-L1 and treatment",
@@ -110,7 +110,7 @@ const screeningQuestions={
  ],
  "keynote": [
   "Treatment before surgery",
-  "Did your team use the KEYNOTE-522 regimen with pembrolizumab and chemotherapy before surgery?"
+  "Did your team use the KEYNOTE-522 treatment plan with pembrolizumab and chemotherapy before surgery?"
  ],
  "untreated": [
   "Treatment for this cancer",
@@ -118,7 +118,7 @@ const screeningQuestions={
  ],
  "lepto": [
   "Spread to the lining of the brain",
-  "Have you ever been diagnosed with leptomeningeal disease, cancer in the membranes around the brain or spinal cord?"
+  "Has a doctor ever found cancer in the lining around your brain or spinal cord (leptomeningeal disease)?"
  ],
  "ild": [
   "Lung inflammation",
@@ -441,15 +441,15 @@ function answerSource(i){
  const key=quiz[i][3]
  if(i<=10)return [
   'Use your age today in whole years.',
-  'Check the stage in your oncologist’s letter or cancer summary. Ask your team if the cancer has changed since diagnosis.',
-  'Check your pathology report. For 2+ or equivocal, ask your team for the final result.',
+  'Check the stage in your cancer doctor’s letter or cancer summary. Ask your team if the cancer has changed since diagnosis.',
+  'Look for HER2 in your lab report (pathology). If it says 2+ or “equivocal”, ask your team for the final result.',
   'Look for ER (oestrogen) and PR (progesterone) in your breast pathology report.',
   'Use the postcode you would travel from.',
   'Choose the distance you feel comfortable travelling for visits.',
   'Check your operation report or hospital discharge summary.',
   'Check your current medicine list or treatment plan.',
   'Look for PIK3CA in your tumour or blood gene test report. It may be separate from your pathology report. If it’s missing, choose “I’m not sure”.',
-  'Check your latest cancer summary or ask your oncologist whether the cancer has returned.',
+  'Check your latest cancer summary or ask your cancer doctor whether the cancer has returned.',
   'Look for chemotherapy in your treatment summary or oncology letters.'
  ][i]
  const specific={
@@ -457,16 +457,16 @@ function answerSource(i){
   er:'Look for ER or oestrogen receptor in your breast pathology report.',
   cps:'Look for “combined positive score” (CPS) on a PD-L1 pathology report. Ask your team if only a percentage is shown.',
   pdl:'Look for PD-L1 on your pathology report or a separate biomarker report.',
-  immuno:'Ask your oncologist how your PD-L1 result affects your treatment options.',
-  herLow:'Check the HER2 section of your pathology report. Ask your oncologist to confirm whether it counts as HER2-low.',
+  immuno:'Ask your cancer doctor how your PD-L1 result affects your treatment options.',
+  herLow:'Check the HER2 section of your pathology report. Ask your cancer doctor to confirm whether it counts as HER2-low.',
   brca:'Look for BRCA1 and BRCA2 on your genetic test report. Ask your team if the result is unclear.',
   gene:'Check your inherited (germline) genetic test report or a letter from your genetics clinic.',
   tp:'Look for TP53 Y220C in the gene test report for your tumour.',
   alter:'Check the molecular pathology report for your tumour tissue. Look for PIK3CA, AKT1 or PTEN.',
   nectin:'Ask the trial team whether your tumour has been tested for Nectin-4.',
   grpr:'Ask your specialist whether you’ve had a test for GRPR.',
-  ecog:'Look for “ECOG” in your latest oncology letter or ask your oncologist for your score.',
-  enhertu:'Check your oncologist’s letter for why you stopped Enhertu.',
+  ecog:'Look for “ECOG” in your latest oncology letter or ask your cancer doctor for your score.',
+  enhertu:'Check your cancer doctor’s letter for why you stopped Enhertu.',
   cdk:'Look for ribociclib, palbociclib or abemaciclib in your treatment history.',
   fulv:'Look for fulvestrant or Faslodex in your treatment summary.',
   measure:'Ask the trial team to check your scans against the study’s measurement rules.',
@@ -477,7 +477,7 @@ function answerSource(i){
  if(specific[key])return specific[key]
  if(/^(nodes|clearNodes|sentinel|response|size|meta|biopsyBC|multicentre)$/.test(key))return 'Check your biopsy or surgery pathology report. Your surgeon can explain the findings.'
  if(/^(bcs|sameSide|ovaries|surgery12|repeatSurgery|transplant)$/.test(key))return 'Check your operation report or hospital discharge summary.'
- if(/^(brain|lepto|activeBrain|activeLepto|metastatic|extraCranial|cttarget|progress|mri)$/.test(key))return 'Check your latest scan report and oncology letter. Ask your oncologist to confirm the findings.'
+ if(/^(brain|lepto|activeBrain|activeLepto|metastatic|extraCranial|cttarget|progress|mri)$/.test(key))return 'Check your latest scan report and oncology letter. Ask your cancer doctor to confirm the findings.'
  if(/^(plannedICI|plannedGnRH|plannedSurgery|mastectomy|radiation|ctplan|conserve|noStandard)$/.test(key))return 'Check your treatment plan or ask your cancer specialist what’s planned.'
  if(/^(type1|liver|ild|mds|lungGrade|skin|infections|diabetes|pneumonitis|cardiac|infection|neuropathy|severeLung|eye|priorBreast|inflammatory|lipa)$/.test(key))return 'Check your medical history or a specialist letter. Your GP or cancer team can help.'
  if(/^(adjust|anxiety|tissue|archived|inject|blood|biopsy)$/.test(key))return 'Ask the study team. They may need to check this with you during screening.'

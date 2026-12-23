@@ -58,7 +58,7 @@ collection('/studies/','Breast cancer clinical trials in Australia','Find a stud
 for k,v in states.items():
  sub=[s for s in rows if any(l['state']==k for l in s['locations'])]
  cities=sorted({l['city'] for s in sub for l in s['locations'] if l['state']==k})
- collection(stateurl(k),'Breast cancer clinical trials in '+v,'Find studies with sites in '+v+'. Locations include '+', '.join(cities[:4])+'. Open a study for hospital names and eligibility information.',sub,k)
+ collection(stateurl(k),'Breast cancer clinical trials in '+v,'Find studies with sites in '+v+'. Locations include '+', '.join(cities[:4])+'. Open a study to see who can join.',sub,k)
 # Weight distinctive terms (e.g. medicine names and receptor subtypes)
 # above phrases common to most of the directory.
 from collections import Counter
@@ -79,47 +79,47 @@ for s in rows:
  n=s['id']
  assert re.fullmatch('NCT[0-9]{8}',n)
  s['url']=base+url(s)
- body=f'''<div class="studyLabel">{s["category"]}</div><p class="studyIntro">{e(s["what"])}</p><aside class="audience"><h2>Who it’s for</h2><p>{e(s["who"].rstrip("."))}.</p><small>Only the study team can confirm eligibility.</small></aside>
- <div class="studyLinks"><a class="cta" href="/finder.html#{n}">Check eligibility →</a><a href="#locations">View locations ↓</a></div>
+ body=f'''<div class="studyLabel">{s["category"]}</div><p class="studyIntro">{e(s["what"])}</p><aside class="audience"><h2>Who it’s for</h2><p>{e(s["who"].rstrip("."))}.</p><small>The study team makes the final decision.</small></aside>
+ <div class="studyLinks"><a class="cta" href="/finder.html#{n}">Could I join? →</a><a href="#locations">View locations ↓</a></div>
  <h2>What’s involved</h2><p>{e(s["participation"])}</p>
- <h2 id="locations">Australian locations</h2><p class="recordNote">Listed as recruiting on {pretty}. Confirm availability before travelling.</p><ul>'''
+ <h2 id="locations">Australian locations</h2><p class="recordNote">Listed as open on {pretty}. Call before you travel.</p><ul>'''
  for l in sorted(s['locations'],key=lambda l:(l['state'],l['city'])):
   name=e(l['name'])
   if l.get('hospital'):name=f'<a href="{e(l["hospital"])}">{name}</a>'
   location=name+' · '+e(l['city'])
   body+=f'<li>{location}, <a href="{stateurl(l["state"])}">{l["state"]}</a>'+(' · <a href="'+e(l['source'])+'">Site source</a>' if l.get('source') else '')+'</li>'
- body+=f'''</ul><h2>A question for your oncologist</h2><p>{e(s["ask"])}</p><details class="recordDetail"><summary>Registry details · {n}</summary><p>{e(s["title"])}</p><p>Sponsor · {e(s["sponsor"])}</p><a href="{s["registry"]}">Check current status and criteria on ClinicalTrials.gov ↗</a><small>{n} · Record updated {s["updated"]}</small></details>'''
+ body+=f'''</ul><h2>Ask your cancer doctor</h2><p>{e(s["ask"])}</p><details class="recordDetail"><summary>Official study details · {n}</summary><p>{e(s["title"])}</p><p>Sponsor · {e(s["sponsor"])}</p><a href="{s["registry"]}">See the latest study rules on ClinicalTrials.gov ↗</a><small>{n} · Record updated {s["updated"]}</small></details>'''
  category='treatments' if s['category']=='New treatments' else 'research'
  body+='<h2>Related studies</h2><div class="grid">'
  for t in related(s):
   body+=f'<article><h3><a href="{url(t)}">{e(t["name"])}</a></h3><small>{t["id"]}</small>{e(t["who"])}</article>'
  body+=f'</div><p><a href="/{category}/">Browse all {s["category"].lower()} →</a></p>'
  page(url(s),s['name']+' | '+n+' | Eva',s['what']+' See Australian sites and criteria for '+n+'.',s['name'],body,{'@type':'MedicalWebPage','citation':s['registry'],'mainEntity':{'@type':'MedicalStudy','name':s['title'],'identifier':n,'sameAs':s['registry'],'description':s['what'],'studyLocation':[{'@type':'Place','name':l['name']+', '+l['city']+', '+l['state']} for l in s['locations']]}})
-for category,path,desc in [('New treatments','treatments','Explore studies testing breast cancer treatments or new combinations. The study team can explain the risks, alternatives and how treatments are assigned.'),('General research','research','Explore breast cancer research on imaging, surgery, radiation and other questions about care. These studies may involve procedures or changes to treatment.')]:
+for category,path,desc in [('New treatments','treatments','Find trials testing new treatments or combinations. Ask about risks and how the team chooses your treatment.'),('General research','research','Find studies about scans, surgery, radiation and care. Some may change your treatment.')]:
  collection('/'+path+'/',category+' for breast cancer in Australia',desc,[s for s in rows if s['category']==category])
-page('/guide/','How to find a breast cancer clinical trial in Australia | Eva','Find nearby hospitals, understand eligibility checks and prepare questions about joining a breast cancer study.','How do I find a breast cancer trial?', '''<p>Start with your postcode and how far you can travel. You can browse without a pathology report or an account.</p><a class="cta" href="/">Find trials near me →</a>
+page('/guide/','How to find a breast cancer clinical trial in Australia | Eva','Find nearby hospitals, understand eligibility checks and prepare questions about joining a breast cancer study.','How do I find a breast cancer trial?', '''<p>Start with your postcode and how far you can travel. You don’t need test results or an account.</p><a class="cta" href="/">Find trials near me →</a>
 <h2>Which studies should I look at?</h2><p>Choose <a href="/treatments/">new treatments</a> to see medicines and combinations being tested. Choose <a href="/research/">general research</a> for studies that may involve scans, surgery or how existing care is given. Ask what changes for you if you take part.</p>
-<h2>What if I don’t know my HER2 status?</h2><p>Choose “I’m not sure”. This keeps studies in your results. Your breast biopsy or surgery pathology report may list HER2. Ask your care team to explain the final result if the report says 2+ or equivocal.</p>
-<h2>Can I join if I match?</h2><p>Only the trial team can confirm. They may need your previous treatment dates, test results and other information. Save a study or take its registry number to your appointment.</p>
+<h2>What if I don’t know my HER2 status?</h2><p>Choose “I’m not sure” to keep your results. Look for HER2 in the lab report from your biopsy or surgery. Ask your care team to explain the final result if the report says 2+ or equivocal.</p>
+<h2>Can I join if I match?</h2><p>Only the trial team can confirm. They may need your previous treatment dates, test results and other information. Save the study or bring its NCT number to your visit.</p>
 <p><a href="/resources/">Find breast cancer support</a> · <a href="/research/state-of-breast-cancer/">Read about treatment research</a></p><h2>What should I ask?</h2><p><a href="/tools/appointment-questions/">Make a question list</a> or <a href="/tools/travel-costs/">estimate your travel costs</a>.</p><ul><li>Is the nearest hospital still accepting participants?</li><li>Which tests, treatments and visits would be extra?</li><li>What are the possible risks and alternatives?</li><li>Do I need a referral, and who pays for travel?</li></ul><p>Use the contact details on the official registry record to reach the team.</p><p><a href="https://www.australianclinicaltrials.gov.au/">Australian Clinical Trials</a> · <a href="https://www.cancer.gov/types/breast/diagnosis/breast-cancer-biomarker-tests">HER2 information from the National Cancer Institute</a></p>''')
 page('/sources/','Where Eva gets trial information and how matching works','Understand the registry source, study categories, limitations of matching and how to check current availability.','Where does Eva get its information?',f'''<p>Eva helps people explore Australian breast cancer research. It does not determine eligibility or provide medical advice.</p>
-<h2>What is included?</h2><p>The <a href="/studies/">directory</a> uses a {pretty} snapshot from <a href="https://clinicaltrials.gov/">ClinicalTrials.gov</a>. Eva checks for a breast cancer condition and Australian sites marked as recruiting. Eva omits unnamed or disputed sites. Some trials include several cancer types.</p>
-<p>The finder checks for newer records in the background. The directory can differ from the finder. A study may stop recruiting at one hospital while remaining open elsewhere. Check the registry record and ask the hospital before making plans.</p>
-<p>Coverage is incomplete. You can also search the <a href="https://www.anzctr.org.au/">Australian New Zealand Clinical Trials Registry</a>.</p>
-<h2>How should I read the percentage?</h2><p>Eva counts how many of its selected checks your answers meet. For example, 2 out of 5 checks is 40%. This does not estimate your chance of joining or benefiting. Unknown answers leave a check open. A conflicting answer can remove a study from results.</p>
+<h2>What is included?</h2><p>The <a href="/studies/">directory</a> uses a {pretty} snapshot from <a href="https://clinicaltrials.gov/">ClinicalTrials.gov</a>. Eva looks for breast cancer studies at named Australian sites listed as open. We leave out disputed sites. Some trials include several cancer types.</p>
+<p>The finder checks for updates, so it may show newer results. Places can vary by hospital. Call before you travel.</p>
+<p>Eva may miss some trials. You can also search the <a href="https://www.anzctr.org.au/">Australian New Zealand Clinical Trials Registry</a>.</p>
+<h2>How should I read the percentage?</h2><p>A score of 40% means you meet 2 of 5 checks. It can’t tell you your chance of joining or how well treatment might work. Unknown answers leave a check open. A conflicting answer can remove a study from results.</p>
 <h2>What is saved?</h2><p>Saved studies stay in this browser. Remembering answers is optional. Other people using this browser may see saved information.</p>
 <p><a href="/studies.json">Download the public study directory (JSON)</a></p>''')
 # Standalone patient tools also work without a saved profile.
 for slug,title,description in [
  ('travel-costs','Estimate trial travel costs','Estimate the cost of travelling to a clinical trial in Australia, including transport, parking and overnight stays.'),
- ('appointment-questions','Questions for your trial visit','Build a printable list of questions for your oncologist about eligibility, treatment choices, risks, visits and costs.')]:
+ ('appointment-questions','Questions for your trial visit','Build a printable list of questions for your cancer doctor about eligibility, treatment choices, risks, visits and costs.')]:
  body=Path(slug+'.inc').read_text()
  page('/tools/'+slug+'/',title+' | Eva',description,title,body)
 home=Path('index.html').read_text()
-metadata='<meta name="google-site-verification" content="GxI8U2J7UZjBO3RSmOK1_ZuJ-TR4UqdBWFrZwX8Vsv8" />'+head('/','Breast cancer clinical trials near you in Australia | Eva','Search Australian breast cancer trials by postcode. Find hospitals, check study requirements and save trials to discuss with your oncologist.',{'@type':'WebSite','name':'Eva','alternateName':'Eva Health'})
+metadata='<meta name="google-site-verification" content="GxI8U2J7UZjBO3RSmOK1_ZuJ-TR4UqdBWFrZwX8Vsv8" />'+head('/','Breast cancer clinical trials near you in Australia | Eva','Search Australian breast cancer trials by postcode. Find hospitals, check study requirements and save trials to discuss with your cancer doctor.',{'@type':'WebSite','name':'Eva','alternateName':'Eva Health'})
 home=re.sub('<meta name="robots"[^>]*><title>.*?</title>',lambda _:metadata,home,count=1)
 home=home.replace('<footer>','<footer><a href="/studies/">Study directory</a><a href="/cities/">Cities</a><a href="/guide/">Patient guide</a><a href="/sources/">Sources</a>')
-intro='<main><h1>Find breast cancer trials near you</h1><p>Explore Australian hospitals, check study requirements and save studies for your oncologist.</p><a href="/studies/">Browse studies without JavaScript</a></main>'
+intro='<main><h1>Find breast cancer trials near you</h1><p>Explore Australian hospitals, check study requirements and save studies for your cancer doctor.</p><a href="/studies/">Browse all studies</a></main>'
 home=re.sub('<main>.*?</main>',intro,home,count=1,flags=re.S)
 write('index.html',home)
 write('studies.json',json.dumps(data,ensure_ascii=False,indent=2))

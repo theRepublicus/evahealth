@@ -24,7 +24,7 @@ function guideCard(s,topic,index,filter=''){
  const published=publishedIds.includes(s.id)
  const finder='../../finder.html#'+s.id
  const target=published?'/studies/'+s.id.toLowerCase()+'/':finder
- const check=published&&topic==='city'?`<a class="site-check" href="${finder}" aria-label="Check eligibility at ${safe(site.name)} for ${s.id}">Check eligibility at this site →</a>`:''
+ const check=published&&topic==='city'?`<a class="site-check" href="${finder}" aria-label="Could I join ${s.id} at ${safe(site.name)}?">Could I join? →</a>`:''
  const line=topic==='referrals'?s.ask:s.who
- return `<article data-id="${s.id}"><div class="cover">${studyIllustration(index,s.research)}</div><div class="copy"><small>${s.known?s.research?'General research':'New treatments':'Registry listing'} · ${s.id}</small><h3><a href="${target}">${safe(s.name)}</a></h3><p><strong>${topic==='referrals'?'Ask your oncologist':'Who it’s for'}</strong> · ${safe(line)}</p><p class="site">${safe(site.name)}<br>${safe([site.city,site.state].filter(Boolean).join(', '))}${sites.length>1?' · +'+(sites.length-1)+' more':''}</p><a class="open" href="${target}" aria-label="View study ${s.id}">View study →</a> ${check}</div></article>`
+ return `<article data-id="${s.id}"><div class="cover">${studyIllustration(index,s.research)}</div><div class="copy"><small>${s.known?s.research?'General research':'New treatments':'Registry listing'} · ${s.id}</small><h3><a href="${target}">${safe(s.name)}</a></h3><p><strong>${topic==='referrals'?'Ask your cancer doctor':'Who it’s for'}</strong> · ${safe(line)}</p><p class="site">${safe(site.name)}<br>${safe([site.city,site.state].filter(Boolean).join(', '))}${sites.length>1?' · +'+(sites.length-1)+' more':''}</p><a class="open" href="${target}" aria-label="View study ${s.id}">View study →</a> ${check}</div></article>`
 }

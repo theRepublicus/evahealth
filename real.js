@@ -25,11 +25,11 @@ const choices=['New treatments','General research'],savedKey='eva.registry.bookm
 try{for(const k of JSON.parse(localStorage.getItem(savedKey)||'[]'))if(/^NCT\d{8}$/.test(k))saved.add(k)}catch{}
 const quiz=[
  ['How old are you?',[], 'Studies often set age limits. Enter your age in whole years, or choose “I’m not sure”.'],
- ['How has your care team described your breast cancer?',['DCIS (stage 0)','Early invasive','Locally advanced','Metastatic (stage 4)'],'Some studies require cancer that has spread, while others are for early disease. Use your current diagnosis. If these words don’t fit, choose “I’m not sure”.'],
- ['What is your HER2 status?',['HER2-positive','HER2-negative'],'Some treatments depend on your HER2 result.'],
- ['What is your hormone receptor status?',['Positive (ER+ or PR+)','Negative (ER− and PR−)'],'Some studies test medicines that target oestrogen or progesterone receptors.'],
+ ['How has your care team described your breast cancer?',['DCIS (stage 0)','Early invasive','Locally advanced','Metastatic (stage 4)'],'Studies may be for different stages. If you’re unsure, choose “I’m not sure”.'],
+ ['What was your HER2 test result?',['HER2-positive','HER2-negative'],'Some treatments depend on your HER2 result.'],
+ ['What did your hormone receptor tests (ER and PR) show?',['Positive (ER+ or PR+)','Negative (ER− and PR−)'],'Some studies test medicines that target oestrogen or progesterone receptors.'],
  ['Where are you based?',[], 'Your postcode helps us show the nearest trials first.'],
- ['How far are you willing to travel?',['10 km','25 km','50 km','100 km','Anywhere in Australia'],'Distances are straight-line estimates from your postcode. Actual travel may be longer.']
+ ['How far can you travel?',['10 km','25 km','50 km','100 km','Anywhere in Australia'],'We estimate distance in a straight line. Driving may take you further.']
 ]
 let all=[],reviews={},locationFilter='',term='',category=0,limit=innerWidth<700?3:9,answers={},book=false,mode='list',stamp='',ready=false,statusText='',live=false,scrollAt=0,seen=0,token=0,focused='',timer
 const date=s=>s?new Date(s+'T00:00:00Z').toLocaleDateString('en-AU',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}):'Not stated'
@@ -697,9 +697,9 @@ function refine(id='',i=null,fromCard=false,draft={}){
  ${item?studyGuide(i,item):questionGuide(i)}
  ${i===0?`<form class="short row ageForm"><input id="ageAnswer" type="number" step="1" min="0" max="120" inputmode="numeric" required placeholder="Age in years" aria-label="Age in years" value="${answers[0]>=0?answers[0]:''}"><button class="primary">${fromCard&&!remaining.length?'Show results':'Continue'} ${t?'':'<span class="answerTotal" id="ageCount" aria-live="polite"></span>'} →</button></form>`:opts.map(choice).join('')}
  ${choice('I’m not sure',-1)}
- <p class="feedback">${fromCard?'Your results update when you finish.':t?'Only the study team can confirm eligibility.':'<span id="studyCount">'+countText()+'</span>'}</p>
+ <p class="feedback">${fromCard?'Your answer updates all studies.':t?'Only the study team can say if you can join.':'<span id="studyCount">'+countText()+'</span>'}</p>
  <div class="row"><button class="help" onclick="modal.close()">${fromCard?'Show results':t?'Back to study':Object.keys(answers).length?'Show results':'Skip to trials'}</button>${fromCard?'':`<button class="help" onclick="review('${id}')">Review answers</button>`}</div>
- ${t?`<div class="studyCriteria">${official(id,'Read the study criteria','#eligibility')}</div>`:''}`)
+ ${t?`<div class="studyCriteria">${official(id,'Read the full study rules','#eligibility')}</div>`:''}`)
  if(fromCard){
   modal.querySelector('.row button.help').onclick=()=>applyCardChecks(id,draft)
   modal.querySelector('.close').setAttribute('aria-label','Cancel study check')

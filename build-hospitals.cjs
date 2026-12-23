@@ -27,10 +27,10 @@ module.exports=({prod,code,groups,areas,logo,notes,stamp,jsonCity})=>{
  <body><header class="wrap"><a href="../../" class="logo" aria-label="Eva home">${logo}eva</a><nav><a href="../../cities/">All cities</a><a href="../../#saved" class="pill">♡ My trials</a></nav></header>
  <main><div class="hero"><div class="wrap"><div><a href="../../cities/${a.slug}/">← ${a.name} studies</a><h1>${safe(name)}</h1>
  <p>${safe(place)}${addr?'<br>'+safe(addr):''}<br><a href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(name+' '+(addr||place)+' Australia')}">View map ↗</a>${phone?'<br>Reception · '+phoneLink(phone):''}</p>
- <div class="actions"><a class="pill" href="#studies">See studies &amp; contacts ↓</a>${url?'<a href="'+safe(url)+'">Site website ↗</a>':''}</div></div>
+ <div class="actions"><a class="pill" href="#studies">Trials &amp; contacts ↓</a>${url?'<a href="'+safe(url)+'">Hospital website ↗</a>':''}</div></div>
  <div class="scene">${w>=500?image:studyIllustration(a.art)+image}</div></div></div>
- <section id="studies" class="wrap"><h2>Breast cancer trials</h2><p>Check eligibility and available places with the study team before travelling.</p>
- <p class="note"><strong aria-live="polite" id="count">${totalText(rows.length)}</strong> · ClinicalTrials.gov · <span id="updated">Saved data from ${stamp}</span></p>
+ <section id="studies" class="wrap"><h2>Breast cancer trials</h2><p>Before travelling, ask the team if you can join.</p>
+ <p class="note"><strong aria-live="polite" id="count">${totalText(rows.length)}</strong> · ClinicalTrials.gov · <span id="updated">As of ${stamp}</span></p>
  <div class="grid" id="list">${hospitalCards(rows,name,contacts)}</div></section>
  <div class="band"><section class="wrap"><h2>Looking for more options?</h2><div class="links"><a href="../../cities/${a.slug}/">More in ${a.name} →</a><a href="../../">Search by postcode →</a><a href="../../guides/referrals/">How referrals work →</a></div></section></div></main>
  <footer><div class="wrap"><a href="../../">Eva trial finder</a><a href="../">Photo credits</a><a href="https://clinicaltrials.gov/">ClinicalTrials.gov</a></div></footer>

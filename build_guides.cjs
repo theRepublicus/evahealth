@@ -29,13 +29,13 @@ for(const t of topics){
  <link rel="stylesheet" href="../style.css"><script src="../app.js" defer></script></head>
  <body><header class="wrap"><a class="logo" href="../../" aria-label="Eva home">${logo}eva</a><nav><a href="#guides">Guides</a><a class="pill" href="../../#saved">♡ My trials</a></nav></header>
  <main><div class="hero"><div class="wrap"><h1>${t.title} <em>${t.accent}</em></h1><p>${t.intro}</p><div class="actions"><a class="pill" href="#studies">See studies ↓</a><a href="../../">Find trials near me</a></div></div>${studyIllustration(t.art,t.slug==='referrals')}</div>
- <section class="wrap tips"><h2>${t.heading}</h2><p>${t.text}</p><div class="grid">${t.tips.map(([h,p],i)=>`<div class="tip"><span>0${i+1}</span><h3>${h}</h3><p>${p}</p></div>`).join('')}</div><div class="question"><strong>Ask your oncologist</strong> &nbsp; “${t.question}”</div></section>
+ <section class="wrap tips"><h2>${t.heading}</h2><p>${t.text}</p><div class="grid">${t.tips.map(([h,p],i)=>`<div class="tip"><span>0${i+1}</span><h3>${h}</h3><p>${p}</p></div>`).join('')}</div><div class="question"><strong>Ask your cancer doctor</strong> &nbsp; “${t.question}”</div></section>
  <div class="band"><section class="wrap" id="studies"><div class="bar"><h2>${t.list}</h2>${filters?`<select id="picker" aria-label="Filter studies by ${t.slug==='travel'?'location':'HER2 status'}">${Object.entries(filters).map(([v,l])=>`<option value="${v}">${l}</option>`).join('')}</select>`:''}</div>
- <p>${t.note} Only the study team can confirm eligibility and availability.</p>
- <p class="note"><strong id="count" aria-live="polite">${rows.length} studies</strong> · ClinicalTrials.gov · <span id="stamp">Saved data from ${stamp}</span></p>
+ <p>${t.note} Only the study team can say if you can join.</p>
+ <p class="note"><strong id="count" aria-live="polite">${rows.length} studies</strong> · ClinicalTrials.gov · <span id="stamp">As of ${stamp}</span></p>
  <div class="grid" id="list">${rows.slice(0,6).map((s,i)=>guideCard(s,t.slug,i)).join('')}</div>
  <button id="more" ${rows.length<=6?'hidden':''}>Show ${Math.max(0,Math.min(6,rows.length-6))} more ↓</button>
- <noscript><p>Check current status in the registry.</p>${rows.map(s=>`<p><a href="https://clinicaltrials.gov/study/${s.id}">${safe(s.name)} · ${s.id}</a></p>`).join('')}</noscript></section></div>
+ <noscript><p>Check for updates on ClinicalTrials.gov.</p>${rows.map(s=>`<p><a href="https://clinicaltrials.gov/study/${s.id}">${safe(s.name)} · ${s.id}</a></p>`).join('')}</noscript></section></div>
  <section id="guides" class="wrap"><h2>More patient guides</h2><div class="links">${links(topics.filter(i=>i!==t),'../')}<a href="../../#results">Browse all studies →</a></div><p class="note">Further reading · <a href="${source}">${t.label||'Breast cancer biomarker testing'}</a></p></section></main>
  <footer><div class="wrap"><a href="../../">Eva trial finder</a><a href="https://clinicaltrials.gov/">ClinicalTrials.gov</a><a href="../../team.html">Study coordinator →</a></div></footer>
  <script type="application/json" id="guide-data">${json({topic:t.slug,initial:rows})}</script></body></html>`
@@ -61,17 +61,17 @@ for(const a of [null,...areas]){
  const dest=cityRoot+(slug?'/'+slug:'')
  const canonical='https://evahealth.com.au/cities/'+(slug?slug+'/':'')
  const title='Breast cancer clinical trials '+(city?'in '+city:'by Australian city')
- const intro=city?'Choose a hospital to see its trials, or browse all studies in '+city+'.':'Choose a city to see local hospitals, research centres and breast cancer trials across Australia.'
+ const intro=city?'Choose a hospital or browse all local studies.':'Choose a city to see local hospitals, research centres and breast cancer trials across Australia.'
  const header=`<header class="wrap"><a class="logo" href="${up}" aria-label="Eva home">${logo}eva</a><nav><a href="${up}guides/travel/">Travel guide</a><a class="pill" href="${up}#saved">♡ My trials</a></nav></header>`
- const hero=`<div class="hero"><div class="wrap">${city?'<div class="citynav"><a href="../">All cities</a> &nbsp; / &nbsp; '+a.state+'</div>':''}<h1>Breast cancer clinical trials <em>${city?'in '+city:'by city'}</em></h1><p>${intro}</p><div class="actions"><a id="jump" class="pill" href="${city?rows.length?'#studies':'#empty':'#browse'}">${city?rows.length?'See local studies':'Other options':'Choose a city'} ↓</a><a href="${up}">Search by postcode</a></div></div>${studyIllustration(a?.art??1)}</div>`
- const note=`<p class="note">ClinicalTrials.gov · <span id="updated">Saved data from ${stamp}</span></p>`
+ const hero=`<div class="hero"><div class="wrap">${city?'<div class="citynav"><a href="../">All cities</a> &nbsp; / &nbsp; '+a.state+'</div>':''}<h1>Breast cancer clinical trials <em>${city?'in '+city:'by city'}</em></h1><p>${intro}</p><div class="actions"><a id="jump" class="pill" href="${city?rows.length?'#studies':'#empty':'#browse'}">${city?rows.length?'See local studies':'Other options':'Choose a city'} ↓</a><a href="${up}">Find trials by postcode</a></div></div>${studyIllustration(a?.art??1)}</div>`
+ const note=`<p class="note">ClinicalTrials.gov · <span id="updated">As of ${stamp}</span></p>`
  const body=city?`<div id="local" ${rows.length?'':'hidden'}><section class="wrap"><h2>Hospitals and research centres</h2>${note}<div id="sites">${siteButtons(rows)}</div><button id="allSites">Show all sites ↓</button></section>
  <div class="band"><section class="wrap" id="studies"><div class="bar"><h2>Recruiting studies in ${city}</h2><button hidden id="clear">All local sites</button></div>
- <div id="count" tabindex="-1" aria-live="polite">${totalText(rows.length)}</div><p>Some studies have more than one site. Confirm availability and eligibility with the study team before travelling.</p>
+ <div id="count" tabindex="-1" aria-live="polite">${totalText(rows.length)}</div><p>Call before travelling to check if you can join.</p>
  <div class="grid" id="cards">${rows.slice(0,6).map((s,i)=>cityCard(s,i,'')).join('')}</div><button id="expand" ${rows.length<=6?'hidden':''}>Show ${Math.max(0,Math.min(6,rows.length-6))} more ↓</button>
  <noscript>${rows.map(s=>`<p><a href="https://clinicaltrials.gov/study/${s.id}">${safe(s.name)} · ${s.id}</a></p>`).join('')}</noscript>
  </section></div></div>
- <section class="wrap" id="empty" ${rows.length?'hidden':''}><h2>No local studies listed right now</h2><small id="emptyDate">Saved data from ${stamp}</small><p>Eva has no named recruiting site in the ${city} area in this search. Other studies may be available through your care team or the <a href="https://www.anzctr.org.au/">Australian New Zealand Clinical Trials Registry</a>.</p><nav><a class="pill" href="../">Check another city →</a><a href="../../#results">Browse all Australian trials</a></nav></section>
+ <section class="wrap" id="empty" ${rows.length?'hidden':''}><h2>No local studies listed right now</h2><small id="emptyDate">As of ${stamp}</small><p>Eva has no named recruiting site in the ${city} area in this search. Other studies may be available through your care team or the <a href="https://www.anzctr.org.au/">Australian New Zealand Clinical Trials Registry</a>.</p><nav><a class="pill" href="../">Check another city →</a><a href="../../#results">Browse all Australian trials</a></nav></section>
  <section class="wrap"><h2>Planning your visits</h2><p>Ask which visits need to happen at the trial hospital and whether you can have blood tests or scans closer to home. Check travel costs before booking.</p><div class="links"><a href="../../guides/travel/">Travel and accommodation →</a><a href="../../guides/referrals/">Asking for a referral →</a><a href="../">Other Australian cities →</a></div></section>`:
  `<section class="wrap" id="browse"><h2>Find your nearest centre</h2><p>Counts include named sites in each city and its surrounding suburbs. One study may appear in several cities.</p>${note}<div id="directory">${cityLinks(groups,'./')}</div></section>`
  const links=city?rows.map(s=>({name:s.name,url:'https://clinicaltrials.gov/study/'+s.id})):areas.map(t=>({name:t.name,url:canonical+t.slug+'/'}))
