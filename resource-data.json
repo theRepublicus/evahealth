@@ -1,0 +1,719 @@
+{
+  "dateChecked": "2026-12-23",
+  "country": "AU",
+  "publisher": "Eva Health",
+  "resources": [
+    {
+      "org": "Breast Cancer Network Australia",
+      "title": "Just diagnosed? Start here",
+      "desc": "Learn what may happen after a breast cancer diagnosis and how to prepare for your first appointments.",
+      "url": "https://www.bcna.org.au/recently-diagnosed/",
+      "tags": [
+        "diagnosis"
+      ],
+      "keywords": "BCNA new diagnosed early first steps appointments BCNA",
+      "priority": "diagnosis"
+    },
+    {
+      "org": "McGrath Foundation",
+      "title": "Find a cancer care nurse",
+      "desc": "Find a McGrath nurse for free practical and emotional support during or after treatment.",
+      "url": "https://www.mcgrathfoundation.com.au/get-support/find-a-nurse/",
+      "tags": [
+        "support",
+        "treatment",
+        "life",
+        "access",
+        "diagnosis"
+      ],
+      "keywords": "specialist breast care nurse directory support",
+      "priority": "diagnosis"
+    },
+    {
+      "org": "Breast Cancer Network Australia",
+      "title": "Living with metastatic breast cancer",
+      "desc": "Explore treatment and support when breast cancer has spread to other parts of the body.",
+      "url": "https://www.bcna.org.au/metastatic-breast-cancer/",
+      "tags": [
+        "advanced",
+        "treatment",
+        "support"
+      ],
+      "keywords": "BCNA stage IV stage 4 secondary spread metastatic stage 4 advanced stage IV secondary spread BCNA support late stage 4"
+    },
+    {
+      "org": "Cancer Council Australia",
+      "title": "Get help with costs and travel",
+      "desc": "Check what support may be available for transport, accommodation, money or legal concerns. Services vary by location.",
+      "url": "https://www.cancer.org.au/support-and-services/financial-assistance",
+      "tags": [
+        "costs",
+        "family",
+        "access"
+      ],
+      "keywords": "regional rural financial travel legal bills family carers costs",
+      "logo": "cc.svg"
+    },
+    {
+      "org": "Breast Cancer Network Australia",
+      "title": "Meet others online",
+      "desc": "Connect with people affected by breast cancer. Read shared experiences or join the network to take part.",
+      "url": "https://www.bcna.org.au/online-network/",
+      "tags": [
+        "support",
+        "life",
+        "advanced"
+      ],
+      "keywords": "BCNA peer community forum chat metastatic stage 4 advanced stage IV secondary spread BCNA support late stage 4"
+    },
+    {
+      "org": "Breast Cancer Network Australia",
+      "title": "Read your pathology report",
+      "desc": "Find the words that describe your cancer and the tests used to plan treatment.",
+      "tags": [
+        "diagnosis",
+        "treatment"
+      ],
+      "keywords": "her2 er pr markers biopsy grade receptors BCNA BCNA",
+      "url": "https://www.bcna.org.au/resources/screening-and-diagnosis/waiting-for-breast-cancer-test-results-or-diagnosis/understand-your-pathology-report/",
+      "priority": "diagnosis"
+    },
+    {
+      "org": "Cancer Council Australia",
+      "title": "Read cancer information in your language",
+      "desc": "Look for translated resources about cancer, treatment and support. Topics vary by language.",
+      "url": "https://www.cancer.org.au/support-and-services/multilingual-resources",
+      "tags": [
+        "access",
+        "family",
+        "language"
+      ],
+      "keywords": "translated multilingual languages translations translator interpreter translation multilingual non English languages family carers",
+      "logo": "cc.svg"
+    },
+    {
+      "org": "Cancer Council Australia",
+      "title": "Find First Nations cancer resources",
+      "desc": "Explore information and support for Aboriginal and Torres Strait Islander people and their families.",
+      "url": "https://www.cancer.org.au/support-and-services/information-for-aboriginal-and-torres-strait-islanders",
+      "tags": [
+        "access",
+        "family",
+        "support",
+        "first"
+      ],
+      "keywords": "First Nations Indigenous Aboriginal Torres Strait Islander family carers support",
+      "logo": "cc.svg"
+    },
+    {
+      "org": "Breast Cancer Trials",
+      "title": "Decide whether to join a trial",
+      "desc": "Explore reasons to consider a clinical trial before discussing possible benefits and risks with your oncologist.",
+      "url": "https://www.breastcancertrials.org.au/research/why-participate-in-a-clinical-trial/",
+      "tags": [
+        "trials",
+        "treatment"
+      ],
+      "keywords": "research clinical participation"
+    },
+    {
+      "org": "Breast Cancer Network Australia",
+      "title": "Talk to someone about breast cancer",
+      "desc": "Get free, confidential support. Check opening hours or request a callback from the helpline.",
+      "url": "https://www.bcna.org.au/helpline/",
+      "tags": [
+        "support",
+        "diagnosis",
+        "family",
+        "advanced"
+      ],
+      "keywords": "BCNA telephone help advice speak metastatic stage 4 advanced stage IV secondary spread BCNA family carers support late stage 4",
+      "phone": "1800 500 258",
+      "priority": "support"
+    },
+    {
+      "org": "Cancer Council Australia",
+      "title": "Speak with Cancer Council",
+      "desc": "Patients, carers, friends and family can speak confidentially with a trained adviser. Phone charges may apply.",
+      "url": "https://www.cancer.org.au/support-and-services/cancer-council-13-11-20",
+      "tags": [
+        "support",
+        "family"
+      ],
+      "keywords": "telephone helpline talk emotional support family carers support",
+      "phone": "13 11 20",
+      "logo": "cc.svg",
+      "priority": "support"
+    },
+    {
+      "org": "Counterpart",
+      "title": "Peer support for women in Victoria with advanced cancer",
+      "desc": "Women living or receiving care in Victoria can speak with a trained volunteer. Some volunteers also live with metastatic cancer.",
+      "tags": [
+        "advanced",
+        "support",
+        "local"
+      ],
+      "keywords": "stage 4 secondary stage IV spread peer VIC metastatic stage 4 advanced stage IV secondary spread support late stage 4",
+      "url": "https://counterpart.org.au/peer-support/for-women-with-advanced-metastatic-cancer/"
+    },
+    {
+      "org": "Breast Cancer Network Australia",
+      "title": "Get help with symptoms and quality of life",
+      "desc": "Learn how palliative care can help with pain, other symptoms and support for your family alongside cancer treatment.",
+      "tags": [
+        "advanced",
+        "family",
+        "treatment"
+      ],
+      "keywords": "metastatic stage 4 pain comfort BCNA metastatic stage 4 advanced stage IV secondary spread BCNA family carers late stage 4",
+      "url": "https://www.bcna.org.au/resources/articles/palliative-care/"
+    },
+    {
+      "org": "National Breast Cancer Foundation",
+      "title": "Understand stages and types",
+      "desc": "Find out what staging means and how breast cancer types differ. Ask your care team what your own results mean.",
+      "url": "https://nbcf.org.au/about-breast-cancer/diagnosis/",
+      "tags": [
+        "diagnosis"
+      ],
+      "keywords": "NBCF subtype pathology stage tumour",
+      "logo": "nbcf.svg"
+    },
+    {
+      "org": "Breast Cancer Network Australia",
+      "title": "Explore your treatment options",
+      "desc": "Learn about surgery, chemotherapy and other treatments before discussing the choices with your care team.",
+      "url": "https://www.bcna.org.au/resources/treatments/",
+      "tags": [
+        "treatment",
+        "diagnosis"
+      ],
+      "keywords": "BCNA radiation radiotherapy medicine hormone therapy BCNA",
+      "priority": "treatment"
+    },
+    {
+      "org": "Cancer Council Australia",
+      "title": "Breast cancer in men",
+      "desc": "Read about symptoms, tests and treatment for men with breast cancer.",
+      "url": "https://www.cancer.org.au/types-of-cancer/breast-cancer-in-men",
+      "tags": [
+        "diagnosis",
+        "treatment",
+        "access"
+      ],
+      "keywords": "male men man",
+      "logo": "cc.svg"
+    },
+    {
+      "org": "Breast Cancer Network Australia",
+      "title": "Find a local support group",
+      "desc": "Search for breast cancer services and groups near you.",
+      "url": "https://www.bcna.org.au/services-and-support-groups/",
+      "tags": [
+        "support",
+        "access"
+      ],
+      "keywords": "BCNA directory postcode community peer BCNA support"
+    },
+    {
+      "org": "Inherited Cancers Australia",
+      "title": "Ask about inherited cancer risk",
+      "desc": "Learn what genetic testing can tell you and your family, and when to ask about genetic counselling.",
+      "url": "https://www.inheritedcancers.org.au/i-want-to-test/genetic-testing",
+      "tags": [
+        "family",
+        "diagnosis"
+      ],
+      "keywords": "BRCA1 BRCA2 family history inherited genetics family carers",
+      "logo": "her.png"
+    },
+    {
+      "org": "Dragons Abreast Australia",
+      "title": "Find a dragon boat group",
+      "desc": "Look for paddling groups for people who have had breast cancer. Ask your team when it’s safe to start.",
+      "url": "https://dragonsabreast.com.au/group-locations-new/",
+      "tags": [
+        "life",
+        "support"
+      ],
+      "keywords": "exercise physical activity recovery peer survivors support",
+      "logo": "dsa.png"
+    },
+    {
+      "org": "Breast Cancer Trials",
+      "title": "Explore open breast cancer trials",
+      "desc": "Browse studies run by Breast Cancer Trials. Check with each study team about locations, openings and eligibility.",
+      "url": "https://www.breastcancertrials.org.au/research/open-clinical-trials/",
+      "tags": [
+        "trials"
+      ],
+      "keywords": "BCT research recruiting Australian New Zealand"
+    },
+    {
+      "org": "Breast Cancer Trials",
+      "title": "Ask about trial screening from home",
+      "desc": "If you live outside a major city, ask your oncologist about a referral for remote pre-screening for selected trials.",
+      "url": "https://www.breastcancertrials.org.au/research/remote-telehealth-pre-screening-process/",
+      "tags": [
+        "trials",
+        "access"
+      ],
+      "keywords": "remote telehealth rural regional molecular pre screening"
+    },
+    {
+      "org": "Breast Cancer Network Australia",
+      "title": "Help shape breast cancer services",
+      "desc": "Find ways to use your experience of breast cancer to inform research, policy and care.",
+      "url": "https://www.bcna.org.au/our-advocacy/for-consumers/",
+      "tags": [
+        "life",
+        "trials"
+      ],
+      "keywords": "BCNA advocacy consumer representatives advisory lived experience BCNA"
+    },
+    {
+      "org": "Cancer Hub",
+      "title": "Find support for Mob",
+      "desc": "Aboriginal and Torres Strait Islander young people, parents and families affected by cancer can call to talk through what they need.",
+      "tags": [
+        "access",
+        "family",
+        "support",
+        "first"
+      ],
+      "keywords": "First Nations Indigenous family children Aboriginal Torres Strait Islander family carers support",
+      "url": "https://cancerhub.org.au/support-for-mob/",
+      "phone": "1800 431 312",
+      "logo": "sup1.webp"
+    },
+    {
+      "org": "Cancer Council Victoria",
+      "title": "Find translated resources in Victoria",
+      "desc": "Choose your language to find translated resources. The available topics vary by language.",
+      "tags": [
+        "access",
+        "diagnosis",
+        "language",
+        "local"
+      ],
+      "keywords": "multilingual translation Chinese Arabic Vietnamese Greek interpreter CALD translator interpreter translation multilingual non English languages",
+      "url": "https://www.cancervic.org.au/languages",
+      "logo": "vic.webp"
+    },
+    {
+      "org": "TIS National",
+      "title": "Get help with interpreting",
+      "desc": "Choose your language to learn how to use an interpreter when contacting an Australian organisation.",
+      "tags": [
+        "access",
+        "language"
+      ],
+      "keywords": "translation interpreters non English speaking language support translator interpreter translation multilingual non English languages",
+      "url": "https://www.tisnational.gov.au/en/Who/We-speak-your-language/TIS-Multilingual-support"
+    },
+    {
+      "org": "Breast Cancer Care WA",
+      "title": "Get practical help in Western Australia",
+      "desc": "People with breast cancer in WA can ask about free nursing, counselling, financial help and regional support.",
+      "tags": [
+        "support",
+        "costs",
+        "diagnosis",
+        "access",
+        "local"
+      ],
+      "keywords": "WA Perth money bills regional nurse Western Australia support costs",
+      "url": "https://breastcancer.org.au/",
+      "phone": "08 9324 3703"
+    },
+    {
+      "org": "NSW Health · IPTAAS",
+      "title": "Check travel subsidies in NSW",
+      "desc": "Check distance and other requirements for help with travel and accommodation for specialist care in NSW.",
+      "tags": [
+        "costs",
+        "access",
+        "local"
+      ],
+      "keywords": "travel assistance accommodation rural remote subsidy New South Wales petrol costs",
+      "url": "https://www.iptaas.health.nsw.gov.au/for-patients/faqs",
+      "phone": "1800 478 227"
+    },
+    {
+      "org": "Angel Flight Australia",
+      "title": "Ask about flights for medical visits",
+      "desc": "If travel from a remote or rural area is difficult, ask your doctor, nurse or social worker about a referral for a non-emergency flight.",
+      "tags": [
+        "costs",
+        "access"
+      ],
+      "keywords": "rural transport flights hospital travel costs",
+      "url": "https://www.angelflight.org.au/about/how-does-angel-flight-work/",
+      "logo": "sup14.webp"
+    },
+    {
+      "org": "Cancer Council Queensland",
+      "title": "Find a ride to treatment in Queensland",
+      "desc": "Check participating hospitals and distance limits for help getting to treatment. Availability depends on your area.",
+      "tags": [
+        "costs",
+        "access",
+        "treatment",
+        "local"
+      ],
+      "keywords": "Queensland QLD ride bus transport driver regional costs",
+      "url": "https://cancerqld.org.au/support-services/how-we-can-help/transport-to-treatment/",
+      "logo": "qld.webp"
+    },
+    {
+      "org": "Canrefer",
+      "title": "Find cancer specialists in NSW or the ACT",
+      "desc": "Search by cancer type and location for specialists and hospitals in New South Wales and the Australian Capital Territory.",
+      "tags": [
+        "diagnosis",
+        "treatment",
+        "access",
+        "local"
+      ],
+      "keywords": "referral team Sydney Canberra doctor oncology NSW ACT",
+      "url": "https://www.canrefer.org.au/"
+    },
+    {
+      "org": "Canteen Australia",
+      "title": "Get support for a young person",
+      "desc": "Australians aged 12 to 25 affected by their own or a family member’s cancer can get free counselling and peer support.",
+      "tags": [
+        "family",
+        "support"
+      ],
+      "keywords": "young adults teens teenage children youth parents family carers support",
+      "url": "https://www.canteen.org.au/young-people",
+      "logo": "sup2.webp",
+      "priority": "family"
+    },
+    {
+      "org": "Camp Quality",
+      "title": "Help a child when a parent has cancer",
+      "desc": "Families with a child aged 0 to 15 facing their own cancer or a parent or caregiver’s diagnosis can register for family programs.",
+      "tags": [
+        "family",
+        "support"
+      ],
+      "keywords": "children kids carers parents camps family carers support",
+      "url": "https://www.campquality.org.au/how-we-help/register-your-family/",
+      "priority": "family"
+    },
+    {
+      "org": "Cancer Chicks",
+      "title": "Meet other young women with cancer",
+      "desc": "Explore peer groups, events and retreats for young women during and after cancer. Check the requirements for each program.",
+      "tags": [
+        "support",
+        "life"
+      ],
+      "keywords": "young women connection loneliness friends support",
+      "url": "https://www.cancerchicks.org.au/support",
+      "logo": "sup19.webp"
+    },
+    {
+      "org": "Cancer Council NSW",
+      "title": "Care for someone with advanced cancer",
+      "desc": "Learn how to support someone whose cancer has spread and how to look after yourself as a carer.",
+      "tags": [
+        "family",
+        "advanced",
+        "local"
+      ],
+      "keywords": "caregiver metastatic partner spouse stage IV stage 4 metastatic stage 4 advanced stage IV secondary spread family carers late stage 4 caregiver",
+      "url": "https://www.cancercouncil.com.au/cancer-information/carers/caring-for-someone-with-advanced-cancer/",
+      "logo": "nsw.webp",
+      "priority": "family"
+    },
+    {
+      "org": "Look Good Feel Better",
+      "title": "Get help with changes to your appearance",
+      "desc": "People with cancer can book online or in-person workshops on managing visible changes during treatment.",
+      "tags": [
+        "life",
+        "treatment",
+        "support"
+      ],
+      "keywords": "appearance hair loss wigs makeup skin body image support",
+      "url": "https://lgfb.org.au/for-patients/workshop-registration/",
+      "logo": "sup6.webp"
+    },
+    {
+      "org": "Cancer Council NSW",
+      "title": "Get a lift to treatment in NSW",
+      "desc": "If getting to treatment is difficult, check whether volunteer drivers cover your area and how to request a ride.",
+      "tags": [
+        "costs",
+        "access",
+        "local"
+      ],
+      "keywords": "New South Wales transport travel driver help NSW costs",
+      "url": "https://www.cancercouncil.com.au/get-support/transport-to-treatment/",
+      "logo": "nsw.webp"
+    },
+    {
+      "org": "Cancer Council Victoria",
+      "title": "Find financial or legal advice in Victoria",
+      "desc": "Explore financial counselling and legal support if cancer is affecting your income or bills.",
+      "tags": [
+        "costs",
+        "local"
+      ],
+      "keywords": "VIC money work debt VIC costs",
+      "url": "https://www.cancervic.org.au/get-support/services/financial-legal",
+      "logo": "vic.webp"
+    },
+    {
+      "org": "Cancer Council SA",
+      "title": "Find a place to stay in Adelaide",
+      "desc": "Regional South Australians travelling for cancer treatment can check rooms and booking details at Greenhill Lodge.",
+      "tags": [
+        "costs",
+        "access",
+        "local"
+      ],
+      "keywords": "SA South Australia rural travel accommodation SA costs",
+      "url": "https://www.cancersa.org.au/get-support/support-services/greenhill-lodge-accommodation",
+      "logo": "sa.webp"
+    },
+    {
+      "org": "Cancer Council WA",
+      "title": "Find your way through care in WA",
+      "desc": "Ask the navigation service about local support, practical needs and the next steps after a diagnosis.",
+      "tags": [
+        "support",
+        "access",
+        "diagnosis",
+        "local"
+      ],
+      "keywords": "Western Australia Perth care navigator WA support",
+      "url": "https://cancerwa.asn.au/cancer-support/get-support/",
+      "logo": "wa.webp"
+    },
+    {
+      "org": "Cancer Council Tasmania",
+      "title": "Find local support in Tasmania",
+      "desc": "Choose Supportive care in Tasmania to find services. Ask about transport and financial assistance referrals.",
+      "tags": [
+        "support",
+        "access",
+        "costs",
+        "local"
+      ],
+      "keywords": "TAS Hobart travel treatment money TAS support costs",
+      "url": "https://www.cancer.org.au/tas",
+      "logo": "tas.webp"
+    },
+    {
+      "org": "Cancer Council Northern Territory",
+      "title": "Find cancer support in the Northern Territory",
+      "desc": "Use the local contact details to ask about support for you or someone you care for.",
+      "tags": [
+        "support",
+        "family",
+        "access",
+        "local"
+      ],
+      "keywords": "NT Darwin Alice Springs carers NT family carers support",
+      "url": "https://www.cancer.org.au/nt",
+      "logo": "nt.webp"
+    },
+    {
+      "org": "Cancer Council ACT",
+      "title": "Find services in and around Canberra",
+      "desc": "Look up local cancer services for patients, family members and friends in the ACT and surrounding areas.",
+      "tags": [
+        "support",
+        "access",
+        "family",
+        "local"
+      ],
+      "keywords": "Australian Capital Territory carers ACT family carers support",
+      "url": "https://www.actcancer.org/information/cancer-services-directory/",
+      "logo": "act.webp"
+    },
+    {
+      "org": "Rare Cancers Australia",
+      "title": "Get help with a rare cancer diagnosis",
+      "desc": "If your team has described your cancer as rare, ask for help navigating care and exploring clinical trials.",
+      "tags": [
+        "support",
+        "trials"
+      ],
+      "keywords": "rare subtype access support",
+      "url": "https://www.rarecancers.org.au/how-we-help-you/clinical-support/",
+      "logo": "rare.webp"
+    },
+    {
+      "org": "Consumers Health Forum of Australia",
+      "title": "Have a say in health services",
+      "desc": "Find opportunities to share your experience as a patient or carer and help shape Australian healthcare.",
+      "tags": [
+        "support",
+        "family"
+      ],
+      "keywords": "advocacy consumer voice policy participation family carers support",
+      "url": "https://www.chf.org.au/get-involved/consumer-engagement-opportunities",
+      "logo": "consumer.webp"
+    },
+    {
+      "org": "Breast Cancer Network Australia",
+      "title": "Check swelling after treatment",
+      "desc": "Learn about lymphoedema, signs to watch for and where to get help for swelling.",
+      "tags": [
+        "life",
+        "treatment"
+      ],
+      "keywords": "arm swollen lymph nodes BCNA BCNA",
+      "url": "https://www.bcna.org.au/resources/side-effects/a-to-z-of-side-effects/lymphoedema/",
+      "priority": "life"
+    },
+    {
+      "org": "Breast Cancer Network Australia",
+      "title": "Consider breast surgery and reconstruction",
+      "desc": "Compare surgery options and read about reconstruction or staying flat after a mastectomy.",
+      "tags": [
+        "treatment",
+        "diagnosis"
+      ],
+      "keywords": "lumpectomy breasts BCNA BCNA",
+      "url": "https://www.bcna.org.au/resources/surgery-and-breast-reconstruction/",
+      "priority": "treatment"
+    },
+    {
+      "org": "Breast Cancer Network Australia",
+      "title": "Ask about fertility before treatment",
+      "desc": "Find out how treatment can affect having children and what to discuss before it starts.",
+      "tags": [
+        "treatment",
+        "family"
+      ],
+      "keywords": "pregnancy eggs IVF young BCNA BCNA family carers",
+      "url": "https://www.bcna.org.au/resources/treatments/fertility-and-breast-cancer-treatment/"
+    },
+    {
+      "org": "Breast Cancer Network Australia",
+      "title": "Ask for a second opinion",
+      "desc": "Find out how to talk with your team about getting advice from another specialist.",
+      "tags": [
+        "diagnosis",
+        "treatment"
+      ],
+      "keywords": "choices BCNA BCNA",
+      "url": "https://www.bcna.org.au/resources/treatments/second-opinions-about-treatment-and-providers/"
+    },
+    {
+      "org": "Breast Cancer Network Australia",
+      "title": "Manage fatigue",
+      "desc": "Understand why you may feel exhausted and what to discuss with your team.",
+      "tags": [
+        "life",
+        "treatment"
+      ],
+      "keywords": "tired energy BCNA BCNA",
+      "url": "https://www.bcna.org.au/resources/side-effects/a-to-z-of-side-effects/fatigue/",
+      "priority": "life"
+    },
+    {
+      "org": "Breast Cancer Network Australia",
+      "title": "Manage menopause symptoms",
+      "desc": "Learn about ways to manage symptoms that can start during treatment.",
+      "tags": [
+        "life",
+        "treatment"
+      ],
+      "keywords": "hot flushes BCNA BCNA",
+      "url": "https://www.bcna.org.au/resources/side-effects/a-to-z-of-side-effects/menopausal-side-effects/reduce-menopause-symptoms-from-treatment/"
+    },
+    {
+      "org": "Breast Cancer Network Australia",
+      "title": "Talk about intimacy",
+      "desc": "Find information on sexual wellbeing and how breast cancer can affect intimacy.",
+      "tags": [
+        "life",
+        "family"
+      ],
+      "keywords": "sex relationships BCNA BCNA family carers",
+      "url": "https://www.bcna.org.au/resources/articles/sexual-wellbeing/"
+    },
+    {
+      "org": "Breast Cancer Network Australia",
+      "title": "Plan for work during treatment",
+      "desc": "Consider how to discuss your needs at work and adjust your routine.",
+      "tags": [
+        "life",
+        "costs"
+      ],
+      "keywords": "job employment leave BCNA BCNA costs",
+      "url": "https://www.bcna.org.au/resources/articles/working-through-treatment/"
+    },
+    {
+      "org": "Breast Cancer Network Australia",
+      "title": "Cope with fear of cancer returning",
+      "desc": "Read about managing worry after treatment and finding support.",
+      "tags": [
+        "life",
+        "support"
+      ],
+      "keywords": "anxiety mental health recurrence BCNA BCNA support",
+      "url": "https://www.bcna.org.au/resources/articles/fear-of-breast-cancer-recurrence/"
+    },
+    {
+      "org": "Breast Cancer Network Australia",
+      "title": "Find LGBTQ+ inclusive care",
+      "desc": "Read how to find a service where you feel comfortable discussing your needs.",
+      "tags": [
+        "access",
+        "support"
+      ],
+      "keywords": "lgbtiq+ queer gender BCNA BCNA support",
+      "url": "https://www.bcna.org.au/resources/articles/lgbtiqplus-friendly-breast-cancer-services/"
+    },
+    {
+      "org": "Breast Cancer Network Australia",
+      "title": "Eating during and after treatment",
+      "desc": "Learn about food choices and when to ask a dietitian for help.",
+      "tags": [
+        "life"
+      ],
+      "keywords": "nutrition diet BCNA BCNA",
+      "url": "https://www.bcna.org.au/resources/articles/healthy-eating/"
+    },
+    {
+      "org": "Breast Cancer Network Australia",
+      "title": "Get moving safely",
+      "desc": "Explore physical activity and ask your care team what suits you.",
+      "tags": [
+        "life"
+      ],
+      "keywords": "exercise fitness walking BCNA BCNA",
+      "url": "https://www.bcna.org.au/resources/articles/exercise-and-staying-fit/"
+    },
+    {
+      "org": "healthdirect Australia",
+      "title": "What if I notice a breast change?",
+      "desc": "See your doctor as soon as possible about a new or unusual breast change. Find out what symptoms to look for and how doctors check them.",
+      "tags": [
+        "screening",
+        "diagnosis"
+      ],
+      "keywords": "lump nipple skin symptoms GP changes health direct",
+      "url": "https://www.healthdirect.gov.au/conditions/cancer/breast-cancer"
+    },
+    {
+      "org": "Breast Cancer Network Australia",
+      "title": "Understand breast screening",
+      "desc": "Learn what a mammogram is and how breast screening works. If you notice a change, speak with your doctor rather than waiting for a screening appointment.",
+      "tags": [
+        "screening"
+      ],
+      "keywords": "mammography scans tests breastscreen screening BCNA BCNA",
+      "url": "https://www.bcna.org.au/resources/screening-and-diagnosis/"
+    }
+  ]
+}

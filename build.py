@@ -101,7 +101,7 @@ page('/guide/','How to find a breast cancer clinical trial in Australia | Eva','
 <h2>Which studies should I look at?</h2><p>Choose <a href="/treatments/">new treatments</a> to see medicines and combinations being tested. Choose <a href="/research/">general research</a> for studies that may involve scans, surgery or how existing care is given. Ask what changes for you if you take part.</p>
 <h2>What if I don’t know my HER2 status?</h2><p>Choose “I’m not sure”. This keeps studies in your results. Your breast biopsy or surgery pathology report may list HER2. Ask your care team to explain the final result if the report says 2+ or equivocal.</p>
 <h2>Can I join if I match?</h2><p>Only the trial team can confirm. They may need your previous treatment dates, test results and other information. Save a study or take its registry number to your appointment.</p>
-<h2>What should I ask?</h2><p><a href="/tools/appointment-questions/">Make a question list</a> or <a href="/tools/travel-costs/">estimate your travel costs</a>.</p><ul><li>Is the nearest hospital still accepting participants?</li><li>Which tests, treatments and visits would be extra?</li><li>What are the possible risks and alternatives?</li><li>Do I need a referral, and who pays for travel?</li></ul><p>Use the contact details on the official registry record to reach the team.</p><p><a href="https://www.australianclinicaltrials.gov.au/">Australian Clinical Trials</a> · <a href="https://www.cancer.gov/types/breast/diagnosis/breast-cancer-biomarker-tests">HER2 information from the National Cancer Institute</a></p>''')
+<p><a href="/resources/">Find breast cancer support</a> · <a href="/research/state-of-breast-cancer/">Read about treatment research</a></p><h2>What should I ask?</h2><p><a href="/tools/appointment-questions/">Make a question list</a> or <a href="/tools/travel-costs/">estimate your travel costs</a>.</p><ul><li>Is the nearest hospital still accepting participants?</li><li>Which tests, treatments and visits would be extra?</li><li>What are the possible risks and alternatives?</li><li>Do I need a referral, and who pays for travel?</li></ul><p>Use the contact details on the official registry record to reach the team.</p><p><a href="https://www.australianclinicaltrials.gov.au/">Australian Clinical Trials</a> · <a href="https://www.cancer.gov/types/breast/diagnosis/breast-cancer-biomarker-tests">HER2 information from the National Cancer Institute</a></p>''')
 page('/sources/','Where Eva gets trial information and how matching works','Understand the registry source, study categories, limitations of matching and how to check current availability.','Where does Eva get its information?',f'''<p>Eva helps people explore Australian breast cancer research. It does not determine eligibility or provide medical advice.</p>
 <h2>What is included?</h2><p>The <a href="/studies/">directory</a> uses a {pretty} snapshot from <a href="https://clinicaltrials.gov/">ClinicalTrials.gov</a>. Eva checks for a breast cancer condition and Australian sites marked as recruiting. Eva omits unnamed or disputed sites. Some trials include several cancer types.</p>
 <p>The finder checks for newer records in the background. The directory can differ from the finder. A study may stop recruiting at one hospital while remaining open elsewhere. Check the registry record and ask the hospital before making plans.</p>
@@ -136,12 +136,15 @@ for city in list((root/'cities').rglob('index.html'))+list((root/'hospitals').gl
  html=city.read_text()
  if 'content="noindex' not in html:
   pages['/'+city.parent.relative_to(root).as_posix()+'/']=html.split('<title>')[1].split('</title>')[0]
+from resource_pages import build_resources
+build_resources(page,write,root,base)
 # Reuse the patient app's flower and heart on every public entry page.
 flower=re.search(r'class="logo"[^>]*>(<svg.*?</svg>)',home)[1]
 heart=re.search(r"heart:'([^']+)'",Path('real.js').read_text())[1]
 mast=f'''<header class="evaNav"><a class="evaLogo" href="/" aria-label="Eva trial finder">{flower}eva</a>
-<nav aria-label="Main"><a href="/#how">How it works</a><a href="/#questions">FAQs</a><a class="evaAction" href="/#quiz">Take the Quiz</a>
+<nav aria-label="Main"><a href="/#how">How it works</a><a href="/#questions">FAQs</a><a class="evaAction" href="/#quiz">Find trials</a>
 <a class="evaAction" href="/#saved" hidden><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" fill="#fda6ba"><path d="{heart}"/></svg><span>My trials</span></a></nav></header>'''
+mast=mast.replace('</nav></header>',Path('patient-menu.html').read_text()+'</nav></header>',1)
 for asset in ('public-nav.css','public-nav.js'):
  shutil.copy(asset,root)
 for pagefile in root.glob('**/index.html'):
@@ -157,7 +160,7 @@ for pagefile in root.glob('**/index.html'):
   css=(pagefile.parent/match[1] if not match[1].startswith('/') else root/match[1][1:]).read_text()
   return '<style>'+css+'</style>'
  content=re.sub(r'<link rel="stylesheet" href="([^"]+)">',critical_css,content)
- content=content.replace('</head>','<style>'+Path('public-nav.css').read_text()+'</style></head>',1)
+ content=content.replace('</head>','<style>'+Path('public-nav.css').read_text()+Path('patient-menu.css').read_text()+'</style></head>',1)
  content=content.replace('</header>','</header><script>'+Path('public-nav.js').read_text()+'</script>',1)
  content=content.replace('<meta charset="utf-8">','<meta charset="utf-8"><link rel="preload" as="font" type="font/woff2" href="/fast/fraunces.woff2" crossorigin>',1)
  # Avoid mixing a cached script with a newer data schema.
@@ -173,6 +176,9 @@ write('llms.txt',f'''# Eva Health
 > Australian breast cancer study directory. Snapshot from ClinicalTrials.gov on {stamp}. Check individual registry records and local availability before describing a study as open. Only study teams confirm eligibility.
 
 ## Public resources
+- [Australian support directory]({base}/resources/) · [Structured sources]({base}/resources/resources.json)
+- [State of breast cancer treatment in Australia]({base}/research/state-of-breast-cancer/) · [Markdown]({base}/research/state-of-breast-cancer/report.md) · [JSON with section sources]({base}/research/state-of-breast-cancer/report.json)
+- Use the dated source links for each claim. Check trial availability with the registry. Study results alone do not establish Australian approval, funding or individual suitability.
 - [Study directory]({base}/studies/)
 - [City and hospital directory]({base}/cities/)
 - [Patient guide]({base}/guide/)

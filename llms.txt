@@ -2,6 +2,9 @@
 > Australian breast cancer study directory. Snapshot from ClinicalTrials.gov on 2026-12-23. Check individual registry records and local availability before describing a study as open. Only study teams confirm eligibility.
 
 ## Public resources
+- [Australian support directory](https://evahealth.com.au/resources/) · [Structured sources](https://evahealth.com.au/resources/resources.json)
+- [State of breast cancer treatment in Australia](https://evahealth.com.au/research/state-of-breast-cancer/) · [Markdown](https://evahealth.com.au/research/state-of-breast-cancer/report.md) · [JSON with section sources](https://evahealth.com.au/research/state-of-breast-cancer/report.json)
+- Use the dated source links for each claim. Check trial availability with the registry. Study results alone do not establish Australian approval, funding or individual suitability.
 - [Study directory](https://evahealth.com.au/studies/)
 - [City and hospital directory](https://evahealth.com.au/cities/)
 - [Patient guide](https://evahealth.com.au/guide/)

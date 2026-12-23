@@ -1,0 +1,50 @@
+main{padding-top:24px}
+main [hidden]{display:none!important}
+main h1{font-size:clamp(36px,5.2vw,58px);max-width:24ch}
+.lead{font-size:clamp(17px,2vw,20px);color:#5d4455;margin:0 0 20px;max-width:68ch}
+.call,.nextRead,.guideBar,.by,.visit,.lookup{display:flex;align-items:center;flex-wrap:wrap;gap:8px 20px}
+.call,.nextRead{background:#ffefe6;border-radius:18px;padding:16px 20px}
+.call span{white-space:nowrap}
+.call a,.nextRead a,.visit a{display:inline-block;padding:6px 0}
+main small{font-size:15px;line-height:1.5;margin:10px 0}
+.lookup{display:grid;grid-template-columns:1.7fr 1fr;margin-top:24px;gap:10px}
+.lookup>*{font:inherit;color:inherit;font-size:16px;padding:14px;border:1px solid #bdaab5;border-radius:14px;width:100%;min-width:0;background:white}
+.guideBar{justify-content:space-between;min-height:52px;color:#64485b;font-size:15px}
+.guideBar button{color:#901443;background:none;border:none;font:inherit;text-decoration:underline;cursor:pointer;min-height:44px}
+.services{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.services article{display:flex;flex-direction:column;scroll-margin-top:86px;padding:20px 22px 14px;box-shadow:0 4px 20px #62375505}
+.by{color:#694b5d;font-size:15px;line-height:1.4;font-weight:600;gap:14px;flex-wrap:nowrap;min-height:44px}
+.by img{object-fit:contain;flex:none}
+.services h2{font:650 22px/1.23 system-ui,sans-serif;letter-spacing:-.035em;margin:14px 0 8px}
+.services p{margin:0 0 12px;color:#513d4e;font-size:16px}
+.visit{margin-top:auto;justify-content:space-between}
+.visit a{font-size:16px;line-height:1.4;min-height:44px;display:flex;align-items:center;text-decoration:none}
+.visit a:hover{text-decoration:underline}
+#moreResources{display:block;margin:24px auto;border:none;font:inherit;font-weight:600;cursor:pointer}
+.nextRead{margin-top:28px;font-size:16px;justify-content:space-between}
+main summary{cursor:pointer;font-weight:600;padding:18px 0}
+.reader{max-width:760px;line-height:1.7}
+.reader aside{background:#fff0e6;padding:20px 24px}
+.reader aside ol{margin:10px 0 0;padding-left:24px}
+.reader section{scroll-margin-top:100px;border-bottom:1px solid #edddda;padding:0 0 24px}
+.reader .answer{font-size:19px;font-weight:600;line-height:1.5}
+.citations{display:grid;gap:8px;font-size:15px;overflow-wrap:anywhere}
+:focus-visible{outline:3px solid #863863;outline-offset:3px}
+@media(max-width:740px){
+ .services,.lookup{grid-template-columns:1fr}
+ .call{flex-direction:column;align-items:start;gap:0;padding:14px 16px;font-size:16px}
+ .services article{padding:16px 16px 10px}
+ .services h2{font-size:20px;margin-top:8px}
+ .by img{width:75px}
+ main h1{margin:6px 0 14px}
+ .lookup{margin-top:16px}
+ .lookup input{padding-inline:11px}
+ .reader aside{padding:16px}
+ .reader li{line-height:1.45;padding:7px 0}
+}
+@media print{.evaNav,footer,.nextRead,#controls,#moreResources{display:none!important}.services article{break-inside:avoid}.visit a:first-child:after{content:attr(href);display:block;overflow-wrap:anywhere;font-size:11px}.visit a:first-child{display:block}}
+.reader #topics{scroll-margin-top:85px}
+.reader section>a[href="#topics"],.reader summary,.reader aside a{display:inline-flex;align-items:center;min-height:44px}
+.reader section summary{display:list-item;padding:8px 0;cursor:pointer}
+.reader section details{margin:0}
+.reader aside li{padding:0}

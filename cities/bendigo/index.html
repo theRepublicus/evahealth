@@ -54,10 +54,60 @@ section.wrap{padding:58px 0}h2{font-size:clamp(34px,3.5vw,48px);line-height:1.1}
  header.evaNav:has(+main>.hero>.land){position:absolute;inset:0 0 auto;z-index:5;background:transparent}
  .evaNav+main>.hero:has(>.land){padding-top:82px}
 }
+#patientMenu{position:relative;margin:0;padding:0;border:0;flex:none;background:none;color:#381c34;font:500 16px/1.35 system-ui,sans-serif}
+#patientMenu summary{display:flex!important;align-items:center;justify-content:center;gap:7px;min-height:44px;min-width:44px;margin:0;padding:0;border:0;cursor:pointer;color:inherit;list-style:none;font:600 15px system-ui}
+#patientMenu summary::-webkit-details-marker,#patientMenu summary:after,#patientMenu summary:before{display:none}
+#patientMenu div{position:absolute;z-index:500;top:calc(100% + 5px);right:0;width:min(330px,90vw);max-height:calc(100dvh - 92px);overflow:auto;overscroll-behavior:contain;background:white;padding:8px 12px 14px;border-radius:20px;box-shadow:0 12px 42px #351c3226;border:1px solid #efdfdf;box-sizing:border-box;text-align:left}
+#patientMenu strong{display:block;color:#9d214b;font-size:13px;margin:14px 12px 4px}
+#patientMenu a{display:flex!important;align-items:center;padding:8px 12px;min-height:44px;box-sizing:border-box;border:none;border-radius:10px;font:inherit;color:inherit;text-decoration:none;white-space:normal;background:none}
+#patientMenu a:is(:hover,:focus-visible),#patientMenu[open] summary{background:#fff1ed;border-radius:10px}
+#patientMenu :focus-visible{outline:2px solid #94234a;outline-offset:1px}
+body header:has(#patientMenu[open]){z-index:501;overflow:visible}
+@media(max-width:600px){
+body header nav:has(#patientMenu){gap:6px!important}
+#patientMenu summary span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+body header nav #saved svg,.evaNav .evaAction svg{display:none}
+}
+body:not(.home) header:has(#patientMenu[open]){position:relative;z-index:501}
 </style></head>
  <body><header class="evaNav"><a class="evaLogo" href="/" aria-label="Eva trial finder"><svg width="39" height="39" viewBox="-24 -24 48 48" fill="#f15b72"><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(0)"/><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(45)"/><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(90)"/><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(135)"/><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(180)"/><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(225)"/><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(270)"/><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(315)"/><circle r="5" fill="#ffbf64"/></svg>eva</a>
-<nav aria-label="Main"><a href="/#how">How it works</a><a href="/#questions">FAQs</a><a class="evaAction" href="/#quiz">Take the Quiz</a>
-<a class="evaAction" href="/#saved" hidden><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" fill="#fda6ba"><path d="M12 21 3 12C-3 5 6 -1 12 6C18 -1 27 5 21 12Z"/></svg><span>My trials</span></a></nav></header><script>(()=>{
+<nav aria-label="Main"><a href="/#how">How it works</a><a href="/#questions">FAQs</a><a class="evaAction" href="/#quiz">Find trials</a>
+<a class="evaAction" href="/#saved" hidden><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" fill="#fda6ba"><path d="M12 21 3 12C-3 5 6 -1 12 6C18 -1 27 5 21 12Z"/></svg><span>My trials</span></a><details id="patientMenu">
+<summary><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span></summary>
+<div role="navigation" aria-label="Patient menu">
+<strong>Clinical trials</strong>
+<a href="/finder.html#results">Find trials</a>
+<a href="/finder.html#saved">My trials</a>
+<a href="/cities/">Browse by city</a>
+<strong>Plan a visit</strong>
+<a href="/tools/appointment-questions/">Questions for my doctor</a>
+<a href="/tools/travel-costs/">Estimate travel costs</a>
+<strong>Information and support</strong>
+<a href="/resources/">Find support</a>
+<a href="/research/state-of-breast-cancer/">Treatment research report</a>
+<a href="/#how">How Eva works</a>
+<a href="/#questions">Common questions</a>
+</div></details>
+<script>
+(()=>{
+ const menu=document.getElementById('patientMenu')
+ document.addEventListener('keydown',e=>{
+  if(menu.open&&e.key==='Escape'){menu.open=false;menu.querySelector('summary').focus()}
+ })
+ for(const event of ['click','focusin'])document.addEventListener(event,e=>{
+  if(!menu.contains(e.target))menu.open=false
+ })
+ menu.addEventListener('click',e=>{
+  const link=e.target.closest('a')
+  if(!link)return
+  menu.open=false
+  if(typeof browse!=='function'||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
+  const action={'#results':()=>browse(),'#saved':()=>shortlist(),'#how':()=>homeSection('how'),'#questions':()=>homeSection('questions')}[link.hash]
+  if(action){e.preventDefault();action()}
+ })
+})()
+</script>
+</nav></header><script>(()=>{
  const quiz=document.querySelector('.evaNav [href="/#quiz"]'),saved=document.querySelector('.evaNav [href="/#saved"]')
  function sync(){
   let count=0
