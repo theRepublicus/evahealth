@@ -1,0 +1,26 @@
+@font-face{font-family:EvaSerif;src:url('./fraunces.ttf') format('truetype');font-display:swap}
+body .homeNav,body.home .insideNav,body.home header .brand{display:none}
+body.home{background:#fffdf9;color:#351c32}
+body.home main{width:100%;max-width:none;display:block;padding:0;margin:0}
+body.home header{position:static;background:#fffdf9;border:none;box-shadow:none;padding:0 6%}
+body.home header nav button.homeNav{display:inline-flex;align-items:center;min-height:44px}
+body.home header #saved{background:transparent;border:1px solid #d6c2c7;color:#351c32}
+body.home footer{background:#381c34;color:white;width:100%;padding:22px 6%;flex-wrap:wrap}
+body.home footer a,body.home footer button{color:white}
+body footer .teamAccess{margin-left:auto;font-weight:600}
+@media(max-width:750px){
+ body.home header{padding:0 5%}
+ body.home header nav button.faqNav{display:none}
+ body.home header nav button.homeNav{font-size:14px}
+ body footer .teamAccess{margin:0}
+}
+@media(max-width:355px){body.home header nav button.homeNav{display:none}}
+body.home{--mast:82px}
+body.home header{height:var(--mast)}
+@media(max-width:750px){body.home{--mast:68px}}
+body.home header nav button.homeNav:not(.faqNav):not(#saved):not([hidden]){display:inline-flex}
+@media(max-width:370px){
+ body.home header{padding-inline:3%}
+ body.home header nav button.homeNav{font-size:13px}
+ body.home header nav #saved{padding-inline:8px}
+}

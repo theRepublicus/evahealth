@@ -1,0 +1,116 @@
+/* The same paper, ink, type and controls throughout the patient journey. */
+body {
+ --ink:#351c32; --accent:#a51f50; --berry:var(--accent);
+ --surface:#faf3ef; --muted:#674f5b; --secondary:var(--muted);
+ --edge:#ebded9; --divider:var(--edge); --line:var(--edge);
+ --paper:#fffdf9; --peach:#fff1e8; --blush:#f9edef;
+ --lift:0 6px 24px #6e21460c;
+}
+body:not(.home) {background:var(--paper);color:var(--ink)}
+body:not(.home) header {background:var(--paper);padding-inline:6%;border-bottom:1px solid var(--edge);box-shadow:none;position:static}
+body:not(.home) header .brand {display:none}
+body:not(.home) header nav .insideNav {display:inline-flex;align-items:center;min-height:44px;color:var(--ink)}
+body:not(.home) header nav .insideNav[aria-current=page] {color:var(--accent)}
+body header nav #saved {background:transparent;color:var(--ink);border:1px solid #d6c2c7}
+body header nav #saved[aria-current=page] {background:var(--ink);color:white;border-color:var(--ink)}
+body:not(.home) footer {background:#381c34;color:#fffdf9;width:100%;padding:22px 6%;flex-wrap:wrap}
+body:not(.home) footer :is(a,button) {color:inherit}
+body:not(.home) main {padding-top:20px}
+body .vista {
+ display:flex;position:relative;isolation:isolate;align-items:center;justify-content:flex-start;
+ gap:22px;background:var(--peach);border-radius:24px;min-height:118px;
+ padding:22px 28% 22px 30px;margin:0 0 20px;
+}
+.vistaArt {position:absolute;pointer-events:none;z-index:-1;inset:0 0 0 auto;width:32%;overflow:hidden;border-radius:0 24px 24px 0;mask-image:linear-gradient(90deg,transparent,#000 34%)}
+body .vistaArt svg.land {display:block;position:static;width:100%;height:100%;border-radius:0;max-width:none}
+body .results .vista h1,body .navigator .studyTitle h1 {
+ font:400 clamp(38px,4.1vw,57px)/1.06 EvaSerif,Georgia,serif;
+ color:var(--ink);letter-spacing:-.054em;text-wrap:pretty;margin:0;min-width:0;overflow-wrap:anywhere
+}
+body .navigator .studyTitle h1 {font-size:clamp(34px,3.25vw,47px)}
+body .navigator .studyTitle .medicalWord {font:inherit;letter-spacing:inherit;color:inherit}
+body .navigator .navline {margin:0 0 14px}
+body .navigator .intro {min-width:0}
+body .navigator .layout {gap:20px}
+body #switchCategory {border:1px solid #dfc7c1;background:var(--paper);padding:12px 18px;flex-shrink:0;max-width:45%;text-wrap:balance}
+body #switchCategory:hover {background:#fff;color:#80143c}
+body .searchRow label,body .searchRow #refine,body .navigator #contact,body .checkNext,body .trial .copy .cardBottom .primary,body .saveAction,body .more,body dialog .primary {border-radius:40px}
+body .searchRow label {height:52px;padding-inline:20px;border-color:#dfc7c1;color:var(--accent)}
+body .searchRow input::placeholder {color:var(--muted)}
+body .searchRow #refine,body .navigator #contact,body .checkNext,body dialog .primary {background:var(--accent);color:white}
+body .trial .copy .cardBottom .primary{background:#381c34;color:#fff}
+body .trial .copy .cardBottom .primary:hover,body .searchRow #refine:hover,body .navigator #contact:hover,body .checkNext:hover {background:#84163f}
+body .saveAction{background:var(--paper);border:1px solid #e1ccc9;color:var(--ink)}
+body .saveAction[aria-pressed=true]{background:#ffedf1;border-color:#f5c5d1}
+body .trial,body .navigator .sheet,body .evaBrief,body .thread,body .moreOptions {border:1px solid var(--edge);border-radius:22px;background:white;box-shadow:0 4px 18px #65204005}
+body .trial:hover {border-color:#dfc7c1}
+body .trial .copy .studyHeading h3 {color:var(--ink);font-size:22px;line-height:1.23;letter-spacing:-.03em}
+body .trial .copy .local,body .trial .copy .cardBrief,body .cardBrief>div:last-child,body .briefSource,body .siteNav button,body .questionGuide,body .answerReview .changeAnswer span {color:var(--muted)}
+body .trial .local strong,body .cardBrief b,body .briefHeading,body .answerReview .changeAnswer b,body .stepControl,body .filterNext .questionGuide b,body #viewSwitch,body .sortControl select {color:var(--ink)}
+body .distance,body .siteNav .pauseSites,body .inlineChoice small,body .stepIcon,body .unsureGroup .answerPill {background:#faf0ec;color:#743750}
+body .filterNext,body .navigator .trialSteps {border-color:#edd9d8;background:linear-gradient(110deg,#fff1e8,#fbedf1);box-shadow:none}
+body .filterNext {border-radius:21px}
+body .inlineChoice,body .answerPill,body .sortControl select,body .questionGuide,body .briefHeading,body .evaBrief summary,body .moreOptions button {border-color:var(--edge)}
+body .inlineChoice:hover,body .answerPill:hover {border-color:#b57082}
+body .navigator .sheet h2,body .navigator #check h2,body .moreOptions h2,body dialog h2 {
+ font:400 28px/1.13 EvaSerif,Georgia,serif;letter-spacing:-.042em;color:var(--ink)
+}
+body dialog {background:var(--paper);border:1px solid var(--edge)}
+body dialog h2 {font-size:clamp(27px,3vw,36px)}
+body dialog .option,body dialog .close {background:#f8eeeb}
+body dialog .option:hover {border-color:#d99ab0;background:#fff4f4}
+body .navigator .station .applyDock {border-color:var(--edge)}
+body .dashTabs {width:fit-content;margin:0 0 16px;gap:4px;padding:5px;background:#f8f3ef;border:1px solid var(--edge);border-radius:36px}
+body .dashTabs button {background:transparent;color:var(--ink);padding:12px 22px;border-radius:30px;min-height:44px}
+body .dashTabs button[aria-pressed=true]{background:#381c34;color:white}
+body .dashTabs button:hover{text-decoration:underline;text-underline-offset:4px}
+body .savedTools {margin-top:0}
+body .thread {padding:20px}
+@media(max-width:950px){
+ body .vista {padding:18px 24% 18px 22px;min-height:100px;gap:14px}
+ body .vistaArt {width:28%}
+ body .results .vista h1 {font-size:clamp(32px,4.8vw,43px)}
+ body .navigator .studyTitle h1 {font-size:clamp(27px,4.1vw,36px)}
+ body .navigator .layout {gap:14px}
+ body .navigator .station .applyDock {background:var(--paper)}
+ body .navigator .sheet h2,body .navigator #check h2 {font-size:25px}
+}
+@media(max-width:740px){
+ body:not(.home) header {padding:0 5%}
+ body:not(.home) main {padding-top:14px}
+ body .vista {min-height:92px;padding:15px 16px;gap:10px;border-radius:19px;margin-bottom:14px}
+ body .vistaArt {width:33%;border-radius:0 19px 19px 0}
+ body .categoryHeading.vista {align-items:flex-start;flex-direction:column;gap:5px;padding-right:25%}
+ body .results .vista h1 {font-size:clamp(28px,7.8vw,36px)}
+ body .categoryHeading #switchCategory {font-size:14px;min-height:40px;padding:7px 12px;max-width:100%}
+ body .navigator .studyTitle {padding-right:15px}
+ body .navigator .studyTitle .vistaArt {display:none}
+ body .navigator .studyTitle h1 {font-size:clamp(26px,6.8vw,34px)}
+ body .trial .copy .studyHeading h3 {font-size:20px}
+ body .dashTabs {display:grid;width:100%;grid-template-columns:repeat(4,1fr);border-radius:22px;gap:2px}
+ body .dashTabs button {padding:8px 6px;font-size:14px}
+ body .searchRow label {height:48px;padding-inline:12px}
+ body .navigator .navline {margin-bottom:10px}
+}
+@media(max-width:540px){
+ body .dashTabs{grid-template-columns:1fr 1fr}
+ body .dashTabs button{min-height:40px}
+}
+@media(max-width:360px){
+ body:not(.home) header nav #saved {padding-inline:8px}
+ body .categoryHeading.vista {padding-right:20%}
+ body .categoryHeading #switchCategory {font-size:13px;padding-inline:9px}
+}
+body:not(.home) header nav button.insideNav:not(#saved){display:inline-flex}
+body .navigator .intro .evaBrief{margin-top:0;border-color:var(--edge);border-radius:22px}
+.savedRows{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:851px){
+ body .savedRows .trial .copy{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-areas:"title steps" "location steps" "summary steps" "summary fit" "source buttons";gap:12px 32px;align-items:start;padding:26px}
+ .savedRows .studyHeading{grid-area:title;margin:0}
+ .savedRows .locationStrip{grid-area:location}
+ .savedRows .cardBrief{grid-area:summary;margin:0}
+ .savedRows .savedSteps{grid-area:steps;margin:0}
+ body .savedRows .trial .copy .fit{grid-area:fit;margin:0}
+ body .savedRows .trial .copy .cardBottom{grid-area:buttons;margin:0}
+ body .savedRows .trial .sources{grid-area:source;align-self:center;margin:0}
+}

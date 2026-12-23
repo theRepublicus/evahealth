@@ -1,0 +1,32 @@
+"""Run python3 build_finder.py after changing finder sources or registry data.
+GitHub Pages compresses the HTML. Embed the dated public snapshot and assets
+to avoid serial round trips on the critical path. Keep scripts in classic scope.
+"""
+from pathlib import Path
+import json,re
+root=Path(__file__).resolve().parent
+def read(name):
+    return (root/name).read_text()
+html=read('finder.template.html').replace('<body>','<body><template id="homeTemplate">'+read('landing.html')+'</template>')
+html=re.sub('<link rel="preload"[^>]+>', '',html)
+html=re.sub(r'<link rel="stylesheet" href="./([^"]+)">',lambda m:'<style>'+read(m[1])+'</style>',html)
+def embed(m):
+    source=read(m[1])
+    assert '</script' not in source.lower()
+    return '<script>\n'+source+'\n</script>'
+html=re.sub(r'<script defer src="./([^"]+)"></script>',embed,html)
+# Preserve evidence for each reviewed question using the same normalisation as
+# studyChecks. Full registry text is only needed for study details and PDFs.
+snapshot=json.loads(read('au.json'))
+reviews=json.loads(read('review.json'))
+for study in snapshot['studies']:
+    text=' '.join(study.pop('criteria').replace('\\','').split()).lower()
+    study.pop('summary')
+    checks=reviews.get(study['id'],{}).get('checks',[])
+    study['anchors']=[c[4] for c in checks if c[4].lower() in text]
+data=json.dumps(dict(snapshot=snapshot,reviews=reviews),ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')
+payload='<script type="application/json" id="initialTrials">'+data+'</script>'
+html=html.replace('<body>','<body>'+payload)
+(root/'finder.html').write_text(html)
+
+(root/'index.html').write_text(html)

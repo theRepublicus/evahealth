@@ -1,0 +1,717 @@
+<!doctype html><html lang="en-AU"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Eva · Trial team dashboard</title>
+<style>
+
+
+*{box-sizing:border-box}body{margin:0;background:#fffaf6;color:#391d35;font:15px/1.45 DM,Arial,sans-serif;--line:#ebdfdc;--red:#a32c54;--mute:#786573;--deep:#421c3b}button,input,select,textarea{font:inherit;color:inherit}button,select{cursor:pointer}button{padding:0;border:0;background:none;font-weight:600}button:hover{color:var(--red)}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #bf5281;outline-offset:2px}svg{vertical-align:middle;flex:none}.flex,.row,nav,.brand,.logo,.avatar,.action,.status,.metric,.filters,.tabs,.person,.count,header>div,.mini{display:flex;align-items:center;gap:9px}.row,header>div{justify-content:space-between}.flex,.row{flex-wrap:wrap}header{background:white;border-bottom:1px solid var(--line)}header>div,main,footer{width:min(92%,1350px);margin:auto}header>div{height:81px}.brand{gap:22px}.logo{font:550 46px/.9 Fraunces;letter-spacing:-4px;padding-bottom:8px;gap:6px}.logo svg{margin-top:9px}.brand>span{padding:5px 0 5px 22px;border-left:1px solid var(--line);font-weight:600}nav{align-self:stretch;gap:30px}nav button,.tabs button{display:flex;align-items:center;gap:8px;color:#755f70;height:100%;border-bottom:3px solid transparent;padding-top:3px}nav button.on,.tabs button.on{border-color:#dc496e;color:var(--red)}.count{font-size:12px;line-height:21px;justify-content:center;min-width:21px;padding:0 6px;border-radius:20px;background:#fce4eb;color:#a52d51}.avatar{border-radius:50%;width:42px;height:42px;justify-content:center;font-size:14px;font-weight:650;flex:none}.a0{background:#ffe2e4;color:#972c51}.a1{background:#eee6ff;color:#664392}.a2{background:#ffeccf;color:#8b5211}.a3{background:#ddf2ea;color:#266a54}.a4{background:#e0eafa;color:#344f86}.av{background:#411b3d;color:white}.fine,small,.dim{font-size:13px;color:var(--mute);font-weight:450}small{display:block;margin-top:2px}.heading{margin:33px 0 24px}.eyebrow{font-size:12px;letter-spacing:1.5px;color:var(--red);font-weight:750;text-transform:uppercase;margin-bottom:6px}h1,h2,h3{font:460 43px/1.12 Fraunces;letter-spacing:-.045em;margin:0}h2{font-size:31px}h3{font-size:23px}.groups{padding:5px;background:#f3eae7;border-radius:30px;display:flex;gap:3px}.groups button{display:flex;align-items:center;gap:8px;border-radius:30px;padding:10px 17px;font-size:14px}.groups .on{color:white;background:var(--deep)}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:22px}.metric{background:white;border:1px solid var(--line);border-radius:19px;padding:18px 21px;gap:16px;text-align:left}.metric.on{background:#fff1f1;border-color:#edafbc}.metric .avatar{width:46px;height:46px;border-radius:16px}.metric b{display:block;font:500 30px/1.08 Fraunces;letter-spacing:-1px}.metric small{font-size:14px;font-weight:550}.grid{display:grid;grid-template-columns:1.18fr 1fr;gap:22px;align-items:start}.panel,dialog{border:1px solid var(--line);background:white;box-shadow:0 4px 12px #3e162605;border-radius:24px;overflow:hidden;min-width:0}.pad{padding:23px 25px}.filters{padding:19px;gap:10px}.search{position:relative;min-width:0;flex:1}.search svg{position:absolute;left:13px;top:13px;color:var(--mute)}input,select,textarea{border:1px solid #dfd2d4;border-radius:12px;padding:11px;background:white;font-size:14px;max-width:100%}input{padding-left:39px;width:100%}select{max-width:30%;text-overflow:ellipsis}#study{width:132px}.listHead{padding:12px 22px;background:#fcf8f6;border-block:1px solid var(--line);font-size:13px;color:#755d6c;font-weight:600}.listHead button{font-size:13px}.entry{display:flex;width:100%;align-items:center;text-align:left;padding:17px 20px;gap:13px;border-left:4px solid transparent;min-height:87px}.entry+.entry{border-top:1px solid #efe6e4}.entry:hover{background:#fff9f8}.entry.on{background:#fff1f0;border-left-color:#dc466c}.who{flex:1;min-width:0}.who b{font-size:16px;font-weight:650}.who small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px;color:#705a6a}.dot{display:inline-block;background:#d93b62;width:8px;height:8px;border-radius:50%;margin-left:7px}.stamp{display:flex;flex-direction:column;align-items:end;gap:6px}.stamp time{color:var(--mute);font-size:12px;font-weight:450}.status{padding:5px 11px;border-radius:30px;font-size:12px;font-weight:650;white-space:nowrap;width:fit-content;gap:6px}.status:before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}.scroll{max-height:606px;overflow:auto;scrollbar-width:thin}.titleCard{background:linear-gradient(115deg,#fff0ed,#fff8f2);padding:24px 25px 22px}.titleCard .avatar{width:52px;height:52px;font-size:17px;background:#fff;border:1px solid #efd5d4}.titleCard h2{font-size:28px}.studyName{font-size:17px;font-weight:650;margin:19px 0 4px}.mini{color:#735a69;font-size:13px;flex-wrap:wrap;gap:6px}.tabs{border-bottom:1px solid var(--line);height:54px;padding:0 24px;gap:25px}.tabs button{font-size:14px}.tabs .count{font-size:11px}.note{border-radius:13px;background:#fff3d9;padding:12px 15px;color:#754415;font-size:14px;margin-bottom:7px}.answer{padding:13px 0;border-bottom:1px solid var(--line)}.answer b{font-weight:600;font-size:15px}.answer .fine{margin-top:3px}.side{display:flex;gap:8px;align-items:center;font-size:14px;color:#55394e}.ok{color:#246851}.warn{color:#a3671d}.actions{display:flex;gap:12px;margin-top:22px}.action{border-radius:28px;padding:12px 19px;justify-content:center;border:1px solid #d7c4ca;font-size:14px}.primary{color:white;background:#451c40;border-color:#451c40}.primary:hover{background:#942849;color:white}.actions .action{flex:1}.muted{color:var(--mute);font-size:13px;margin:15px 0 0}.empty{text-align:center;color:var(--mute);padding:60px 20px}.link{color:var(--red);text-decoration:underline;text-underline-offset:3px}.log{max-height:320px;overflow:auto}.bubble{background:#f6efeb;padding:13px 16px;white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0 18px;border-radius:16px 16px 16px 4px;width:fit-content;max-width:91%}.out .bubble{margin-left:auto;background:#ffe8eb;border-radius:16px 16px 4px 16px}.out .fine{text-align:right}textarea{width:100%;min-height:105px;display:block;margin:8px 0 12px;resize:vertical}.composer{margin-top:7px;border-top:1px solid var(--line);padding-top:16px}.composer label{font-weight:600}.event{padding:0 0 23px 22px;margin-left:7px;border-left:1px solid #e6d5d4;position:relative}.event:before{content:'';position:absolute;top:4px;left:-7px;background:#b7345a;width:9px;height:9px;border-radius:50%;border:2px solid #ffdae4}footer{padding:25px 0 36px}dialog{margin:auto;color:inherit;width:min(480px,94vw);overflow:auto;padding:28px}dialog::backdrop{background:#33153056}dialog select{max-width:100%;width:100%;font-size:16px;margin:7px 0 12px}dialog h2{margin:6px 0 14px}.close{float:right}.back{display:none}.label{border-radius:8px;padding:5px 10px;font-weight:600;font-size:12px;color:#775467;background:#f8efed}.notice{color:white;background:#431c38;padding:12px 18px;position:fixed;bottom:20px;left:50%;transform:translateX(-50%);border-radius:20px;font-size:14px;max-width:95vw;width:max-content;z-index:20}.notice:empty{display:none}.person{gap:12px}.btns{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.btns button{font-size:12px;border-radius:18px;background:#f6eceb;padding:7px 11px}
+@media(max-width:1160px){.grid{grid-template-columns:1fr 1fr;gap:14px}.metric{padding:15px;gap:10px}.groups button{padding:9px 12px}.entry{padding:16px 12px;gap:9px}.filters{padding:13px;gap:7px}.pad,.titleCard{padding:19px}.tabs{padding:0 18px;gap:17px}.action{padding:12px}.side{font-size:13px}.heading h1{font-size:37px}.titleCard h2{font-size:24px}.entry .avatar{width:35px;height:35px;font-size:13px}.brand{gap:14px}.brand>span{padding-left:14px}}
+@media(max-width:950px){.grid{display:block}.grid #record,.detail .roster,.detail .heading,.detail .metrics{display:none}.detail #record{display:block;margin-top:22px}.back{display:flex;margin-bottom:20px;gap:7px;align-items:center}.scroll{max-height:none}.entry.on{background:white;border-left-color:transparent}.entry>svg{color:#7f6474}.heading{gap:18px}.metric .avatar{display:none}.brand>span{display:none}.detail .panel{margin-bottom:20px}.entry{padding:17px}.metric small{font-size:13px}}
+@media(max-width:660px){header>div{flex-wrap:wrap;height:auto;padding-top:13px}.logo{font-size:36px}.logo svg{width:29px}.brand>span{display:block;font-size:13px}.person .av{height:34px;width:34px;font-size:12px}header .person div{display:none}nav{order:3;width:100%;height:44px;font-size:14px;justify-content:center}nav svg{display:none}.heading{margin:22px 0 16px;gap:14px}.heading h1{font-size:32px}.groups{width:100%;gap:0}.groups button{padding:9px 0;flex:auto;justify-content:center;font-size:12px}.groups svg{display:none}.metrics{grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:16px}.metric{padding:11px 10px;border-radius:15px;gap:9px}.metric .avatar{display:flex;width:33px;height:33px;border-radius:12px}.metric .avatar svg{width:18px}.metric b{font-size:22px}.metric small{font-size:12px}.filters{flex-wrap:wrap;gap:9px}.search{flex:0 0 100%}.filters select,#study{max-width:calc(50% - 5px);width:100%;flex:1}select,input,textarea{font-size:16px}.entry{padding:14px 10px;gap:8px;min-height:85px}.who b{font-size:14px}.who small{font-size:12px;white-space:normal}.entry>svg{display:none}.status{font-size:11px;padding:4px 8px}.entry .avatar{width:31px;height:31px;font-size:11px}.stamp time{font-size:11px}.titleCard .avatar{width:39px;height:39px;font-size:14px}.titleCard h2{font-size:23px}.tabs{justify-content:space-between;gap:6px;padding:0 14px}.tabs button{font-size:13px}.pad,.titleCard{padding:17px}.actions{flex-wrap:wrap;gap:8px}.action{font-size:13px;padding:11px;white-space:nowrap}.answer .side{font-size:14px}.answer{gap:6px}.row.answer{display:block}.side{margin-top:7px}.listHead{padding:11px 14px}.panel{border-radius:19px}.detail #record{margin-top:14px}dialog{padding:20px}.mini{font-size:12px}.detail nav{display:none}.detail header>div{padding-bottom:10px}}
+@media(max-width:365px){.metric .avatar,.entry .avatar{display:none}.groups button{font-size:11px}.tabs button{font-size:12px}.actions button svg{display:none}}
+[hidden]{display:none!important}.library{padding:32px 0 10px}.library .heading{margin-top:0}.library button,.editor button,.editor input{transition:.15s}.tools{display:flex;align-items:center;gap:13px;flex-wrap:wrap;margin-bottom:22px}.tools .search{max-width:280px;min-width:190px;margin-left:auto}.library .metric{padding:15px 19px}.library .metric.on{border-color:#d8a8b5;background:#fff1f1}.library .metric b{font-size:28px}.trrow{display:grid;grid-template-columns:2.5fr 1.12fr .75fr .72fr 1.05fr 65px;align-items:center;padding:18px 25px;gap:16px}.trrow+.trrow{border-top:1px solid var(--line)}.trrow.head{font-size:13px;font-weight:600;background:#fcf6f3;color:#765d6a;padding-block:14px}.trName{display:flex;align-items:center;text-align:left;gap:15px;overflow-wrap:anywhere}.trName .land{height:53px;width:75px;border-radius:12px}.trName b{font-size:16px;font-weight:650}.library .status,.editor .status{font-size:13px;padding:7px 12px}.library button.status:hover{box-shadow:0 0 0 2px #bd98a9}.slim{padding:8px 14px}.miniBtn{color:#91304f;font-size:14px;font-weight:650;display:inline-flex;gap:7px;align-items:center}.faint{background:#f4eeeb;color:#786774}.mobileLabel{display:none}.editor{max-width:1180px;margin:auto}.editor h1{font-size:38px}.steps{display:flex;gap:12px;align-items:center;justify-content:space-between;margin:26px 0}.steps i{height:1px;background:#dfd3ce;flex:1}.steps button{display:flex;gap:9px;align-items:center;color:#816976;font-size:15px}.steps strong,.order{width:31px;height:31px;border-radius:50%;display:grid;place-items:center;background:#f0e8e4;font-size:14px;flex:none}.steps .done strong{background:#def0e8;color:#156748}.steps .here{color:#a33153}.steps .here strong{background:#a33153;color:white}.setup{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(320px,1fr);gap:24px;align-items:start}.setup .pad{padding:28px}.setup h2{font-size:28px}.setup h3{font-size:23px}.setup p,.library dialog p{color:#715d6a}.setup aside{position:sticky;top:18px}.setup aside .land{width:100%;height:125px}.formbox label,.creator label{display:block;font-size:14px;font-weight:600;margin:18px 0 0}.formbox :is(input,textarea,select),.creator :is(input,textarea,select){display:block;max-width:100%;width:100%;padding:12px 14px;font:400 15px DM;margin:6px 0 0}.formbox textarea{min-height:94px}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.bar{border-top:1px solid var(--line);padding-top:21px;margin-top:23px}.rule{border:1px solid var(--line);border-radius:15px;padding:16px;margin:13px 0}.rule summary{cursor:pointer;list-style:none;font-weight:650;display:flex;align-items:center;gap:12px}.rule summary::-webkit-details-marker{display:none}.rule summary>svg{margin-left:auto}.rule[open] summary>svg{transform:rotate(180deg)}.rule summary small{font-size:13px;color:#725368}.rule>p{font-size:14px}.order{background:#fce6eb;color:#9c3152}.soft{background:#fdf1ee;color:#684557;font-size:14px;padding:15px;border-radius:14px;margin-top:16px}.soft p{margin:6px 0}.pick{display:flex;align-items:center;gap:9px;margin:9px 0;font-size:14px;cursor:pointer}.pick input{width:18px;height:18px;padding:0;accent-color:#9d3053;flex:none}.rule select{max-width:100%;padding:8px 12px}.rule textarea{min-height:88px;margin-bottom:0}.rule .bar{margin-top:14px;padding-top:11px}.setup .metaLabel{display:block;font-size:13px;color:#7b6374;margin:10px 0 6px}.preview h2{margin:14px 0 10px;overflow-wrap:anywhere}.preview h3{margin:18px 0 10px;font-size:26px}.preview p,.preview h3,.setup .rule,.summaryText,dialog p{overflow-wrap:anywhere}.opt{display:flex;align-items:center;justify-content:space-between;width:100%;border-radius:13px;padding:13px 15px;border:1px solid #e6d7d4;margin:10px 0;background:#fff;text-align:left;gap:8px;font-size:15px}.opt:hover{background:#fff0f1;border-color:#e98da6}.setup .note{margin-top:16px}.setup .action{font-size:14px}.wideBtn{width:100%;margin-top:14px}.setup .link{font-size:14px}.reviewRow{padding:14px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:center;overflow-wrap:anywhere}.reviewRow:last-child{border:0}.library :is(h1,h2),dialog h3{overflow-wrap:anywhere}.trail{margin-top:17px;max-height:115px;overflow:auto}.trail div{padding:8px 0;border-top:1px solid var(--line)}.stateChoice{display:flex;align-items:center;gap:14px;padding:13px;border-radius:13px;border:1px solid var(--line);margin:10px 0;cursor:pointer}.stateChoice:has(:checked){border-color:#c15279;background:#fff3f5}.stateChoice input{width:17px;height:17px;padding:0;accent-color:#a12f54;flex:none}.green{background:#e4f3ea;color:#246449}.setup .steps{overflow:auto}.setup .opt span{overflow-wrap:anywhere;min-width:0}.setup button[disabled],dialog button[disabled]{opacity:.45;cursor:default}.quizBtn{justify-content:center;display:flex;margin:16px auto 0}.creator .pick{display:flex}dialog:has(.creator){width:min(560px,94vw)}.creator .pick input{width:18px;margin:0}.trialRules .rule .miniBtn{font-size:13px}
+@media(max-width:1080px){.trrow{padding:15px;gap:9px;grid-template-columns:2fr 1fr .72fr .62fr 1fr 50px}.trName .land{display:none}.setup{grid-template-columns:1.5fr 1fr;gap:16px}.setup .pad{padding:19px}.trName b{font-size:14px}.trrow .slim{padding:7px}.library .metric{padding:13px}.library .status{padding:6px 8px}.trrow{font-size:14px}}
+@media(max-width:900px){.setup{display:block}.setup aside{position:static;margin-top:18px}.steps button{font-size:13px;gap:6px}.steps{gap:5px}.trrow.head{display:none}.trrow{grid-template-columns:1fr 1fr;gap:10px 15px;padding:19px}.trName{grid-column:span 2}.trName .land{display:block}.trrow .slim{justify-self:end;padding-inline:18px}.mobileLabel{display:inline;color:#796270;font-size:13px}.trrow>span:nth-child(3){text-align:right}.trrow>span:nth-child(4){grid-column:1/-1}.trName b{font-size:16px}.tools .search{max-width:none}.library .heading{gap:12px}.steps strong{width:24px;height:24px}.tools .groups{width:100%;justify-content:center}.tools .groups button{flex:1;justify-content:center}}
+@media(max-width:660px){.library{padding-top:20px}.library h1{font-size:32px}.library .metric{padding:10px}.library .metric b{font-size:23px}.steps{margin:20px 0;align-items:start}.steps button{flex-direction:column;text-align:center;flex:1;font-size:12px;line-height:1.25}.steps i{flex:0}.steps strong{width:28px;height:28px}.editor .two{display:block}.editor .action{font-size:13px;padding:11px}.editor .heading{margin-top:20px}.library .heading .action{padding:10px 14px}.rule{padding:12px}.rule summary{gap:8px}.library .toolTitle{font-size:26px}.setup .pad{padding:16px}.setup h2{font-size:24px}.trrow{padding:16px}nav{gap:18px;font-size:13px}.trName .land{width:62px}.setup .bar{gap:9px}.steps .here{font-weight:750}.creator .two{grid-template-columns:1fr}.setup .reviewRow{flex-wrap:wrap}.formbox :is(input,textarea,select){font-size:16px}.tools .groups button{flex:auto}.editor .rule .order{width:26px;height:26px}}
+</style>
+<style>.demoNav{font:500 13px/1.5 DM,Arial,sans-serif;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:7px 19px;background:#421d3b;color:#fff2e9;padding:9px 3%}.demoNav a{color:#fff2e9;text-decoration:none}.demoNav a:hover,.demoNav a[aria-current]{color:white;text-decoration:underline;text-underline-offset:4px}.demoNav strong{color:#ffb8c3}@media(max-width:720px){.demoNav{font-size:12px;gap:5px 13px}.demoNav strong{width:100%;text-align:center}}.demoNav a:first-of-type{font-weight:700;text-decoration:underline;text-underline-offset:3px}.who,.titleCard,.event,.welcome h1{overflow-wrap:anywhere}.trialMsg{white-space:pre-wrap;overflow-wrap:anywhere}.mBody{min-width:0}.threadLog .mine{background:#ffe5eb}.threadLog .mineLabel{text-align:right}.who b{word-break:break-word}</style><link rel="stylesheet" href="./interface.css"><div class="demoNav"><strong>Demo · Fictional patients</strong><a href="./">Patient homepage</a></div><script src="./demo.js"></script><header><div><div class="brand"><button class="logo" onclick="route(0)" aria-label="Eva dashboard"><svg width="36" height="36" viewBox="-24 -24 48 48" fill="#f15b72"><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(0)"/><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(45)"/><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(90)"/><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(135)"/><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(180)"/><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(225)"/><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(270)"/><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(315)"/><circle r="5" fill="#ffbf64"/></svg>eva</button><span>Trial team</span></div><nav></nav><div class="person"><span class="avatar av">SL</span><div><b>Sophie Lee</b><small>Study coordinator</small></div></div></div></header>
+<link rel="stylesheet" href="./registrations.css"><main><section id="activeStudies"></section><section class="heading row"><div><div class="eyebrow">Breast cancer · Demo workspace</div><h1>Patient registrations</h1></div><div class="groups"></div></section>
+<section class="metrics"></section><div class="grid">
+<section class="panel roster"><div class="filters"><label class="search"><span id="glass"></span><input type="search" id="query" aria-label="Search patient, study or ID" placeholder="Search patient, study or ID" oninput="filterQueue()"></label><select id="study" aria-label="Trial" onchange="filterQueue()"></select><select id="stage" aria-label="Status" onchange="filterQueue()"></select></div>
+<div class="listHead row"></div><button hidden id="resetFilters" class="link" onclick="setGroup(0)">Clear filters</button><div class="scroll"></div></section>
+<aside id="record" aria-label="Patient information"></aside></div>
+</main><section class="library" id="manage" style="width:min(92%,1350px);margin:auto" hidden></section><footer class="row fine"><span>Fictional patients · Local demo only · No messages leave this browser</span><button class="link" onclick="resetDemo()">Reset demo</button></footer>
+<dialog></dialog><div class="notice" role="status"></div>
+<script src="./report-guide.js"></script>
+<script>
+const paths={heart:'M12 21 3 12C-3 5 6 -1 12 6C18 -1 27 5 21 12Z',next:'m9 6 6 6-6 6',arrow:'M4 12h16m-7-7 7 7-7 7',back:'M20 12H4m7-7-7 7 7 7',why:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3v.1',lock:'M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3m-4 5v2',close:'m5 5 14 14M19 5 5 19',layers:'m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5',sprout:'M12 21v-5C12 8 3 9 2 9c0 6 4 8 10 7ZM12 15C11 6 15 3 22 3q0 10-10 10',sun:'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2',bloom:'M12 8C6 -1 0 8 7 12C-1 17 7 23 12 16C17 23 25 16 17 12C24 7 17 0 12 8ZM14 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0',check:'m4 12 5 5L20 6'};
+function icon(k,n=20,f='none'){return '<svg width="'+n+'" height="'+n+'" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" fill="'+f+'"><path d="'+paths[k]+'"/></svg>'}
+const unknown="I’m not sure";
+const Q=[
+['Where are you in your treatment journey?',['I haven’t started treatment','I’m having treatment now','I’ve finished treatment'],'Some trials need to start before your first treatment. Others study care during or after treatment. Think about treatment for your current diagnosis, including surgery, radiotherapy and medicines.','Treatment'],
+['What stage is your breast cancer?',['Stage 0 (DCIS)','Stage 1, 2 or 3','Stage 4 (metastatic)'],'Stage describes how far cancer has spread. Some studies focus on cancer confined to the breast or nearby tissues, others on cancer that has spread further. Use the stage your clinician gave you.','Stage'],
+['What is your HER2 status?',['HER2-positive','HER2-negative'],'HER2 is a protein that can affect how a cancer responds to treatment. Some trials study medicines for a specific HER2 result. You may find it on your pathology report.','HER2'],
+['What is your hormone receptor status?',['Positive (ER+ or PR+)','Negative (ER− and PR−)'],'Some treatments target cancers that use oestrogen or progesterone to grow. Your pathology report may list these receptors as ER and PR.','Hormone receptors'],
+['Have you had chemotherapy for breast cancer?',['Yes','No'],'Some studies require previous chemotherapy. Others need people who have never had it. Include previous breast cancer treatment.','Chemotherapy'],
+['Have you had breast cancer surgery?',['Yes','No'],'This study has a requirement about surgery to remove breast cancer, such as a lumpectomy or mastectomy. A needle biopsy alone does not count.','Surgery'],
+['Are you aged 18 or over?',['Yes','No'],'This example study only enrols adults. We only need an age range.','Age']
+];
+const trials=[
+['Imaging before breast cancer surgery','Sydney','Comparing two scans to plan surgery.',{0:[0],1:[0,1],5:[1]}],
+['Exercise during treatment','Melbourne','Testing a guided walking programme for fatigue.',{0:[1],6:[0]}],
+['Recovery after breast surgery','Brisbane','Compare two home exercise routines to improve shoulder movement.',{0:[1,2],5:[0],6:[0]}],
+['Living well after treatment','Perth','Explore how sleep coaching may help you rest after treatment.',{0:[2],1:[0,1],6:[0]}],
+['Targeted therapy for HER2-positive cancer','Adelaide','Studying a medicine for metastatic breast cancer.',{0:[1],1:[2],2:[0],4:[0],6:[0]}],
+['Hormone therapy and bone health','Sydney','Tracking bone density during hormone therapy.',{0:[1],3:[0],6:[0]}],
+['Treatment before surgery','Melbourne','Comparing treatment schedules for triple-negative breast cancer.',{0:[0],1:[1],2:[1],3:[1],4:[1],5:[1]}],
+['Care for metastatic breast cancer','Brisbane','Comparing remote symptom checks with clinic visits.',{1:[2],6:[0]}],
+['Breast cancer and everyday life','Online across Australia','Share how breast cancer has changed your daily routines.',{6:[0]}],
+['Support after chemotherapy','Online across Australia','Testing online support for changes in memory.',{0:[1,2],4:[0],6:[0]}],
+['Planning treatment together','Perth','Testing a guide to help people discuss treatment choices.',{0:[0],6:[0]}],
+['Monitoring after DCIS','Adelaide','Studying follow-up visits after DCIS surgery.',{0:[2],1:[0],5:[0]}],
+['Paused study','Sydney','',{},'Suspended']
+].map(([name,city,desc,r,status='Recruiting'],id)=>({name,city,desc,r,status,id}));
+const rules=[['Before starting treatment','Currently in treatment','Treatment completed'],['Stage 0','Stage 1, 2 or 3','Stage 4'],['HER2-positive','HER2-negative'],['Hormone receptor positive','Hormone receptor negative'],['Previous chemotherapy','No previous chemotherapy'],['Previous breast cancer surgery','No previous breast cancer surgery'],['Aged 18 or over']]
+Object.assign(paths,{people:'M15 21v-2a6 5 0 0 0-12 0v2M13 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M16 4q6 3 0 7m1 4q5 0 5 6',person:'M12 21H2v-2a6 5 0 0 1 11-3M12 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M18 12v8m-4-4h8',mail:'M3 4h18v13H9l-6 4zM8 9h8m-8 4h5',search:'M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0m-2 6 6 6',sheet:'M9 4H5v17h14V4h-4M9 2h6v5H9zM9 11h6m-6 5h4',pill:'M4 12l8-8a5.65 5.65 0 0 1 8 8l-8 8a5.65 5.65 0 0 1-8-8ZM8 8l8 8',clock:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2',send:'M2 3l20 9-20 9 4-9zM6 12h16',down:'M12 3v18m-6-6 6 6 6-6'})
+const $=s=>document.querySelector(s),dlg=$('dialog'),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+for(const t of Object.values(EvaDemo.directory))trials[t.id]=t
+const groups=['All trials','New treatments','General research'],studies=Object.values(EvaDemo.directory).map(t=>t.id).concat(trials.filter(t=>t.status==="Recruiting").map(t=>t.id)),cat=id=>trials[id]?.nct==='NCT06926920'?2:id<0||[4,6].includes(id)?1:2
+const statuses=['New','Under review','Contacted','Screening','Enrolled','Not eligible','Withdrawn'],colour=[0,1,2,4,3,0,1],fields=['Treatment','Stage','HER2 status','Hormone receptors','Prior chemotherapy','Breast surgery','Aged 18 or over']
+const samples=[
+['Amelia Chen',4,0,0,[1,2,-1,0,0,1,0],'Hi, I’m interested in this study. I’m not sure about my HER2 result. Where can I find it?'],
+['Grace Patel',2,0,0,[2,1,1,0,1,0,0],'I’d like to know more about the exercises and how often I’d visit the clinic.'],
+['Olivia Martin',6,1,1,[0,1,1,-1,1,1,0],'I’d like to discuss the treatment schedule with my specialist.'],
+['Hannah Wilson',8,0,1,[2,1,1,0,0,0,0],'I’m interested in joining the online survey.'],
+['Alex Nguyen',4,2,2,[1,2,0,0,0,1,0],'I’d like to take part. Could you let me know the next steps?'],
+['Ruby Davies',1,1,3,[1,1,0,1,1,1,0],'Could you tell me how long the walking sessions are?'],
+['Priya Shah',6,3,4,[0,1,1,1,1,1,0],'Thanks for explaining the screening appointment.'],
+['Kate Walker',2,4,6,[2,1,1,0,0,0,0],'Thank you for sending the study information.'],
+['Zoe Wright',1,2,7,[1,2,1,0,1,1,0],'I’m interested in the walking programme.'],
+['Isla Harris',4,1,8,[1,-1,0,1,0,1,0],'I’d like to check the stage with my doctor before proceeding.'],
+['Maya Ellis',8,4,10,[2,1,0,1,0,0,0],'I’m happy to take part in the survey.'],
+['Lily Brooks',6,6,12,[0,1,1,1,1,1,0],'I’ve decided to withdraw my interest. Thank you.']]
+const drafts={}
+let local=true,mode=0,group=0,current=null,tab=0,reverse=false,filter=-1,timer
+let records=EvaDemo.getAll()
+function teamSync(){
+ const keepBreakdown=$('.matchInfo')?.open
+ const text=$('#message'),focus=document.activeElement===text,at=text?.selectionStart,y=scrollY
+ records=EvaDemo.getAll()
+ if(mode===2){header();if(!working)libraryRows();return}
+ if(!records[current]&&dlg.open)dlg.close()
+ if(!records[current])document.body.classList.remove('detail')
+ refresh()
+ if(keepBreakdown&&$('.matchInfo'))$('.matchInfo').open=true
+ if(focus&&$('#message')){$('#message').focus();$('#message').setSelectionRange(at,at)}
+ scrollTo(0,y)
+}
+EvaDemo.listen(teamSync)
+function toast(t){clearTimeout(timer);$('.notice').textContent=t;timer=setTimeout(()=>$('.notice').textContent='',3000)}
+function date(t,full=false){const d=new Date(t),today=new Date();let days=Math.round((new Date(today.toDateString())-new Date(d.toDateString()))/86400000);return full?d.toLocaleString('en-AU',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):days===0?'Today':days===1?'Yesterday':d.toLocaleDateString('en-AU',{day:'numeric',month:'short'})}
+const status=i=>i<0?'<span class="status a4">Enquiry</span>':`<span class="status a${colour[i]}">${statuses[i]}</span>`,avatar=r=>`<span class="avatar a${r.id%5}">${esc(r.name.split(/\s+/).slice(0,2).map(w=>w[0]).join(''))}</span>`,badge=n=>n?`<span class="count">${n}</span>`:'',options=()=>statuses.map((s,i)=>'<option value="'+i+'">'+s+'</option>').join('')
+$('#glass').innerHTML=icon('search',18)
+$('#stage').innerHTML='<option value="">All statuses</option>'+options()
+function setGroup(g){group=g;$('#study').innerHTML='<option value="">All studies</option>'+studies.filter(i=>!g||cat(i)===g).map(i=>'<option value="'+i+'">'+esc(trials[i].short||trials[i].name)+'</option>').join('');clearFilters()}
+function clearFilters(){filter=-1;$('#query').value='';$('#stage').value='';$('#study').value='';filterQueue()}
+function resetView(m=0){document.body.classList.remove('detail');mode=m;tab=m;current=null;reverse=false;setGroup(0)}
+function sortList(){priority='date';reverse=!reverse;refresh()}
+function filterQueue(){
+ current=null;tab=mode
+ document.body.classList.remove('detail')
+ if(location.hash.startsWith('#registration-'))history.replaceState(null,'',location.pathname)
+ refresh()
+}
+function matched(r){return (!group||cat(r.trial)===group)&&(!$('#study').value||r.trial===+$('#study').value)&&(r.name+' '+(r.email||'')+' '+(r.nct||'')+' '+[trials[r.trial].name,trials[r.trial].short,trials[r.trial].nct,catalog.find(t=>t.id===r.trial)?.code].join(' ')).toLowerCase().includes($('#query').value.trim().toLowerCase())}
+function header(){
+ document.body.classList.toggle('registrations',mode===0)
+ $('nav').innerHTML=['Registrations','Messages'].map((t,j)=>`<button class="${j===mode?'on':''}" onclick="route(${j})">${icon(j?'mail':'people',19)} ${t} ${j?badge(records.filter(r=>r?.unread).length):''}</button>`).join('')
+ $('nav').innerHTML+='<button class="'+(mode===2?'on':'')+'" onclick="route(2)">'+icon('folder',19)+' Trials</button>'
+ $('h1').textContent=mode?'Patient messages':'Patient registrations'
+ $('.groups').innerHTML=groups.map((g,j)=>`<button class="${j===group?'on':''}" aria-pressed="${j===group}" onclick="setGroup(${j})">${j?icon(j===1?'pill':'sheet',17):''}${g}</button>`).join('')
+ const active=group||$('#query').value||$('#stage').value||$('#study').value||filter===3
+ $('#resetFilters').hidden=!active
+}
+const targetKey='eva.kinghorn.targets.1'
+function goals(){
+ try{return JSON.parse(localStorage.getItem(targetKey))||{}}catch{return {}}
+}
+let expanded=false,queueY=0
+function renderStudies(){
+ const list=Object.values(EvaDemo.directory),targets=goals()
+ const total=list.reduce((n,t)=>n+(Number(targets[t.nct])||t.goal),0)
+ const enrolled=records.filter(r=>r?.stage===4&&list.some(t=>t.id===r.trial)).length
+ $('#activeStudies').innerHTML=`<details class="overview" ${expanded?'open':''} ontoggle="if(this.isConnected)expanded=this.open">
+ <summary><strong>Active studies (${list.length})</strong><span>Kinghorn Cancer Centre</span><b>${enrolled} of ${total} enrolled</b>${icon('drop',18)}</summary>
+ <div class="row capacityHead"><span>Kinghorn Cancer Centre · Only enrolments count towards targets.</span>
+ <button class="targetEdit" onclick="editTargets()">Edit targets</button></div>
+ <div class="panel"><table aria-label="Active studies" class="capacity"><thead><tr><th>Study</th><th>Registered interest</th><th>Screening</th><th>Enrolled</th><th>Target</th><th>Remaining</th></tr></thead>
+ <tbody>${list.map((t,index)=>{
+ const patients=records.filter(r=>r?.trial===t.id)
+ const interested=patients.filter(r=>[0,1,2].includes(r.stage)).length
+ const screening=patients.filter(r=>r.stage===3).length
+ const enrolled=patients.filter(r=>r.stage===4).length
+ const goal=Number(targets[t.nct])||t.goal
+ const selected=$('#study').value===String(t.id)
+ return `<tr class="${selected?'chosen':''}"><td><button aria-pressed="${selected}" onclick="focusStudy(${t.id})">${esc(t.short)} ${icon('next',14)}</button><a target="_blank" rel="noreferrer" href="https://clinicaltrials.gov/study/${t.nct}">${t.nct}</a></td>
+ <td>${interested}</td><td>${screening}</td><td><div class="progressValue"><b>${enrolled}</b><progress max="${goal}" value="${enrolled}" aria-label="${esc(t.short)} enrolment progress"></progress></div></td><td>${goal}</td><td><span class="remaining">${Math.max(0,goal-enrolled)}</span></td></tr>`
+ }).join('')}</tbody></table></div>
+ <div class="studyFoot">Select a study to filter patients. Interest includes new, under review and contacted patients.</div></details>`
+}
+function focusStudy(id){
+ const selected=$('#study').value===String(id)
+ if(document.body.classList.contains('detail'))back()
+ expanded=false;setGroup(0)
+ $('#study').value=selected?'':String(id)
+ refresh()
+ $('.heading').scrollIntoView({block:'start'})
+}
+function editTargets(){
+ const values=goals()
+ pop(`<h2>Edit enrolment targets</h2><p>These example goals are saved in this browser. They do not represent hospital vacancies.</p>
+ <form id="goalsForm">${Object.values(EvaDemo.directory).map(t=>`<label class="goalRow">${esc(t.short)}<input name="${t.nct}" type="number" required min="1" max="9999" step="1" value="${Number(values[t.nct])||t.goal}"></label>`).join('')}
+ <div class="actions"><button type="button" class="action" onclick="dlg.close()">Cancel</button><button class="action primary">Save targets</button></div></form>`)
+ $('#goalsForm').onsubmit=e=>{
+  e.preventDefault()
+  const data=Object.fromEntries(new FormData(e.target))
+  try{localStorage.setItem(targetKey,JSON.stringify(data))}catch{return toast('Unable to save targets')}
+  dlg.close();renderStudies()
+ }
+}
+addEventListener('storage',e=>{if(!mode&&e.key===targetKey)renderStudies()})
+
+
+// Frozen finder checks for the fictional Kinghorn examples. New registrations carry their own check snapshot.
+const sampleChecks={"NCT07173751": [["Age", "18 years or older", [18, null], null], ["Breast cancer stage", "Locally advanced or Metastatic (stage 4)", ["Locally advanced", "Metastatic (stage 4)"], ["DCIS (stage 0)", "Early invasive", "Locally advanced", "Metastatic (stage 4)"]], ["HER2 status", "Negative", ["HER2-negative"], ["HER2-positive", "HER2-negative"]], ["PD-L1 and treatment", "PD-L1 result rules out the standard immunotherapy and chemotherapy combination", ["Yes"], ["Yes", "No"]], ["Treatment for advanced cancer", "No previous drug treatment for inoperable locally advanced or metastatic breast cancer", ["No"], ["Yes", "No"]], ["Measurable cancer", "A tumour measurable on scans under RECIST", ["Yes"], ["Yes", "No"]], ["Activity score", "ECOG 0 or 1", ["0", "1"], ["0", "1", "2", "3 or 4"]]], "NCT04947189": [["Age", "18 years or older", [18, null], null], ["Docetaxel suitability", "Docetaxel is a suitable treatment", ["Yes"], ["Yes", "No"]], ["Measurable cancer", "A tumour measurable on scans under RECIST", ["Yes"], ["Yes", "No"]], ["Pregnancy or breastfeeding", "Not currently pregnant or breastfeeding", ["No"], ["Yes", "No"]], ["Activity score", "ECOG 0 or 1", ["0", "1"], ["0", "1", "2", "3 or 4"]]], "NCT06926920": [["Age", "18 years or older", [18, null], null], ["Breast cancer stage", "Locally advanced or Metastatic (stage 4)", ["Locally advanced", "Metastatic (stage 4)"], ["DCIS (stage 0)", "Early invasive", "Locally advanced", "Metastatic (stage 4)"]], ["HER2 status", "Negative", ["HER2-negative"], ["HER2-positive", "HER2-negative"]], ["Hormone receptors", "Negative", ["Negative (ER− and PR−)"], ["Positive (ER+ or PR+)", "Negative (ER− and PR−)"]], ["TROP-2 treatment", "No prior TROP-2 antibody-drug conjugate", ["No"], ["Yes", "No"]], ["Measurable cancer", "A tumour measurable on scans under RECIST", ["Yes"], ["Yes", "No"]], ["Activity score", "ECOG 0 or 1", ["0", "1"], ["0", "1", "2", "3 or 4"]]], "NCT06784193": [["Age", "18 years or older", [18, null], null], ["Breast cancer stage", "Locally advanced or Metastatic (stage 4)", ["Locally advanced", "Metastatic (stage 4)"], ["DCIS (stage 0)", "Early invasive", "Locally advanced", "Metastatic (stage 4)"]], ["HER2 status", "Negative", ["HER2-negative"], ["HER2-positive", "HER2-negative"]], ["Hormone receptors", "Positive", ["Positive (ER+ or PR+)"], ["Positive (ER+ or PR+)", "Negative (ER− and PR−)"]], ["Oestrogen receptor", "ER-positive breast cancer", ["Yes"], ["Yes", "No"]], ["Previous KAT6 treatment", "No earlier KAT6A/B inhibitor", ["No"], ["Yes", "No"]]], "NCT06435429": [["Age", "18 years or older", [18, null], null], ["Breast cancer stage", "Locally advanced or Metastatic (stage 4)", ["Locally advanced", "Metastatic (stage 4)"], ["DCIS (stage 0)", "Early invasive", "Locally advanced", "Metastatic (stage 4)"]], ["HER2 status", "Positive", ["HER2-positive"], ["HER2-positive", "HER2-negative"]], ["Previous Enhertu", "Progression on or intolerance to Enhertu", ["Yes"], ["Yes", "No"]], ["Measurable cancer", "A tumour measurable on scans under RECIST", ["Yes"], ["Yes", "No"]], ["Pregnancy or breastfeeding", "Not currently pregnant or breastfeeding", ["No"], ["Yes", "No"]], ["Activity score", "ECOG 0 or 1", ["0", "1"], ["0", "1", "2", "3 or 4"]]], "NCT06533332": [["Age", "18 years or older", [18, null], null], ["Standard treatment options", "No effective standard treatment available", ["Yes"], ["Yes", "No"]], ["Measurable cancer", "A tumour measurable on scans under RECIST", ["Yes"], ["Yes", "No"]], ["LIPA deficiency", "No known LIPA deficiency", ["No"], ["Yes", "No"]], ["Activity score", "ECOG 0 or 1", ["0", "1"], ["0", "1", "2", "3 or 4"]]]}
+let priority='date'
+function reviewScore(r){
+ const t=trials[r.trial]
+ let checks=r.checks
+ if(!t.nct)checks=Object.entries(t.r).map(([i,allowed])=>{
+  const v=r.a?.[i]
+  return [fields[i],allowed.map(n=>rules[i][n]).join(' or '),v==null?'missing':v===-1?'unsure':allowed.includes(v)?'match':'conflict']
+ })
+ else if(!checks&&r.example){
+  const values=Object.fromEntries(r.fields)
+  checks=sampleChecks[t.nct].map(([label,req,allowed,opts])=>{
+   const v=values[label],age=parseInt(v,10)
+   const valid=opts?opts.includes(v):Number.isFinite(age)
+   const met=opts?allowed.includes(v):(allowed[0]==null||age>=allowed[0])&&(allowed[1]==null||age<=allowed[1])
+   return [label,req,!v?'missing':!valid?'unsure':met?'match':'conflict']
+  })
+ }
+ const count=key=>checks?.filter(c=>c[2]===key).length||0
+ const total=checks?.length||0,matches=count('match'),conflict=count('conflict'),open=count('missing')+count('unsure')
+ const fraction=total?matches/total:0
+ const label=!total?'Unscored':conflict?'Conflict':!matches?'Pending':total===1?'1 of 1':Math.round(fraction*100)+'%'
+ return {checks,total,matches,open,conflict,label,rank:conflict?-2:!total?-1:fraction}
+}
+function scoreBadge(r){
+ const {label,matches,total,conflict}=reviewScore(r)
+ return `<span class="matchBadge ${conflict?'issue':matches?'positive':''}"><b>${label}</b>${total>1?`<span>${matches}/${total} met</span>`:''}</span>`
+}
+function scoreDetail(r){
+ const {checks,total,matches,open,conflict}=reviewScore(r)
+ if(!total)return '<p class="dim">No check breakdown was shared.</p>'
+ return `<details class="matchInfo"><summary>${scoreBadge(r)} <span>${open} open${conflict?' · '+conflict+' conflicting':''} · Breakdown</span></summary>
+ <p>Matches divided by all Eva checks for this study. This score does not predict eligibility. Missing or unsure answers stay open. A conflict needs review. Only the study team can confirm eligibility.</p>
+ ${checks.map(([label,req,key])=>`<div class="shareLine"><span>${esc(label)}<small>${esc(req)}</small></span><b>${({match:'Met',conflict:'Conflict',missing:'Missing',unsure:'Unsure'})[key]}</b></div>`).join('')}</details>`
+}
+function registrationTable(rows){
+ renderStudies()
+ const unread=rows.filter(r=>r.unread).length
+ $('.listHead').innerHTML=`<span>${rows.length} registration${rows.length===1?'':'s'}</span><select id="priority" aria-label="Sort registrations" onchange="priority=this.value;reverse=false;refresh();$('#priority').focus({preventScroll:true})">
+ <option value="date">${reverse?'Oldest':'Newest'} first</option><option value="high" ${priority==='high'?'selected':''}>Highest match</option><option value="open" ${priority==='open'?'selected':''}>Most open checks</option><option value="issues" ${priority==='issues'?'selected':''}>Conflicts first</option></select><button class="unreadOnly" aria-pressed="${filter===3}" onclick="filter=filter===3?-1:3;filterQueue()">${icon('mail',16)} Unread (${unread})</button>`
+ $('.scroll').innerHTML=rows.length?`<table aria-label="Patient registrations" class="registrationTable">
+ <thead><tr><th scope="col">Patient</th><th scope="col" class="trialColumn">Study</th>
+ <th scope="col" class="dateColumn" aria-sort="${priority!=='date'?'none':reverse?'ascending':'descending'}"><button onclick="sortList()">Registered ${priority!=='date'?'':reverse?'↑':'↓'}</button></th>
+ <th scope="col">Status</th><th scope="col">Checks met</th></tr></thead>
+ <tbody>${rows.map(r=>{
+  const t=trials[r.trial], name=esc(r.name),title=esc(t.short||t.name)
+  return `<tr class="${current===r.id?'selectedPatient':''}" onclick="if(!event.target.closest('select,button,label')) selectPerson(${r.id})">
+   <td><button id="person-${r.id}" class="patientLink" onclick="selectPerson(${r.id})" aria-label="Open patient information for ${name}">
+    ${avatar(r)}<span>${name} ${r.unread?'<span class="dot" aria-label="Unread message"></span>':''}<small>${title} · ${date(r.time)}</small><span class="mobileMatch">${scoreBadge(r)}</span></span>
+   </button></td>
+   <td class="trialColumn">${title}${t.nct?'<small>'+t.nct+'</small>':''}</td>
+   <td class="dateColumn"><time title="${date(r.time,true)}">${date(r.time)}</time></td>
+   <td><select class="rowStatus a${colour[r.stage]}" id="stage-${r.id}" aria-label="Status for ${name}" onchange="setRegistrationStatus(${r.id},this)">
+   ${statuses.map((text,i)=>`<option value="${i}" ${i===r.stage?'selected':''}>${text}</option>`).join('')}</select></td>
+   <td><button class="viewPatient" onclick="selectPerson(${r.id})" aria-label="View details for ${name}">${scoreBadge(r)}${icon('next',16)}</button></td>
+  </tr>`
+ }).join('')}</tbody></table>`:'<div class="empty">No registrations match your filters.</div>'
+}
+function setRegistrationStatus(id,control){
+ const stage=Number(control.value),r=records[id]
+ if(!r||r.stage===stage)return
+ const saved=EvaDemo.update(id,stage)
+ records=EvaDemo.getAll()
+ refresh()
+ const target=$('#stage-'+id)||$('#stage')
+ target.focus({preventScroll:true})
+ toast(saved?r.name+' · '+statuses[stage]:'Could not save to browser storage. Check this status before leaving.')
+}
+
+function listRows(){
+ const rows=records.filter(r=>r&&(mode||r.stage>=0)&&matched(r)&&($('#stage').value===''||+$('#stage').value===r.stage)&&(filter!==3||r.unread)),time=r=>mode?(r.chat.at(-1)?.time||r.time):r.time
+ const weight=r=>{
+  const score=reviewScore(r)
+  return priority==='high'?score.rank:priority==='open'?score.open:score.conflict
+ }
+ rows.sort((a,b)=>(!mode&&priority!=='date'?weight(b)-weight(a)||(priority==='high'?reviewScore(b).matches-reviewScore(a).matches:0):0)||(time(b)-time(a))*(reverse?-1:1))
+ if(mode===0){registrationTable(rows);return rows}
+ $('.listHead').innerHTML='<span>'+rows.length+(rows.length===1?' patient':' patients')+'</span><button class="unreadOnly" aria-pressed="'+(filter===3)+'" onclick="filter=filter===3?-1:3;filterQueue()">Unread ('+rows.filter(r=>r.unread).length+')</button><button onclick="sortList()">'+(reverse?'Oldest':'Newest')+' first '+(reverse?'↑':'↓')+'</button>'
+ $('.scroll').innerHTML=rows.map(r=>`<button class="entry ${current===r.id?'on':''}" onclick="selectPerson(${r.id})"><span>${avatar(r)}</span><span class="who"><b>${esc(r.name)}</b>${r.unread?'<span class="dot" aria-label="Unread message"></span>':''}<small>${trials[r.trial].name}</small>${mode?'<small>'+esc((r.chat.at(-1)?.out?'You · ':'')+(r.chat.at(-1)?.body||'No messages yet'))+'</small>':''}</span><span class="stamp">${status(r.stage)}<time>${date(time(r))}</time></span>${icon('next',16)}</button>`).join('')||'<div class="empty">No conversations match your filters.</div>'
+ return rows
+}
+function refresh(){const rows=listRows();
+ if(mode===0){
+  if(!records[current])document.body.classList.remove('detail')
+  header();detail();return
+ }
+ if(!rows.some(r=>r.id===current)&&!document.body.classList.contains('detail')){current=null;tab=mode}
+ header();detail()}
+$('#stage').onchange=filterQueue
+function selectPerson(id){
+ queueY=scrollY;const before=$('#person-'+id)?.getBoundingClientRect().top
+ current=id;document.body.classList.add('detail');switchTab(mode)
+ if(!mode){
+  const row=$('#person-'+id)
+  if(row&&before!==undefined)scrollBy(0,row.getBoundingClientRect().top-before)
+  if(row&&(before<0||before>innerHeight))row.scrollIntoView({block:'center'})
+  $('#record').scrollTop=0
+  $('#record .back').focus({preventScroll:true})
+ }else if(matchMedia('(max-width:950px)').matches)scrollTo(0,0)
+}
+function switchTab(j){tab=j;const r=records[current];if(j===1&&r?.unread){r.unread=false;EvaDemo.change(r.id,row=>row.unread=false)}header();listRows();detail()}
+function back(){
+ const before=$('#person-'+current)?.getBoundingClientRect().top
+ const previous=current;current=null;document.body.classList.remove('detail');refresh()
+ if(!mode){
+  if(location.hash.startsWith('#registration-'))history.replaceState(null,'',location.pathname)
+  const row=$('#person-'+previous)
+  if(row&&before!==undefined)scrollBy(0,row.getBoundingClientRect().top-before)
+  ;(row||$('#query')).focus({preventScroll:true})
+ }else scrollTo(0,queueY)
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!dlg.open&&mode!==2&&document.body.classList.contains('detail'))back()})
+function detail(){
+ if(!mode&&!document.body.classList.contains('detail')){$('#record').replaceChildren();return}
+ const r=records[current]
+ if(!r){$('#record').innerHTML='<div class="panel empty">Choose a conversation to read and reply.</div>';return}
+ const t=trials[r.trial]
+ $('#record').innerHTML=`<button class="back" aria-label="${mode?'Back to messages':'Close patient information'}" onclick="back()">${mode?icon('back',17)+' Back to messages':'Patient information '+icon('close',20)}</button><div class="panel">
+ <div class="titleCard"><div class="row"><div class="person">${avatar(r)}<div><h2>${esc(r.name)}</h2><small>${r.stage<0?"Enquiry":"Registered"} ${date(r.time,true)}</small></div></div>${r.stage<0?status(r.stage):'<button class="editStage" aria-label="Update status for '+esc(r.name)+'" onclick="updateStatus()">'+status(r.stage)+icon('drop',16)+'</button>'}</div>
+ ${r.email?'<small style="overflow-wrap:anywhere">'+esc(r.email)+'</small>':''}<div class="studyName">${t.name}</div><div class="mini">${icon(cat(t.id)===1?'pill':'sheet',16)}${t.nct?(t.verified?'Verified · ':'')+t.nct+' · ':''}${groups[cat(t.id)]} · ${t.city}</div></div>
+ <div class="tabs">${['Eligibility','Messages','Activity'].map((s,i)=>`<button class="${tab===i?'on':''}" onclick="switchTab(${i})">${s} ${i===1&&r.unread?badge(1):''}</button>`).join('')}</div>
+ <div class="pad">${tab===0&&r.stage>=0?scoreDetail(r)+eligibility(r,t):tab===0?eligibility(r,t):tab===1?messages(r):activity(r)}
+
+ </div></div>`
+ if(tab===1){$('.log').scrollTop=$('.log').scrollHeight;$('#message').value=drafts[current]||''}
+}
+function eligibility(r,t){
+ if(t.nct)return `<div class="row"><h3>Eligibility answers</h3><span class="label">Patient reported</span></div>
+ <p class="dim">${r.answersUpdated?'Updated '+date(r.answersUpdated,true):'Shared at registration'} · Demo only</p>
+ ${!r.fields?.length?'No answers shared.':r.fields.map(([label,value])=>`<div class="shareLine"><span>${esc(label)}</span><b>${esc(value)}</b></div>`).join('')}
+ <p class="muted">Confirm unknown or unanswered items with the patient. Review all criteria before enrolment.</p>
+ <a href="./finder.html#${t.nct}">View study and full criteria →</a>`
+
+ if(!r.a)return '<h3>Enquiry only</h3><p>No eligibility answers were shared.</p>' 
+ const keys=Object.keys(t.r),unknown=keys.filter(i=>r.a?.[i]===-1)
+ return `<div class="row"><h3>Eligibility answers</h3><span class="label">Patient reported</span></div><p class="dim">Shared with consent for this study · ${keys.length} answers</p>
+ ${unknown.length?`<div class="note">${fields[unknown[0]]} needs clarification. An uncertain answer keeps this patient in consideration.</div>`:''}
+ ${keys.map(i=>{let v=r.a[i],ok=t.r[i].includes(v);return `<div class="row answer"><div><b>${fields[i]}</b><div class="fine">Required · ${t.r[i].map(n=>rules[i][n]).join(' or ')}</div></div><span class="side ${ok?'ok':'warn'}">${icon(ok?'check':'why',17)} ${v===-1?'I’m not sure':Q[i][1][v]}</span></div>`}).join('')}
+ <p class="muted">Confirm eligibility against the full protocol before enrolment.</p>`
+}
+function messages(r){
+ return `<div class="log">${r.chat.map(m=>`<div class="${m.out?'out':''}"><div class="fine">${m.out?'You':esc(r.name)} · ${date(m.time,true)}</div><div class="bubble">${esc(m.body)}</div></div>`).join('')}</div>
+ <form class="composer" onsubmit="sendDemo(event)"><label for="message">Message ${esc(r.name.split(' ')[0])}</label>
+ <div class="btns"><button type="button" onclick="suggest(0)">Ask for clarification</button><button type="button" onclick="suggest(1)">Arrange a call</button></div>
+ <textarea id="message" required maxlength="1500" placeholder="Write a reply…" oninput="drafts[current]=this.value;this.setCustomValidity('')"></textarea>
+ <div class="row"><span class="fine">Demo · Shared in this browser</span><button class="action primary">Send message ${icon('send',16)}</button></div></form>`
+}
+function suggest(k){const r=records[current],q=Object.keys(trials[r.trial].r).find(i=>r.a?.[i]===-1),b=$('#message');b.value+=(b.value?'\n':'')+'Hi '+r.name.split(' ')[0]+', '+(k?'would you like a short call to discuss the study? What day and time would work for you?':q?'would you like help checking your '+fields[q]+' with your care team?':'are there any details about your answers that you would like to clarify?');drafts[current]=b.value;b.setCustomValidity('');b.focus()}
+function sendDemo(e){e.preventDefault();let b=$('#message');if(!b.value.trim()){b.setCustomValidity('Write a reply first.');b.reportValidity();return}
+ if(!EvaDemo.send(current,b.value.trim(),true))return toast("This conversation is unavailable.");records=EvaDemo.getAll();delete drafts[current];switchTab(1);toast('Message added to the patient dashboard.')}
+function activity(r){
+ let log=[...r.history.map((h,i)=>({time:h.time,label:i?'Status changed to '+statuses[h.stage]:'Interest registered',who:i?'Sophie Lee':r.name})),...r.chat.map(m=>({time:m.time,label:m.out?'Demo message sent':'Patient message received',who:m.out?'Sophie Lee':r.name}))]
+ return '<h3>Activity history</h3><p class="dim">Latest activity first</p>'+log.sort((a,b)=>b.time-a.time).map(e=>`<div class="event"><b>${e.label}</b><small>${esc(e.who)} · ${date(e.time,true)}</small></div>`).join('')
+}
+function pop(html){dlg.innerHTML='<button class="close" aria-label="Close" onclick="dlg.close()">'+icon('close')+'</button>'+html;dlg.showModal()}
+function updateStatus(){
+ let r=records[current]
+ pop(`<div class="eyebrow">Registration</div><h2>Update status</h2><b>${esc(r.name)}</b><p>${trials[r.trial].name}</p>
+ <form onsubmit="applyStatus(event)"><label>Current status · ${statuses[r.stage]}<select aria-label="New status" id="change" onchange="previewStatus()">${options()}</select></label>
+ <div class="note" id="explain"></div><p class="fine">This update will appear in the patient’s dashboard and activity history in this browser.</p>
+ <div class="actions"><button class="action" type="button" onclick="dlg.close()">Cancel</button><button class="action primary" id="submitStatus">Save status</button></div></form>`)
+ $('#change').value=r.stage;previewStatus()
+}
+function previewStatus(){
+ let r=records[current],s=+$('#change').value
+ $('#submitStatus').disabled=r.stage===s;$('#submitStatus').style.opacity=r.stage===s?.45:1
+ $('#explain').textContent=['Ready for an initial coordinator review.','The team is reviewing the patient’s answers.','Record that the team has contacted the patient.','Formal screening is underway.','Use only after the full protocol, consent and enrolment process are complete.','Use only after the team has confirmed a reason under the protocol. An uncertain answer alone is insufficient.','Use when the patient has withdrawn their interest.'][s]
+}
+function applyStatus(e){e.preventDefault();const r=records[current],s=+$('#change').value;if(s===r.stage||r.stage<0)return
+ local=EvaDemo.update(r.id,s);records=EvaDemo.getAll();dlg.close();refresh();if(local)toast(r.name+' · '+statuses[s]);else toast('Status could not be saved in this browser.')}
+function confirmReset(){EvaDemo.reset();try{localStorage.removeItem("eva.patient.v2");localStorage.removeItem(targetKey);localStorage.removeItem(localKey)}catch{}location.reload()}
+function resetDemo(){pop('<h2>Reset demo?</h2><p>Restore sample registrations and trials. This deletes new trials, saved patient data, registrations and messages for both roles.</p><div class="actions"><button class="action" onclick="dlg.close()">Cancel</button><button class="action primary" onclick="confirmReset()">Reset demo</button></div>')}
+
+Object.assign(paths,{plus:'M12 4v16M4 12h16',drop:'M6 9l6 6 6-6',pause:'M8 5v14M16 5v14',edit:'M3 21l1-5L17 3l4 4L8 20zM14 6l4 4',folder:'M2 5h7l3 3h10v13H2z',live:'M21 12a9 9 0 1 1-9-9m-4 9 4 4L22 5'})
+const mg=$('#manage'),normal=$('main'),localKey='eva.management.1',states=['Draft','Recruiting','Suspended','Closed'],impact=['Hidden from patients while you prepare the study.','Shown to patients with compatible answers. Open to new expressions of interest.','Temporarily hidden from recommendations. New registrations are paused.','Removed from recommendations. No new registrations accepted.'],steps=['Trial details','Eligibility','Questions','Review'],clone=x=>JSON.parse(JSON.stringify(x))
+let catalog,working=null,section=0,area=0,statusFilter=-1,testAnswers={},profileAnswers={},dirty=false,searchTerm='',qFocus=0
+const fieldName=i=>['Treatment stage','Cancer stage','HER2 status','Hormone receptors','Chemotherapy','Breast surgery','Age'][i]
+function fromLibrary(i,vals=[]){return {key:'q'+i,label:fieldName(i),q:Q[i][0],opts:Q[i][1].slice(),why:Q[i][2],vals:vals.slice(),exclude:false}}
+function seed(){
+ return [4,2,6,1,8,3,10].map((id,i)=>{let t=trials[id];return {id,name:t.name,city:t.city,category:cat(id),code:'EVA-0'+(21-i),duration:['6 months','12 weeks','16 weeks','8 weeks','20 minutes','8 weeks','2 weeks'][i],desc:t.desc,status:[1,1,1,1,1,2,3][i],rules:Object.entries(t.r).map(([k,v])=>fromLibrary(+k,v)),history:[]}})
+}
+try{catalog=JSON.parse(localStorage.getItem(localKey))||seed()}catch{catalog=seed()}
+function saveCatalog(){try{localStorage.setItem(localKey,JSON.stringify(catalog));return true}catch{toast('Browser storage unavailable. Changes last in this tab.');return false}}
+function tag(s,more=false){return `<span class="status ${['faint','a3','a2','a1'][s]}">${states[s]}${more?icon('drop',15):''}</span>`}
+function management(){
+ normal.hidden=true;mg.hidden=false;document.body.classList.remove('detail');mode=2;header();working=null;dirty=false
+ mg.innerHTML=`<section class="heading row"><div><div class="eyebrow">Demo trials · Changes apply to the patient preview only</div><h1>Manage trials</h1></div><button class="action primary" onclick="editStudy()">${icon('plus')} Add trial</button></section>
+ <div class="metrics" id="totals"></div><div class="tools"><div class="groups" id="categories"></div><label class="search">${icon('search',18)}<input type="search" id="nameSearch" placeholder="Search trial or ID" aria-label="Search trials" oninput="searchTerm=this.value;libraryRows()"></label><button class="action" onclick="finder()">${icon('person',17)} Patient preview</button></div>
+ <section class="panel" id="inventory"></section>`
+ $('#nameSearch').value=searchTerm;libraryRows();scrollTo(0,0)
+}
+function libraryRows(){
+ const subset=catalog.filter(t=>(!area||area===t.category)&&(t.name+' '+t.code).toLowerCase().includes(searchTerm.trim().toLowerCase()))
+ $('#categories').innerHTML=groups.map((g,j)=>`<button class="${area===j?'on':''}" onclick="area=${j};libraryRows()">${j?icon(j===1?'pill':'sheet',16):''}${g}</button>`).join('')
+ $('#totals').innerHTML=[1,2,3,0].map((s,i)=>`<button class="metric ${s===statusFilter?'on':''}" onclick="statusFilter=statusFilter===${s}?-1:${s};libraryRows()" aria-pressed="${s===statusFilter}"><span class="avatar ${['a3','a2','a1','a0'][i]}">${icon(['live','pause','folder','edit'][i],22)}</span><span><b>${subset.filter(t=>t.status===s).length}</b><small>${states[s]}</small></span></button>`).join('')
+ const rows=subset.filter(t=>statusFilter===-1||t.status===statusFilter)
+ $('#inventory').innerHTML='<div class="trrow head"><span>Study</span><span>Category</span><span>Questions</span><span>Interest</span><span>Recruitment</span><span></span></div>'+ (rows.map((t,index)=>{const count=records.filter(r=>r?.trial===t.id&&r.stage>=0).length;return `<div class="trrow"><button class="trName" onclick="editStudy(${t.id})">${studyIllustration(index,t.category===2)}<span><b>${esc(t.name)}</b><small>${esc(t.code)} · ${esc(t.city)}</small></span></button><span class="mini">${icon(t.category===1?'pill':'sheet',16)}${groups[t.category]}</span><span>${t.rules.length}<span class="mobileLabel"> questions</span></span><span>${count?'<button class="miniBtn" onclick="registrations('+t.id+')">'+count+' registered</button>':'0 registered'}</span><button style="width:fit-content" aria-label="Recruitment for ${esc(t.name)}" onclick="changeState(${t.id})">${tag(t.status,true)}</button><button class="action slim" onclick="editStudy(${t.id})">Edit</button></div>`}).join('')||'<div class="empty">No trials match.<br><button class="link" onclick="clearLibrary()">Clear filters</button></div>')
+}
+function clearLibrary(){statusFilter=-1;area=0;searchTerm='';management()}
+function registrations(id){route(0);$('#study').value=id;refresh()}
+function route(n){
+ if(working&&dirty){pop(`<h2>Keep your edits?</h2><p>You have unsaved trial changes.</p><div class="next"><button class="action primary wideBtn" onclick="dlg.close()">Continue editing</button><button class="action wideBtn" onclick="dirty=false;dlg.close();route(${n})">Discard and leave</button></div>`);return}
+ history.replaceState(null,'',location.pathname+['#registrations','#messages','#trials'][n]);working=null;if(n===2){management();return}
+ mg.hidden=true;normal.hidden=false;resetView(n);scrollTo(0,0)
+}
+function codeCheck(t){return !!(t.name.trim()&&t.city.trim()&&t.duration.trim()&&t.code.trim()&&t.desc.trim())&&!catalog.some(x=>x.id!==t.id&&x.code.trim().toLowerCase()===t.code.trim().toLowerCase())}
+function ruleOK(r){return r.vals.length>0&&r.vals.length<r.opts.length&&r.why.trim()&&r.q.trim()}
+function valid(t){return codeCheck(t)&&t.rules.length&&t.rules.every(ruleOK)}
+function editStudy(id){
+ working=id===undefined?{id:Math.max(...catalog.map(t=>t.id),12)+1,name:'',code:'',city:'',category:1,desc:'',duration:'',status:0,rules:[],history:[]}:clone(catalog.find(t=>t.id===id))
+ dirty=false;section=0;qFocus=0;testAnswers={};editor()
+}
+function editField(k,v){working[k]=v;dirty=true;drawSide()}
+function inputField(label,k,placeholder,max=100){return `<label>${label}<input name="${k}" maxlength="${max}" placeholder="${placeholder}" value="${esc(working[k])}" oninput="editField('${k}',this.value)"></label>`}
+function formDetails(){return `<h2>Trial details</h2><p>Use the name and description patients should see.</p><div class="formbox">${inputField('Patient-facing title','name','e.g. Targeted therapy for breast cancer')}
+ <div class="two">${inputField('Trial ID','code','e.g. EVA-022',40)}<label>Category<select onchange="editField('category',+this.value)">${groups.slice(1).map((s,i)=>'<option value="'+(i+1)+'" '+(working.category===i+1?'selected':'')+'>'+s+'</option>').join('')}</select></label></div>
+ <div class="two">${inputField('Location','city','e.g. Adelaide or online',55)}${inputField('Time commitment','duration','e.g. 6 months',55)}</div>
+ <label>What does the study involve?<textarea name="desc" maxlength="500" placeholder="Describe visits, treatment and follow-up in plain language." oninput="editField('desc',this.value)">${esc(working.desc)}</textarea></label></div>`}
+function saveStudy(nextStatus=working.status){
+ const w=working
+ if(!w.name.trim())return fieldError('name','Enter a trial title before saving.')
+ if(w.code.trim()&&catalog.some(t=>t.id!==w.id&&t.code.trim().toLowerCase()===w.code.trim().toLowerCase()))return fieldError('code','This trial ID is already in use.')
+ if(nextStatus!==0&&!valid(w))return toast('Complete all details and matching rules first.')
+ if(w.status!==nextStatus)w.history.unshift({s:nextStatus,time:Date.now()})
+ w.status=nextStatus
+ let index=catalog.findIndex(t=>t.id===w.id)
+ if(index===-1)catalog.unshift(clone(w));else catalog[index]=clone(w)
+ let ok=saveCatalog();if(index<0||dirty)clearLibrary();else{if(statusFilter!==nextStatus)statusFilter=-1;management()}if(ok)toast(states[nextStatus]+' · Trial saved in this browser.')
+}
+function editor(){
+ const w=working,existing=catalog.some(t=>t.id===w.id)
+ mg.innerHTML=`<div class="editor"><div class="row"><button class="miniBtn" onclick="route(2)">${icon('back',17)} All trials</button>${tag(w.status)}</div>
+ <div class="heading row"><h1>${existing?'Edit trial':'Add a new trial'}</h1>${!w.status?'<button class="action" onclick="saveStudy(0)">Save draft</button>':''}</div>
+ <div class="steps">${steps.map((s,i)=>`<button class="${i===section?'here':i<section?'done':''}" onclick="go(${i})"><strong>${i<section?icon('check',17):i+1}</strong>${s}</button>`).join('<i></i>')}</div>
+ <div class="setup"><section class="panel pad" id="formPanel">${[formDetails,criteriaPanel,questionPanel,reviewPanel][section]()}
+ <div class="row bar"><button class="miniBtn" onclick="${section?'go('+(section-1)+')':'route(2)'}">${section?'← Back':'Cancel'}</button>
+ <button class="action primary" onclick="${section===3?'finishStudy()':'go('+(section+1)+')'}">${section===3?w.status?'Save changes':'Set recruitment status':steps[section+1]+' '+icon('arrow',17)}</button></div></section><aside id="side" class="panel preview"></aside></div></div>`
+ drawSide();scrollTo(0,0)
+}
+function showError(control,text){
+ const error=document.createElement('div')
+ error.className='fieldError';error.setAttribute('role','alert');error.textContent=text
+ document.querySelector('.fieldError')?.remove()
+ control.before(error);control.focus();control.scrollIntoView({block:'center'})
+ control.addEventListener('input',()=>error.remove(),{once:true})
+}
+function fieldError(key,message){
+ if(section!==0){section=0;editor()}
+ showError($('#formPanel [name="'+key+'"]'),message)
+}
+function go(n){
+ if(n>section&&!codeCheck(working)){
+  for(const [key,label] of Object.entries({name:'a title',code:'a trial ID',city:'a location',duration:'the time commitment',desc:'a study description'})){
+   if(!working[key].trim())return fieldError(key,'Enter '+label+'.')
+  }
+  return fieldError('code','This trial ID is already in use.')
+ }
+ if(n>section&&n>=2&&!working.rules.length){section=1;editor();return library()}
+ if(n>section&&n>=2){
+  const idx=working.rules.findIndex(r=>!r.vals.length||r.vals.length===r.opts.length)
+  if(idx>=0){
+   section=1;editor()
+   const rule=document.querySelectorAll('.trialRules details')[idx];rule.open=true
+   return showError(rule.querySelector('select'),'Select at least one answer and leave at least one unchecked.')
+  }
+ }
+ if(n>section&&n===3&&!valid(working)){
+  section=2;qFocus=working.rules.findIndex(r=>!ruleOK(r));editor()
+  const field=[...document.querySelectorAll('#formPanel textarea')].find(el=>!el.value.trim())
+  return showError(field,'Enter the missing question or reason.')
+ }
+ section=n;qFocus=0;editor()
+}
+function summaryRule(r){
+ return (r.exclude?'Exclude':'Include')+' · '+(r.vals.length?r.vals.map(v=>r.opts[v]).join(' or '):'Choose answers')
+}
+function criteriaPanel(focus=0){
+ return `<div class="row"><h2>Eligibility criteria</h2><button class="miniBtn" onclick="library()">${icon('plus',17)} Add criterion</button></div><p>Each rule uses one matching question. Select any answers that satisfy the rule.</p>
+ <div class="trialRules">${working.rules.map((r,i)=>`<details class="rule" ${i===focus?'open':''}><summary><span class="order">${i+1}</span><span>${esc(r.label)}<small id="rule${i}">${esc(summaryRule(r))}</small></span>${icon('drop',17)}</summary>
+ <p>${esc(r.q)}</p><select aria-label="Rule type" onchange="setExclude(${i},this.value)"><option value="0">Include if any selected answer</option><option value="1" ${r.exclude?'selected':''}>Exclude if any selected answer</option></select>
+ ${r.opts.map((o,j)=>`<label class="pick"><input type="checkbox" onchange="setVal(${i},${j},this.checked)" ${r.vals.includes(j)?'checked':''}>${esc(o)}</label>`).join('')}
+ <div class="row bar"><span class="fine">Unsure → Keep for review</span><button class="miniBtn" onclick="removeRule(${i})">Remove rule</button></div></details>`).join('')}</div>
+
+ <div class="soft"><b>How matching works</b><p>All rules apply together. A conflicting answer removes this study. Unanswered and “I’m not sure” responses keep it in consideration.</p></div>`
+}
+function redrawRules(i){section=1;editor();const el=document.querySelectorAll('.trialRules details')[i];if(el){for(let d of document.querySelectorAll('.trialRules details'))d.open=false;el.open=true;el.scrollIntoView({block:'nearest'})}}
+function removeRule(i){working.rules.splice(i,1);dirty=true;redrawRules(0)}
+function updated(i){dirty=true;$('#rule'+i).textContent=summaryRule(working.rules[i]);drawSide()}
+function setExclude(i,v){working.rules[i].exclude=!!+v;updated(i)}
+function setVal(i,j,checked){const r=working.rules[i];r.vals=checked?[...r.vals,j]:r.vals.filter(x=>x!==j);updated(i)}
+function library(){
+ pop(`<div class="eyebrow">Question library</div><h2>Add a criterion</h2><p>Choose a shared question so Eva can reuse a previous answer.</p>${Q.map((q,i)=>working.rules.some(r=>r.key==='q'+i)?'':`<button class="opt" onclick="addRule(fromLibrary(${i}))"><span>${fieldName(i)}<small>${q[0]}</small></span>${icon('plus',17)}</button>`).join('')}<button class="action wideBtn primary" onclick="createCustom()">Create a study-specific question</button>`)
+}
+function addRule(r){working.rules.push(r);dirty=true;dlg.close();redrawRules(working.rules.length-1)}
+function createCustom(){
+ dlg.close();pop(`<form class="creator" onsubmit="customSave(event)"><h2>New question</h2><p>Use this for a requirement specific to the study.</p><label>Criterion name<input required maxlength="50" name="label" placeholder="e.g. Prior radiotherapy"></label><label>Patient question<input required maxlength="220" name="prompt" placeholder="Ask one question in plain language"></label><label>Answer choices, one per line<textarea required name="choices" maxlength="450">Yes
+No</textarea></label><small>Eva always adds “I’m not sure”.</small><label>Why we ask<textarea name="reason" maxlength="450" required></textarea></label><div role="alert" id="err"></div><button class="action primary wideBtn">Add question</button></form>`)
+}
+function customSave(e){
+ e.preventDefault();const f=new FormData(e.target),v=k=>f.get(k).trim(),opts=v('choices').split('\n').map(s=>s.trim()).filter(Boolean),norm=s=>s.toLowerCase().replace(/[’']/g,'')
+ if(!v('label')||!v('prompt')||!v('reason')||opts.length<2||new Set(opts.map(norm)).size!==opts.length||opts.some(s=>/not sure|unknown|unsure/i.test(s)))return $('#err').textContent='Complete all fields with distinct, known answer choices.'
+ if([...working.rules.map(r=>r.q),...Q.map(q=>q[0])].some(s=>norm(s)===norm(v('prompt'))))return $('#err').textContent='Already available. Use the existing question.'
+ addRule({key:'custom'+Date.now(),label:v('label'),q:v('prompt'),why:v('reason'),opts,vals:[],exclude:false})
+}
+function questionPanel(){
+ return `<h2>Matching questions</h2><p>Eva asks one question at a time and skips answers already on file. Open a question to review the wording and explanation.</p>${working.rules.map((r,i)=>`
+ <details class="rule" ${i===qFocus?'open':''} ontoggle="if(this.open&&this.isConnected){qFocus=${i};drawSide()}"><summary><span class="order">${i+1}</span><span>${esc(r.label)}<small>${r.key.startsWith('q')?'Shared question · Reuse answer':'Study-specific question'}</small></span>${icon('drop',16)}</summary>
+ <div class="formbox"><label>Patient question<textarea ${r.key.startsWith('q')?'readonly':''} maxlength="220" oninput="working.rules[${i}].q=this.value;dirty=true;drawSide()">${esc(r.q)}</textarea></label>
+ <label>Why we ask<textarea maxlength="500" oninput="working.rules[${i}].why=this.value;dirty=true;drawSide()">${esc(r.why)}</textarea></label></div>
+ <div class="bar row"><button class="miniBtn" onclick="reorder(${i},-1)" ${i?'':'disabled'}>↑ Move up</button><button class="miniBtn" onclick="reorder(${i},1)" ${i===working.rules.length-1?'disabled':''}>↓ Move down</button></div></details>`).join('')}
+ <button class="miniBtn" onclick="go(1)">Edit criteria and answer choices</button>`
+}
+function reorder(i,d){working.rules.splice(i+d,0,working.rules.splice(i,1)[0]);dirty=true;qFocus=i+d;editor()}
+function reviewPanel(){
+ const w=working;return `<div class="row"><h2>Review trial</h2><button class="miniBtn" onclick="go(0)">Edit details</button></div><div class="summaryText"><p>${esc(w.code)} · ${groups[w.category]}</p><h3>${esc(w.name)}</h3><p>${esc(w.city)} · ${esc(w.duration)}</p><p>${esc(w.desc)}</p></div>
+ <div class="row bar"><h3>Matching rules</h3><button class="miniBtn" onclick="go(1)">Edit criteria</button></div>
+ ${w.rules.map(r=>`<div class="reviewRow"><span><b>${esc(r.label)}</b><small>${esc(r.q)}</small></span><span class="fine">${esc(summaryRule(r))}</span></div>`).join('')}
+ <div class="soft">Test a matching answer, a conflicting answer and an uncertain one. Confirm the criteria against the approved study protocol before using a live finder.</div>`
+}
+function drawSide(){
+ const w=working,side=$('#side')
+ if(!side||!w)return
+ if(!section){side.innerHTML=studyIllustration(w.id,w.category===2)+`<div class="pad"><div class="eyebrow">Patient preview</div><h2>${esc(w.name)||'Your study title'}</h2><p>${esc(w.desc)||'The patient summary will appear here.'}</p><div class="mini">${icon(w.category===1?'pill':'sheet',16)} ${groups[w.category]}</div><p class="dim">${esc(w.city)||'Location'} · ${esc(w.duration)||'Time commitment'}</p></div>`;return}
+ if(section===1){side.innerHTML=`<div class="pad"><div class="eyebrow">Matching summary</div><h3>${w.rules.length} ${w.rules.length===1?'criterion':'criteria'}</h3>${w.rules.map(r=>`<div class="reviewRow"><span><b>${esc(r.label)}</b><small>${esc(summaryRule(r))}</small></span>${icon(ruleOK(r)?'check':'why',18)}</div>`).join('')}<div class="soft green"><b>Previous answers carry over</b><p>Eva reuses shared questions from the finder. Only missing information needs a new question.</p></div></div>`;return}
+ if(section===2){let r=w.rules[qFocus];side.innerHTML=`<div class="pad"><div class="eyebrow">Patient preview · ${qFocus+1} of ${w.rules.length}</div>${questionHTML(r,false)}<button class="action wideBtn" onclick="go(3)">Test full check →</button></div>`;return}
+ simulate()
+}
+function questionHTML(r,interactive){
+ return `<h3>${esc(r.q)}</h3><p class="fine"><b>Why we ask</b> ${esc(r.why)}</p><p class="fine"><b>Where can I find this?</b> ${reportGuide(/^q[0-9]+$/.test(r.key)?Number(r.key.slice(1)):-1)}</p>${[...r.opts,'I’m not sure'].map((s,i)=>`<${interactive?'button':'div'} class="opt" ${interactive?'onclick="testPick('+i+')"':''}><span>${esc(s)}</span>${interactive?icon('next',16):''}</${interactive?'button':'div'}>`).join('')}`
+}
+function mismatch(r,a){const v=a[r.key];return v!==undefined&&v!==-1&&r.vals.includes(v)===r.exclude}
+function checkRules(t,a){return !t.rules.some(r=>mismatch(r,a))}
+function simulate(){
+ const w=working,a=testAnswers,bad=w.rules.find(r=>mismatch(r,a)),next=w.rules.find(r=>!(r.key in a)),unsure=w.rules.some(r=>a[r.key]===-1),known=w.rules.filter(r=>r.key in a)
+ $('#side').innerHTML=`<div class="pad"><div class="row"><span class="eyebrow">Test matching</span><button class="miniBtn" onclick="testAnswers={};simulate()">Restart</button></div>
+ ${known.map(r=>`<div class="reviewRow"><span class="fine">${esc(r.label)} · ${esc(r.opts[a[r.key]]??'I’m not sure')}</span><button class="miniBtn" onclick="delete testAnswers['${r.key}'];simulate()">Edit</button></div>`).join('')}
+ ${bad?'<div class="soft"><b>Removed from results</b><p>The answer conflicts with the '+esc(bad.label)+' rule.</p></div>':next?questionHTML(next,true):'<div class="soft green"><b>'+(unsure?'Still a possibility':'Possible match')+'</b><p>'+(unsure?'Uncertain answers need team review.':'The answers fit these sample rules. Only the team can confirm eligibility.')+'</p></div>'}
+ ${!known.length?'<button class="miniBtn quizBtn" onclick="testAnswers={q0:1,q1:2,q2:-1,q6:0};simulate()">Use sample profile →</button><small>In treatment · Stage 4 · HER2 unsure · Adult</small>':''}
+ <p class="fine">Test only. These answers don’t change patient records.</p></div>`
+}
+function testPick(i){const r=working.rules.find(r=>!(r.key in testAnswers));testAnswers[r.key]=i===r.opts.length?-1:i;simulate()}
+function finishStudy(){if(!valid(working))return toast('Check all required fields first.');if(!working.status)changeState(working.id,true);else pop(`<h2>Save changes?</h2><p>${working.status===1?'The updated rules will immediately affect the recruiting trial in this demo.':'Recruitment will stay '+states[working.status].toLowerCase()+'.'} Existing registration snapshots will stay unchanged.</p><button class="action primary wideBtn" onclick="dlg.close();saveStudy()">Save changes</button>`)}
+function changeState(id,fromEditor=false){
+ const w=fromEditor?working:catalog.find(t=>t.id===id)
+ if(!valid(w)){pop(`<h2>Complete this draft</h2><p>Review the details and matching rules before choosing a recruitment status.</p><button class="action primary wideBtn" onclick="dlg.close();editStudy(${id})">Continue setup</button>`);return}
+ pop(`<div class="eyebrow">Recruitment</div><h2>${fromEditor?'Set':'Change'} trial status</h2><p><b>${esc(w.name)}</b></p><small>Current status · ${states[w.status]}</small>
+ <form id="visibility">${[1,2,3].map(i=>`<label class="stateChoice"><input type="radio" name="state" value="${i}" ${(w.status||1)===i?'checked':''}><span><b>${states[i]}</b><small>${impact[i]}</small></span></label>`).join('')}
+ <p class="fine">Existing registrations and messages stay available. No notifications are sent.</p>
+ <div class="actions"><button type="button" class="action" onclick="dlg.close()">Cancel</button><button class="action primary" id="stateSave">Save status</button></div></form>
+ ${w.history.length?'<details class="trail"><summary>Recruitment history</summary>'+w.history.map(h=>'<div class="fine">'+states[h.s]+' · '+date(h.time,true)+'</div>').join('')+'</details>':''}`)
+ const f=$('#visibility');f.onchange=()=>{$('#stateSave').disabled=!fromEditor&&w.status===+f.elements.state.value};f.onchange()
+ f.onsubmit=e=>{e.preventDefault();dlg.close();working=clone(w);saveStudy(+f.elements.state.value)}
+}
+function finder(){
+ profileAnswers={}
+ pop('<div class="eyebrow">Patient preview</div><h2>Trial finder</h2><div id="finderContent"></div>');finderScreen()
+}
+function finderScreen(){
+ const shown=catalog.filter(t=>t.status===1&&checkRules(t,profileAnswers)),r=shown.flatMap(t=>t.rules).find(r=>!(r.key in profileAnswers))
+ $('#finderContent').innerHTML=`<div class="row"><p>${shown.length} recruiting ${shown.length===1?'trial':'trials'}</p><button class="miniBtn" id="restartFinder">Restart</button></div>
+ ${r?'<div class="preview">'+questionHTML(r,false).replaceAll('<div class="opt" >','<button class="opt" >').replaceAll('</span></div>','</span></button>')+'</div>':'<p>Review these results with the trial team.</p>'}
+ <div class="bar"><b>Possible trials</b>${shown.map(t=>'<div class="reviewRow"><span>'+esc(t.name)+'<small>'+esc(t.city)+' · '+groups[t.category]+'</small></span></div>').join('')||'<p>No compatible recruiting studies.</p>'}</div>`
+ $('#restartFinder').onclick=()=>{profileAnswers={};finderScreen()}
+ if(r)$('#finderContent').querySelectorAll('.opt').forEach((b,i)=>b.onclick=()=>{profileAnswers[r.key]=i===r.opts.length?-1:i;finderScreen();dlg.scrollTop=0})
+}
+
+resetView();if(/^#registration-\d+$/.test(location.hash)){const id=Number(location.hash.split('-')[1]);if(records[id])selectPerson(id)}else if(location.hash==='#messages'||location.search.includes('enquiry'))route(1)
+else if(location.hash==='#trials'||(!location.hash&&location.pathname.endsWith('/trials.html')))management()
+</script></html>
+<!-- Copyright 2018 The Fraunces Project Authors (https://github.com/undercasetype/Fraunces)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+—————————————————————————————-
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+—————————————————————————————-
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting — in part or in whole — any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+—————————————————————————————-
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+—————————————————————————————-
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting — in part or in whole — any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+ -->

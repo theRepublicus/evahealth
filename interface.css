@@ -1,0 +1,172 @@
+/* Eva's shared interface */
+:root{--system:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;--ink:#1d1d20;--secondary:#62626b;--accent:#b01d55;--surface:#f5f5f7;--divider:#e5e5ea}
+body{font-family:var(--system);background:var(--surface);color:var(--ink);--line:var(--divider);--berry:var(--accent);--mute:var(--secondary);--deep:var(--ink);-webkit-font-smoothing:antialiased}
+body :is(h1,h2,h3,h4,select,input,textarea,button){font-family:var(--system)}
+body :is(h1,h2,h3){font-weight:700;letter-spacing:-.037em;line-height:1.1;text-wrap:balance}
+body h1{letter-spacing:-.048em}
+body p{letter-spacing:-.012em}
+body .logo{font-family:var(--system);font-weight:700;letter-spacing:-.075em;color:var(--ink)}
+header{background:rgba(255,255,255,.82);backdrop-filter:saturate(160%) blur(22px);-webkit-backdrop-filter:saturate(160%) blur(22px);border-bottom:1px solid #0000000a}
+body .panel,body .trial,body>main>a{border:1px solid #00000006;box-shadow:0 3px 16px #13152b09;border-radius:22px;background:white}
+body>main:has(>.logo) a{padding-block:20px}
+body>main:has(>.logo) p{color:var(--secondary)}
+body>main:has(>.logo) a:hover{box-shadow:0 7px 24px #10112210;border-color:#0000000a}
+body:has(main>.logo){background:radial-gradient(ellipse at 50% 35%,#fff 12%,#f6f6fa 75%)}
+body dialog{background:#fff;border:0;border-radius:28px;padding:32px;box-shadow:0 24px 90px #1010202b;color:var(--ink)}
+body dialog::backdrop{background:#17182340;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+body dialog .close{background:#ededf0;color:#54545a;border-radius:50%;height:32px;width:32px;display:grid;place-items:center}
+body dialog .close:focus{outline:none}
+body dialog .close:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+body dialog :is(h2,h3){margin:13px 0;letter-spacing:-.035em}
+body .kicker{color:var(--accent);font-size:12px;font-weight:650;letter-spacing:.055em}
+body dialog .option{background:var(--surface);border:1px solid transparent;box-shadow:none;border-radius:15px;color:var(--ink);font-weight:550;letter-spacing:-.012em}
+body dialog .option svg{color:#888890}
+body dialog .option:active{background:#e6e6ed}
+body dialog :is(.introNote,.subtle){color:var(--secondary)}
+body dialog .introNote{font-size:16px}
+body dialog input:not([type=checkbox]):not([type=radio]),body dialog textarea{border-radius:14px;background:#f4f4f7;border:1px solid #00000009}
+body dialog input:focus{outline:2px solid var(--accent);outline-offset:1px}
+body :is(.help,.nearButton,.smallBtn){color:var(--accent);text-decoration:none;font-weight:500}
+body :is(.help,.nearButton,.smallBtn):hover{text-decoration:underline}
+body .source,body .subtle,body .siteCycle,body .registryStatus,body .copy p{color:var(--secondary)}
+body .pill{border-color:transparent;background:#ebebef;color:var(--ink);font-weight:550}
+body .primary{background:var(--ink);color:white;font-weight:550}
+body dialog .primary,body #refine{background:var(--accent);color:white}
+body #refine{font-weight:600;box-shadow:0 2px 5px #a5164a14}
+body #refine:hover,body dialog .primary:hover{background:#941644}
+body .primary:hover{background:#343438;color:white}
+body .trial .land,body .detail .land{filter:saturate(.76)}
+body .trial .save{background:#ffffffed;box-shadow:0 1px 6px #2222;backdrop-filter:blur(10px)}
+body .trial .copy h3{font-size:23px;line-height:1.14;letter-spacing:-.03em}
+body .copy h3 button{font-weight:650}
+body .copy .primary{border-radius:14px}
+body .tag,body .placeHeader button{background:#f1f1f4;color:#46464e}
+body .place strong,body #sites summary{color:var(--ink)}
+body .siteCycle{border-color:var(--divider)}
+body .toolbar{gap:10px;margin:22px 0 18px}
+body .toolbar :is(label,select){border-color:#00000009;box-shadow:0 1px 4px #00000004}
+body .toolbar label svg{color:var(--secondary)}
+body .toolbar input{background:transparent}
+body .toolbar :is(label,select,#refine){height:50px;min-height:0;border-radius:15px}
+body #tabs{gap:2px;padding:4px;border-radius:15px;background:#e7e7ec}
+body #tabs button{background:transparent;border:0;border-radius:11px;color:#505058;font-weight:550;box-shadow:none}
+body #tabs button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 4px #0002}
+body #tabs button span{font-weight:500;font-size:.92em;opacity:.8}
+body .rangeChoice{display:flex;align-items:center;gap:9px;justify-content:flex-start;position:relative;min-height:60px;margin:8px 0 0;padding:12px 16px 17px}
+.rangeName{flex:1;text-align:left}
+.rangeChoice .total{font-variant-numeric:tabular-nums;font-weight:650;white-space:nowrap}
+.rangeChoice .gain:not(:empty){background:#dbf3e5;color:#11643f;border-radius:20px;padding:3px 8px;font-size:13px;font-weight:600}
+.rangeChoice .meter{position:absolute;bottom:9px;left:16px;right:16px;height:3px;border-radius:4px;background:#e3e3e9}
+.rangeChoice .meter:before{content:"";display:block;height:100%;background:#d54376;width:var(--amount,0%);border-radius:inherit}
+body dialog .rangeChoice[aria-pressed=true]{background:#fff1f6;border-color:#d54376}
+body dialog .rangeChoice[aria-pressed=true] svg{color:var(--accent)}
+body dialog #rangeNote{margin:16px 0 4px;font-size:14px;color:#333338;font-weight:500}
+body dialog .distanceNote{margin:5px 0;font-size:13px;line-height:1.4}
+body #skipRange{margin-top:12px;padding:6px 0}
+@media(hover:hover){
+ body dialog .option:hover{background:#eeeef2;transform:none}
+ body #tabs button:not([aria-pressed=true]):hover{background:#ffffff60}
+}
+@media(max-width:780px){
+ body dialog{padding:23px 19px;border-radius:24px}
+ body dialog h2{font-size:27px}
+ body .toolbar{margin:15px 0;gap:8px}
+ body .toolbar :is(label,select,#refine){height:45px;border-radius:13px}
+ body #tabs{flex-wrap:nowrap;padding:3px;border-radius:13px}
+ body #tabs button{font-size:clamp(10px,3.06vw,13px);padding:10px 2px;flex:auto}
+ body .rangeChoice{padding:11px 12px 17px;gap:6px;font-size:15px;min-height:55px}
+ body .rangeChoice .meter{left:12px;right:12px}
+ body .gain:not(:empty){font-size:12px;padding:2px 6px}
+ body .results h1{font-size:clamp(28px,8.5vw,37px)}
+ body .trial .copy h3{font-size:22px}
+ body .trial .save{background:var(--surface);box-shadow:none}
+}
+@media(prefers-reduced-motion:reduce){body *,body *:before,body *:after{transition:none!important;animation:none!important}}
+
+/* Trial counts and listing source */
+body dialog .answerChoice{gap:9px;align-items:center}
+.answerChoice>span:first-child{text-align:left;flex:1}
+.answerTotal{white-space:nowrap;font-size:13px;font-weight:650;letter-spacing:0;font-variant-numeric:tabular-nums}
+.answerChoice .answerTotal{color:#303037}
+#skipPost,#skipRange{display:inline-flex;align-items:center;gap:8px}
+#skipPost .answerTotal,#skipRange .answerTotal{color:#515157}
+#zipPreview:not(:empty){padding:3px 0 5px;font-size:14px;font-weight:550;color:#146443}
+#postcodeForm .primary,.ageForm .primary{gap:8px;flex-wrap:wrap}
+.primary .answerTotal:not(:empty){padding:3px 7px;background:#ffffff24;border-radius:8px}
+.ageForm .primary{min-height:49px;padding:11px 15px}
+.listingGroup,.detailStatus,.statusTick,#limOnly{display:inline-flex;align-items:center;gap:6px}
+.detailStatus{display:flex;flex-wrap:wrap;gap:5px}
+.listing{position:relative;display:inline-flex;z-index:2}
+.listingGroup{gap:10px}
+.statusTick{min-width:30px;min-height:32px;justify-content:center;color:#82828e;border-radius:10px;background:#f3f3f6;font-size:13px;font-weight:600}
+.confirmed .statusTick,#limOnly{color:#12623f;background:#e4f6ec;padding:4px 9px}
+.statusTick:hover{color:#4e4e58}
+.confirmed .statusTick:hover,#limOnly:hover{background:#d4f0de;color:#0d5533}
+#limOnly{border-radius:13px;min-height:40px;font-size:14px;font-weight:600;padding:6px 13px}
+#limOnly[aria-pressed=true]{background:#156441;color:white}
+#limOnly[aria-pressed=true] path{stroke:#156441}
+.tickTip{display:none;position:absolute;top:100%;left:0;padding:14px 16px;font-weight:400;line-height:1.45;text-align:left;font-size:14px;width:min(276px,73vw);background:#252529;color:white;box-shadow:0 12px 32px #16162333;border-radius:15px}
+.tickTip strong,.tickTip a{display:block}
+.tickTip strong{margin-bottom:4px}
+.tickTip a{color:#ffcadc;margin-top:7px;text-decoration:underline}
+.statusTick[aria-expanded=true]+.tickTip,.listing:focus-within:not(.dismissed) .tickTip{display:block}
+@media(hover:hover){.listing:hover:not(.dismissed) .tickTip{display:block}}
+@media(max-width:780px){
+ .listingFilters{width:100%;gap:10px}
+ .listingFilters #limOnly{font-size:13px;min-height:34px}
+ body .results>.row:has(.listingFilters){position:relative}
+ .listingFilters+#reset{position:absolute;right:0;bottom:6px}
+ body dialog .ageForm{display:grid;grid-template-columns:1fr;gap:10px}
+ body dialog .ageForm input{width:100%;margin:0}
+ .ageForm .primary{width:100%;justify-content:center}
+ #postcodeForm .primary{padding:12px 8px;font-size:15px}
+ #skipPost,#skipRange{font-size:14px}
+ .statusTick{font-size:12px}
+}
+.interest,.myInterest,.teamJump{color:#951747;font-weight:650;display:flex;align-items:center;justify-content:center;gap:10px;background:#ffedf4;border-radius:14px;min-height:46px;width:100%;font-size:15px;border:0;padding:10px 12px;text-decoration:none}
+.copy .interest{position:relative;z-index:1}
+.interest small{border-radius:8px;background:#fff;color:#8c1742;font-size:12px;padding:2px 6px}
+.interest:hover,.myInterest:hover,.teamJump:hover{background:#ffe1ed}
+#interestAction:not(:empty){margin-bottom:20px}
+#interestAction .interest:not(.registered){background:#ac2050;color:white}
+.myInterest,.registered{background:#e0f4e9;color:#12603e}
+.myInterest{margin:14px 0 0;width:fit-content}
+.demoInfo{background:#f4f4f7;border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.5;overflow-wrap:anywhere;margin:12px 0}
+.shareLine{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:5px 12px;padding:10px 0;border-top:1px solid #e6e6eb;font-size:14px;overflow-wrap:anywhere}
+.shareLine b{font-weight:600}
+#interestForm label{display:block;margin-top:12px;font-size:14px;font-weight:600}
+#interestForm label.agree{display:flex;gap:10px;align-items:flex-start;font-weight:450;cursor:pointer}
+#interestForm input[type=checkbox]{width:20px;height:20px;flex:none;margin:0;accent-color:#a31d4f}
+#interestForm :is(input:not([type=checkbox]),textarea),#sendReply textarea{display:block;width:100%;padding:12px;font:400 16px var(--system);margin:6px 0 12px}
+#interestForm .primary,#sendReply .primary{width:100%;justify-content:center;padding:14px}
+
+/* Shared motion and depth across the role chooser, finder and dashboards. */
+body{--ease-out:cubic-bezier(.2,.75,.22,1);--lift:0 9px 28px #2d1a4f0e,0 2px 6px #31204406}
+body:has(main>.logo){
+ background:radial-gradient(ellipse at 24% 12%,#ffe7ee,transparent 54%),
+ radial-gradient(ellipse at 92% 85%,#e5e5ff,transparent 52%),#fbfbfe
+}
+body>main:has(>.logo) a{border:1px solid #fff;background:#ffffffeb;box-shadow:var(--lift)}
+body>main:has(>.logo) a:hover{border-color:#d39bb4;box-shadow:0 12px 30px #72345818}
+body:has(header){background:radial-gradient(ellipse 86% 420px at 4% 0,#fff1f6,transparent),radial-gradient(ellipse 74% 450px at 98% 0,#ebeaff,transparent),#f6f6fa}
+body :is(.registrationTable,.capacity) tbody tr:hover{background-color:#faf6fc}
+body :is(.registrationTable,.capacity) td{font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes evaEnter{from{opacity:.52;translate:0 8px}to{opacity:1;translate:0 0}}
+ @keyframes evaBloom{from{rotate:-28deg;scale:.75}65%{scale:1.09}to{rotate:0deg;scale:1}}
+ @keyframes evaDrawer{from{translate:40px 0;opacity:.6}to{translate:0 0;opacity:1}}
+ @keyframes evaFade{from{opacity:0}to{opacity:1}}
+ body>main:has(>.logo)>*,body dialog[open],body #activeStudies,body #formPanel{animation:evaEnter .32s var(--ease-out) backwards}
+ body>main>.logo svg{animation:evaBloom .58s var(--ease-out)}
+ body>main>.logo~a:first-of-type{animation-delay:.07s}
+ body>main>.logo~a:nth-of-type(2){animation-delay:.14s}
+ body dialog[open]::backdrop{animation:evaFade .2s ease-out}
+ .registrations.detail #record{animation:evaDrawer .32s var(--ease-out)}
+ body :is(.registrationTable,.capacity) tbody tr{transition:background-color .18s}
+ body :is(button,.action,main>.logo~a){transition:scale .16s var(--ease-out),box-shadow .2s,border-color .2s,background-color .2s,color .2s}
+ body :is(button:enabled,.action,main>.logo~a):active{scale:.975}
+ @media(hover:hover){
+  body :is(main>.logo~a,.primary,.inlineChoice,.saveAction,.action):hover{translate:0 -2px;box-shadow:var(--lift)}
+  body :is(main>.logo~a,.primary,.inlineChoice,.saveAction,.action){transition:translate .2s var(--ease-out),scale .15s,box-shadow .2s,border-color .2s}
+ }
+}
