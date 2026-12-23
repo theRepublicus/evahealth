@@ -193,6 +193,18 @@ form:focus-within{box-shadow:0 0 0 4px #a51f5022,0 12px 28px #6e214619}
 .reading{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,315px),1fr));gap:16px;margin-top:28px}
 .reading a{padding:18px 20px;background:#fff1e8;border-radius:18px;display:flex;align-items:center}
 .reading a:nth-child(even){background:#faedef}
+#cards .hospitalStack{display:grid;flex:1;min-width:0;overflow-wrap:anywhere}
+.hospitalStack>span{grid-area:1/1}
+.hospitalStack [aria-hidden=true]{visibility:hidden}
+.hospitalControls{display:flex;align-items:center;gap:2px;margin-top:-6px}
+.hospitalControls button{display:flex;align-items:center;justify-content:center;min-width:34px;min-height:34px;padding:0 7px;background:#fff3f4;border-radius:20px;color:#91204a;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+.hospitalControls button:last-child{gap:3px;font-size:11px}
+.hospitalControls i{height:11px;width:2px;background:currentColor}
+@media(prefers-reduced-motion:reduce){.hospitalControls button:last-child{display:none}}
+@media(prefers-reduced-motion:no-preference){
+ .hospitalStack [aria-hidden=false]{animation:hospitalIn .42s ease-out}
+ @keyframes hospitalIn{from{opacity:0;transform:translateY(5px)}}
+}
 </style>
 <div class=hero><svg class="art" viewBox="0 0 760 540" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
 <defs>

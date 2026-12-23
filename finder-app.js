@@ -1602,6 +1602,51 @@ function homeSearch(code,range,type){
  $('.categoryHeading h1').tabIndex=-1
  $('.categoryHeading h1').focus({preventScroll:true})
 }
+// Keep the displayed hospital and the study link in sync.
+function homeLocations(box,row,sites,studyLink,id,position){
+ const stack=document.createElement('span')
+ stack.className='hospitalStack'
+ const labels=sites.map(site=>{
+  const label=document.createElement('span')
+  label.textContent=siteText(site)
+  stack.append(label)
+  return label
+ })
+ row.append(stack)
+ let index=0,paused=false
+ const next=document.createElement('button'),pause=document.createElement('button')
+ function show(i){
+  index=i
+  labels.forEach((label,n)=>label.setAttribute('aria-hidden',String(n!==index)))
+  const site=sites[index]
+  studyLink.href='#'+id+'~'+encodeURIComponent(JSON.stringify([site.name,site.city,site.zip||'']))
+  next.textContent=(index+1)+' / '+sites.length+' ›'
+  next.setAttribute('aria-label','Next hospital, showing '+(index+1)+' of '+sites.length)
+ }
+ show(0)
+ if(sites.length>1){
+  const controls=document.createElement('span')
+  controls.className='hospitalControls'
+  controls.append(next,pause)
+  row.append(controls)
+  function setPaused(value){
+   paused=value
+   pause.setAttribute('aria-label',(paused?'Resume':'Pause')+' hospital rotation')
+   pause.innerHTML=paused?'&#9654;':'<i></i><i></i>'
+  }
+  setPaused(false)
+  next.onclick=()=>{setPaused(true);show((index+1)%sites.length)}
+  pause.onclick=()=>setPaused(!paused)
+  const timer=setInterval(()=>{
+   if(!box.isConnected)return clearInterval(timer)
+   if(paused||motionPreference.matches||document.hidden||modal.open||box.matches(':focus-within')||
+      (matchMedia('(hover:hover)').matches&&box.matches(':hover')))return
+   const bounds=row.getBoundingClientRect()
+   if(bounds.top<innerHeight&&bounds.bottom>0)show((index+1)%sites.length)
+  },5000+position*650)
+ }
+ return ()=>sites[index]
+}
 function refreshHome(){
  if(mode==='home'&&ready){
   setupTour()
@@ -1629,7 +1674,8 @@ function refreshHome(){
  const focus=homeRoot.activeElement?.dataset.trial
  cards.replaceChildren()
  for(const [position,s] of active.slice().sort((a,b)=>originCode()?Math.min(...a.sites.map(l=>siteKm(l)))-Math.min(...b.sites.map(l=>siteKm(l))):verifiedFirst(a,b)).slice(0,3).entries()){
-  const l=s.sites.filter(l=>siteKm(l)<=radius()).sort((a,b)=>siteKm(a)-siteKm(b))[0]
+  const nearby=s.sites.filter(l=>siteKm(l)<=radius()).sort((a,b)=>siteKm(a)-siteKm(b))
+  const sites=[...new Map(nearby.map(l=>[siteText(l),l])).values()]
   const box=document.createElement('article')
   box.innerHTML=studyIllustration([1,0,3][position],!!homeType)
   function add(tag,text){const n=document.createElement(tag);n.textContent=text;box.append(n);return n}
@@ -1637,17 +1683,19 @@ function refreshHome(){
    const el=add(tag,text)
    el.className='fact'
    el.insertAdjacentHTML('afterbegin',studyIcon(key))
+   return el
   }
   add('h3',s.name)
-  fact('small','pin',[siteLabel(l),[l.city,l.state].filter(Boolean).join(', '),originCode()?kmLabel(siteKm(l)):''].filter(Boolean).join(' · '))
+  const locationRow=fact('small','pin','')
   fact('p','flask',s.takeaways?.what||s.shortPlan)
   fact('p','people','Who it’s for · '+audience(s).replace(/[.]+$/,'')+'.')
   const link=add('a','View study →')
-  link.href='#'+s.id;link.dataset.trial=s.id
+  link.dataset.trial=s.id
+  const currentSite=homeLocations(box,locationRow,sites,link,s.id,position)
   link.setAttribute('aria-label','View study · '+s.name)
   link.onclick=e=>{
    if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
-   e.preventDefault();chosen.set(s.id,l);openHomeStudy(s)
+   e.preventDefault();chosen.set(s.id,currentSite());openHomeStudy(s)
   }
   cards.append(box)
   if(focus===s.id)link.focus({preventScroll:true})
