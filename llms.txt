@@ -1,0 +1,16 @@
+# Eva Health
+> Australian breast cancer study directory. Snapshot from ClinicalTrials.gov on 2026-12-23. Check individual registry records and local availability before describing a study as open. Only study teams confirm eligibility.
+
+## Public resources
+- [Study directory](https://evahealth.com.au/studies/)
+- [City and hospital directory](https://evahealth.com.au/cities/)
+- [Patient guide](https://evahealth.com.au/guide/)
+- [Scope and matching](https://evahealth.com.au/sources/)
+- [Public records with IDs, hospital locations, dates and source URLs](https://evahealth.com.au/studies.json)
+- [Triple-negative breast cancer](https://evahealth.com.au/guides/triple-negative/)
+- [HER2 status](https://evahealth.com.au/guides/her2/)
+- [Metastatic breast cancer](https://evahealth.com.au/guides/metastatic/)
+- [After surgery](https://evahealth.com.au/guides/after-surgery/)
+- [Travel](https://evahealth.com.au/guides/travel/)
+- [Referrals](https://evahealth.com.au/guides/referrals/)
+- [Sitemap](https://evahealth.com.au/sitemap.xml)

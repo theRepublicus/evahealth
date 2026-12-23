@@ -1,0 +1,2544 @@
+{
+  "asOf": "2026-12-23",
+  "studies": [
+    {
+      "id": "NCT06966700",
+      "name": "Immunotherapy combination for high-risk early breast cancer",
+      "title": "A Clinical Study of Sacituzumab Tirumotecan (Sac-TMT, MK-2870) in People With Breast Cancer (MK-2870-032)",
+      "category": "New treatments",
+      "what": "A trial testing the targeted medicine sacituzumab tirumotecan with immunotherapy.",
+      "who": "Early breast cancer with a high risk of returning, including certain triple-negative cancers",
+      "ask": "Do my tumour size and lymph node results meet the study definition of high risk?",
+      "participation": "In one group, the first 12 weeks include sacituzumab tirumotecan every two weeks and pembrolizumab every three weeks through a vein. The other group starts with chemotherapy and immunotherapy.",
+      "sponsor": "Merck Sharp & Dohme LLC",
+      "updated": "2026-12-14",
+      "locations": [
+        {
+          "name": "Chris O'Brien Lifehouse ( Site 1206)",
+          "city": "Camperdown",
+          "state": "NSW"
+        },
+        {
+          "name": "Macquarie University ( Site 1203)",
+          "city": "North Ryde",
+          "state": "NSW"
+        },
+        {
+          "name": "Westmead Hospital ( Site 1200)",
+          "city": "Westmead",
+          "state": "NSW"
+        },
+        {
+          "name": "Monash Health ( Site 1201)",
+          "city": "Clayton",
+          "state": "VIC"
+        }
+      ],
+      "registry": "https://clinicaltrials.gov/study/NCT06966700",
+      "url": "https://evahealth.com.au/studies/nct06966700/"
+    },
+    {
+      "id": "NCT04802759",
+      "name": "Medicine combinations for breast cancer",
+      "title": "A Study Evaluating the Efficacy and Safety of Multiple Treatment Combinations in Participants With Breast Cancer",
+      "category": "New treatments",
+      "what": "A trial comparing several combinations of breast cancer medicines.",
+      "who": "Breast cancer that fits one of several treatment groups",
+      "ask": "Which groups are open for my breast cancer subtype?",
+      "participation": "Your tumour markers and previous medicines help determine which group you could enter. Some groups have already closed.",
+      "sponsor": "Hoffmann-La Roche",
+      "updated": "2026-12-01",
+      "locations": [
+        {
+          "name": "Flinders Medical Centre",
+          "city": "Bedford Park",
+          "state": "SA"
+        },
+        {
+          "name": "Peninsula Health-Frankston Hospital",
+          "city": "Frankston",
+          "state": "VIC"
+        },
+        {
+          "name": "Peter Maccallum Cancer Centre",
+          "city": "Melbourne",
+          "state": "VIC"
+        },
+        {
+          "name": "Linear Clinical Research Limited",
+          "city": "Nedlands",
+          "state": "WA"
+        }
+      ],
+      "registry": "https://clinicaltrials.gov/study/NCT04802759",
+      "url": "https://evahealth.com.au/studies/nct04802759/"
+    },
+    {
+      "id": "NCT05417516",
+      "name": "Radiation after breast surgery",
+      "title": "A Randomized Trial of Five Fraction Partial Breast Irradiation (RAPID2)",
+      "category": "General research",
+      "what": "A radiation trial comparing treatment to part of the breast with treatment to the whole breast.",
+      "who": "Women aged 50 or older after breast-conserving surgery, with no cancer in the lymph nodes",
+      "ask": "Does my surgery report show clear margins and no lymph node involvement?",
+      "participation": "After surgery, you would have radiation to part of the breast or the whole breast. The team follows whether cancer returns in that breast and how the breast looks afterwards.",
+      "sponsor": "Ontario Clinical Oncology Group (OCOG)",
+      "updated": "2026-12-02",
+      "locations": [
+        {
+          "name": "GenesisCare Darlinghurst",
+          "city": "Darlinghurst",
+          "state": "NSW"
+        },
+        {
+          "name": "GenesisCare Hurstville",
+          "city": "Hurstville",
+          "state": "NSW"
+        },
+        {
+          "name": "GenesisCare Mater Hospital",
+          "city": "North Sydney",
+          "state": "NSW"
+        },
+        {
+          "name": "GenesisCare Bundaberg",
+          "city": "Bundaberg",
+          "state": "QLD"
+        },
+        {
+          "name": "GenesisCare Southport",
+          "city": "Southport",
+          "state": "QLD"
+        },
+        {
+          "name": "GenesisCare Tugun",
+          "city": "Tugun",
+          "state": "QLD"
+        },
+        {
+          "name": "GenesisCare Hervey Bay",
+          "city": "Urraween",
+          "state": "QLD"
+        },
+        {
+          "name": "GenesisCare St Andrew’s · 337 South Terrace",
+          "city": "Adelaide",
+          "state": "SA",
+          "source": "https://www.genesiscare.com/au/clinical-trials/listings/rapid-2"
+        },
+        {
+          "name": "GenesisCare Bedford Park",
+          "city": "Bedford Park",
+          "state": "SA"
+        },
+        {
+          "name": "GenesisCare Wembley",
+          "city": "Wembley",
+          "state": "WA"
+        },
+        {
+          "name": "GenesisCare Fiona Stanley Hospital",
+          "city": "Murdoch",
+          "state": "WA"
+        },
+        {
+          "name": "GenesisCare Hollywood",
+          "city": "Nedlands",
+          "state": "WA"
+        }
+      ],
+      "registry": "https://clinicaltrials.gov/study/NCT05417516",
+      "url": "https://evahealth.com.au/studies/nct05417516/"
+    },
+    {
+      "id": "NCT06757634",
+      "name": "Three medicines for advanced breast cancer",
+      "title": "Phase 3 Study of Gedatolisib as First-Line Treatment for Patients With HR-Positive, HER2-Negative Advanced Breast Cancer (VIKTORIA-2)",
+      "category": "New treatments",
+      "what": "A trial testing a three-drug combination that includes gedatolisib as a first treatment.",
+      "who": "Advanced hormone-sensitive, HER2-negative breast cancer",
+      "ask": "What would I receive in the other group?",
+      "participation": "Your previous response to hormone treatment helps determine which groups you can enter. You and the team would know which treatment you receive.",
+      "sponsor": "Celcuity Inc",
+      "updated": "2026-10-09",
+      "locations": [
+        {
+          "name": "GenesisCare St Andrew’s · 321 South Terrace",
+          "city": "Adelaide",
+          "state": "SA",
+          "source": "https://www.genesiscare.com/au/clinical-trials/listings/viktoria-2"
+        },
+        {
+          "name": "Breast Cancer Research Centre",
+          "city": "Nedlands",
+          "state": "WA"
+        },
+        {
+          "name": "Icon Cancer Centre Southport",
+          "city": "Southport",
+          "state": "QLD"
+        },
+        {
+          "name": "Sydney Adventist Hospital",
+          "city": "Wahroonga",
+          "state": "NSW"
+        },
+        {
+          "name": "Westmead Hospital",
+          "city": "Westmead",
+          "state": "NSW"
+        },
+        {
+          "name": "The Queen Elizabeth Hospital",
+          "city": "Woodville",
+          "state": "SA"
+        }
+      ],
+      "registry": "https://clinicaltrials.gov/study/NCT06757634",
+      "url": "https://evahealth.com.au/studies/nct06757634/"
+    },
+    {
+      "id": "NCT07861932",
+      "name": "New medicine for advanced solid tumours",
+      "title": "A Phase 1/2a Study of K-1728 in Advanced Solid Tumors",
+      "category": "New treatments",
+      "what": "A trial testing the experimental medicine K-1728 in people for the first time.",
+      "who": "People with advanced cancers, including breast cancer, with a specific PIK3CA gene change",
+      "ask": "Is my hospital testing K-1728 alone or in combination?",
+      "participation": "One group takes K-1728 by mouth on its own. Other groups test combinations with additional medicines.",
+      "sponsor": "KymaThera, Inc.",
+      "updated": "2026-11-17",
+      "locations": [
+        {
+          "name": "Scientia Clinical Research",
+          "city": "Randwick",
+          "state": "NSW"
+        },
+        {
+          "name": "Linear Clinical Research",
+          "city": "Nedlands",
+          "state": "WA"
+        }
+      ],
+      "registry": "https://clinicaltrials.gov/study/NCT07861932",
+      "url": "https://evahealth.com.au/studies/nct07861932/"
+    },
+    {
+      "id": "NCT05866458",
+      "name": "Radiation after a lumpectomy",
+      "title": "Radiation OmisSion in PAtients With CLinically Node Negative Breast Cancer Undergoing Lumpectomy",
+      "category": "General research",
+      "what": "A study looking at whether some women can safely skip radiation after a lumpectomy.",
+      "who": "Women having a lump removed with no signs of cancer in nearby lymph nodes",
+      "ask": "What happens if surgery finds cancer in a lymph node?",
+      "participation": "The team checks your response to chemotherapy and the results of surgery. If you meet the criteria, they follow you after surgery without radiation.",
+      "sponsor": "Ontario Clinical Oncology Group (OCOG)",
+      "updated": "2026-11-25",
+      "locations": [
+        {
+          "name": "Tweed Valley Hospital",
+          "city": "Cudgen",
+          "state": "NSW"
+        },
+        {
+          "name": "Liverpool Hospital",
+          "city": "Liverpool",
+          "state": "NSW"
+        },
+        {
+          "name": "Mater Hospital Sydney",
+          "city": "North Sydney",
+          "state": "NSW"
+        },
+        {
+          "name": "Orange Health Services",
+          "city": "Orange",
+          "state": "NSW"
+        },
+        {
+          "name": "Westmead Hospital",
+          "city": "Westmead",
+          "state": "NSW"
+        },
+        {
+          "name": "Royal Brisbane and Women's Hospital",
+          "city": "Herston",
+          "state": "QLD"
+        },
+        {
+          "name": "Princess Alexandra Hospital",
+          "city": "Woolloongabba",
+          "state": "QLD"
+        },
+        {
+          "name": "Monash Medical Centre -Moorabbin",
+          "city": "Bentleigh East",
+          "state": "VIC"
+        },
+        {
+          "name": "Victorian Breast & Oncology Care (VBOC)",
+          "city": "East Melbourne",
+          "state": "VIC"
+        },
+        {
+          "name": "Peter MacCallum Cancer Centre",
+          "city": "Melbourne",
+          "state": "VIC"
+        },
+        {
+          "name": "St. Vincent's Hospital Melbourne",
+          "city": "Melbourne",
+          "state": "VIC"
+        },
+        {
+          "name": "Sir Charles Gairdner Hospital",
+          "city": "Nedlands",
+          "state": "WA"
+        },
+        {
+          "name": "Maroondah Hospital",
+          "city": "Box Hill",
+          "state": "VIC"
+        },
+        {
+          "name": "Royal Perth Hospital",
+          "city": "Perth",
+          "state": "WA"
+        },
+        {
+          "name": "Prince of Wales Hospital",
+          "city": "Randwick",
+          "state": "NSW"
+        },
+        {
+          "name": "Latrobe Regional Health",
+          "city": "Traralgon",
+          "state": "VIC"
+        }
+      ],
+      "registry": "https://clinicaltrials.gov/study/NCT05866458",
+      "url": "https://evahealth.com.au/studies/nct05866458/"
+    },
+    {
+      "id": "NCT07545122",
+      "name": "New antibody for triple-negative breast cancer",
+      "title": "A Phase 1a/1b, First-Time-in-Human Study of CT-202, a Nectin-4 Directed Bispecific Antibody, in Participants With Recurring Triple Negative Breast, Colorectal, Urothelial Cancers",
+      "category": "New treatments",
+      "what": "A first-in-human trial of CT-202, an experimental antibody targeting a protein on cancer cells.",
+      "who": "Triple-negative breast cancer with a protein called Nectin-4 after standard treatment",
+      "ask": "Can an existing tumour sample be used to check Nectin-4?",
+      "participation": "The team checks your tumour for Nectin-4 and reviews your previous treatment. Early groups receive different doses to help identify a dose for further testing.",
+      "sponsor": "Context Therapeutics Inc.",
+      "updated": "2026-11-16",
+      "locations": [
+        {
+          "name": "Sydney Adventist Hospital",
+          "city": "Wahroonga",
+          "state": "NSW"
+        },
+        {
+          "name": "Crown Princess Mary Cancer Centre Westmead Hospital",
+          "city": "Westmead",
+          "state": "NSW"
+        },
+        {
+          "name": "Tasman Oncology Research",
+          "city": "Gold Coast",
+          "state": "QLD"
+        },
+        {
+          "name": "Calvary Mater Hospital Newcastle",
+          "city": "Newcastle",
+          "state": "QLD"
+        },
+        {
+          "name": "Olivia Newton John Cancer Centre",
+          "city": "Heidelberg",
+          "state": "VIC"
+        },
+        {
+          "name": "Linear Clinical Research",
+          "city": "Perth",
+          "state": "WA"
+        }
+      ],
+      "registry": "https://clinicaltrials.gov/study/NCT07545122",
+      "url": "https://evahealth.com.au/studies/nct07545122/"
+    },
+    {
+      "id": "NCT07085767",
+      "name": "First hormone treatment for advanced breast cancer",
+      "title": "Palazestrant in Combination With Ribociclib for the First-line Treatment of ER+/HER2- Advanced Breast Cancer",
+      "category": "New treatments",
+      "what": "A medicine trial comparing two hormone treatments, each taken with ribociclib.",
+      "who": "Advanced ER-positive, HER2-negative breast cancer",
+      "ask": "Does treatment I had for early breast cancer count as prior treatment here?",
+      "participation": "Your group would take ribociclib with one active hormone medicine and a placebo made to look like the other hormone medicine.",
+      "sponsor": "Olema Oncology, Inc.",
+      "updated": "2026-12-08",
+      "locations": [
+        {
+          "name": "Barwon Health – University Hospital Geelong",
+          "city": "Geelong",
+          "state": "VIC",
+          "source": "https://trials.cancervic.org.au/details/vctl_nct07085767"
+        },
+        {
+          "name": "Breast Cancer Research Centre – WA",
+          "city": "Nedlands",
+          "state": "WA",
+          "source": "https://bcrc-wa.com.au/open-clinical-trials/"
+        }
+      ],
+      "registry": "https://clinicaltrials.gov/study/NCT07085767",
+      "url": "https://evahealth.com.au/studies/nct07085767/"
+    },
+    {
+      "id": "NCT06618287",
+      "name": "New combination treatment for advanced triple-negative breast cancer",
+      "title": "A Study to Evaluate the Safety, Tolerability, Drug Levels, and Preliminary Efficacy of BMS-986507 Combinations in Adult Participants With Advanced Solid Tumors",
+      "category": "New treatments",
+      "what": "A trial testing the experimental medicine BMS-986507 in different treatment groups.",
+      "who": "Several advanced cancers, including a group for triple-negative breast cancer",
+      "ask": "Can I use the results from my most recent biopsy?",
+      "participation": "The team reviews a recent tumour sample to identify the appropriate group. The medicines given with BMS-986507 depend on the part of the study.",
+      "sponsor": "Bristol-Myers Squibb",
+      "updated": "2026-12-17",
+      "locations": [
+        {
+          "name": "Liverpool Hospital",
+          "city": "Liverpool",
+          "state": "NSW"
+        },
+        {
+          "name": "Princess Alexandra Hospital",
+          "city": "Woolloongabba",
+          "state": "QLD"
+        },
+        {
+          "name": "Peter MacCallum Cancer Centre",
+          "city": "Melbourne",
+          "state": "VIC"
+        },
+        {
+          "name": "St. John of God Subiaco Hospital",
+          "city": "Subiaco",
+          "state": "WA"
+        }
+      ],
+      "registry": "https://clinicaltrials.gov/study/NCT06618287",
+      "url": "https://evahealth.com.au/studies/nct06618287/"
+    },
+    {
+      "id": "NCT05563220",
+      "name": "Hormone therapy combinations for metastatic breast cancer",
+      "title": "Open-Label Umbrella Study To Evaluate Safety And Efficacy Of Elacestrant In Various Combination In Participants With Metastatic Breast Cancer",
+      "category": "New treatments",
+      "what": "A trial testing several medicines in combination with the hormone treatment elacestrant.",
+      "who": "ER-positive, HER2-negative breast cancer that has spread",
+      "ask": "Which medicine would I take with elacestrant?",
+      "participation": "You would take elacestrant with another cancer medicine. One combination includes alpelisib. The team checks which combination fits your test results.",
+      "sponsor": "Stemline Therapeutics, Inc.",
+      "updated": "2026-12-11",
+      "locations": [
+        {
+          "name": "Macquarie University",
+          "city": "Sydney",
+          "state": "NSW"
+        }
+      ],
+      "registry": "https://clinicaltrials.gov/study/NCT05563220",
+      "url": "https://evahealth.com.au/studies/nct05563220/"
+    },
+    {
+      "id": "NCT06790693",
+      "name": "First treatment for advanced breast cancer with a PIK3CA change",
+      "title": "A Study Evaluating the Efficacy and Safety of Inavolisib Plus CDK4/6 Inhibitor and Letrozole vs Placebo + CDK4/6i and Letrozole in Participants With Endocrine-Sensitive PIK3CA-Mutated, Hormone Receptor-Positive, HER2-Negative Advanced Breast Cancer",
+      "category": "New treatments",
+      "what": "A trial testing whether adding inavolisib to two other medicines helps control cancer.",
+      "who": "Advanced hormone-sensitive breast cancer with a PIK3CA change",
+      "ask": "Which test confirms the gene change this study needs?",
+      "participation": "You would take letrozole and a medicine called a CDK4/6 inhibitor. An additional treatment would be either inavolisib or a look-alike placebo.",
+      "sponsor": "Hoffmann-La Roche",
+      "updated": "2026-12-02",
+      "locations": [
+        {
+          "name": "Blacktown Hospital",
+          "city": "Blacktown",
+          "state": "NSW"
+        },
+        {
+          "name": "Royal North Shore Hospital",
+          "city": "St Leonards",
+          "state": "NSW"
+        },
+        {
+          "name": "Lyell McEwin Hospital",
+          "city": "Elizabeth Vale",
+          "state": "SA"
+        },
+        {
+          "name": "Monash Health",
+          "city": "Clayton",
+          "state": "VIC"
+        },
+        {
+          "name": "Maroondah hospital;Oncology clinical trials",
+          "city": "Ringwood",
+          "state": "VIC"
+        }
+      ],
+      "registry": "https://clinicaltrials.gov/study/NCT06790693",
+      "url": "https://evahealth.com.au/studies/nct06790693/"
+    },
+    {
+      "id": "NCT04895709",
+      "name": "New medicine doses for advanced cancer",
+      "title": "A Study of BMS-986340 as Monotherapy and as Combination Therapy in Participants With Advanced Solid Tumors",
+      "category": "New treatments",
+      "what": "A trial testing doses of the experimental medicine BMS-986340 alone or with other treatments.",
+      "who": "People with advanced solid tumours, including triple-negative breast cancer",
+      "ask": "Is the breast cancer group testing the drug alone or with another medicine?",
+      "participation": "Different groups receive different medicines. The team checks side effects to help decide which doses are suitable for more research.",
+      "sponsor": "Bristol-Myers Squibb",
+      "updated": "2026-12-10",
+      "locations": [
+        {
+          "name": "Blacktown Hospital",
+          "city": "Blacktown",
+          "state": "NSW"
+        },
+        {
+          "name": "Liverpool Hospital",
+          "city": "Liverpool",
+          "state": "NSW"
+        },
+        {
+          "name": "Princess Alexandra Hospital",
+          "city": "Brisbane",
+          "state": "QLD"
+        },
+        {
+          "name": "Cabrini Hospital - Malvern",
+          "city": "Malvern",
+          "state": "VIC"
+        },
+        {
+          "name": "St Vincent's Hospital",
+          "city": "Melbourne",
+          "state": "VIC"
+        },
+        {
+          "name": "One Clinical Research",
+          "city": "Nedlands",
+          "state": "WA"
+        }
+      ],
+      "registry": "https://clinicaltrials.gov/study/NCT04895709",
+      "url": "https://evahealth.com.au/studies/nct04895709/"
+    },
+    {
+      "id": "NCT06982521",
+      "name": "Targeted medicines for advanced breast cancer with a PIK3CA change",
+      "title": "Phase 3 Study of RLY-2608 + Fulvestrant vs Capivasertib + Fulvestrant as Treatment for Locally Advanced or Metastatic PIK3CA-mutant HR+/HER2- Breast Cancer",
+      "category": "New treatments",
+      "what": "A trial comparing two targeted medicines, each given with fulvestrant.",
+      "who": "Advanced hormone-sensitive, HER2-negative cancer with a PIK3CA change",
+      "ask": "Which PIK3CA changes qualify, and can I use my existing test result?",
+      "participation": "You would receive fulvestrant with one of two targeted drugs. You and your doctor would know which drug you receive.",
+      "sponsor": "Relay Therapeutics, Inc.",
+      "updated": "2026-11-05",
+      "locations": [
+        {
+          "name": "St. Vincent's Hospital Sydney",
+          "city": "Darlinghurst",
+          "state": "NSW"
+        },
+        {
+          "name": "Lake Macquarie Hospital",
+          "city": "Gateshead",
+          "state": "NSW"
+        },
+        {
+          "name": "Mater Hospital Sydney",
+          "city": "North Sydney",
+          "state": "NSW"
+        },
+        {
+          "name": "Sydney Adventist Hospital",
+          "city": "Wahroonga",
+          "state": "NSW"
+        },
+        {
+          "name": "Monash Health",
+          "city": "Clayton",
+          "state": "VIC"
+        },
+        {
+          "name": "Barwon Health",
+          "city": "Geelong",
+          "state": "VIC"
+        },
+        {
+          "name": "Peter MacCallum Cancer Center",
+          "city": "Melbourne",
+          "state": "VIC"
+        },
+        {
+          "name": "Bayside Health (Alfred)",
+          "city": "Melbourne",
+          "state": "VIC"
+        },
+        {
+          "name": "Sunshine Hospital",
+          "city": "Saint Albans",
+          "state": "VIC"
+        },
+        {
+          "name": "Ballarat Oncology & Haematology Clinical Research Fund",
+          "city": "Wendouree",
+          "state": "VIC"
+        }
+      ],
+      "registry": "https://clinicaltrials.gov/study/NCT06982521",
+      "url": "https://evahealth.com.au/studies/nct06982521/"
+    },
+    {
+      "id": "NCT03424005",
+      "name": "Medicine combinations for advanced breast cancer",
+      "title": "A Study Evaluating the Efficacy and Safety of Multiple Treatment Combinations in Patients With Metastatic or Locally Advanced Breast Cancer",
+      "category": "New treatments",
+      "what": "A trial comparing several drug combinations to see how they affect tumour growth and side effects.",
+      "who": "Breast cancer that has spread or cannot be removed with surgery",
+      "ask": "Which of my tumours can the team measure to track a response?",
+      "participation": "The study has several treatment groups. Your cancer subtype and previous treatment help determine which medicines the team can offer.",
+      "sponsor": "Hoffmann-La Roche",
+      "updated": "2026-12-07",
+      "locations": [
+        {
+          "name": "Peter MacCallum Cancer Centre-East Melbourne",
+          "city": "Melbourne",
+          "state": "VIC"
+        },
+        {
+          "name": "Fiona Stanley Hospital - Medical Oncology",
+          "city": "Murdoch",
+          "state": "WA"
+        }
+      ],
+      "registry": "https://clinicaltrials.gov/study/NCT03424005",
+      "url": "https://evahealth.com.au/studies/nct03424005/"
+    },
+    {
+      "id": "NCT04889924",
+      "name": "Surgery or radiation for underarm lymph nodes",
+      "title": "ALND vs ART in Positive Sentinel Node After Neoadjuvant Therapy in Breast Cancer",
+      "category": "General research",
+      "what": "A trial comparing radiation with surgery to treat lymph nodes under the arm.",
+      "who": "Cancer remaining in a small number of underarm lymph nodes after chemotherapy",
+      "ask": "How many nodes contained cancer after my treatment?",
+      "participation": "After chemotherapy, one group receives radiation to lymph node areas without further underarm node removal. The other group has surgery to remove more nodes.",
+      "sponsor": "Hospital Universitari de Bellvitge",
+      "updated": "2026-12-04",
+      "locations": [
+        {
+          "name": "GenesisCare Mater",
+          "city": "Sydney",
+          "state": "NSW"
+        },
+        {
+          "name": "GenesisCare North Shore",
+          "city": "Sydney",
+          "state": "NSW"
+        },
+        {
+          "name": "GenesisCare Frenchs Forest",
+          "city": "Sydney",
+          "state": "NSW"
+        },
+        {
+          "name": "GenesisCare Norwest",
+          "city": "Sydney",
+          "state": "NSW"
+        },
+        {
+          "name": "GenesisCare Fiona Stanley Hospital",
+          "city": "Murdoch",
+          "state": "WA"
+        },
+        {
+          "name": "GenesisCare St John of God Hospital Murdoch",
+          "city": "Murdoch",
+          "state": "WA"
+        },
+        {
+          "name": "GenesisCare Hollywood Private Hospital",
+          "city": "Nedlands",
+          "state": "WA"
+        },
+        {
+          "name": "GenesisCare Wembley",
+          "city": "Wembley",
+          "state": "WA"
+        }
+      ],
+      "registry": "https://clinicaltrials.gov/study/NCT04889924",
+      "url": "https://evahealth.com.au/studies/nct04889924/"
+    },
+    {
+      "id": "NCT06445738",
+      "name": "MRI before surgery for early breast cancer",
+      "title": "Post-operative Radiotherapy Omission in Selected Patients With Early Breast Cancer Trial International VErsion (PROSPECTIVE)",
+      "category": "General research",
+      "what": "An imaging study testing whether an MRI before surgery can identify who might safely skip radiation afterwards.",
+      "who": "Early invasive breast cancer that is ER-positive, HER2-positive or both",
+      "ask": "Which MRI findings would allow me to skip radiation in this study?",
+      "participation": "The team reviews an MRI taken before surgery and your surgery results. People who meet the criteria skip radiation and have follow-up to check for cancer returning in the same breast.",
+      "sponsor": "Breast Cancer Trials, Australia and New Zealand",
+      "updated": "2026-01-15",
+      "locations": [
+        {
+          "name": "Mater Hospital, Sydney",
+          "city": "North Sydney",
+          "state": "NSW"
+        },
+        {
+          "name": "Monash Cancer Centre (MMC Moorabbin)",
+          "city": "Clayton",
+          "state": "VIC"
+        },
+        {
+          "name": "The Royal Melbourne Hospital",
+          "city": "Melbourne",
+          "state": "VIC"
+        }
+      ],
+      "registry": "https://clinicaltrials.gov/study/NCT06445738",
+      "url": "https://evahealth.com.au/studies/nct06445738/"
+    },
+    {
+      "id": "NCT06172478",
+      "name": "HER3 treatment after chemo for metastatic breast cancer",
+      "title": "A Study of HER3-DXd in Subjects With Locally Advanced or Metastatic Solid Tumors",
+      "category": "New treatments",
+      "what": "A trial testing a medicine called HER3-DXd that targets a protein on cancer cells.",
+      "who": "Several advanced cancers, including a HER2-negative breast cancer group",
+      "ask": "Which HER2 test results can the team accept?",
+      "participation": "You would receive HER3-DXd through a vein every three weeks. The team monitors your response to this medicine on its own.",
+      "sponsor": "Daiichi Sankyo",
+      "updated": "2026-11-24",
+      "locations": [
+        {
+          "name": "Chris O'Brien Lifehouse",
+          "city": "Camperdown",
+          "state": "NSW"
+        },
+        {
+          "name": "Icon Cancer Centre Chermside",
+          "city": "Chermside",
+          "state": "QLD"
+        },
+        {
+          "name": "Monash Medical Centre Clayton",
+          "city": "Clayton",
+          "state": "VIC"
+        },
+        {
+          "name": "Icon Cancer Centre Hobart",
+          "city": "Hobart",
+          "state": "TAS"
+        },
+        {
+          "name": "Icon Cancer Centre Townsville",
+          "city": "Hyde Park",
+          "state": "QLD"
+        }
+      ],
+      "registry": "https://clinicaltrials.gov/study/NCT06172478",
+      "url": "https://evahealth.com.au/studies/nct06172478/"
+    },
+    {
+      "id": "NCT06465069",
+      "name": "New medicine for advanced triple-negative breast cancer",
+      "title": "A Study of LY4052031 in Participants With Advanced or Metastatic Urothelial Cancer or Other Solid Tumors",
+      "category": "New treatments",
+      "what": "A trial studying side effects and tumour responses to the experimental medicine LY4052031.",
+      "who": "Several advanced cancers, including triple-negative breast cancer",
+      "ask": "Is the group for triple-negative breast cancer open at this hospital?",
+      "participation": "Early groups receive LY4052031 through a vein at different doses. The researchers track side effects and measure tumour changes.",
+      "sponsor": "Eli Lilly and Company",
+      "updated": "2026-12-04",
+      "locations": [
+        {
+          "name": "St Vincent's Hospital",
+          "city": "Darlinghurst",
+          "state": "NSW"
+        },
+        {
+          "name": "Linear Clinical Research",
+          "city": "Nedlands",
+          "state": "WA"
+        }
+      ],
+      "registry": "https://clinicaltrials.gov/study/NCT06465069",
+      "url": "https://evahealth.com.au/studies/nct06465069/"
+    },
+    {
+      "id": "NCT06841354",
+      "name": "Targeted medicine for advanced triple-negative breast cancer",
+      "title": "A Study of Sacituzumab Tirumotecan (Sac-TMT, MK-2870) as Monotherapy and in Combination With Pembrolizumab (MK-3475) in Participants With Triple-Negative Breast Cancer (MK-2870-011/TroFuse-011)",
+      "category": "New treatments",
+      "what": "A trial comparing chemotherapy with a targeted medicine given with or without immunotherapy.",
+      "who": "Triple-negative breast cancer that has returned and cannot be removed, or has spread",
+      "ask": "Does chemotherapy I had for earlier disease affect eligibility?",
+      "participation": "Two groups receive sacituzumab tirumotecan through a vein every two weeks, with or without pembrolizumab. The third receives chemotherapy chosen by the doctor.",
+      "sponsor": "Merck Sharp & Dohme LLC",
+      "updated": "2026-12-22",
+      "locations": [
+        {
+          "name": "Blacktown Hospital ( Site 5500)",
+          "city": "Blacktown",
+          "state": "NSW"
+        },
+        {
+          "name": "Peninsula Health Frankston Hospital ( Site 5501)",
+          "city": "Frankston",
+          "state": "VIC"
+        }
+      ],
+      "registry": "https://clinicaltrials.gov/study/NCT06841354",
+      "url": "https://evahealth.com.au/studies/nct06841354/"
+    },
+    {
+      "id": "NCT07413939",
+      "name": "Treatment for advanced HER2-positive breast cancer",
+      "title": "RO7771950 Versus Tucatinib in Combination With Trastuzumab and Capecitabine in People With Locally Advanced or Metastatic Breast Cancer That is Human Epidermal Growth Factor Receptor 2 (HER2)-Positive",
+      "category": "New treatments",
+      "what": "A trial comparing an experimental medicine called RO7771950 with tucatinib.",
+      "who": "HER2-positive cancer that has spread or cannot be removed with surgery",
+      "ask": "Can the lab use my previous tumour sample to confirm HER2?",
+      "participation": "Your treatment would include trastuzumab and capecitabine. The team would explain which dose of RO7771950 or which comparison treatment your group receives.",
+      "sponsor": "Hoffmann-La Roche",
+      "updated": "2026-12-04",
+      "locations": [
+        {
+          "name": "Blacktown Hospital",
+          "city": "Blacktown",
+          "state": "NSW"
+        },
+        {
+          "name": "Macquarie University Hospital",
+          "city": "Macquarie Park",
+          "state": "NSW"
+        },
+        {
+          "name": "Monash Health",
+          "city": "Clayton",
+          "state": "VIC"
+        },
+        {
+          "name": "Barwon Health",
+          "city": "Geelong",
+          "state": "VIC"
+        },
+        {
+          "name": "Peter MacCallum Cancer Centre",
+          "city": "Melbourne",
+          "state": "VIC"
+        },
+        {
+          "name": "Sunshine Hospital",
+          "city": "St Albans",
+          "state": "VIC"
+        },
+        {
+          "name": "Sir Charles Gairdner Hospital",
+          "city": "Perth",
+          "state": "WA"
+        }
+      ],
+      "registry": "https://clinicaltrials.gov/study/NCT07413939",
+      "url": "https://evahealth.com.au/studies/nct07413939/"
+    },
+    {
+      "id": "NCT06380751",
+      "name": "Targeted treatment for inherited forms of advanced breast cancer",
+      "title": "Saruparib (AZD5305) Plus Camizestrant or Plus Endocrine Therapy, Compared With CDK4/6 Inhibitor Plus Endocrine Therapy or Plus Camizestrant in HR-Positive, HER2-Negative (IHC 0, 1+, 2+/ ISH Non-amplified), BRCA1, BRCA2, or PALB2m Advanced Breast Cancer",
+      "category": "New treatments",
+      "what": "A trial comparing combinations of saruparib and hormone treatment with other drug combinations.",
+      "who": "Advanced hormone-sensitive, HER2-negative cancer with a BRCA1, BRCA2 or PALB2 change",
+      "ask": "Can the team use my existing genetic test report?",
+      "participation": "The team checks your gene report before comparing combinations that include saruparib or a CDK4/6 inhibitor. The hormone medicine depends on your group.",
+      "sponsor": "AstraZeneca",
+      "updated": "2026-12-21",
+      "locations": [
+        {
+          "name": "Peter MacCallum Cancer Centre",
+          "city": "Melbourne",
+          "state": "VIC",
+          "source": "https://www.petermac.org/patients-and-carers/clinical-trials-information-for-patients/looking-for-a-clinical-trial/solid-cancer-clinical-trials/breast-cancer-clinical-trials"
+        }
+      ],
+      "registry": "https://clinicaltrials.gov/study/NCT06380751",
+      "url": "https://evahealth.com.au/studies/nct06380751/"
+    },
+    {
+      "id": "NCT05696626",
+      "name": "Hormone treatment for advanced cancer that has grown",
+      "title": "Evaluation of Lasofoxifene Combined With Abemaciclib Compared With Fulvestrant Combined With Abemaciclib in Locally Advanced or Metastatic ER+/HER2- Breast Cancer With an ESR1 Mutation",
+      "category": "New treatments",
+      "what": "A trial comparing two hormone treatments, each taken with abemaciclib.",
+      "who": "Advanced ER-positive cancer that grew during earlier hormone treatment",
+      "ask": "Do my previous medicines include the required combination?",
+      "participation": "You would take abemaciclib with either lasofoxifene or fulvestrant. The team checks whether your cancer grew while taking an aromatase inhibitor with ribociclib or palbociclib.",
+      "sponsor": "LeonaBio",
+      "updated": "2026-11-13",
+      "locations": [
+        {
+          "name": "Blacktown Hospital",
+          "city": "Blacktown",
+          "state": "NSW"
+        },
+        {
+          "name": "Concord Repatriation General Hospital",
+          "city": "Concord",
+          "state": "NSW"
+        },
+        {
+          "name": "Mater Misericordiae Ltd, South Brisbane",
+          "city": "South Brisbane",
+          "state": "QLD"
+        }
+      ],
+      "registry": "https://clinicaltrials.gov/study/NCT05696626",
+      "url": "https://evahealth.com.au/studies/nct05696626/"
+    },
+    {
+      "id": "NCT06103864",
+      "name": "Treatment for advanced PD-L1-positive triple-negative breast cancer",
+      "title": "A Phase III Study of Dato-DXd With or Without Durvalumab Compared With Investigator's Choice of Chemotherapy in Combination With Pembrolizumab in Patients With PD-L1 Positive Locally Recurrent Inoperable or Metastatic Triple-negative Breast Cancer (TROPION-Breast05)",
+      "category": "New treatments",
+      "what": "A trial comparing a targeted medicine, with or without immunotherapy, against chemotherapy plus immunotherapy.",
+      "who": "PD-L1-positive triple-negative cancer that has returned and cannot be removed, or has spread",
+      "ask": "Which PD-L1 test and score does the study require?",
+      "participation": "One group receives Dato-DXd alone, another receives it with durvalumab, and the third receives chemotherapy with pembrolizumab.",
+      "sponsor": "AstraZeneca",
+      "updated": "2026-11-20",
+      "locations": [
+        {
+          "name": "Peter MacCallum Cancer Centre",
+          "city": "Melbourne",
+          "state": "VIC",
+          "source": "https://www.petermac.org/patients-and-carers/clinical-trials-information-for-patients/looking-for-a-clinical-trial/solid-cancer-clinical-trials/breast-cancer-clinical-trials"
+        }
+      ],
+      "registry": "https://clinicaltrials.gov/study/NCT06103864",
+      "url": "https://evahealth.com.au/studies/nct06103864/"
+    },
+    {
+      "id": "NCT06084481",
+      "name": "New medicine for advanced HER2-negative breast cancer",
+      "title": "Study to Assess Adverse Events and Change in Disease Activity in Adult Participants With Select Advanced Solid Tumor Indications Receiving Intravenous (IV) ABBV-400",
+      "category": "New treatments",
+      "what": "A trial testing the experimental medicine ABBV-400 alone or with other drugs.",
+      "who": "Advanced cancers including triple-negative and hormone-sensitive, HER2-negative breast cancer",
+      "ask": "Which treatment group is available for my receptor results?",
+      "participation": "You would receive ABBV-400 through a vein. Regular hospital or clinic visits include blood tests, questionnaires and checks for side effects.",
+      "sponsor": "AbbVie",
+      "updated": "2026-10-14",
+      "locations": [
+        {
+          "name": "Chris O'Brien Lifehouse /ID# 262765",
+          "city": "Camperdown",
+          "state": "NSW"
+        },
+        {
+          "name": "Austin Health /ID# 256635",
+          "city": "Heidelberg",
+          "state": "VIC"
+        }
+      ],
+      "registry": "https://clinicaltrials.gov/study/NCT06084481",
+      "url": "https://evahealth.com.au/studies/nct06084481/"
+    },
+    {
+      "id": "NCT06435429",
+      "name": "HER2 treatment for metastatic cancer after Enhertu",
+      "title": "A Study Comparing the Efficacy and Safety of Zanidatamab to Trastuzumab, Each in Combination With Physician's Choice Chemotherapy, for the Treatment of Participants With Metastatic HER2-positive Breast Cancer",
+      "category": "New treatments",
+      "what": "A trial comparing zanidatamab and trastuzumab, each given with chemotherapy.",
+      "who": "HER2-positive breast cancer that has spread after earlier treatment",
+      "ask": "Does the reason I stopped my last HER2 treatment affect eligibility?",
+      "participation": "The team checks whether your cancer grew during treatment with trastuzumab deruxtecan (T-DXd) or whether side effects meant you had to stop. You would then receive chemotherapy with one of two HER2 medicines.",
+      "sponsor": "Jazz Pharmaceuticals",
+      "updated": "2026-02-10",
+      "locations": [
+        {
+          "name": "Sunshine Coast University Private Hospital",
+          "city": "Birtinya",
+          "state": "QLD"
+        },
+        {
+          "name": "Box Hill Hospital",
+          "city": "Melbourne",
+          "state": "VIC"
+        },
+        {
+          "name": "Peninsula and South Eastern Haematology and Oncology Group",
+          "city": "Mount Waverly",
+          "state": "VIC"
+        },
+        {
+          "name": "HPS Pharmacies - Adelaide",
+          "city": "Adelaide",
+          "state": "SA"
+        },
+        {
+          "name": "The Kinghorn Cancer Centre",
+          "city": "Mount Kuring-Gai",
+          "state": "NSW"
+        },
+        {
+          "name": "St John of God Hospital Subiaco",
+          "city": "Subiaco",
+          "state": "WA"
+        }
+      ],
+      "registry": "https://clinicaltrials.gov/study/NCT06435429",
+      "url": "https://evahealth.com.au/studies/nct06435429/"
+    },
+    {
+      "id": "NCT06726148",
+      "name": "New medicine for advanced breast cancer after CDK4/6 treatment",
+      "title": "Study of ECI830 Single Agent or in Combination in Patients With Advanced HR+/HER2- Breast Cancer and in Patients With Other Advanced Solid Tumors",
+      "category": "New treatments",
+      "what": "A trial testing the experimental medicine ECI830 alone or with other medicines.",
+      "who": "Advanced hormone-sensitive, HER2-negative breast cancer",
+      "ask": "Does the timing of my last treatment fit this group?",
+      "participation": "One part tests ECI830 on its own or with ribociclib and fulvestrant. Researchers use the results to decide which doses to study further.",
+      "sponsor": "Novartis Pharmaceuticals",
+      "updated": "2026-12-21",
+      "locations": [
+        {
+          "name": "Monash Health – Clayton",
+          "city": "Clayton",
+          "state": "VIC",
+          "source": "https://trials.cancervic.org.au/details/vctl_nct06726148"
+        },
+        {
+          "name": "The Alfred Hospital",
+          "city": "Melbourne",
+          "state": "VIC",
+          "source": "https://trials.cancervic.org.au/details/vctl_nct06726148"
+        }
+      ],
+      "registry": "https://clinicaltrials.gov/study/NCT06726148",
+      "url": "https://evahealth.com.au/studies/nct06726148/"
+    },
+    {
+      "id": "NCT05872295",
+      "name": "New HER2 treatment for advanced cancer",
+      "title": "IKS014 in Advanced Solid Tumors That Express HER2",
+      "category": "New treatments",
+      "what": "A trial testing an experimental medicine called IKS014 that delivers a drug to cells carrying HER2.",
+      "who": "Advanced cancers with the HER2 protein",
+      "ask": "Which HER2 levels are accepted for my study group?",
+      "participation": "One study group receives IKS014 through a vein on the first day of each three-week cycle. Researchers monitor side effects and tumour changes.",
+      "sponsor": "Iksuda Therapeutics Ltd.",
+      "updated": "2026-09-28",
+      "locations": [
+        {
+          "name": "Concord Repatriation General Hospital Medical Oncology Clinical Trials Unit",
+          "city": "Concord",
+          "state": "NSW"
+        },
+        {
+          "name": "Macquarie University",
+          "city": "Sydney",
+          "state": "NSW"
+        },
+        {
+          "name": "Westmead Hospital",
+          "city": "Westmead",
+          "state": "NSW"
+        },
+        {
+          "name": "Peninsula & South Eastern Haematology and Oncology Group (PSEHOG)",
+          "city": "Frankston",
+          "state": "VIC"
+        },
+        {
+          "name": "Alfred Health",
+          "city": "Melbourne",
+          "state": "VIC"
+        },
+        {
+          "name": "Linear Clinical Research",
+          "city": "Nedlands",
+          "state": "WA"
+        }
+      ],
+      "registry": "https://clinicaltrials.gov/study/NCT05872295",
+      "url": "https://evahealth.com.au/studies/nct05872295/"
+    },
+    {
+      "id": "NCT06120283",
+      "name": "New medicine for hormone-sensitive breast cancer",
+      "title": "BGB-43395 Alone or as Part of Combination Therapies in Participants With Breast Cancer and Other Advanced Solid Tumors",
+      "category": "New treatments",
+      "what": "A trial testing the experimental medicine BGB-43395 alone or with hormone therapy.",
+      "who": "Several cancers, including hormone-sensitive breast cancer",
+      "ask": "Does my hormone receptor report fit the combination group?",
+      "participation": "Early groups take BGB-43395 alone or with hormone treatment. Researchers adjust the dose between groups based on the side effects they see.",
+      "sponsor": "BeOne Medicines",
+      "updated": "2026-12-02",
+      "locations": [
+        {
+          "name": "Blacktown Cancer and Haematology Centre",
+          "city": "Blacktown",
+          "state": "NSW"
+        },
+        {
+          "name": "Southern Highlands Private Hospital",
+          "city": "Bowral",
+          "state": "NSW"
+        },
+        {
+          "name": "Concord Repatriation General Hospital",
+          "city": "Concord",
+          "state": "NSW"
+        },
+        {
+          "name": "Macquarie University",
+          "city": "North Ryde",
+          "state": "NSW"
+        },
+        {
+          "name": "Townsville University Hospital",
+          "city": "Douglas",
+          "state": "QLD"
+        },
+        {
+          "name": "GenesisCare St Andrew’s · 337 South Terrace",
+          "city": "Adelaide",
+          "state": "SA",
+          "source": "https://www.genesiscare.com/au/clinical-trials/listings/bgb-43395-101"
+        },
+        {
+          "name": "Peter Maccallum Cancer Centre",
+          "city": "Melbourne",
+          "state": "VIC"
+        }
+      ],
+      "registry": "https://clinicaltrials.gov/study/NCT06120283",
+      "url": "https://evahealth.com.au/studies/nct06120283/"
+    },
+    {
+      "id": "NCT07222267",
+      "name": "New medicine for breast cancer that has spread",
+      "title": "An Investigational Study of BG-75202 Alone and in Combination With Other Agents in Adults With Advanced Solid Tumors",
+      "category": "New treatments",
+      "what": "A trial testing how the body handles the experimental medicine BG-75202 and how tumours respond.",
+      "who": "Breast cancer that has spread and other advanced solid tumours",
+      "ask": "Which previous treatment records should I bring?",
+      "participation": "In the dose-finding part, groups receive increasing doses of BG-75202 alone. The team checks how the body handles it and whether tumours change.",
+      "sponsor": "BeOne Medicines",
+      "updated": "2026-11-12",
+      "locations": [
+        {
+          "name": "Blacktown Cancer and Haematology Centre",
+          "city": "Blacktown",
+          "state": "NSW"
+        },
+        {
+          "name": "Chris Obrien Lifehouse",
+          "city": "Camperdown",
+          "state": "NSW"
+        },
+        {
+          "name": "Cancer Research South Australia",
+          "city": "Adelaide",
+          "state": "SA"
+        },
+        {
+          "name": "Austin Health",
+          "city": "Heidelberg",
+          "state": "VIC"
+        },
+        {
+          "name": "Peter Maccallum Cancer Centre",
+          "city": "Melbourne",
+          "state": "VIC"
+        }
+      ],
+      "registry": "https://clinicaltrials.gov/study/NCT07222267",
+      "url": "https://evahealth.com.au/studies/nct07222267/"
+    },
+    {
+      "id": "NCT07661641",
+      "name": "Targeted radiation for advanced cancer",
+      "title": "A Study of [177Lu]Lu-A9-0631 and [225Ac]Ac-A9-0642 With [68Ga]Ga-A9-6217 or [177Lu]Lu-A9-0631 Imaging in GRPR+ Solid Tumors",
+      "category": "New treatments",
+      "what": "A trial testing medicines that carry radiation to cancer cells with a target called GRPR.",
+      "who": "Advanced cancers with a protein called GRPR, including a hormone-sensitive, HER2-negative breast cancer group",
+      "ask": "How will you test my tumour for GRPR?",
+      "participation": "The team checks that your tumour has the GRPR target and studies how much radiation reaches different parts of the body during treatment.",
+      "sponsor": "Alpha-9 Oncology USA Inc.",
+      "updated": "2026-09-04",
+      "locations": [
+        {
+          "name": "Melbourne Theranostic Innovation Center",
+          "city": "Melbourne N.",
+          "state": "VIC"
+        }
+      ],
+      "registry": "https://clinicaltrials.gov/study/NCT07661641",
+      "url": "https://evahealth.com.au/studies/nct07661641/"
+    },
+    {
+      "id": "NCT07623369",
+      "name": "First test of a new medicine for advanced cancer",
+      "title": "A First-in-Human Study of HH160 in Participants With Advanced or Metastatic Solid Tumors",
+      "category": "New treatments",
+      "what": "A trial testing the experimental medicine HH160 in people for the first time.",
+      "who": "Adults aged 18–75 with certain advanced cancers, including triple-negative breast cancer",
+      "ask": "Which other medicines would I take with HH160?",
+      "participation": "The first groups receive different doses of HH160. The next steps depend on which study part you join and whether other medicines are included.",
+      "sponsor": "Huahui Health",
+      "updated": "2026-08-21",
+      "locations": [
+        {
+          "name": "Calvary Mater Newcastle",
+          "city": "Waratah",
+          "state": "NSW"
+        },
+        {
+          "name": "Tasman Health Care",
+          "city": "Southport",
+          "state": "QLD"
+        }
+      ],
+      "registry": "https://clinicaltrials.gov/study/NCT07623369",
+      "url": "https://evahealth.com.au/studies/nct07623369/"
+    },
+    {
+      "id": "NCT07174336",
+      "name": "New drug combination for advanced cancer with a PIK3CA change",
+      "title": "A Study of Tersolisib (LY4064809/STX-478) With Other Anti-Cancer Treatments in Participants With Advanced Breast Cancer With a Genetic Change (PIK3CA)",
+      "category": "New treatments",
+      "what": "A trial testing the experimental medicine tersolisib alongside other breast cancer medicines.",
+      "who": "Advanced hormone-sensitive, HER2-negative breast cancer with a PIK3CA change",
+      "ask": "Would my previous hormone treatment affect which group I can join?",
+      "participation": "You would take tersolisib or a look-alike placebo by mouth alongside a growth-blocking medicine and hormone treatment. The hormone treatment could be a tablet or injection.",
+      "sponsor": "Eli Lilly and Company",
+      "updated": "2026-12-04",
+      "locations": [
+        {
+          "name": "Ballarat Health Services",
+          "city": "Ballarat Central",
+          "state": "VIC"
+        },
+        {
+          "name": "The Prince Charles Hospital",
+          "city": "Brisbane",
+          "state": "QLD"
+        },
+        {
+          "name": "St Vincent's Hospital",
+          "city": "Darlinghurst",
+          "state": "NSW"
+        },
+        {
+          "name": "Peter MacCallum Cancer Centre",
+          "city": "Melbourne",
+          "state": "VIC"
+        },
+        {
+          "name": "Lake Macquarie Private Hospital",
+          "city": "Newcastle",
+          "state": "NSW"
+        },
+        {
+          "name": "Macquarie University",
+          "city": "North Ryde",
+          "state": "NSW"
+        },
+        {
+          "name": "Goulburn Valley Health",
+          "city": "Shepparton",
+          "state": "VIC"
+        },
+        {
+          "name": "St. John of God Subiaco Hospital",
+          "city": "Subiaco",
+          "state": "WA"
+        },
+        {
+          "name": "The Townsville Hospital",
+          "city": "Townsville",
+          "state": "QLD"
+        }
+      ],
+      "registry": "https://clinicaltrials.gov/study/NCT07174336",
+      "url": "https://evahealth.com.au/studies/nct07174336/"
+    },
+    {
+      "id": "NCT07368998",
+      "name": "Comparing doses of inavolisib for advanced breast cancer",
+      "title": "To Study the Effect of Inavolisib in Combination With Fulvestrant in Participants With Breast Cancer",
+      "category": "General research",
+      "what": "Researchers compare two doses of inavolisib. Both groups also receive fulvestrant.",
+      "who": "Advanced ER-positive, HER2-negative breast cancer with a PIK3CA change",
+      "ask": "Do my scans show the change needed to enter this study?",
+      "participation": "Both groups take inavolisib tablets and receive fulvestrant injections into a muscle. Your team would review your previous treatment and tumour test results.",
+      "sponsor": "Hoffmann-La Roche",
+      "updated": "2026-12-02",
+      "locations": [
+        {
+          "name": "Blacktown Hospital",
+          "city": "Blacktown",
+          "state": "NSW"
+        },
+        {
+          "name": "Coffs Harbour Health Campus",
+          "city": "Coffs Harbour",
+          "state": "NSW"
+        },
+        {
+          "name": "Bendigo Cancer Centre",
+          "city": "Bendigo",
+          "state": "VIC"
+        },
+        {
+          "name": "Sir Charles Gairdner Hospital",
+          "city": "Perth",
+          "state": "WA"
+        }
+      ],
+      "registry": "https://clinicaltrials.gov/study/NCT07368998",
+      "url": "https://evahealth.com.au/studies/nct07368998/"
+    },
+    {
+      "id": "NCT05633654",
+      "name": "Immunotherapy after surgery for triple-negative breast cancer",
+      "title": "Study of Sacituzumab Govitecan-hziy and Pembrolizumab Versus Treatment of Physician's Choice in Patients With Triple Negative Breast Cancer Who Have Residual Invasive Disease After Surgery and Neoadjuvant Therapy (ASCENT-05/AFT-65 OptimICE-RD/GBG 119/NSABP B-63)",
+      "category": "New treatments",
+      "what": "A trial testing sacituzumab govitecan with immunotherapy after surgery.",
+      "who": "Triple-negative breast cancer still present after initial treatment and surgery",
+      "ask": "Does my pathology report show enough remaining invasive cancer for this study?",
+      "participation": "In the combination group, you would have medicines through a vein on days 1 and 8 of each three-week cycle. The study plans eight cycles. The comparison group receives treatment chosen by the doctor.",
+      "sponsor": "Gilead Sciences",
+      "updated": "2026-12-15",
+      "locations": [
+        {
+          "name": "Macarthur Cancer Therapy Centre, Campbelltown Hospital",
+          "city": "Campbelltown",
+          "state": "NSW"
+        },
+        {
+          "name": "Lake Macquarie Private Hospital",
+          "city": "Gateshead",
+          "state": "NSW"
+        },
+        {
+          "name": "Port Macquarie Base Hospital",
+          "city": "Port Macquarie",
+          "state": "NSW"
+        },
+        {
+          "name": "Cairns Hospital",
+          "city": "Cairns",
+          "state": "QLD"
+        },
+        {
+          "name": "Townsville University Hospital",
+          "city": "Douglass",
+          "state": "QLD"
+        },
+        {
+          "name": "Princess Alexandra Hospital",
+          "city": "Woolloongabba",
+          "state": "QLD"
+        },
+        {
+          "name": "Cancer Research SA",
+          "city": "Adelaide",
+          "state": "SA"
+        },
+        {
+          "name": "Bendigo Health",
+          "city": "Bendigo",
+          "state": "VIC"
+        },
+        {
+          "name": "Monash Medical Centre",
+          "city": "Clayton",
+          "state": "VIC"
+        },
+        {
+          "name": "Fiona Stanley Hospital",
+          "city": "Murdoch",
+          "state": "WA"
+        }
+      ],
+      "registry": "https://clinicaltrials.gov/study/NCT05633654",
+      "url": "https://evahealth.com.au/studies/nct05633654/"
+    },
+    {
+      "id": "NCT06393374",
+      "name": "Treatment after surgery for triple-negative breast cancer",
+      "title": "Sacituzumab Tirumotecan (MK-2870) Plus Pembrolizumab Versus TPC in TNBC Who Did Not Achieve pCR (MK-2870-012)",
+      "category": "New treatments",
+      "what": "A trial testing a targeted drug with immunotherapy after surgery to see if cancer returns less often.",
+      "who": "Triple-negative breast cancer that remained after treatment before surgery",
+      "ask": "How soon after surgery would treatment start?",
+      "participation": "One group has sacituzumab tirumotecan every two weeks and pembrolizumab every six weeks for 24 weeks. The other receives treatment chosen by the doctor.",
+      "sponsor": "Merck Sharp & Dohme LLC",
+      "updated": "2026-12-14",
+      "locations": [
+        {
+          "name": "Macquarie University-MQ Health Clinical Trials Unit ( Site 2703)",
+          "city": "Macquarie University",
+          "state": "NSW"
+        },
+        {
+          "name": "Westmead Hospital ( Site 2700)",
+          "city": "Westmead",
+          "state": "NSW"
+        },
+        {
+          "name": "Royal Brisbane and Women's Hospital-Medical Oncology Clinical Trials Unit, Cancer Care Services ( Site 2701)",
+          "city": "Brisbane",
+          "state": "QLD"
+        },
+        {
+          "name": "Frankston Hospital-Oncology and Haematology ( Site 2704)",
+          "city": "Frankston",
+          "state": "VIC"
+        }
+      ],
+      "registry": "https://clinicaltrials.gov/study/NCT06393374",
+      "url": "https://evahealth.com.au/studies/nct06393374/"
+    },
+    {
+      "id": "NCT07524855",
+      "name": "New medicine for advanced breast cancer",
+      "title": "A Study of JNJ-101684362 (HLD-0117) in Patients With Metastatic Breast Cancer",
+      "category": "New treatments",
+      "what": "A trial testing different doses of an experimental medicine called JNJ-101684362.",
+      "who": "Locally advanced breast cancer or breast cancer that has spread",
+      "ask": "Would I need treatment to suppress my ovaries?",
+      "participation": "Early groups receive JNJ-101684362 on its own to find a dose. Later groups receive the dose chosen from the first part.",
+      "sponsor": "Janssen Research & Development, LLC",
+      "updated": "2026-12-18",
+      "locations": [
+        {
+          "name": "Cancer Research SA",
+          "city": "Adelaide",
+          "state": "SA"
+        }
+      ],
+      "registry": "https://clinicaltrials.gov/study/NCT07524855",
+      "url": "https://evahealth.com.au/studies/nct07524855/"
+    },
+    {
+      "id": "NCT07608848",
+      "name": "Two new scans for advanced breast cancer",
+      "title": "First-in-human Diagnostic Imaging Profile of the Theranostic Pair [68Ga]Ga-DOTA-STR-17126 and Low Dose [177Lu] Lu-DOTA-STR-17126 in Patients With Advanced or Metastatic Cancer",
+      "category": "General research",
+      "what": "An imaging study testing two radioactive substances to see how clearly they show tumours.",
+      "who": "People with advanced breast or prostate cancer",
+      "ask": "Would I receive both scanning substances on the same day?",
+      "participation": "The study includes PET imaging and another scan called SPECT/CT. These show where the substances travel and help estimate radiation exposure.",
+      "sponsor": "Integrated Haematology and Oncology Network",
+      "updated": "2026-06-10",
+      "locations": [
+        {
+          "name": "Icon Cancer Centre Hollywood",
+          "city": "Perth",
+          "state": "WA"
+        }
+      ],
+      "registry": "https://clinicaltrials.gov/study/NCT07608848",
+      "url": "https://evahealth.com.au/studies/nct07608848/"
+    },
+    {
+      "id": "NCT06401304",
+      "name": "Recovery after breast surgery",
+      "title": "Oncologic, Cosmetic and Patient Reported Outcomes in Value-Based Breast Surgery (OnCoPRO Value)",
+      "category": "General research",
+      "what": "A study following recovery, breast appearance and quality of life after surgery.",
+      "who": "People having breast surgery, including for invasive cancer or DCIS",
+      "ask": "How will I report how I feel about the surgery results?",
+      "participation": "The team follows your recovery and asks how you feel about the result of surgery. Researchers also track changes in breast appearance and cancer outcomes.",
+      "sponsor": "Uppsala University",
+      "updated": "2024-05-06",
+      "locations": [
+        {
+          "name": "Westmead Breast Cancer Institute",
+          "city": "Sydney",
+          "state": "NSW"
+        }
+      ],
+      "registry": "https://clinicaltrials.gov/study/NCT06401304",
+      "url": "https://evahealth.com.au/studies/nct06401304/"
+    },
+    {
+      "id": "NCT06533332",
+      "name": "New medicine for advanced cancer after earlier treatment",
+      "title": "A Phase 1 Trial of ERX-315 in Participants With Advanced Solid Tumors",
+      "category": "New treatments",
+      "what": "A safety trial of an experimental medicine called ERX-315.",
+      "who": "Advanced cancers that cannot be removed or have spread after previous treatment",
+      "ask": "Which earlier treatments would I need to have tried before ERX-315?",
+      "participation": "Before treatment, the team checks which medicines you have already tried. The main aim of this early study is to learn about side effects of ERX-315.",
+      "sponsor": "EtiraRx Australia Pty Ltd",
+      "updated": "2026-05-29",
+      "locations": [
+        {
+          "name": "Macquarie University Health",
+          "city": "Ryde",
+          "state": "NSW"
+        },
+        {
+          "name": "The Kinghorn Cancer Center",
+          "city": "Sydney",
+          "state": "NSW"
+        },
+        {
+          "name": "Westmead Hospital",
+          "city": "Westmead",
+          "state": "NSW"
+        },
+        {
+          "name": "Cancer Research SA",
+          "city": "Adelaide",
+          "state": "SA"
+        },
+        {
+          "name": "Icon Cancer Centre Adelaide",
+          "city": "Adelaide",
+          "state": "SA"
+        }
+      ],
+      "registry": "https://clinicaltrials.gov/study/NCT06533332",
+      "url": "https://evahealth.com.au/studies/nct06533332/"
+    },
+    {
+      "id": "NCT04585750",
+      "name": "New medicine for advanced cancer with a TP53 change",
+      "title": "The Evaluation of PC14586 in Patients With Advanced Solid Tumors Harboring a TP53 Y220C Mutation (PYNNACLE)",
+      "category": "New treatments",
+      "what": "A trial testing whether the experimental medicine rezatapopt helps control cancer.",
+      "who": "Advanced cancer with a specific TP53 gene change called Y220C",
+      "ask": "Does my genetic report specifically say Y220C?",
+      "participation": "The study includes a group taking rezatapopt by mouth every day without a second study medicine. The team follows how the cancer responds.",
+      "sponsor": "PMV Pharmaceuticals, Inc",
+      "updated": "2026-12-10",
+      "locations": [
+        {
+          "name": "Chris O'Brien Lifehouse Hospital",
+          "city": "Camperdown",
+          "state": "NSW"
+        },
+        {
+          "name": "Mater Cancer Care Centre",
+          "city": "South Brisbane",
+          "state": "QLD"
+        },
+        {
+          "name": "Flinders Medical Center",
+          "city": "Bedford Park",
+          "state": "SA"
+        },
+        {
+          "name": "Monash Medical Centre",
+          "city": "Clayton",
+          "state": "VIC"
+        },
+        {
+          "name": "Linear Clinical Research",
+          "city": "Nedlands",
+          "state": "WA"
+        }
+      ],
+      "registry": "https://clinicaltrials.gov/study/NCT04585750",
+      "url": "https://evahealth.com.au/studies/nct04585750/"
+    },
+    {
+      "id": "NCT06784193",
+      "name": "New medicine for advanced ER-positive cancer",
+      "title": "Phase 1 Study of OP-3136 in Advanced or Metastatic Solid Tumors",
+      "category": "New treatments",
+      "what": "A trial testing the experimental medicine OP-3136 alone or with other medicines.",
+      "who": "Advanced ER-positive, HER2-negative breast cancer and some other cancers",
+      "ask": "Which part of the study matches my earlier hormone treatment?",
+      "participation": "Depending on the study part, you may receive OP-3136 on its own or with hormone treatment. The combinations include fulvestrant or palazestrant.",
+      "sponsor": "Olema Oncology, Inc.",
+      "updated": "2026-11-20",
+      "locations": [
+        {
+          "name": "The Kinghorn Cancer Centre",
+          "city": "Darlinghurst",
+          "state": "NSW"
+        },
+        {
+          "name": "Liverpool Hospital",
+          "city": "Liverpool",
+          "state": "NSW"
+        },
+        {
+          "name": "Macquarie University Clinical Trials Unit",
+          "city": "Macquarie",
+          "state": "NSW"
+        },
+        {
+          "name": "Cancer Research South Australia",
+          "city": "Adelaide",
+          "state": "SA"
+        }
+      ],
+      "registry": "https://clinicaltrials.gov/study/NCT06784193",
+      "url": "https://evahealth.com.au/studies/nct06784193/"
+    },
+    {
+      "id": "NCT07072728",
+      "name": "Anxiety treatment after a cancer diagnosis",
+      "title": "Psilocybin-Assisted Psychotherapy in Cancer Patients With Adjustment Disorder",
+      "category": "General research",
+      "what": "A study testing psilocybin under medical supervision alongside talking therapy for anxiety.",
+      "who": "People aged 18–80 experiencing anxiety and difficulty adjusting after a cancer diagnosis",
+      "ask": "How will the team support me during and after the psilocybin sessions?",
+      "participation": "You would receive psilocybin capsules under medical supervision alongside talking therapy. The amount depends on your group. Some participants may have a second treatment cycle.",
+      "sponsor": "Psyence Australia Pty Ltd",
+      "updated": "2026-10-29",
+      "locations": [
+        {
+          "name": "Mind Medicine Australia Clinic",
+          "city": "Abbotsford",
+          "state": "VIC"
+        },
+        {
+          "name": "Neurocentrix",
+          "city": "Melbourne",
+          "state": "VIC"
+        },
+        {
+          "name": "Ramsay Northside Clinic",
+          "city": "Melbourne",
+          "state": "VIC"
+        },
+        {
+          "name": "Paratus Clinical Research Melbourne",
+          "city": "Northcote",
+          "state": "VIC"
+        },
+        {
+          "name": "Empax Centre",
+          "city": "Leederville",
+          "state": "WA"
+        }
+      ],
+      "registry": "https://clinicaltrials.gov/study/NCT07072728",
+      "url": "https://evahealth.com.au/studies/nct07072728/"
+    },
+    {
+      "id": "NCT07527819",
+      "name": "Fertility during early breast cancer treatment",
+      "title": "Evaluating Ovarian Toxicity Outcomes Following Immunotherapy in Patients With Triple-Negative Breast Cancer (TNBC)",
+      "category": "General research",
+      "what": "An observational study following ovarian function and fertility during and after cancer treatment.",
+      "who": "Premenopausal women aged 18–42 with early triple-negative breast cancer",
+      "ask": "Which fertility tests would I have before starting chemotherapy?",
+      "participation": "You would complete questionnaires and provide blood samples before and after treatment. The study follows your usual care and does not give experimental cancer treatment.",
+      "sponsor": "Peter MacCallum Cancer Centre, Australia",
+      "updated": "2026-12-08",
+      "locations": [
+        {
+          "name": "Icon Cancer Centre",
+          "city": "Hobart",
+          "state": "TAS"
+        },
+        {
+          "name": "Eastern Health",
+          "city": "Box Hill",
+          "state": "VIC"
+        },
+        {
+          "name": "Peter MacCallum Cancer Centre",
+          "city": "Melbourne",
+          "state": "VIC"
+        }
+      ],
+      "registry": "https://clinicaltrials.gov/study/NCT07527819",
+      "url": "https://evahealth.com.au/studies/nct07527819/"
+    },
+    {
+      "id": "NCT07341737",
+      "name": "Donor cell treatment for advanced cancer",
+      "title": "SL-28 for Advanced Solid Tumours",
+      "category": "New treatments",
+      "what": "A trial of an experimental treatment called SL-28, made from donor cells.",
+      "who": "Advanced cancers including breast cancer and melanoma",
+      "ask": "What preparation would I need before receiving donor cells?",
+      "participation": "Early groups receive different doses of donor cells as the only study treatment. Later groups receive doses selected from those early results.",
+      "sponsor": "Second Life Therapeutics",
+      "updated": "2026-09-15",
+      "locations": [
+        {
+          "name": "The Southern Oncology Clinical Research Unit (SOCRU)",
+          "city": "Adelaide",
+          "state": "SA"
+        }
+      ],
+      "registry": "https://clinicaltrials.gov/study/NCT07341737",
+      "url": "https://evahealth.com.au/studies/nct07341737/"
+    },
+    {
+      "id": "NCT06305962",
+      "name": "Targeted radiation for advanced PD-L1-positive cancer",
+      "title": "177Lu-anti-PD-L1 sdAb in Metastatic Solid Tumors",
+      "category": "New treatments",
+      "what": "A trial testing a radioactive medicine that targets a protein called PD-L1.",
+      "who": "Several advanced cancers, including triple-negative breast cancer",
+      "ask": "What radiation precautions would I need at home?",
+      "participation": "Study groups receive different amounts of a radioactive drug called lutetium-177 RAD204 every six weeks.",
+      "sponsor": "Radiopharm Theranostics, Ltd",
+      "updated": "2026-11-02",
+      "locations": [
+        {
+          "name": "Nepean Hospital",
+          "city": "Kingswood",
+          "state": "NSW"
+        },
+        {
+          "name": "Wollongong Hospital",
+          "city": "Wollongong",
+          "state": "NSW"
+        },
+        {
+          "name": "Gold Coast University Hospital",
+          "city": "Southport",
+          "state": "QLD"
+        },
+        {
+          "name": "GenesisCare St John of God Hospital",
+          "city": "Murdoch",
+          "state": "WA",
+          "source": "https://www.genesiscare.com/au/clinical-trials/listings/rad204"
+        }
+      ],
+      "registry": "https://clinicaltrials.gov/study/NCT06305962",
+      "url": "https://evahealth.com.au/studies/nct06305962/"
+    },
+    {
+      "id": "NCT04606446",
+      "name": "New medicine for advanced ER-positive breast cancer",
+      "title": "Study of PF-07248144 in Advanced or Metastatic Solid Tumors",
+      "category": "New treatments",
+      "what": "A trial testing how the body handles different doses of the experimental medicine PF-07248144.",
+      "who": "Advanced cancers including breast, lung and prostate cancer",
+      "ask": "Which part is currently enrolling people with breast cancer?",
+      "participation": "One part tests PF-07248144 on its own. Researchers compare doses across groups and measure how the body processes the medicine.",
+      "sponsor": "Pfizer",
+      "updated": "2026-10-21",
+      "locations": [
+        {
+          "name": "Cancer Research South Australia",
+          "city": "Adelaide",
+          "state": "SA"
+        },
+        {
+          "name": "Peter MacCallum Cancer Centre",
+          "city": "Melbourne",
+          "state": "VIC"
+        },
+        {
+          "name": "Royal Melbourne Hospital",
+          "city": "Parkville",
+          "state": "VIC"
+        },
+        {
+          "name": "Western Health-Sunshine & Footscray Hospitals",
+          "city": "St Albans",
+          "state": "VIC"
+        },
+        {
+          "name": "St. John of God Subiaco Hospital",
+          "city": "Subiaco",
+          "state": "WA"
+        }
+      ],
+      "registry": "https://clinicaltrials.gov/study/NCT04606446",
+      "url": "https://evahealth.com.au/studies/nct04606446/"
+    },
+    {
+      "id": "NCT07100106",
+      "name": "New medicine for advanced ER-positive breast cancer after CDK4/6 treatment",
+      "title": "A Study to Evaluate the Effect of GDC-4198 Alone and in Combination With Giredestrant Versus Abemaciclib and Giredestrant in Participants With Locally Advanced or Metastatic Estrogen Receptor-Positive (ER+), Human Epidermal Growth Factor Receptor-Negative (HER2-) Breast Cancer",
+      "category": "New treatments",
+      "what": "A trial testing the experimental medicine GDC-4198 alone or with hormone therapy.",
+      "who": "Advanced ER-positive, HER2-negative breast cancer",
+      "ask": "Which combination is being offered at my site?",
+      "participation": "Some groups take oral medicines daily. One part compares GDC-4198 with abemaciclib, both alongside giredestrant.",
+      "sponsor": "Genentech, Inc.",
+      "updated": "2026-12-17",
+      "locations": [
+        {
+          "name": "St Vincent's Hospital Sydney",
+          "city": "Darlinghurst",
+          "state": "NSW"
+        },
+        {
+          "name": "Cancer Research SA",
+          "city": "Adelaide",
+          "state": "SA"
+        }
+      ],
+      "registry": "https://clinicaltrials.gov/study/NCT07100106",
+      "url": "https://evahealth.com.au/studies/nct07100106/"
+    },
+    {
+      "id": "NCT07492641",
+      "name": "New medicine with letrozole for advanced breast cancer",
+      "title": "BGB-43395 Plus Letrozole Versus CDK4/6i Plus Letrozole for Patients With Advanced or Metastatic HR+/HER2- Breast Cancer Who Have Not Received Prior Treatment for Advanced or Metastatic Disease",
+      "category": "New treatments",
+      "what": "A trial comparing the experimental medicine BGB-43395 with an existing drug, both alongside letrozole.",
+      "who": "Advanced hormone-sensitive, HER2-negative breast cancer before treatment for advanced disease",
+      "ask": "Which standard medicine would my doctor choose alongside letrozole?",
+      "participation": "You would take letrozole with BGB-43395 or with a medicine already used to slow cancer cell growth.",
+      "sponsor": "BeOne Medicines",
+      "updated": "2026-12-08",
+      "locations": [
+        {
+          "name": "Blacktown Cancer and Haematology Centre",
+          "city": "Blacktown",
+          "state": "NSW"
+        },
+        {
+          "name": "Liverpool Hospital",
+          "city": "Liverpool",
+          "state": "NSW"
+        },
+        {
+          "name": "Wollongong Hospital",
+          "city": "Wollongong",
+          "state": "NSW"
+        },
+        {
+          "name": "Sunshine Coast University Private Hospital",
+          "city": "Birtinya",
+          "state": "QLD"
+        },
+        {
+          "name": "Townsville University Hospital",
+          "city": "Douglas",
+          "state": "QLD"
+        },
+        {
+          "name": "Peter Maccallum Cancer Centre",
+          "city": "Melbourne",
+          "state": "VIC"
+        },
+        {
+          "name": "Fiona Stanley Hospital",
+          "city": "Murdoch",
+          "state": "WA"
+        },
+        {
+          "name": "One Clinical Research",
+          "city": "Nedlands",
+          "state": "WA"
+        }
+      ],
+      "registry": "https://clinicaltrials.gov/study/NCT07492641",
+      "url": "https://evahealth.com.au/studies/nct07492641/"
+    },
+    {
+      "id": "NCT07060807",
+      "name": "Targeted medicine for advanced breast cancer after CDK4/6 treatment",
+      "title": "A Clinical Study of Patritumab Deruxtecan to Treat Breast Cancer (MK-1022-016)",
+      "category": "New treatments",
+      "what": "A trial comparing patritumab deruxtecan with treatment chosen by the doctor.",
+      "who": "Hormone-sensitive, HER2-negative cancer that has spread or cannot be removed",
+      "ask": "Which earlier treatments must I have tried?",
+      "participation": "One group has patritumab deruxtecan through a vein every three weeks for about 13 months. The other receives treatment chosen by the doctor for up to 13 months.",
+      "sponsor": "Merck Sharp & Dohme LLC",
+      "updated": "2026-11-03",
+      "locations": [
+        {
+          "name": "Blacktown Hospital-Blacktown Cancer and Haematology Centre - Medical Oncology ( Site 2300)",
+          "city": "Blacktown",
+          "state": "NSW"
+        },
+        {
+          "name": "Chris O'Brien Lifehouse ( Site 2302)",
+          "city": "Camperdown",
+          "state": "NSW"
+        },
+        {
+          "name": "Monash Medical Centre ( Site 2301)",
+          "city": "Clayton",
+          "state": "VIC"
+        },
+        {
+          "name": "The Alfred Hospital ( Site 2305)",
+          "city": "Melbourne",
+          "state": "VIC"
+        },
+        {
+          "name": "Sir Charles Gairdner Hospital ( Site 2304)",
+          "city": "Nedlands",
+          "state": "WA"
+        }
+      ],
+      "registry": "https://clinicaltrials.gov/study/NCT07060807",
+      "url": "https://evahealth.com.au/studies/nct07060807/"
+    },
+    {
+      "id": "NCT06756932",
+      "name": "New medicine with hormone therapy for metastatic breast cancer",
+      "title": "BGB-21447 (Bcl-2 Inhibitor) Combinations for Adults With Hormone-Receptor Positive (HR+)/Human Epidermal Growth Factor Receptor 2 Negative (HER2-) Metastatic Breast Cancer",
+      "category": "New treatments",
+      "what": "A trial testing different doses of the experimental medicine BGB-21447 alongside hormone therapy.",
+      "who": "Hormone-sensitive, HER2-negative breast cancer that has spread",
+      "ask": "Which group fits my previous treatments?",
+      "participation": "Groups receive different doses of BGB-21447. One combination includes the hormone treatment fulvestrant. Your earlier medicines affect which part you can enter.",
+      "sponsor": "BeOne Medicines",
+      "updated": "2026-09-14",
+      "locations": [
+        {
+          "name": "Calvary Mater Newcastle",
+          "city": "Waratah",
+          "state": "NSW"
+        },
+        {
+          "name": "Sunshine Coast University Private Hospital",
+          "city": "Birtinya",
+          "state": "QLD"
+        },
+        {
+          "name": "Peter Maccallum Cancer Centre",
+          "city": "Melbourne",
+          "state": "VIC"
+        },
+        {
+          "name": "Western Health Sunshine Hospital",
+          "city": "St Albans",
+          "state": "VIC"
+        },
+        {
+          "name": "Linear Clinical Research",
+          "city": "Nedlands",
+          "state": "WA"
+        }
+      ],
+      "registry": "https://clinicaltrials.gov/study/NCT06756932",
+      "url": "https://evahealth.com.au/studies/nct06756932/"
+    },
+    {
+      "id": "NCT07358377",
+      "name": "New medicine with fulvestrant for hormone-sensitive breast cancer",
+      "title": "A Trial of HRS-6209-205 to Evaluate the Safety, Tolerability, Pharmacokinetics and Efficacy of HRS-6209 in Combination Therapy in Subjects With HR-Positive/HER2-Negative Cancer",
+      "category": "New treatments",
+      "what": "A trial testing the experimental medicine HRS-6209 with fulvestrant injections.",
+      "who": "Hormone-sensitive, HER2-negative cancer",
+      "ask": "Which other medicines would I take with HRS-6209?",
+      "participation": "You would take HRS-6209 capsules and receive fulvestrant injections. The team would look for side effects and measure how your cancer responds.",
+      "sponsor": "Atridia Pty Ltd.",
+      "updated": "2026-08-11",
+      "locations": [
+        {
+          "name": "Southern Highlands Private Hospital",
+          "city": "Bowral",
+          "state": "NSW"
+        },
+        {
+          "name": "GenesisCare St Leonards",
+          "city": "Sydney",
+          "state": "NSW"
+        },
+        {
+          "name": "GenesisCare Frenchs Forest",
+          "city": "Sydney",
+          "state": "NSW"
+        },
+        {
+          "name": "Lyell McEwin Hospital",
+          "city": "Elizabeth Vale",
+          "state": "SA"
+        },
+        {
+          "name": "Ballarat Base Hospital",
+          "city": "Ballarat",
+          "state": "VIC"
+        },
+        {
+          "name": "Frankston Hospital",
+          "city": "Frankston",
+          "state": "VIC"
+        }
+      ],
+      "registry": "https://clinicaltrials.gov/study/NCT07358377",
+      "url": "https://evahealth.com.au/studies/nct07358377/"
+    },
+    {
+      "id": "NCT07062965",
+      "name": "New tablet with hormone therapy after CDK4/6 treatment",
+      "title": "A Study to Learn About the Study Medicine Called PF-07248144 in Combination With Fulvestrant in People With HR-positive, HER2-negative Advanced or Metastatic Breast Cancer Who Progressed After a Prior Line of Treatment.",
+      "category": "New treatments",
+      "what": "A trial testing an experimental tablet called PF-07248144 with hormone treatment.",
+      "who": "Advanced hormone-sensitive, HER2-negative cancer after a CDK4/6 inhibitor",
+      "ask": "Would I need to change my current hormone treatment?",
+      "participation": "One group takes PF-07248144 with fulvestrant injections. The other takes everolimus with either exemestane tablets or fulvestrant injections.",
+      "sponsor": "Pfizer",
+      "updated": "2026-11-20",
+      "locations": [
+        {
+          "name": "Princess Alexandra Hospital",
+          "city": "Woolloongabba",
+          "state": "QLD"
+        },
+        {
+          "name": "Cancer Research SA Pty Ltd",
+          "city": "Adelaide",
+          "state": "SA"
+        },
+        {
+          "name": "ICON Cancer Centre - Kurralta Park",
+          "city": "Kurralta Park",
+          "state": "SA"
+        },
+        {
+          "name": "Peter MacCallum Cancer Centre",
+          "city": "Melbourne",
+          "state": "VIC"
+        },
+        {
+          "name": "Western Health-Sunshine & Footscray Hospitals",
+          "city": "St Albans",
+          "state": "VIC"
+        }
+      ],
+      "registry": "https://clinicaltrials.gov/study/NCT07062965",
+      "url": "https://evahealth.com.au/studies/nct07062965/"
+    },
+    {
+      "id": "NCT05706129",
+      "name": "Imaging study for advanced triple-negative breast cancer",
+      "title": "A Study to Assess Safety, Tolerability and Imaging Characteristics of [68Ga]Ga-DPI-4452 and to Assess Safety, Tolerability, and Efficacy of [177Lu]Lu-DPI-4452 in Participants With Unresectable Locally Advanced or Metastatic Solid Tumors",
+      "category": "General research",
+      "what": "Part E uses a scan to see how much of an injected tracer reaches a tumour. This part does not test a cancer treatment.",
+      "who": "People with triple-negative breast cancer that is getting worse and has spread or cannot be removed by surgery",
+      "ask": "Will I need a test for a protein called CA IX before the scan?",
+      "participation": "One group receives a single dose of the scanning substance on day one. Researchers measure how much reaches the tumour and check for side effects.",
+      "sponsor": "Lumara Bio Oncologics GmbH",
+      "updated": "2026-08-11",
+      "locations": [
+        {
+          "name": "Peter MacCallum Cancer Centre",
+          "city": "Melbourne",
+          "state": "VIC"
+        },
+        {
+          "name": "UNSW Sydney, St Vincent's Hospital Sydney",
+          "city": "Sydney",
+          "state": "NSW"
+        }
+      ],
+      "registry": "https://clinicaltrials.gov/study/NCT05706129",
+      "url": "https://evahealth.com.au/studies/nct05706129/"
+    },
+    {
+      "id": "NCT06910657",
+      "name": "Virus treatment for advanced cancer",
+      "title": "IDOV-Immune for Advanced Solid Tumors",
+      "category": "New treatments",
+      "what": "A trial testing an experimental virus designed to attack cancer cells.",
+      "who": "Adults with advanced solid tumours, including breast cancer, after standard treatment stops working or when none is available",
+      "ask": "Are there precautions for close contact with others after treatment?",
+      "participation": "You would receive the study virus through a vein on the first day of a 28-day treatment cycle. The team would monitor how your body responds.",
+      "sponsor": "ViroMissile, Inc.",
+      "updated": "2026-08-05",
+      "locations": [
+        {
+          "name": "Westmead Hospital",
+          "city": "Westmead",
+          "state": "NSW"
+        },
+        {
+          "name": "The Alfred Hospital",
+          "city": "Melbourne",
+          "state": "VIC"
+        }
+      ],
+      "registry": "https://clinicaltrials.gov/study/NCT06910657",
+      "url": "https://evahealth.com.au/studies/nct06910657/"
+    },
+    {
+      "id": "NCT05592938",
+      "name": "Repeat radiation for breast cancer",
+      "title": "Partial Breast Re-irradiation Using Ultra Hypofractionation (PRESERVE)",
+      "category": "General research",
+      "what": "A radiation trial testing a second course of treatment to a small area of the breast.",
+      "who": "A new or returning cancer in a breast that already received radiation",
+      "ask": "Can the team review my previous radiation plan before deciding?",
+      "participation": "After surgery to remove the new or returning cancer, you would have five daily radiation treatments over one week to part of the breast.",
+      "sponsor": "University Health Network, Toronto",
+      "updated": "2026-07-17",
+      "locations": [
+        {
+          "name": "Peter MacCallum Cancer Centre",
+          "city": "Melbourne",
+          "state": "VIC"
+        }
+      ],
+      "registry": "https://clinicaltrials.gov/study/NCT05592938",
+      "url": "https://evahealth.com.au/studies/nct05592938/"
+    },
+    {
+      "id": "NCT07339176",
+      "name": "Injections into advanced tumours",
+      "title": "Intratumoral N17350 in Advanced Solid Tumors",
+      "category": "New treatments",
+      "what": "A trial testing injections of the experimental medicine N17350 directly into tumours.",
+      "who": "Adults with advanced solid tumours",
+      "ask": "Is one of my tumours in a place the team can inject safely?",
+      "participation": "You would have regular check-ups, blood tests and scans to measure the tumour. The team may also need a tumour sample.",
+      "sponsor": "Onchilles Pharma Inc",
+      "updated": "2026-10-21",
+      "locations": [
+        {
+          "name": "Calvary Mater Hospital",
+          "city": "Newcastle",
+          "state": "NSW"
+        },
+        {
+          "name": "Westmead Hospital",
+          "city": "Westmead",
+          "state": "NSW"
+        },
+        {
+          "name": "Peter MacCallum Cancer Centre (PMCC)",
+          "city": "Melbourne",
+          "state": "VIC"
+        }
+      ],
+      "registry": "https://clinicaltrials.gov/study/NCT07339176",
+      "url": "https://evahealth.com.au/studies/nct07339176/"
+    },
+    {
+      "id": "NCT05216432",
+      "name": "New medicine for advanced cancer with a PIK3CA change",
+      "title": "First-in-Human Study of Mutant-selective PI3Kα Inhibitor, RLY-2608, as a Single Agent in Patients With Advanced Solid Tumors and in Combination With Endocrine Therapy +/- a CDK4/6 or CDK4 Inhibitor in Patients With Advanced Solid Tumors or Advanced Breast Cancer",
+      "category": "New treatments",
+      "what": "A trial testing the experimental medicine RLY-2608 alone or with other medicines.",
+      "who": "Advanced cancers with a PIK3CA change, including a hormone-sensitive, HER2-negative breast cancer group",
+      "ask": "Which combination is being tested for my gene change?",
+      "participation": "One group takes RLY-2608 by mouth on its own. Other groups combine it with additional medicines, depending on the cancer type and previous treatment.",
+      "sponsor": "Relay Therapeutics, Inc.",
+      "updated": "2025-09-22",
+      "locations": [
+        {
+          "name": "St Vincents Hospital",
+          "city": "Sydney",
+          "state": "NSW"
+        },
+        {
+          "name": "Peter MacCallum Cancer Center",
+          "city": "Melbourne",
+          "state": "VIC"
+        },
+        {
+          "name": "The Alfred Hospital",
+          "city": "Melbourne",
+          "state": "VIC"
+        }
+      ],
+      "registry": "https://clinicaltrials.gov/study/NCT05216432",
+      "url": "https://evahealth.com.au/studies/nct05216432/"
+    },
+    {
+      "id": "NCT06400472",
+      "name": "New medicine safety in advanced triple-negative breast cancer",
+      "title": "A Study of Sofe-M in Participants With Selected Advanced Solid Tumors",
+      "category": "New treatments",
+      "what": "A trial testing whether people can tolerate the experimental medicine Sofe-M and how tumours respond.",
+      "who": "Several advanced cancers, including triple-negative breast cancer",
+      "ask": "Is the current dose group accepting people with my breast cancer subtype?",
+      "participation": "In the first part, groups receive different doses of Sofe-M through a vein. The team reviews which doses people can tolerate.",
+      "sponsor": "Eli Lilly and Company",
+      "updated": "2026-11-04",
+      "locations": [
+        {
+          "name": "Cancer Research SA",
+          "city": "Adelaide",
+          "state": "SA"
+        },
+        {
+          "name": "Icon Cancer Centre South Brisbane",
+          "city": "QLD",
+          "state": "QLD"
+        }
+      ],
+      "registry": "https://clinicaltrials.gov/study/NCT06400472",
+      "url": "https://evahealth.com.au/studies/nct06400472/"
+    },
+    {
+      "id": "NCT06926075",
+      "name": "New targeted medicine for advanced cancer",
+      "title": "Early Phase Study of KESONOTIDE™in Participants With Solid Tumours",
+      "category": "New treatments",
+      "what": "A trial testing different doses of kesonotide, an experimental medicine that targets a protein called vimentin.",
+      "who": "People with locally advanced or metastatic solid tumours",
+      "ask": "How would the team assess a response if my cancer is only in bone?",
+      "participation": "Early groups receive increasing doses of kesonotide. The team then studies the selected doses in more people.",
+      "sponsor": "Filamon LTD",
+      "updated": "2026-03-17",
+      "locations": [
+        {
+          "name": "St George Private Hospital",
+          "city": "Kogarah",
+          "state": "NSW"
+        },
+        {
+          "name": "South Western Sydney Local Health District",
+          "city": "Liverpool",
+          "state": "NSW"
+        },
+        {
+          "name": "Southside Cancer Centre",
+          "city": "Miranda",
+          "state": "NSW"
+        }
+      ],
+      "registry": "https://clinicaltrials.gov/study/NCT06926075",
+      "url": "https://evahealth.com.au/studies/nct06926075/"
+    },
+    {
+      "id": "NCT06242470",
+      "name": "New medicine for breast cancer that has returned",
+      "title": "A Study of MGC026 in Participants With Advanced Solid Tumors",
+      "category": "New treatments",
+      "what": "A trial testing an experimental medicine called MGC026 alone or with other medicines.",
+      "who": "Several cancers including breast cancer that has come back",
+      "ask": "Is my site offering MGC026 alone or with pembrolizumab?",
+      "participation": "One group receives MGC026 through a vein every three weeks. Other groups test combinations, so your schedule depends on the group.",
+      "sponsor": "MacroGenics",
+      "updated": "2026-10-28",
+      "locations": [
+        {
+          "name": "ICON Cancer Centre Wesley",
+          "city": "Auchenflower",
+          "state": "QLD"
+        },
+        {
+          "name": "ICON Cancer Centre Kurralta Park",
+          "city": "Kurralta Park",
+          "state": "SA"
+        },
+        {
+          "name": "Austin Health- Olivia Newton John Cancer Center",
+          "city": "Heidelberg",
+          "state": "VIC"
+        }
+      ],
+      "registry": "https://clinicaltrials.gov/study/NCT06242470",
+      "url": "https://evahealth.com.au/studies/nct06242470/"
+    },
+    {
+      "id": "NCT07173751",
+      "name": "New medicine with chemo for advanced breast cancer",
+      "title": "ROSETTA Breast-01: The Effects and Safety of Pumitamig in Patients With Triple-Negative Breast Cancer",
+      "category": "New treatments",
+      "what": "A trial comparing chemotherapy plus pumitamig, an experimental medicine, with chemotherapy plus a placebo.",
+      "who": "Triple-negative or low-ER, HER2-negative cancer that has returned and cannot be removed, or has spread",
+      "ask": "Does my PD-L1 result make me eligible for this study?",
+      "participation": "You and the trial doctors would not know whether your chemotherapy includes pumitamig or a placebo. The team checks your PD-L1 result and whether they can measure the cancer on a scan.",
+      "sponsor": "BioNTech SE",
+      "updated": "2026-10-30",
+      "locations": [
+        {
+          "name": "St Vincent's Hospital - The Kinghorn Cancer Centre",
+          "city": "Darlinghurst",
+          "state": "NSW"
+        },
+        {
+          "name": "GenesisCare St Andrew’s · 321 South Terrace",
+          "city": "Adelaide",
+          "state": "SA",
+          "source": "https://www.genesiscare.com/au/clinical-trials/listings/bnt327-05-rosetta-breast-01"
+        },
+        {
+          "name": "Peninsula & South Eastern Hematology and Oncology Group",
+          "city": "Frankston",
+          "state": "VIC"
+        },
+        {
+          "name": "Peter MacCallum Cancer Centre",
+          "city": "Melbourne",
+          "state": "VIC"
+        },
+        {
+          "name": "Monash University - Monash Medical Centre (MMC) - Clayton",
+          "city": "Melbourne",
+          "state": "VIC"
+        },
+        {
+          "name": "Westmead Hospital",
+          "city": "Westmead",
+          "state": "NSW"
+        }
+      ],
+      "registry": "https://clinicaltrials.gov/study/NCT07173751",
+      "url": "https://evahealth.com.au/studies/nct07173751/"
+    },
+    {
+      "id": "NCT07369505",
+      "name": "New infusion with hormone therapy for advanced cancer",
+      "title": "Sapu003 in Advanced mTOR-sensitive Solid Tumors",
+      "category": "New treatments",
+      "what": "A trial testing an experimental infusion called Sapu003 alongside hormone treatment.",
+      "who": "Several advanced cancers, including a group for postmenopausal women with hormone-sensitive, HER2-negative breast cancer",
+      "ask": "Which test or medical history confirms menopause for this study?",
+      "participation": "In the breast cancer group you would have a 30-minute infusion once a week and take exemestane tablets each day in 28-day cycles.",
+      "sponsor": "SAPU NANO (US) LLC",
+      "updated": "2026-01-27",
+      "locations": [
+        {
+          "name": "SOCRU",
+          "city": "Adelaide",
+          "state": "SA"
+        }
+      ],
+      "registry": "https://clinicaltrials.gov/study/NCT07369505",
+      "url": "https://evahealth.com.au/studies/nct07369505/"
+    },
+    {
+      "id": "NCT06827236",
+      "name": "Two new medicines for advanced breast cancer",
+      "title": "A Clinical Study to Find the Optimal Dose of an Investigational Treatment Called BNT323 When Used in Combination With Another Investigational Treatment, BNT327, and to Test if That Combination Treatment is Safe and Beneficial for Patients With Advanced Breast Cancer",
+      "category": "New treatments",
+      "what": "A trial testing different doses of two experimental medicines, BNT323 and pumitamig.",
+      "who": "Breast cancer that has spread or cannot be removed with surgery",
+      "ask": "Which dose group is enrolling and how will side effects be checked?",
+      "participation": "Early groups test combinations of three dose levels of BNT323 and two of pumitamig. The team checks side effects to help choose doses for later groups.",
+      "sponsor": "BioNTech SE",
+      "updated": "2026-11-10",
+      "locations": [
+        {
+          "name": "Cancer Research SA",
+          "city": "Adelaide",
+          "state": "SA"
+        },
+        {
+          "name": "Box Hill Hospital",
+          "city": "Box Hill",
+          "state": "VIC"
+        },
+        {
+          "name": "St Vincent s Hospital Melbourne",
+          "city": "Fitzroy",
+          "state": "VIC"
+        },
+        {
+          "name": "Peter MacCallum Cancer Centre",
+          "city": "Melbourne",
+          "state": "VIC"
+        }
+      ],
+      "registry": "https://clinicaltrials.gov/study/NCT06827236",
+      "url": "https://evahealth.com.au/studies/nct06827236/"
+    },
+    {
+      "id": "NCT05072314",
+      "name": "Pain relief during breast surgery",
+      "title": "Long-term Outcomes of Lidocaine Infusions for Post-Operative Pain (LOLIPOP) Trial",
+      "category": "General research",
+      "what": "A trial testing whether lidocaine given through a vein around the time of surgery reduces lasting pain.",
+      "who": "People having surgery including a mastectomy or removal of a breast lump",
+      "ask": "How will the team measure pain after I leave hospital?",
+      "participation": "You would receive either lidocaine or salt water through a vein during and after surgery. The researchers then check for lasting pain.",
+      "sponsor": "Monash University",
+      "updated": "2026-11-12",
+      "locations": [
+        {
+          "name": "Nepean Hospital",
+          "city": "Kingswood",
+          "state": "NSW"
+        },
+        {
+          "name": "Blacktown Mount Druitt Hospital",
+          "city": "Mount Druitt",
+          "state": "NSW"
+        },
+        {
+          "name": "Royal North Shore Hospital",
+          "city": "Sydney",
+          "state": "NSW"
+        },
+        {
+          "name": "St George Hospital",
+          "city": "Sydney",
+          "state": "NSW"
+        },
+        {
+          "name": "Princess Alexandra Hospital",
+          "city": "Woolloongabba",
+          "state": "QLD"
+        },
+        {
+          "name": "Flinders Medical Centre",
+          "city": "Bedford Park",
+          "state": "SA"
+        },
+        {
+          "name": "Royal Hobart Hospital",
+          "city": "Hobart",
+          "state": "TAS"
+        },
+        {
+          "name": "Barwon Health - University Hospital Geelong",
+          "city": "Geelong",
+          "state": "VIC"
+        },
+        {
+          "name": "The Alfred",
+          "city": "Melbourne",
+          "state": "VIC"
+        },
+        {
+          "name": "St Vincent's Hospital Melbourne",
+          "city": "Melbourne",
+          "state": "VIC"
+        },
+        {
+          "name": "Maroondah Hospital - Eastern Health",
+          "city": "Ringwood East",
+          "state": "VIC"
+        },
+        {
+          "name": "Bentley Health Service",
+          "city": "Bentley",
+          "state": "WA"
+        },
+        {
+          "name": "Royal Perth Hospital",
+          "city": "Perth",
+          "state": "WA"
+        },
+        {
+          "name": "St John of God Subiaco",
+          "city": "Perth",
+          "state": "WA"
+        }
+      ],
+      "registry": "https://clinicaltrials.gov/study/NCT05072314",
+      "url": "https://evahealth.com.au/studies/nct05072314/"
+    },
+    {
+      "id": "NCT05184790",
+      "name": "Tumour movement during radiation",
+      "title": "LEARN: Learning Environment for Artificial Intelligence in Radiotherapy New Technology",
+      "category": "General research",
+      "what": "A study using routine images to track how tumours and nearby organs move during radiation treatment.",
+      "who": "People already due to have radiation therapy, including for breast cancer",
+      "ask": "Would the extra imaging add time to my usual radiation appointments?",
+      "participation": "Researchers use images collected as part of your normal radiation treatment. They are developing a way to track movement without placing markers in the body.",
+      "sponsor": "University of Sydney",
+      "updated": "2026-05-19",
+      "locations": [
+        {
+          "name": "Royal North Shore Hospital",
+          "city": "Saint Leonards",
+          "state": "NSW"
+        }
+      ],
+      "registry": "https://clinicaltrials.gov/study/NCT05184790",
+      "url": "https://evahealth.com.au/studies/nct05184790/"
+    },
+    {
+      "id": "NCT05735080",
+      "name": "New tablet for advanced breast cancer after CDK4/6 treatment",
+      "title": "Open-Label Study to Evaluate the Safety, Tolerability, PK, and Efficacy of INX-315 in Patients With Advanced Cancer",
+      "category": "New treatments",
+      "what": "A trial testing an experimental tablet called INX-315 that aims to slow cancer cell growth.",
+      "who": "Advanced hormone-sensitive, HER2-negative breast cancer that grew after a CDK4/6 inhibitor",
+      "ask": "Does earlier treatment with a CDK4/6 inhibitor after surgery count?",
+      "participation": "One part tests INX-315 tablets on their own at different doses. The team reviews how your cancer responded to earlier medicines.",
+      "sponsor": "Incyclix Bio",
+      "updated": "2026-04-01",
+      "locations": [
+        {
+          "name": "Peninsula and South Eastern Haematology & Oncology Group",
+          "city": "Frankston",
+          "state": "VIC"
+        },
+        {
+          "name": "Peter MacCallum Cancer Center",
+          "city": "Parkville",
+          "state": "VIC"
+        },
+        {
+          "name": "Mater Hospital",
+          "city": "South Brisbane",
+          "state": "QLD"
+        }
+      ],
+      "registry": "https://clinicaltrials.gov/study/NCT05735080",
+      "url": "https://evahealth.com.au/studies/nct05735080/"
+    },
+    {
+      "id": "NCT04947189",
+      "name": "Chemo combination for advanced triple-negative breast cancer",
+      "title": "Seviteronel in Combination With Chemotherapy in Androgen-receptor Positive Metastatic Triple-negative Breast Cancer",
+      "category": "New treatments",
+      "what": "A trial testing an experimental combination of seviteronel and dexamethasone with chemotherapy.",
+      "who": "Breast cancer with androgen receptors, including a group for triple-negative disease",
+      "ask": "Has my tumour been tested for androgen receptors?",
+      "participation": "In the first part, participants take seviteronel tablets daily with dexamethasone in 28-day cycles alongside docetaxel chemotherapy.",
+      "sponsor": "St Vincent's Hospital, Sydney",
+      "updated": "2026-11-18",
+      "locations": [
+        {
+          "name": "Kinghorn Cancer Centre",
+          "city": "Darlinghurst",
+          "state": "NSW"
+        }
+      ],
+      "registry": "https://clinicaltrials.gov/study/NCT04947189",
+      "url": "https://evahealth.com.au/studies/nct04947189/"
+    },
+    {
+      "id": "NCT06926920",
+      "name": "Comparing doses and timing for advanced triple-negative breast cancer",
+      "title": "A Study of Sacituzumab Govitecan Given at an Alternative Dose and Schedule in Participants With Advanced Triple-Negative Breast Cancer",
+      "category": "General research",
+      "what": "A trial testing a different dose and schedule of sacituzumab govitecan.",
+      "who": "Triple-negative breast cancer that is locally advanced or has spread",
+      "ask": "How does this schedule differ from the usual dosing days?",
+      "participation": "You would receive sacituzumab govitecan on the study schedule. Treatment can stop if the cancer grows, side effects become too difficult or another stopping rule applies.",
+      "sponsor": "Gilead Sciences",
+      "updated": "2026-01-30",
+      "locations": [
+        {
+          "name": "St. Vincent's Hospital - Kinghorn Cancer Center",
+          "city": "Darlinghurst",
+          "state": "NSW"
+        },
+        {
+          "name": "Sunshine Coast University Private Hospital",
+          "city": "Birtinya",
+          "state": "QLD"
+        },
+        {
+          "name": "John Flynn Private Hospital",
+          "city": "Tugun",
+          "state": "QLD"
+        }
+      ],
+      "registry": "https://clinicaltrials.gov/study/NCT06926920",
+      "url": "https://evahealth.com.au/studies/nct06926920/"
+    }
+  ]
+}

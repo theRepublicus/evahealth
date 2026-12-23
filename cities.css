@@ -1,0 +1,21 @@
+[hidden]{display:none!important}
+.citynav{margin-bottom:16px;font-size:15px}
+#sites{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:12px}
+.facility{display:flex;gap:14px;text-align:left;align-items:center;border-radius:18px;margin:0;padding:14px;line-height:1.35;border:1px solid var(--edge);transition:background .2s,border-color .2s}
+.facility:hover,.facility:has([aria-pressed=true]){background:#fff1f4;border-color:var(--berry)}
+.facility small{color:var(--berry);margin:5px 0 0}
+.hospitalThumb{position:relative;display:block;width:68px;height:56px;flex:none;border-radius:12px;overflow:hidden}
+.hospitalThumb :is(img,svg){position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#count{margin-top:8px;font-size:19px;font-weight:650}
+#clear{margin:0}
+#directory{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+#directory a{display:flex;justify-content:space-between;align-items:center;gap:8px;border-radius:16px;padding:17px;background:#fff;border:1px solid var(--edge);color:#351c32;text-decoration:none}
+#directory small{margin:0;white-space:nowrap;color:var(--berry)}
+#directory a:hover{border-color:var(--berry)}
+#sites:has(.facility:nth-child(7)):not(.full) .facility:nth-child(n+7){display:none}
+#sites:not(:has(.facility:nth-child(7)))+button{display:none}
+#sites.full+button{display:none}
+@media(max-width:620px){.citynav{margin-bottom:12px}.facility{padding:11px}.bar{gap:8px}}
+
+.facility a{color:#351c32;text-decoration:none}.facility a:hover{text-decoration:underline}
+.facility button{display:block;text-align:left;color:var(--berry);background:none;border:none;font-size:15px;margin:0;padding:9px 0 4px}

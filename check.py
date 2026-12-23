@@ -1,0 +1,45 @@
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import urljoin,urlparse
+from xml.etree import ElementTree
+import json
+root=Path('public')
+base='https://evahealth.com.au'
+pages={item.text.removeprefix(base) for item in ElementTree.parse(root/'sitemap.xml').iterfind('.//{*}loc')}
+def file(p):return root/(p.lstrip('/')+('index.html' if p.endswith('/') else ''))
+class Links(HTMLParser):
+ def handle_starttag(self,t,attrs):
+  a=dict(attrs)
+  if t=='link' and a.get('rel')=='canonical':assert a['href']==base+path
+  if t=='meta' and a.get('name')=='robots':assert 'noindex' not in a['content']
+  if t=='script' and a.get('type')=='application/ld+json':self.schema=True
+  if t=='a' and a.get('href'):
+   u=urlparse(urljoin(base+path,a['href']))
+   if u.netloc=='evahealth.com.au':
+    assert file(u.path).is_file(),u
+    if u.path in pages:edges[path].add(u.path)
+ def handle_data(self,d):
+  if getattr(self,'schema',False):
+   self.schema=False
+   assert json.loads(d)['url']==base+path
+   self.valid=True
+edges={p:set() for p in pages}
+titles=set()
+for path in pages:
+ raw=file(path).read_text()
+ assert raw.count('rel="canonical"')==1
+ titles.add(raw.split('<title>')[1].split('</title>')[0])
+ parser=Links()
+ parser.feed(raw)
+ assert parser.valid
+assert len(titles)==len(pages)
+seen={'/'}
+for _ in range(6):seen.update(set.union(*(edges[p] for p in seen)))
+assert seen==pages,pages-seen
+records=json.loads((root/'studies.json').read_text())['studies']
+for s in records:
+ p=s['url'].removeprefix(base)
+ assert p in pages and s['registry'] in file(p).read_text() and s['locations']
+assert 'noindex' in (root/'team.html').read_text()[:800]
+assert 'noindex' in (root/'finder.html').read_text()[:800]
+print(len(pages),'reachable unique URLs with canonical tags, unique titles and parsed JSON-LD;',len(records),'linked records')

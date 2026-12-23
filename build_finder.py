@@ -7,7 +7,18 @@ import json,re
 root=Path(__file__).resolve().parent
 def read(name):
     return (root/name).read_text()
-html=read('finder.template.html').replace('<body>','<body><template id="homeTemplate">'+read('landing.html')+'</template>')
+import subprocess
+import sys,shutil,tempfile
+if '--bundle-only' not in sys.argv:
+    with tempfile.TemporaryDirectory() as work:
+        source=Path(work)/'source'
+        shutil.copytree(root,source,ignore=shutil.ignore_patterns('.git','public','cities','guides','studies'))
+        subprocess.run([sys.executable,'build.py'],cwd=source,check=True)
+        subprocess.run([sys.executable,'check.py'],cwd=source,check=True)
+        shutil.copytree(source/'public',root,dirs_exist_ok=True)
+    sys.exit(0)
+subprocess.run(['node','build_guides.cjs'],cwd=root,check=True)
+html=read('finder.template.html').replace('<body>','<body><template id="homeTemplate">'+read('landing.html').replace('<!--GUIDES-->',read('guide-links.html'))+'</template>')
 html=re.sub('<link rel="preload"[^>]+>', '',html)
 html=re.sub(r'<link rel="stylesheet" href="./([^"]+)">',lambda m:'<style>'+read(m[1])+'</style>',html)
 def embed(m):

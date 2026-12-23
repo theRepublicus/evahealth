@@ -236,6 +236,16 @@ function siteText(l){return [siteLabel(l),...(unnamedSite(l)?[]:[l.city,l.state]
 const motionPreference=matchMedia("(prefers-reduced-motion: reduce)")
 const fixedSites=new Map()
 
+// A city link carries a public registry site identity, never a patient location.
+let cityEntry=null
+const cityLink=location.hash.match(/^#(NCT\d{8})~(.+)$/)
+if(cityLink){
+ try{
+  const site=JSON.parse(decodeURIComponent(cityLink[2]))
+  if(Array.isArray(site)&&site.length===3&&site.every(x=>typeof x==='string'))cityEntry={id:cityLink[1],site}
+ }catch{}
+ history.replaceState(null,'',location.pathname+'#'+cityLink[1])
+}
 function isFixed(s){
  return chosen.has(s.id)&&fixedSites.get(s.id)===selected(s)
 }
@@ -664,6 +674,12 @@ function openTrial(id){
  $('#toast').textContent=''
  const s=findStudy(id)
  if(!s)return back()
+ if(cityEntry?.id===id){
+  const [name,city,zip]=cityEntry.site
+  const site=s.sites.find(l=>l.name===name&&l.city===city&&l.zip===zip)
+  if(site){chosen.set(id,site);fixedSites.set(id,site);cityEntry=null}
+  else if(!checking){cityEntry=null;toast('This site is no longer listed. Check the other sites.')}
+ }
  if(mode==='list'){const shown=visibleSite(s);if(shown&&!isFixed(s))chosen.set(id,shown);scrollAt=scrollY;history.pushState({study:id,book},'',location.pathname+'#'+id)}
  else if(id!==focused)history.replaceState({study:id,fromHome:history.state?.fromHome},'',location.pathname+'#'+id)
  mode='detail';focused=id;updateSaved()

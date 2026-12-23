@@ -1,0 +1,986 @@
+{
+ "Southern Oncology Clinical Research Unit (SOCRU)": {
+  "addr": "",
+  "phone": "",
+  "url": "",
+  "photo": "",
+  "w": 0,
+  "h": 0
+ },
+ "Lyell McEwin Hospital": {
+  "addr": "",
+  "phone": "08 8182 9000",
+  "url": "https://www.sahealth.sa.gov.au/wps/wcm/connect/public+content/sa+health+internet/services/hospitals/lyell+mcewin+hospital/lyell+mcewin+hospital",
+  "photo": "ex1.webp",
+  "w": 700,
+  "h": 525
+ },
+ "HPS Pharmacies - Adelaide": {
+  "addr": "",
+  "phone": "",
+  "url": "",
+  "photo": "",
+  "w": 0,
+  "h": 0
+ },
+ "Cancer Research SA": {
+  "addr": "Level 3, 337 South Terrace, Adelaide SA 5000",
+  "phone": "08 8359 2565",
+  "url": "https://www.cancerresearchsa.com.au/",
+  "photo": "",
+  "w": 0,
+  "h": 0
+ },
+ "Flinders Medical Centre": {
+  "addr": "",
+  "phone": "",
+  "url": "",
+  "photo": "7.webp",
+  "w": 600,
+  "h": 450
+ },
+ "Icon Cancer Centre Adelaide": {
+  "addr": "Tennyson Centre, Suite 10 - First Floor, 520 South Road, Kurralta Park SA 5037",
+  "phone": "08 8474 0220",
+  "url": "https://iconcancercentre.com.au/centre/adelaide/",
+  "photo": "",
+  "w": 0,
+  "h": 0
+ },
+ "Icon Cancer Centre Kurralta Park": {
+  "addr": "Tennyson Centre, Suite 10 - First Floor, 520 South Road, Kurralta Park SA 5037",
+  "phone": "08 8474 0220",
+  "url": "https://iconcancercentre.com.au/centre/adelaide/",
+  "photo": "",
+  "w": 0,
+  "h": 0
+ },
+ "GenesisCare St Andrew’s · 337 South Terrace": {
+  "addr": "Level 1, 337 South Terrace",
+  "phone": "(08) 8228 6700",
+  "url": "https://www.genesiscare.com/au/our-centres/st-andrews-adelaide-oncology",
+  "photo": "gc13.webp",
+  "w": 794,
+  "h": 528
+ },
+ "GenesisCare St Andrew’s · 321 South Terrace": {
+  "addr": "St Andrew’s Medical Centre, Level 1, 321 South Terrace",
+  "phone": "(08) 8463 2500",
+  "url": "https://www.genesiscare.com/au/our-centres/south-terrace-st-andrews",
+  "photo": "gc21.webp",
+  "w": 577,
+  "h": 577
+ },
+ "GenesisCare Bedford Park": {
+  "addr": "Flinders Private Hospital, Level 2, 1 Flinders Drive",
+  "phone": "(08) 8179 5500",
+  "url": "https://www.genesiscare.com/au/our-centres/flinders-private-hospital",
+  "photo": "gc8.webp",
+  "w": 800,
+  "h": 449
+ },
+ "The Queen Elizabeth Hospital": {
+  "addr": "",
+  "phone": "",
+  "url": "",
+  "photo": "47.webp",
+  "w": 1800,
+  "h": 1019
+ },
+ "Ballarat Health Services": {
+  "addr": "",
+  "phone": "",
+  "url": "",
+  "photo": "",
+  "w": 0,
+  "h": 0
+ },
+ "Ballarat Base Hospital": {
+  "addr": "",
+  "phone": "",
+  "url": "",
+  "photo": "26.webp",
+  "w": 1596,
+  "h": 1120
+ },
+ "Ballarat Oncology & Haematology Clinical Research Fund": {
+  "addr": "",
+  "phone": "",
+  "url": "",
+  "photo": "",
+  "w": 0,
+  "h": 0
+ },
+ "Bendigo Cancer Centre": {
+  "addr": "",
+  "phone": "",
+  "url": "",
+  "photo": "27.webp",
+  "w": 1800,
+  "h": 1350
+ },
+ "Bendigo Health": {
+  "addr": "",
+  "phone": "",
+  "url": "",
+  "photo": "27.webp",
+  "w": 1800,
+  "h": 1350
+ },
+ "Southern Highlands Private Hospital": {
+  "addr": "93 - 95 Bowral Street",
+  "phone": "02 4862 9400",
+  "url": "https://www.southernhighlandsprivate.com.au/About-Us/About-Our-Hospital",
+  "photo": "southernhighlandsprivate.webp",
+  "w": 220,
+  "h": 136
+ },
+ "Icon Cancer Centre Chermside": {
+  "addr": "Chermside Medical Complex, 1/956 Gympie Road, Chermside QLD 4032",
+  "phone": "07 3737 4800",
+  "url": "https://iconcancercentre.com.au/centre/chermside/",
+  "photo": "",
+  "w": 0,
+  "h": 0
+ },
+ "Mater Misericordiae Ltd, South Brisbane": {
+  "addr": "",
+  "phone": "",
+  "url": "",
+  "photo": "",
+  "w": 0,
+  "h": 0
+ },
+ "Princess Alexandra Hospital": {
+  "addr": "",
+  "phone": "",
+  "url": "",
+  "photo": "4.webp",
+  "w": 1280,
+  "h": 936
+ },
+ "The Prince Charles Hospital": {
+  "addr": "",
+  "phone": "",
+  "url": "",
+  "photo": "46.webp",
+  "w": 250,
+  "h": 187
+ },
+ "Mater Cancer Care Centre": {
+  "addr": "",
+  "phone": "",
+  "url": "",
+  "photo": "",
+  "w": 0,
+  "h": 0
+ },
+ "ICON Cancer Centre Wesley": {
+  "addr": "Wesley Medical Centre, Level 1, 40 Chasely Street, Auchenflower QLD 4066",
+  "phone": "07 3737 4600",
+  "url": "https://iconcancercentre.com.au/centre/wesley/",
+  "photo": "",
+  "w": 0,
+  "h": 0
+ },
+ "Icon Cancer Centre South Brisbane": {
+  "addr": "Mater Medical Centre, Level 5, 293 Vulture Street, South Brisbane QLD 4101",
+  "phone": "07 3737 4700",
+  "url": "https://iconcancercentre.com.au/centre/south-brisbane/",
+  "photo": "",
+  "w": 0,
+  "h": 0
+ },
+ "Mater Hospital": {
+  "addr": "",
+  "phone": "",
+  "url": "",
+  "photo": "",
+  "w": 0,
+  "h": 0
+ },
+ "Royal Brisbane and Women’s Hospital": {
+  "addr": "",
+  "phone": "",
+  "url": "",
+  "photo": "38.webp",
+  "w": 250,
+  "h": 162
+ },
+ "GenesisCare Bundaberg": {
+  "addr": "313 Bourbong Street",
+  "phone": "(07) 4154 9900",
+  "url": "https://www.genesiscare.com/au/our-centres/mater-hospital-bundaberg-oncology",
+  "photo": "gc47.webp",
+  "w": 400,
+  "h": 250
+ },
+ "Cairns Hospital": {
+  "addr": "",
+  "phone": "",
+  "url": "",
+  "photo": "30.webp",
+  "w": 1800,
+  "h": 1350
+ },
+ "Coffs Harbour Health Campus": {
+  "addr": "",
+  "phone": "02 6656 7000",
+  "url": "https://mnclhd.health.nsw.gov.au/hospitals/coffs-harbour-health-campus/",
+  "photo": "ex28.webp",
+  "w": 1220,
+  "h": 440
+ },
+ "Barwon Health": {
+  "addr": "",
+  "phone": "",
+  "url": "",
+  "photo": "16.webp",
+  "w": 1600,
+  "h": 1067
+ },
+ "John Flynn Private Hospital": {
+  "addr": "42 Inland Drive",
+  "phone": "07 5598 9000",
+  "url": "https://www.johnflynnprivate.com.au/About-Us/About-Our-Hospital",
+  "photo": "johnflynnprivate.webp",
+  "w": 220,
+  "h": 146
+ },
+ "Tasman Health Care": {
+  "addr": "Suite 1, Level 3, 123 Nerang Street, Southport QLD 4215",
+  "phone": "07 5613 2480",
+  "url": "https://www.tasmanhealthcare.com.au/",
+  "photo": "ex31.webp",
+  "w": 1800,
+  "h": 1226
+ },
+ "Tasman Oncology Research": {
+  "addr": "",
+  "phone": "",
+  "url": "",
+  "photo": "",
+  "w": 0,
+  "h": 0
+ },
+ "GenesisCare Southport": {
+  "addr": "Premion Place, 39 White St",
+  "phone": "(07) 5552 1400",
+  "url": "https://www.genesiscare.com/au/our-centres/qld-southport-gold-coast",
+  "photo": "gc35.webp",
+  "w": 1000,
+  "h": 1000
+ },
+ "GenesisCare Tugun": {
+  "addr": "John Flynn Private Hospital, 42 Inland Drive",
+  "phone": "(07) 5507 3600",
+  "url": "https://www.genesiscare.com/au/our-centres/qld-tugun-gold-coast",
+  "photo": "gc34.webp",
+  "w": 800,
+  "h": 800
+ },
+ "Gold Coast University Hospital": {
+  "addr": "",
+  "phone": "",
+  "url": "",
+  "photo": "33.webp",
+  "w": 1800,
+  "h": 1350
+ },
+ "Icon Cancer Centre Southport": {
+  "addr": "Premion Place, Level 9, 39 White Street, Southport QLD 4215",
+  "phone": "07 5657 6400",
+  "url": "https://iconcancercentre.com.au/centre/southport/",
+  "photo": "iconsouthport.webp",
+  "w": 600,
+  "h": 375
+ },
+ "GenesisCare Hervey Bay": {
+  "addr": "1 Medical Place",
+  "phone": "(07) 4120 6600",
+  "url": "https://www.genesiscare.com/au/our-centres/urraween-fraser-coast-qld",
+  "photo": "gc23.webp",
+  "w": 1000,
+  "h": 1000
+ },
+ "Icon Cancer Centre Hobart": {
+  "addr": "2 Melville Street, Hobart TAS 7000",
+  "phone": "03 6240 2600",
+  "url": "https://iconcancercentre.com.au/centre/hobart/",
+  "photo": "",
+  "w": 0,
+  "h": 0
+ },
+ "Royal Hobart Hospital": {
+  "addr": "",
+  "phone": "",
+  "url": "",
+  "photo": "39.webp",
+  "w": 250,
+  "h": 444
+ },
+ "Mind Medicine Australia Clinic": {
+  "addr": "",
+  "phone": "",
+  "url": "",
+  "photo": "",
+  "w": 0,
+  "h": 0
+ },
+ "Neurocentrix": {
+  "addr": "",
+  "phone": "",
+  "url": "",
+  "photo": "",
+  "w": 0,
+  "h": 0
+ },
+ "Ramsay Northside Clinic": {
+  "addr": "",
+  "phone": "",
+  "url": "",
+  "photo": "",
+  "w": 0,
+  "h": 0
+ },
+ "Paratus Clinical Research Melbourne": {
+  "addr": "",
+  "phone": "",
+  "url": "",
+  "photo": "",
+  "w": 0,
+  "h": 0
+ },
+ "Eastern Health": {
+  "addr": "",
+  "phone": "",
+  "url": "https://www.easternhealth.org.au/locations/box-hill-hospital/",
+  "photo": "ex44.webp",
+  "w": 1800,
+  "h": 1292
+ },
+ "Peter MacCallum Cancer Centre": {
+  "addr": "305 Grattan Street, Parkville VIC 3052",
+  "phone": "03 8559 5000",
+  "url": "https://www.petermac.org/contact-us",
+  "photo": "0.webp",
+  "w": 1800,
+  "h": 1350
+ },
+ "Monash Health": {
+  "addr": "",
+  "phone": "",
+  "url": "",
+  "photo": "10.webp",
+  "w": 1600,
+  "h": 1200
+ },
+ "Maroondah Hospital": {
+  "addr": "",
+  "phone": "",
+  "url": "",
+  "photo": "35.webp",
+  "w": 1800,
+  "h": 1350
+ },
+ "Box Hill Hospital": {
+  "addr": "8 Arnold St, Box Hill VIC 3128",
+  "phone": "03 8804 9999",
+  "url": "https://www.easternhealth.org.au/locations/box-hill-hospital/",
+  "photo": "28.webp",
+  "w": 1800,
+  "h": 1013
+ },
+ "Peninsula & South Eastern Haematology and Oncology Group": {
+  "addr": "",
+  "phone": "",
+  "url": "",
+  "photo": "",
+  "w": 0,
+  "h": 0
+ },
+ "Monash Medical Centre": {
+  "addr": "246 Clayton Road, Clayton",
+  "phone": "03 9594 6666",
+  "url": "https://monashhealth.org/contact/monash-medical-centre/",
+  "photo": "10.webp",
+  "w": 1600,
+  "h": 1200
+ },
+ "Frankston Hospital": {
+  "addr": "2 Hastings Road, Frankston",
+  "phone": "03 9784 7777",
+  "url": "https://www.peninsulahealth.org.au/location/frankston-hospital/",
+  "photo": "",
+  "w": 0,
+  "h": 0
+ },
+ "Monash Medical Centre – Moorabbin": {
+  "addr": "823–865 Centre Rd, Bentleigh East",
+  "phone": "03 9928 8111",
+  "url": "https://monashhealth.org/contact/moorabbin-hospital/",
+  "photo": "ex52.webp",
+  "w": 1024,
+  "h": 512
+ },
+ "Royal Melbourne Hospital": {
+  "addr": "",
+  "phone": "",
+  "url": "",
+  "photo": "64.webp",
+  "w": 800,
+  "h": 519
+ },
+ "Olivia Newton John Cancer Centre": {
+  "addr": "",
+  "phone": "",
+  "url": "",
+  "photo": "50.webp",
+  "w": 1800,
+  "h": 1350
+ },
+ "The Alfred": {
+  "addr": "",
+  "phone": "",
+  "url": "",
+  "photo": "11.webp",
+  "w": 250,
+  "h": 167
+ },
+ "Cabrini Hospital - Malvern": {
+  "addr": "183 Wattletree Rd, Malvern VIC 3144",
+  "phone": "03 9508 1222",
+  "url": "https://www.cabrini.com.au/contact-us/cabrini-malvern/",
+  "photo": "ex56.webp",
+  "w": 1440,
+  "h": 1080
+ },
+ "St Vincent’s Hospital Melbourne": {
+  "addr": "",
+  "phone": "",
+  "url": "",
+  "photo": "43.webp",
+  "w": 250,
+  "h": 333
+ },
+ "Western Health-Sunshine & Footscray Hospitals": {
+  "addr": "",
+  "phone": "",
+  "url": "",
+  "photo": "",
+  "w": 0,
+  "h": 0
+ },
+ "Austin Health": {
+  "addr": "",
+  "phone": "",
+  "url": "",
+  "photo": "50.webp",
+  "w": 1800,
+  "h": 1350
+ },
+ "Sunshine Hospital": {
+  "addr": "",
+  "phone": "",
+  "url": "",
+  "photo": "",
+  "w": 0,
+  "h": 0
+ },
+ "Victorian Breast & Oncology Care (VBOC)": {
+  "addr": "",
+  "phone": "",
+  "url": "",
+  "photo": "",
+  "w": 0,
+  "h": 0
+ },
+ "Melbourne Theranostic Innovation Center": {
+  "addr": "",
+  "phone": "",
+  "url": "",
+  "photo": "",
+  "w": 0,
+  "h": 0
+ },
+ "Calvary Mater Newcastle": {
+  "addr": "",
+  "phone": "",
+  "url": "",
+  "photo": "8.webp",
+  "w": 1200,
+  "h": 1600
+ },
+ "Lake Macquarie Private Hospital": {
+  "addr": "3 Sydney Street",
+  "phone": "02 4943 3122",
+  "url": "https://www.lakemacquarieprivate.com/About-Us/About-Our-Hospital",
+  "photo": "lakemacquarieprivate.webp",
+  "w": 220,
+  "h": 147
+ },
+ "Orange Health Services": {
+  "addr": "",
+  "phone": "",
+  "url": "",
+  "photo": "36.webp",
+  "w": 1800,
+  "h": 1350
+ },
+ "Empax Centre": {
+  "addr": "",
+  "phone": "",
+  "url": "",
+  "photo": "",
+  "w": 0,
+  "h": 0
+ },
+ "Sir Charles Gairdner Hospital": {
+  "addr": "",
+  "phone": "",
+  "url": "",
+  "photo": "17.webp",
+  "w": 250,
+  "h": 166
+ },
+ "Breast Cancer Research Centre WA": {
+  "addr": "",
+  "phone": "",
+  "url": "",
+  "photo": "32.webp",
+  "w": 1800,
+  "h": 1350
+ },
+ "St John of God Subiaco Hospital": {
+  "addr": "",
+  "phone": "",
+  "url": "",
+  "photo": "9.webp",
+  "w": 250,
+  "h": 167
+ },
+ "Fiona Stanley Hospital": {
+  "addr": "",
+  "phone": "",
+  "url": "",
+  "photo": "20.webp",
+  "w": 1800,
+  "h": 1350
+ },
+ "Linear Clinical Research": {
+  "addr": "",
+  "phone": "",
+  "url": "",
+  "photo": "",
+  "w": 0,
+  "h": 0
+ },
+ "One Clinical Research": {
+  "addr": "",
+  "phone": "",
+  "url": "",
+  "photo": "",
+  "w": 0,
+  "h": 0
+ },
+ "Bentley Health Service": {
+  "addr": "18–56 Mills Street",
+  "phone": "",
+  "url": "https://bhs.health.wa.gov.au/",
+  "photo": "",
+  "w": 0,
+  "h": 0
+ },
+ "Royal Perth Hospital": {
+  "addr": "",
+  "phone": "",
+  "url": "",
+  "photo": "24.webp",
+  "w": 250,
+  "h": 166
+ },
+ "GenesisCare Wembley": {
+  "addr": "24 Salvado Road",
+  "phone": "(08) 6318 2868",
+  "url": "https://www.genesiscare.com/au/our-centres/wa-wembley",
+  "photo": "gc41.webp",
+  "w": 400,
+  "h": 400
+ },
+ "GenesisCare Fiona Stanley Hospital": {
+  "addr": "Department of Radiation Oncology, Cancer Centre, Lower Ground Floor, 102-118 Murdoch Drive",
+  "phone": "(08) 6318 2882",
+  "url": "https://www.genesiscare.com/au/our-centres/fiona-stanley-hospital",
+  "photo": "gc7.webp",
+  "w": 800,
+  "h": 800
+ },
+ "GenesisCare Hollywood": {
+  "addr": "Hollywood Consulting Centre, Ground Floor, Unit 1, 91 Monash Avenue",
+  "phone": "(08) 9286 8800",
+  "url": "https://www.genesiscare.com/au/our-centres/wa-hollywood-private-hospital-nedlands",
+  "photo": "gc45.webp",
+  "w": 1800,
+  "h": 1350
+ },
+ "GenesisCare St John of God Hospital Murdoch": {
+  "addr": "St John of God Hospital, Murdoch, 100 Murdoch Drive",
+  "phone": "(08) 9366 1500",
+  "url": "https://www.genesiscare.com/au/our-centres/wa-st-john-of-god-hospital-murdoch",
+  "photo": "gc44.webp",
+  "w": 800,
+  "h": 800
+ },
+ "GenesisCare St John of God Hospital": {
+  "addr": "St John of God Hospital, Murdoch, 100 Murdoch Drive",
+  "phone": "(08) 9366 1500",
+  "url": "https://www.genesiscare.com/au/our-centres/wa-st-john-of-god-hospital-murdoch",
+  "photo": "gc44.webp",
+  "w": 800,
+  "h": 800
+ },
+ "Icon Cancer Centre Hollywood": {
+  "addr": "Unit 10 - 12, Hollywood Medical Centre, 85 Monash Avenue, Nedlands WA 6009",
+  "phone": "08 6326 1130",
+  "url": "https://iconcancercentre.com.au/centre/hollywood/",
+  "photo": "",
+  "w": 0,
+  "h": 0
+ },
+ "Port Macquarie Base Hospital": {
+  "addr": "",
+  "phone": "02 5524 2000",
+  "url": "https://mnclhd.health.nsw.gov.au/hospitals/port-macquarie-base-hospital/",
+  "photo": "ex81.webp",
+  "w": 1220,
+  "h": 440
+ },
+ "Goulburn Valley Health": {
+  "addr": "",
+  "phone": "",
+  "url": "",
+  "photo": "",
+  "w": 0,
+  "h": 0
+ },
+ "Sunshine Coast University Private Hospital": {
+  "addr": "3 Doherty Street",
+  "phone": "07 5390 6000",
+  "url": "https://www.sunshinecoastuniversityprivate.com.au/About-Us/About-Our-Hospital",
+  "photo": "sunshinecoastuniversityprivate.webp",
+  "w": 600,
+  "h": 400
+ },
+ "The Kinghorn Cancer Centre": {
+  "addr": "",
+  "phone": "",
+  "url": "",
+  "photo": "66.webp",
+  "w": 1500,
+  "h": 1002
+ },
+ "Liverpool Hospital": {
+  "addr": "",
+  "phone": "",
+  "url": "",
+  "photo": "5.webp",
+  "w": 1024,
+  "h": 768
+ },
+ "Macquarie University Clinical Trials Unit": {
+  "addr": "",
+  "phone": "",
+  "url": "",
+  "photo": "22.webp",
+  "w": 1800,
+  "h": 1350
+ },
+ "Westmead Hospital": {
+  "addr": "",
+  "phone": "",
+  "url": "",
+  "photo": "2.webp",
+  "w": 330,
+  "h": 440
+ },
+ "Blacktown Hospital": {
+  "addr": "",
+  "phone": "",
+  "url": "",
+  "photo": "3.webp",
+  "w": 480,
+  "h": 360
+ },
+ "Royal North Shore Hospital": {
+  "addr": "",
+  "phone": "",
+  "url": "",
+  "photo": "41.webp",
+  "w": 330,
+  "h": 212
+ },
+ "Chris O’Brien Lifehouse": {
+  "addr": "",
+  "phone": "",
+  "url": "",
+  "photo": "",
+  "w": 0,
+  "h": 0
+ },
+ "Macquarie University": {
+  "addr": "",
+  "phone": "",
+  "url": "",
+  "photo": "",
+  "w": 0,
+  "h": 0
+ },
+ "Concord Repatriation General Hospital": {
+  "addr": "",
+  "phone": "",
+  "url": "",
+  "photo": "21.webp",
+  "w": 600,
+  "h": 273
+ },
+ "UNSW Sydney, St Vincent's Hospital Sydney": {
+  "addr": "",
+  "phone": "",
+  "url": "",
+  "photo": "12.webp",
+  "w": 1800,
+  "h": 1013
+ },
+ "Macarthur Cancer Therapy Centre, Campbelltown Hospital": {
+  "addr": "",
+  "phone": "",
+  "url": "",
+  "photo": "51.webp",
+  "w": 480,
+  "h": 360
+ },
+ "Mater Hospital Sydney": {
+  "addr": "",
+  "phone": "",
+  "url": "",
+  "photo": "",
+  "w": 0,
+  "h": 0
+ },
+ "Sydney Adventist Hospital": {
+  "addr": "",
+  "phone": "",
+  "url": "",
+  "photo": "63.webp",
+  "w": 250,
+  "h": 333
+ },
+ "Crown Princess Mary Cancer Centre Westmead Hospital": {
+  "addr": "",
+  "phone": "",
+  "url": "",
+  "photo": "2.webp",
+  "w": 330,
+  "h": 440
+ },
+ "St Vincent’s Hospital Sydney": {
+  "addr": "",
+  "phone": "",
+  "url": "",
+  "photo": "12.webp",
+  "w": 1800,
+  "h": 1013
+ },
+ "Macquarie University Health": {
+  "addr": "",
+  "phone": "",
+  "url": "",
+  "photo": "",
+  "w": 0,
+  "h": 0
+ },
+ "Scientia Clinical Research": {
+  "addr": "",
+  "phone": "02 9382 5800",
+  "url": "https://www.scientiaclinicalresearch.com.au/",
+  "photo": "",
+  "w": 0,
+  "h": 0
+ },
+ "GenesisCare St Leonards": {
+  "addr": "North Shore Health Hub, Tower A, Level 1, 7 Westbourne St",
+  "phone": "(02) 8037 4100",
+  "url": "https://www.genesiscare.com/au/our-centres/nsw-st-leonards-north-shore-health-hub",
+  "photo": "gc38.webp",
+  "w": 1000,
+  "h": 667
+ },
+ "GenesisCare Frenchs Forest": {
+  "addr": "Building 9, 49 Frenchs Forest Rd East",
+  "phone": "(02) 9470 5300",
+  "url": "https://www.genesiscare.com/au/our-centres/nsw-frenchs-forest",
+  "photo": "gc39.webp",
+  "w": 800,
+  "h": 800
+ },
+ "St George Private Hospital": {
+  "addr": "1 South Street",
+  "phone": "02 9598 5555",
+  "url": "https://www.stgeorgeprivate.com.au/About-Us/About-Our-Hospital",
+  "photo": "stgeorgeprivate.webp",
+  "w": 220,
+  "h": 147
+ },
+ "South Western Sydney Local Health District": {
+  "addr": "",
+  "phone": "",
+  "url": "",
+  "photo": "",
+  "w": 0,
+  "h": 0
+ },
+ "Southside Cancer Centre": {
+  "addr": "",
+  "phone": "",
+  "url": "",
+  "photo": "",
+  "w": 0,
+  "h": 0
+ },
+ "Nepean Hospital": {
+  "addr": "",
+  "phone": "",
+  "url": "",
+  "photo": "23.webp",
+  "w": 1600,
+  "h": 1200
+ },
+ "Blacktown Mount Druitt Hospital": {
+  "addr": "",
+  "phone": "",
+  "url": "",
+  "photo": "",
+  "w": 0,
+  "h": 0
+ },
+ "St George Hospital": {
+  "addr": "Gray St, Kogarah NSW 2217",
+  "phone": "02 9113 1111",
+  "url": "https://www.seslhd.health.nsw.gov.au/st-george-hospital",
+  "photo": "62.webp",
+  "w": 960,
+  "h": 720
+ },
+ "Prince of Wales Hospital": {
+  "addr": "Barker St, Randwick NSW 2031",
+  "phone": "02 9382 2222",
+  "url": "https://www.seslhd.health.nsw.gov.au/prince-of-wales-hospital",
+  "photo": "37.webp",
+  "w": 1800,
+  "h": 1446
+ },
+ "GenesisCare Darlinghurst": {
+  "addr": "St Vincent's Clinic, Level A, 438 Victoria Street",
+  "phone": "(02) 8302 5400",
+  "url": "https://www.genesiscare.com/au/our-centres/nsw-darlinghurst-st-vincents",
+  "photo": "gc40.webp",
+  "w": 650,
+  "h": 650
+ },
+ "GenesisCare Hurstville": {
+  "addr": "Waratah Private Hospital, Level 6, 31 Dora Street",
+  "phone": "(02) 8568 7600",
+  "url": "https://www.genesiscare.com/au/our-centres/nsw-hurstville",
+  "photo": "gc31.webp",
+  "w": 400,
+  "h": 250
+ },
+ "GenesisCare Mater Hospital": {
+  "addr": "The Mater Hospital, 25 Rocklands Road",
+  "phone": "(02) 9458 8050",
+  "url": "https://www.genesiscare.com/au/our-centres/nsw-north-sydney-mater",
+  "photo": "gc36.webp",
+  "w": 800,
+  "h": 800
+ },
+ "Westmead Breast Cancer Institute": {
+  "addr": "",
+  "phone": "",
+  "url": "",
+  "photo": "2.webp",
+  "w": 330,
+  "h": 440
+ },
+ "GenesisCare North Shore": {
+  "addr": "North Shore Health Hub, Tower A, Level 1, 7 Westbourne St",
+  "phone": "(02) 8037 4100",
+  "url": "https://www.genesiscare.com/au/our-centres/nsw-st-leonards-north-shore-health-hub",
+  "photo": "gc38.webp",
+  "w": 1000,
+  "h": 667
+ },
+ "GenesisCare Norwest": {
+  "addr": "Level 3, Suite 311, 8 Elizabeth MacArthur Drive",
+  "phone": "(02) 8811 8400",
+  "url": "https://www.genesiscare.com/au/our-centres/nsw-bella-vista-norwest",
+  "photo": "gc27.webp",
+  "w": 1200,
+  "h": 800
+ },
+ "Macquarie University-MQ Health Clinical Trials Unit": {
+  "addr": "",
+  "phone": "",
+  "url": "",
+  "photo": "22.webp",
+  "w": 1800,
+  "h": 1350
+ },
+ "Macquarie University Hospital": {
+  "addr": "",
+  "phone": "",
+  "url": "",
+  "photo": "22.webp",
+  "w": 1800,
+  "h": 1350
+ },
+ "Icon Cancer Centre Townsville": {
+  "addr": "9-13 Bayswater Road, Hyde Park QLD 4812",
+  "phone": "07 4795 7100",
+  "url": "https://iconcancercentre.com.au/centre/townsville/",
+  "photo": "",
+  "w": 0,
+  "h": 0
+ },
+ "Townsville University Hospital": {
+  "addr": "",
+  "phone": "",
+  "url": "",
+  "photo": "19.webp",
+  "w": 250,
+  "h": 108
+ },
+ "Latrobe Regional Health": {
+  "addr": "",
+  "phone": "03 5173 8000",
+  "url": "https://www.lrh.com.au/",
+  "photo": "",
+  "w": 0,
+  "h": 0
+ },
+ "Tweed Valley Hospital": {
+  "addr": "",
+  "phone": "02 6677 2000",
+  "url": "https://nnswlhd.health.nsw.gov.au/hospitals/tweed-valley-hospital",
+  "photo": "ex121.webp",
+  "w": 1800,
+  "h": 1350
+ },
+ "Wollongong Hospital": {
+  "addr": "",
+  "phone": "",
+  "url": "",
+  "photo": "18.webp",
+  "w": 250,
+  "h": 204
+ }
+}

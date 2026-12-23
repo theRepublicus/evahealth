@@ -1,0 +1,10 @@
+.hero .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:5%;align-items:center;padding-block:clamp(35px,5vw,80px)}
+.hero h1{max-width:none;font-size:clamp(38px,4.3vw,66px);margin-top:24px;overflow-wrap:anywhere}
+.hero p{width:auto;line-height:1.65}
+.scene{position:relative;aspect-ratio:3/2;border-radius:46% 46% 22px 22px;overflow:hidden}
+.scene img,.hero .scene .land{display:block;width:100%;height:100%;object-fit:cover;position:absolute;inset:0;mask-image:none}
+.scene svg+img{width:36%;height:54%;border-radius:50%;inset:23% 32%;border:5px solid #fffdf9}
+.contact{margin:auto 0 18px;padding-top:14px;border-top:1px solid var(--edge);font-size:16px;overflow-wrap:anywhere}
+.contact strong{display:block;margin-bottom:5px}
+.copy .open{margin-top:0}
+@media(max-width:760px){.hero .wrap{grid-template-columns:100%;gap:28px}.scene{aspect-ratio:2/1;border-radius:24px}.scene svg+img{width:27%;inset:23% 36.5%}}

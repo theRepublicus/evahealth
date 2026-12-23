@@ -1,0 +1,125 @@
+import json,re,subprocess,sys,html,shutil,os
+from pathlib import Path
+from datetime import date
+os.chdir(Path(__file__).parent)
+base='https://evahealth.com.au'
+root=Path('public')
+if root.exists():sys.exit('Build in a clean folder without a public directory.')
+subprocess.run([sys.executable,'build_finder.py','--bundle-only'],check=True)
+data=json.loads(subprocess.check_output(['node','prepare.cjs']))
+rows=data['studies']
+assert rows and len({s['id'] for s in rows})==len(rows)
+stamp=data['asOf']
+pretty=date.fromisoformat(stamp).strftime('%d %B %Y')
+root.mkdir()
+for f in 'favicon.png favicon.svg apple-touch-icon.png directory.css au.json review.json eva-rooftop.webp fraunces.ttf pdf-tools.js interface.css illustrations.js eva-sunlight.webp report-guide.js team.html finder.html'.split():shutil.copy(f,root)
+shutil.copytree('hospitals',root/'hospitals')
+e=html.escape
+shutil.copytree('hospital-images',root/'hospital-images')
+shutil.copytree('institutions',root/'institutions')
+pages={}
+def write(path,body):
+ p=root/path.lstrip('/')
+ p.parent.mkdir(exist_ok=True,parents=True)
+ p.write_text(body)
+def url(s):return '/studies/'+s['id'].lower()+'/'
+def head(path,title,desc,schema):
+ pages[path]=title
+ graph={'@context':'https://schema.org','@type':'WebPage','name':title,'description':desc,'url':base+path,'inLanguage':'en-AU',**schema}
+ js=json.dumps(graph,ensure_ascii=False).replace('<',r'\u003c')
+ return f'''<title>{e(title)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{base+path}"><meta property="og:url" content="{base+path}"><meta property="og:type" content="website"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:image" content="{base}/eva-rooftop.webp"><link rel="alternate" type="application/json" href="/studies.json" title="Australian study directory"><script type="application/ld+json">{js}</script>'''
+def page(path,title,desc,h,body,schema={}):
+ write(path+'index.html',f'''<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer">{head(path,title,desc,schema)}<link rel="stylesheet" href="/directory.css"></head><body><header><a href="/"><span>✿</span> eva</a><a href="/studies/">All studies</a><a href="/guide/">Patient guide</a></header><main><h1>{e(h)}</h1>{body}</main><footer><a href="/">Find nearby trials</a><a href="/sources/">Sources and matching</a><a href="/studies/">Study directory</a></footer></body></html>''')
+states={'NSW':'New South Wales','VIC':'Victoria','QLD':'Queensland','WA':'Western Australia','SA':'South Australia','TAS':'Tasmania','ACT':'Australian Capital Territory','NT':'Northern Territory'}
+states={k:v for k,v in states.items() if any(l['state']==k for s in rows for l in s['locations'])}
+def stateurl(k):return '/studies/'+k.lower()+'/'
+nav='<nav>'+''.join(f'<a href="{stateurl(k)}">{v}</a>' for k,v in states.items())+'</nav>'
+notice=f'<p>ClinicalTrials.gov listed these studies as recruiting at Australian sites on {pretty}. Check with the team before travelling. A listing does not guarantee a place.</p>'
+def collection(path,name,desc,selected,region=None):
+ listing=[]
+ body=f'<p>{e(desc)}</p>'+notice+'<a class="cta" href="/">Search by postcode →</a>'
+ if not region:body+='<nav><a href=/treatments/>New treatments</a><a href=/research/>General research</a></nav><h2>Browse by state</h2>'+nav
+ else:body+='<p><a href="/studies/">See all Australian studies</a></p>'
+ for group in ['New treatments','General research']:
+  studies=sorted((s for s in selected if s['category']==group),key=lambda s:s['name'])
+  if not studies:continue
+  body+=f'<h2>{group} ({len(studies)})</h2><div class="grid">'
+  for s in studies:
+   places=', '.join(sorted({l['city'] if region else l['state'] for l in s['locations'] if not region or l['state']==region}))
+   body+=f'<article><a href="{url(s)}">{e(s["name"])}</a><small>{e(places)} · {s["id"]}</small>{e(s["who"])}</article>'
+   listing.append({'@type':'ListItem','position':len(listing)+1,'url':base+url(s),'name':s['name']})
+  body+='</div>'
+ page(path,name+' | Eva',desc,name,body,{'@type':'CollectionPage','mainEntity':{'@type':'ItemList','itemListElement':listing}})
+collection('/studies/','Breast cancer clinical trials in Australia','Explore treatment trials and general research by state. Compare who each study is for, what it involves and where you could take part.',rows)
+for k,v in states.items():
+ sub=[s for s in rows if any(l['state']==k for l in s['locations'])]
+ cities=sorted({l['city'] for s in sub for l in s['locations'] if l['state']==k})
+ collection(stateurl(k),'Breast cancer clinical trials in '+v,'Find studies with sites in '+v+'. Locations include '+', '.join(cities[:4])+'. Open a study for hospital names and eligibility information.',sub,k)
+for s in rows:
+ n=s['id']
+ assert re.fullmatch('NCT[0-9]{8}',n)
+ s['url']=base+url(s)
+ body=f'''<small>{s["category"]} · {n}</small><p>{e(s["what"])}</p><aside><strong>Who is this study for?</strong><p>{e(s["who"].rstrip("."))}.</p>Only the study team can confirm eligibility.</aside>
+ <a class="cta" href="/finder.html#{n}">Open study and check eligibility →</a>
+ <h2>What does taking part involve?</h2><p>{e(s["participation"])}</p>
+ <h2>Where is the study listed?</h2><p>These Australian sites were listed as recruiting on {pretty}. Confirm availability with the site before travelling.</p><ul>'''
+ for l in sorted(s['locations'],key=lambda l:(l['state'],l['city'])):
+  location=e(l['name']+' · '+l['city'])
+  body+=f'<li>{location}, <a href="{stateurl(l["state"])}">{l["state"]}</a>'+(' · <a href="'+e(l['source'])+'">Site source</a>' if l.get('source') else '')+'</li>'
+ body+=f'''</ul><h2>A question for your oncologist</h2><p>{e(s["ask"])}</p><h2>Registry record</h2><p>{e(s["title"])}</p><p>Sponsor · {e(s["sponsor"])}</p><a href="{s["registry"]}">Check current status and criteria on ClinicalTrials.gov ↗</a><small>{n} · Record updated {s["updated"]}</small>'''
+ page(url(s),s['name']+' | '+n+' | Eva',s['what']+' See Australian sites and criteria for '+n+'.',s['name'],body,{'@type':'MedicalWebPage','citation':s['registry'],'mainEntity':{'@type':'MedicalStudy','name':s['title'],'identifier':n,'sameAs':s['registry'],'description':s['what'],'studyLocation':[{'@type':'Place','name':l['name']+', '+l['city']+', '+l['state']} for l in s['locations']]}})
+for category,path,desc in [('New treatments','treatments','Explore studies testing breast cancer treatments or new combinations. The study team can explain the risks, alternatives and how treatments are assigned.'),('General research','research','Explore breast cancer research on imaging, surgery, radiation and other questions about care. These studies may involve procedures or changes to treatment.')]:
+ collection('/'+path+'/',category+' for breast cancer in Australia',desc,[s for s in rows if s['category']==category])
+page('/guide/','How to find a breast cancer clinical trial in Australia | Eva','Find nearby hospitals, understand eligibility checks and prepare questions about joining a breast cancer study.','How do I find a breast cancer trial?', '''<p>Start with your postcode and how far you can travel. You can browse without a pathology report or an account.</p><a class="cta" href="/">Find trials near me →</a>
+<h2>Which studies should I look at?</h2><p>Choose <a href="/treatments/">new treatments</a> to see medicines and combinations being tested. Choose <a href="/research/">general research</a> for studies that may involve scans, surgery or how existing care is given. Ask what changes for you if you take part.</p>
+<h2>What if I don’t know my HER2 status?</h2><p>Choose “I’m not sure”. This keeps studies in your results. Your breast biopsy or surgery pathology report may list HER2. Ask your care team to explain the final result if the report says 2+ or equivocal.</p>
+<h2>Can I join if I match?</h2><p>Only the trial team can confirm. They may need your previous treatment dates, test results and other information. Save a study or take its registry number to your appointment.</p>
+<h2>What should I ask?</h2><ul><li>Is the nearest hospital still accepting participants?</li><li>Which tests, treatments and visits would be extra?</li><li>What are the possible risks and alternatives?</li><li>Do I need a referral, and who pays for travel?</li></ul><p>Use the contact details on the official registry record to reach the team.</p><p><a href="https://www.australianclinicaltrials.gov.au/">Australian Clinical Trials</a> · <a href="https://www.cancer.gov/types/breast/diagnosis/breast-cancer-biomarker-tests">HER2 information from the National Cancer Institute</a></p>''')
+page('/sources/','Where Eva gets trial information and how matching works','Understand the registry source, study categories, limitations of matching and how to check current availability.','Where does Eva get its information?',f'''<p>Eva helps people explore Australian breast cancer research. It does not determine eligibility or provide medical advice.</p>
+<h2>What is included?</h2><p>The <a href="/studies/">directory</a> uses a {pretty} snapshot from <a href="https://clinicaltrials.gov/">ClinicalTrials.gov</a>. Eva checks for a breast cancer condition and Australian sites marked as recruiting. Eva omits unnamed or disputed sites. Some trials include several cancer types.</p>
+<p>The finder checks for newer records in the background. The directory can differ from the finder. A study may stop recruiting at one hospital while remaining open elsewhere. Check the registry record and ask the hospital before making plans.</p>
+<p>Coverage is incomplete. You can also search the <a href="https://www.anzctr.org.au/">Australian New Zealand Clinical Trials Registry</a>.</p>
+<h2>How should I read the percentage?</h2><p>Eva counts how many of its selected checks your answers meet. For example, 2 out of 5 checks is 40%. This does not estimate your chance of joining or benefiting. Unknown answers leave a check open. A conflicting answer can remove a study from results.</p>
+<h2>What is saved?</h2><p>Saved studies stay in this browser. Remembering answers is optional. Other people using this browser may see saved information.</p>
+<p><a href="/studies.json">Download the public study directory (JSON)</a></p>''')
+home=Path('index.html').read_text()
+metadata=head('/','Breast cancer clinical trials near you in Australia | Eva','Search Australian breast cancer trials by postcode. Find hospitals, check study requirements and save trials to discuss with your oncologist.',{'@type':'WebSite','name':'Eva','alternateName':'Eva Health'})
+home=re.sub('<meta name="robots"[^>]*><title>.*?</title>',lambda _:metadata,home,count=1)
+home=home.replace('<footer>','<footer><a href="/studies/">Study directory</a><a href="/cities/">Cities</a><a href="/guide/">Patient guide</a><a href="/sources/">Sources</a>')
+intro='<main><h1>Find breast cancer trials near you</h1><p>Explore Australian hospitals, check study requirements and save studies for your oncologist.</p><a href="/studies/">Browse studies without JavaScript</a></main>'
+home=re.sub('<main>.*?</main>',intro,home,count=1,flags=re.S)
+write('index.html',home)
+write('studies.json',json.dumps(data,ensure_ascii=False,indent=2))
+subprocess.run(['node','build_guides.cjs','--production'],check=True)
+guides=sorted((root/'guides').glob('*/index.html'))
+assert len(guides)==6
+for guide in guides:
+ pages['/guides/'+guide.parent.name+'/']=guide.read_text().split('<title>')[1].split('</title>')[0]
+guide_links=Path('guide-links.html').read_text().replace('./guides/','/guides/').replace('./cities/','/cities/').replace('class="reading"','class="grid"')
+p=root/'guide/index.html'
+p.write_text(p.read_text().replace('</main>',guide_links+'</main>'))
+# Keep no-result pages accessible from the map but out of the search index.
+for city in list((root/'cities').rglob('index.html'))+list((root/'hospitals').glob('*/index.html')):
+ html=city.read_text()
+ if 'content="noindex' not in html:
+  pages['/'+city.parent.relative_to(root).as_posix()+'/']=html.split('<title>')[1].split('</title>')[0]
+write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{base+p}</loc></url>\n' for p in sorted(pages))+'</urlset>')
+write('robots.txt','User-agent: *\nAllow: /\n\nSitemap: '+base+'/sitemap.xml\n')
+write('llms.txt',f'''# Eva Health
+> Australian breast cancer study directory. Snapshot from ClinicalTrials.gov on {stamp}. Check individual registry records and local availability before describing a study as open. Only study teams confirm eligibility.
+
+## Public resources
+- [Study directory]({base}/studies/)
+- [City and hospital directory]({base}/cities/)
+- [Patient guide]({base}/guide/)
+- [Scope and matching]({base}/sources/)
+- [Public records with IDs, hospital locations, dates and source URLs]({base}/studies.json)
+- [Triple-negative breast cancer]({base}/guides/triple-negative/)
+- [HER2 status]({base}/guides/her2/)
+- [Metastatic breast cancer]({base}/guides/metastatic/)
+- [After surgery]({base}/guides/after-surgery/)
+- [Travel]({base}/guides/travel/)
+- [Referrals]({base}/guides/referrals/)
+- [Sitemap]({base}/sitemap.xml)
+''')
+print(len(pages),'pages',len(rows),'studies')
