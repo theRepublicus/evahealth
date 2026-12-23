@@ -187,3 +187,14 @@ body:has(.navigator) #evaFooter{padding-bottom:calc(84px + env(safe-area-inset-b
 }
 body.home header nav button.homeAction:not([hidden]){display:inline-flex!important}
 body.home #evaFooter .closing button{text-decoration:none}
+body.home header nav #saved:not([hidden]){
+ display:inline-flex;align-items:center;justify-content:center;gap:8px;
+ min-height:44px;width:auto;height:auto;background:#381c34;border:0;
+ color:#fffaf0;padding:11px 20px;font-size:16px;white-space:nowrap
+}
+body.home header nav #saved:not([hidden]):hover{background:#93264d}
+body.home header nav button[hidden],body #evaFooter button[hidden]{display:none!important}
+body.home #evaFooter .myTrialsLink{margin-top:28px}
+@media(max-width:760px){
+ body.home header nav #saved:not([hidden]){font-size:15px;padding-inline:16px}
+}
