@@ -15,8 +15,9 @@ function restoreProfile(){
 }
 addEventListener('storage',e=>{
  if(e.key===profileKey||e.key===null){
+ if(remember||e.newValue||e.key===null)answers={}
  remember=false
- if(e.newValue){answers={};restoreProfile()}
+ if(e.newValue)restoreProfile()
  if(mode==='list'||mode==='home')draw()
  }
 })
@@ -814,17 +815,8 @@ function moreOptions(rows,scope){
  <div>${options.join('')}<button class="help" onclick="filterPanel()">Review filters</button></div></section>`
 }
 
-const accountKey='eva.trialAccount.v1'
-let account=null
-function readAccount(){
- try{
- const a=JSON.parse(localStorage.getItem(accountKey))
- account=a&&typeof a.name==='string'&&[0,1].includes(a.type)?a:null
- }catch{account=null}
-}
-readAccount()
 function opportunities(){
- const type=account?.type??category
+ const type=category
  const ranked=all.filter(s=>s.type===choices[type]&&!saved.has(s.id)&&!bad(s)&&s.sites.some(l=>siteKm(l)<=radius()))
  const score=s=>flags(s).length+tests(s).filter(([i,,,ok])=>i>0&&answers[i]>=0&&ok(answers[i])).length
  const distance=s=>Math.min(...s.sites.map(l=>siteKm(l)))
@@ -833,47 +825,18 @@ function opportunities(){
 function savedTools(){
  return `<div class="savedTools">
  <button class="help" onclick="review()">Review answers</button>
- <button class="help" onclick="accountForm()">${account?'Profile settings':'Create profile'}</button>
- </div><p class="deviceNote">Anyone using this browser can see saved trials.</p>`
+ <button class="help" onclick="clearBrowserData()">Clear saved data</button>
+ </div><p class="deviceNote">Saved only in this browser. Others using it can see your trials.</p>`
 }
-function accountForm(){
- const updating=!!account
- popup(`<div class="accountForm"><div class="eyebrow">My Eva · This browser only</div>
- <h2>${updating?'Profile settings':'Create profile'}</h2>
- ${updating?'':`<div class="benefits"><div><b>♡</b><span><strong>Remember your preferences</strong>Choose the type of studies you’d like to see.</span></div><div><b>✦</b><span><strong>Personalise your list</strong>Use your answers and travel range to find studies.</span></div></div>`}
- <form id="createAccount"><label>Nickname<input name="nickname" required maxlength="32" autocomplete="off" value="${esc(account?.name||'')}"></label>
- <fieldset><legend>Show me</legend>
- ${choices.map((label,i)=>`<label><input type="radio" name="focus" value="${i}" ${(account?.type??category)===i?'checked':''}>${label}</label>`).join('')}</fieldset>
- <label class="rememberChoice"><input name="remember" type="checkbox" ${remember?'checked':''}>Remember my postcode and health answers</label>
- <small>Anyone using this browser can see saved data. Leave this off to keep answers for this visit only.</small>
- <p id="accountError" role="alert"></p>
- <button class="primary">${updating?'Save changes':'Create profile →'}</button></form>
- <button class="help" onclick="${updating?'deleteAccount()':'modal.close()'}">${updating?'Delete profile':'Cancel'}</button></div>`)
- $('#createAccount').onsubmit=e=>{
- e.preventDefault()
- const f=new FormData(e.target)
- const a={name:f.get('nickname').trim(),type:Number(f.get('focus'))}
- if(!a.name){$('#accountError').textContent='Choose a nickname.';return}
- try{
- localStorage.setItem(accountKey,JSON.stringify(a))
- localStorage.setItem(savedKey,JSON.stringify([...saved]))
- if(f.has('remember'))localStorage.setItem(profileKey,JSON.stringify(answers))
- else localStorage.removeItem(profileKey)
- }catch{$('#accountError').textContent='Unable to save in this browser.';return}
- account=a;remember=f.has('remember')
- modal.close();shortlist()
- }
-}
-function deleteAccount(){
- if(!confirm('Delete this profile, saved trials and remembered answers from this browser?'))return
- try{for(const key of [profileKey,savedKey,accountKey,progressKey])localStorage.removeItem(key)}
- catch{toast('Clear site storage in your browser to finish deletion.');return}
- trialProgress={};account=null;remember=false;saved.clear();answers={};chosen.clear();modal.close();shortlist()
+function clearBrowserData(){
+ if(!confirm('Remove saved trials, progress and answers from this browser?'))return
+ try{for(const key of [profileKey,savedKey,'eva.trialAccount.v1',progressKey])localStorage.removeItem(key)}
+ catch{toast('Clear site data in your browser to finish.');return}
+ trialProgress={};remember=false;saved.clear();answers={};chosen.clear();fixedSites.clear();lastInline=null;shortlist()
 }
 addEventListener('storage',e=>{
- if(![accountKey,savedKey,progressKey,null].includes(e.key))return
+ if(![savedKey,progressKey,null].includes(e.key))return
  readProgress()
- readAccount()
  try{
  const ids=JSON.parse(localStorage.getItem(savedKey)||'[]')
  saved.clear();for(const id of ids)if(/^NCT\d{8}$/.test(id))saved.add(id)

@@ -35,23 +35,23 @@ let all=[],reviews={},locationFilter='',term='',category=0,limit=innerWidth<700?
 const date=s=>s?new Date(s+'T00:00:00Z').toLocaleDateString('en-AU',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}):'Not stated'
 function updateSaved(){
  $('.footSearch').hidden=mode==='list'&&!book
- // A browser profile is a navigation preference only, never proof of identity.
- const hasProfile=!!account
  const home=mode==='home'
- document.querySelectorAll('header .homeAction, .closing .logLink, .closing .quizLink:not(.myTrialsLink)').forEach(button=>button.hidden=hasProfile)
- $('.myTrialsLink').hidden=!hasProfile
- $('.closing h2').textContent=hasProfile?'Pick up where you left off':'Find a trial near you'
- $('.closing p').hidden=hasProfile
+ const hasSaved=saved.size>0
+ $('.homeAction.quizLink').hidden=hasSaved
+ $('.closing .quizLink:not(.myTrialsLink)').hidden=hasSaved
+ $('.myTrialsLink').hidden=!hasSaved
+ $('.closing h2').textContent=hasSaved?'Pick up where you left off':'Find a trial near you'
+ $('.closing p').textContent=hasSaved?'Your saved trials are on this browser.':'Answer a few questions to narrow your search.'
  $('.footSaved').hidden=home||(mode==='list'&&book)
  $('#saved').setAttribute('aria-label','My trials'+(saved.size?' ('+saved.size+')':''))
 
- $("#saved").hidden=home?!hasProfile:book
+ $("#saved").hidden=home?!hasSaved:book
  $(".insideNav").hidden=!book&&(mode==="list"||mode==="detail"&&!history.state?.fromHome)
  $('#saved').innerHTML=icon('heart',17,saved.size?'#fda6ba':'none')+' My trials'+(saved.size?' ('+saved.size+')':'')}
 function toast(s){clearTimeout(timer);$('#toast').textContent=s;timer=setTimeout(()=>$('#toast').textContent='',3500)}
 function popup(html){modal.innerHTML='<button aria-label="Close" class="close" onclick="modal.close()">'+icon('close')+'</button>'+html;if(!modal.open)modal.showModal();modal.scrollTop=0;const heading=modal.querySelector('h2');if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true})}}
 function about(){popup(`<h2>Data &amp; privacy</h2>
- <p>Saved trials, your profile and any answers you choose to remember stay in this browser. Anyone using it can see them. Avoid saving on shared devices.</p>
+ <p>Saved trials, progress and any answers you choose to remember stay in this browser. Anyone using it can see them. Avoid saving on shared devices.</p>
  <p>Eva checks <a href="https://clinicaltrials.gov/" target="_blank" rel="noreferrer">ClinicalTrials.gov</a> for breast cancer studies with an Australian site listed as recruiting. Your answers aren’t sent with these requests.</p>
  <p>Eva checks selected requirements only. Ask the team if the breast cancer group is open at your hospital.</p>
  <details><summary>How studies are listed</summary>
@@ -555,7 +555,7 @@ function toggle(id){
   const btn=document.querySelector('[data-rotation="'+id+'"]')?.closest('.trial').querySelector('.saveAction')
   if(btn){btn.setAttribute('aria-pressed',String(saved.has(id)));btn.innerHTML=heart(id)+(saved.has(id)?' Saved':' Save')}
  }
- if(stored)toast(saved.has(id)?'Saved to My trials':'Removed from My trials')
+ if(stored)toast(saved.has(id)?'Saved in this browser':'Removed from My trials')
 }
 const sharedFields=['Age','Breast cancer stage','HER2 status','Hormone receptors','Postcode','Travel distance']
 

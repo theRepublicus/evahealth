@@ -173,25 +173,26 @@ function setupInstitutions(){
  const root=homeRoot, area=homeEl('institutions'),list=homeEl('instList')
  const entries=[
   ['Breast Cancer Trials','bct.png'],['Peter MacCallum Cancer Centre','site-logo.png'],
-  ['University of Sydney'],['Monash University'],['Westmead Hospital'],
+  ['University of Sydney','usyd.svg'],['Sydney Adventist Hospital','sah.svg'],['Monash University'],['Westmead Hospital'],
   ['Royal North Shore Hospital'],['Linear Clinical Research'],['Macquarie University'],
   ['Princess Alexandra Hospital'],['Monash Health'],['Sir Charles Gairdner Hospital'],
-  ['Liverpool Hospital'],['Sydney Adventist Hospital'],['Blacktown Hospital']
+  ['Liverpool Hospital'],['Blacktown Hospital']
  ].map(([name,image])=>({name,image,studies:all.filter(s=>[s.sponsor,...s.sites.map(siteLabel)].some(v=>v.toLowerCase().includes(name.toLowerCase())))})).filter(e=>e.studies.length)
  area.dispose?.()
  area.hidden=!entries.length
  if(!entries.length)return
- const pause=homeEl('instPause'),prev=homeEl('instPrev'),next=homeEl('instNext')
+ const pause=homeEl('instPause')
  let start=0,paused=false
  function render(step=0){
   const count=parseInt(getComputedStyle(list).getPropertyValue('--columns'))||2
   start=(start+step+entries.length)%entries.length
   pause.parentElement.hidden=count>=entries.length
   pause.hidden=motionPreference.matches
+  list.style.flexWrap=motionPreference.matches?"wrap":"nowrap"
   pause.setAttribute('aria-label',(paused?'Resume':'Pause')+' institution rotation')
   pause.innerHTML='<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="'+(paused?'M4 2L14 8L4 14Z':'M3 2h4v12H3zM9 2h4v12H9z')+'"/></svg>'
   list.replaceChildren()
-  for(let i=0;i<Math.min(count,entries.length);i++){
+  for(let i=0;i<(motionPreference.matches?entries.length:Math.min(count,entries.length));i++){
    const {name,image,studies}=entries[(start+i)%entries.length]
    const button=document.createElement('button')
    button.setAttribute('aria-label','View studies from '+name)
@@ -212,8 +213,6 @@ function setupInstitutions(){
    if(step&&!motionPreference.matches)button.animate([{opacity:.25,transform:'translateX('+(step*12)+'px)'},{opacity:1,transform:'none'}],{duration:400,easing:'ease-out'})
   }
  }
- prev.onclick=()=>render(-1)
- next.onclick=()=>render(1)
  pause.onclick=()=>{paused=!paused;render()}
  render()
  const media=()=>render()
@@ -238,12 +237,6 @@ function openHomeStudy(s){
 function homeSection(id){
  if(mode!=='home')homePage()
  jumpHome(id)
-}
-function profileAccess(){
- popup('<h2>My Eva</h2><p>Eva saves your profile in this browser only. Online login and syncing between devices aren’t available.</p><button class="primary" id="openSaved">Open My trials →</button><button class="help short" id="localProfile"></button>')
- $('#openSaved').onclick=()=>{modal.close();shortlist()}
- $('#localProfile').textContent=account?'Profile settings':'Create a profile on this device'
- $('#localProfile').onclick=accountForm
 }
 function startQuiz(){
  if(mode==='home'){
