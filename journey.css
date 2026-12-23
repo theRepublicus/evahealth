@@ -221,3 +221,35 @@ body .trialTitle .openTitle:focus-visible{outline:2px solid var(--accent);outlin
  body .trial .copy .locationStrip{gap:2px}
  body .trial .siteNav button{min-height:44px;min-width:44px}
 }
+
+/* My trials and appointment export */
+body .savedTools{align-items:center;gap:6px 20px;margin:14px 0 18px}
+.savedTools .appointment{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px}
+.savedTools .deviceInfo{margin-left:auto;font-size:14px;color:#624d5e}
+.deviceInfo summary,.pdfAnswers summary,.savedRows .listBrief summary{cursor:pointer;padding:12px 0}
+.deviceInfo p{max-width:340px;margin:0}
+.savedRows .listBrief{grid-area:summary;color:var(--accent);font-weight:600}
+.savedRows .listBrief .cardBrief{font-weight:400}
+body .pdfTrial{display:flex;gap:12px;align-items:flex-start;border-top:1px solid var(--line);padding:14px 0;font-size:15px;line-height:1.5}
+body .pdfTrial input{flex:none;width:21px;height:21px;margin:1px 0;accent-color:#a32150}
+.pdfAnswers{margin-bottom:12px}
+.pdfAnswers[hidden],.pdfAnswers [hidden]{display:none!important}
+body #toast button{min-height:36px;margin-left:4px}
+@media(max-width:850px){
+ body .savedTools{justify-content:space-between;gap:2px 8px;margin-bottom:8px}
+ .savedTools .appointment{width:100%}
+ .savedTools .deviceInfo{margin:0}
+ body .savedRows .trial .copy{display:flex;flex-direction:column;gap:10px}
+ body .savedRows .copy .cardBottom{margin:0}
+ body .savedRows .copy .studyHeading,body .savedRows .copy .locationStrip{margin:0}
+ body .savedRows .savedSteps{margin:0}
+ body .savedRows .listBrief summary{min-height:44px}
+}
+
+body .savedTools .deviceInfo summary{margin:0;line-height:20px;font-size:14px}
+body .savedTools .help{margin:0;padding-block:0}
+body .savedTools button.help{display:inline-flex;align-items:center;justify-content:center;align-self:center;height:44px;line-height:20px}
+body .savedTools details.deviceInfo{align-self:center;padding:0;margin-block:0}
+body .savedTools details.deviceInfo summary{display:flex;align-items:center;gap:6px;min-height:44px;padding:0;list-style:none}
+.deviceInfo summary::before{content:"+"}
+.deviceInfo[open] summary::before{content:"−"}

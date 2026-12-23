@@ -1232,6 +1232,38 @@ body .trialTitle .openTitle:focus-visible{outline:2px solid var(--accent);outlin
  body .trial .copy .locationStrip{gap:2px}
  body .trial .siteNav button{min-height:44px;min-width:44px}
 }
+
+/* My trials and appointment export */
+body .savedTools{align-items:center;gap:6px 20px;margin:14px 0 18px}
+.savedTools .appointment{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px}
+.savedTools .deviceInfo{margin-left:auto;font-size:14px;color:#624d5e}
+.deviceInfo summary,.pdfAnswers summary,.savedRows .listBrief summary{cursor:pointer;padding:12px 0}
+.deviceInfo p{max-width:340px;margin:0}
+.savedRows .listBrief{grid-area:summary;color:var(--accent);font-weight:600}
+.savedRows .listBrief .cardBrief{font-weight:400}
+body .pdfTrial{display:flex;gap:12px;align-items:flex-start;border-top:1px solid var(--line);padding:14px 0;font-size:15px;line-height:1.5}
+body .pdfTrial input{flex:none;width:21px;height:21px;margin:1px 0;accent-color:#a32150}
+.pdfAnswers{margin-bottom:12px}
+.pdfAnswers[hidden],.pdfAnswers [hidden]{display:none!important}
+body #toast button{min-height:36px;margin-left:4px}
+@media(max-width:850px){
+ body .savedTools{justify-content:space-between;gap:2px 8px;margin-bottom:8px}
+ .savedTools .appointment{width:100%}
+ .savedTools .deviceInfo{margin:0}
+ body .savedRows .trial .copy{display:flex;flex-direction:column;gap:10px}
+ body .savedRows .copy .cardBottom{margin:0}
+ body .savedRows .copy .studyHeading,body .savedRows .copy .locationStrip{margin:0}
+ body .savedRows .savedSteps{margin:0}
+ body .savedRows .listBrief summary{min-height:44px}
+}
+
+body .savedTools .deviceInfo summary{margin:0;line-height:20px;font-size:14px}
+body .savedTools .help{margin:0;padding-block:0}
+body .savedTools button.help{display:inline-flex;align-items:center;justify-content:center;align-self:center;height:44px;line-height:20px}
+body .savedTools details.deviceInfo{align-self:center;padding:0;margin-block:0}
+body .savedTools details.deviceInfo summary{display:flex;align-items:center;gap:6px;min-height:44px;padding:0;list-style:none}
+.deviceInfo summary::before{content:"+"}
+.deviceInfo[open] summary::before{content:"−"}
 </style></head><body><template id="homeTemplate"><style>
 
 *{box-sizing:border-box}:host{display:block;margin:0;font:17px/1.5 var(--system),Arial,sans-serif;color:#351c32;background:#fffdf9}a,button,summary{color:inherit;font-weight:650;text-decoration:none;cursor:pointer}button,input{font:inherit;border:0;background:none;padding:0;color:inherit}button{font-weight:650}a:hover,summary:hover,button:hover{text-decoration:underline;text-underline-offset:4px}:focus-visible{outline:3px solid #6349ae;outline-offset:4px}h1,h2,h3,p{margin:0}h1,h2{font:400 clamp(51px,5.55vw,88px)/1.01 EvaSerif,Georgia,serif;letter-spacing:-.058em}h2{font-size:clamp(34px,3.5vw,56px);line-height:1.1}h3{font-size:22px;line-height:1.23;letter-spacing:-.03em}
@@ -1542,7 +1574,7 @@ form:focus-within{box-shadow:0 0 0 4px #a51f5022,0 12px 28px #6e214619}
  </div>
 </footer>
 
-<dialog></dialog><div id="toast" role="status"></div><script data-app="./finder-app.js?v=0675e05aa8f75049">// Paint the homepage before loading matching, postcode data and the trial snapshot.
+<dialog></dialog><div id="toast" role="status"></div><script data-app="./finder-app.js?v=8f950f742740992f">// Paint the homepage before loading matching, postcode data and the trial snapshot.
 (()=>{
  const src=document.currentScript.dataset.app
  const home=!location.pathname.endsWith('/finder.html')&&!location.hash

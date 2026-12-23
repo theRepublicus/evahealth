@@ -177,7 +177,8 @@ function prepare(rows){
  s.conditionalAge=!!review?.conditionalAge
  s.focused=review?.breastOnly??s.conditions.every(c=>/breast|tnbc|dcis/i.test(c))
  s.rank=ranked.includes(s.id)?1000-ranked.indexOf(s.id):(s.focused?100:0)+s.sites.length
- s.search=[s.id,s.name,s.title,s.blurb,s.shortPlan,s.sponsor,...s.conditions,...s.sites.flatMap(l=>[l.city,l.name,siteLabel(l),l.zip,l.state])].join(' ').toLowerCase()
+ s.search=searchKey([s.id,s.name,s.title,s.blurb,s.shortPlan,s.sponsor,s.takeaways?.what,s.takeaways?.who,...s.conditions].join(' '))
+ for(const l of s.sites)l.searchKey=searchKey([l.city,l.name,siteLabel(l),l.zip,l.state,Object.keys(regions).find(name=>regions[name]===l.state)].join(' '))
  }
  const sequence=[0,0]
  rows=rows.filter(s=>s.sites.length)
@@ -196,7 +197,24 @@ function tests(s){
  return s.tests=out.concat(s.checks||[])
 }
 function bad(s,a=answers){return tests(s).some(([i,,,ok])=>i in a&&a[i]!==-1&&!ok(a[i]))}
-function pool(maxKm=radius(),a=answers,code=originCode(),only=limOnly,query=term){return all.filter(s=>book?saved.has(s.id):(!only||cardSites(s,maxKm,code).some(l=>verifiedSite(s,l)))&&!bad(s,a)&&cardSites(s,maxKm,code).length>0&&s.search.includes(query.trim().toLowerCase()))}
+function searchTrials(value){
+ term=value
+ limit=9
+ const id=value.trim().toUpperCase()
+ const exact=/^NCT[0-9]{8}$/.test(id)&&findStudy(id)
+ if(exact&&choices.includes(exact.type))return switchCat(choices.indexOf(exact.type))
+ draw()
+}
+function searchKey(value){
+ return value.toLowerCase().replace(/['’]/g,'').replace(/[^a-z0-9]+/g,' ').trim()
+}
+function searchSites(s,sites,query){
+ const words=searchKey(query).split(' ').filter(word=>!s.search.includes(word))
+ return words.length?sites.filter(l=>words.every(word=>l.searchKey.includes(word))):sites
+}
+function pool(maxKm=radius(),a=answers,code=originCode(),only=limOnly,query=term){
+ return all.filter(s=>book?saved.has(s.id):!bad(s,a)&&searchSites(s,cardSites(s,maxKm,code),query).some(l=>!only||verifiedSite(s,l)))
+}
 const originCode=()=>typeof answers[4]==='string'?answers[4]:''
 function siteKm(l,code=originCode()){
  if(!code)return Infinity
@@ -309,7 +327,7 @@ function filtered(){
  const distances=new Map(),scores=new Map()
  for(const s of rows){
   if(originCode()){
-   const site=cardSites(s).find(l=>!limOnly||verifiedSite(s,l))
+   const site=searchSites(s,cardSites(s),term).find(l=>!limOnly||verifiedSite(s,l))
    distances.set(s,site?siteKm(site):Infinity)
   }
   if(sortBy==='match'){
@@ -362,7 +380,7 @@ function showList(initial=false){
  main.innerHTML=`<section class="wide results">
  ${book?'<div class="myTrialsHeading vista"><h1>My trials</h1><span class="vistaArt" aria-hidden="true">'+studyIllustration(1)+'</span></div>':`
  <div class="categoryHeading vista"><h1></h1><span class="vistaArt" aria-hidden="true"></span><button id="switchCategory" onclick="switchCat(1-category)"></button></div>
- <div class="searchRow"><label>${icon('search',19)}<input id="query" type="search" aria-label="Search by treatment, hospital, suburb or trial ID" placeholder="Search trials" value="${esc(term)}" oninput="term=this.value;limit=9;draw()"></label>
+ <div class="searchRow"><label>${icon('search',19)}<input id="query" type="search" aria-label="Search by treatment, hospital, suburb or trial ID" placeholder="Treatment, hospital or suburb" value="${esc(term)}" oninput="searchTrials(this.value)"></label>
  <button class="primary" id="refine" onclick="filterPanel()">${icon('filter',18)} <span>Add filters</span></button></div>
  <div class="summaryRow"><span id="resultTotal" tabindex="-1" role="status"></span><button class="nearButton" id="near" onclick="editInline(originCode()?5:4)"></button>
  <button id="activeScope" onclick="filterPanel()"></button><div class="viewTools"><label class="sortControl">Sort by
@@ -556,8 +574,14 @@ function draw(){
 `
 }
 function heart(id){return icon('heart',20,saved.has(id)?'#f48ca4':'none')}
-function toggle(id){
- if(saved.has(id))saved.delete(id);else saved.add(id)
+function toggle(id,undo=false){
+ if(saved.has(id))saved.delete(id)
+ else{
+  const study=findStudy(id)
+  const shown=study&&mode==='list'&&visibleSite(study)
+  if(shown&&!fixedSites.has(id))chosen.set(id,shown)
+  saved.add(id)
+ }
  let stored=true
  try{localStorage.setItem(savedKey,JSON.stringify([...saved]))}catch{stored=false;toast('Storage unavailable. Saved for this page only.')}
  updateSaved()
@@ -567,7 +591,15 @@ function toggle(id){
   const btn=document.querySelector('[data-rotation="'+id+'"]')?.closest('.trial').querySelector('.saveAction')
   if(btn){btn.setAttribute('aria-pressed',String(saved.has(id)));btn.innerHTML=heart(id)+(saved.has(id)?' Saved':' Save')}
  }
- if(stored)toast(saved.has(id)?'Saved in this browser':'Removed from My trials')
+ if(!stored)return
+ toast(saved.has(id)?'Saved in My trials':'Removed from My trials')
+ if(!undo&&!modal.open){
+  const on=saved.has(id),action=document.createElement('button')
+  action.textContent=on?'View saved':'Undo'
+  action.onclick=()=>{if(on)shortlist();else if(!saved.has(id))toggle(id,true)}
+  $('#toast').append(' ',action)
+  clearTimeout(timer);timer=setTimeout(()=>$('#toast').textContent='',7000)
+ }
 }
 const sharedFields=['Age','Breast cancer stage','HER2 status','Hormone receptors','Postcode','Travel distance']
 

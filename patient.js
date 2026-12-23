@@ -379,7 +379,7 @@ function visibleSite(s){
 }
 const pausedSites=new Set()
 function locationStrip(s){
- const sites=cardSites(s).filter(l=>book||!limOnly||verifiedSite(s,l))
+ const sites=searchSites(s,cardSites(s),book?"":term).filter(l=>book||!limOnly||verifiedSite(s,l))
  const first=!book&&sortBy==='near'?sites[0]:sites.find(l=>l===chosen.get(s.id))||sites.find(l=>verifiedSite(s,l))||sites[0]
  const rest=sites.filter(l=>l!==first)
  if(!originCode())for(let i=rest.length-1;i>0;i--){
@@ -391,7 +391,7 @@ function locationStrip(s){
  return `<div class="locationStrip" data-rotation="${s.id}"><div class="siteStack">${slides}</div>
  ${rest.length?`<div class="siteNav">
  <button type="button" aria-label="Show next trial location" onclick="advanceSite(this.closest('.locationStrip'))"><span>1</span> of ${sites.length} sites ${icon('next',13)}</button>
- ${motionPreference.matches||(!book&&sortBy==='near')?'':`<button class="pauseSites" type="button" onclick="pauseSites(this)" aria-label="${pausedSites.has(s.id)?'Resume':'Pause'} location rotation">${pausedSites.has(s.id)?'▶':'Ⅱ'}</button>`}</div>`:''}</div>`
+ ${motionPreference.matches||book||sortBy==='near'?'':`<button class="pauseSites" type="button" onclick="pauseSites(this)" aria-label="${pausedSites.has(s.id)?'Resume':'Pause'} location rotation">${pausedSites.has(s.id)?'▶':'Ⅱ'}</button>`}</div>`:''}</div>`
 }
 function advanceSite(strip){
  const slides=strip.querySelectorAll('.siteSlide')
@@ -411,7 +411,7 @@ function pauseSites(btn){
  btn.setAttribute('aria-label',(pausedSites.has(id)?'Resume':'Pause')+' location rotation')
 }
 setInterval(()=>{
- if(document.hidden||modal.open||motionPreference.matches||mode!=='list'||(!book&&sortBy==='near'))return
+ if(document.hidden||modal.open||motionPreference.matches||mode!=='list'||book||sortBy==='near')return
  document.querySelectorAll('.locationStrip:has(.siteNav)').forEach(strip=>{
   if(pausedSites.has(strip.dataset.rotation)||strip.closest('.trial').matches(':hover,:has(:focus-visible)')||strip.querySelector('.siteSlide:focus-within'))return
   const rect=strip.getBoundingClientRect()
@@ -419,13 +419,15 @@ setInterval(()=>{
  })
 },5500)
 function card(s){
+ const compact=book&&section==='saved'
+ const actions=`<div class="cardBottom"><button class="primary" onclick="openTrial('${s.id}')">View study →</button>${saveAction(s)}</div>`
  return `<article class="trial" data-study="${s.id}"><div class="copy">
  ${studyHeading(s,`<h3 class="trialTitle"><button class="openTitle" aria-label="View study · ${esc(s.name)}" onclick="openTrial('${s.id}')"></button>${medicalText(s.name)}</h3>`)}
  ${locationStrip(s)}
- ${book&&section==='saved'?savedTracker(s):''}
- ${!book&&listLayout?`<details class="listBrief"><summary>Study summary</summary>${cardBrief(s)}</details>`:cardBrief(s)}
+ ${compact?actions+savedTracker(s):''}
+ ${(book?section==='saved':listLayout)?`<details class="listBrief"><summary>Study summary</summary>${cardBrief(s)}</details>`:cardBrief(s)}
  ${relevance(s)}
- <div class="cardBottom"><button class="primary" onclick="openTrial('${s.id}')">View study →</button>${saveAction(s)}</div>
+ ${compact?'':actions}
  <div class="sources">${listingBadge(s.id,true)}<span>${live?'Recruiting':'Snapshot'} · ${s.id}</span></div>
  </div></article>`
 }
@@ -822,11 +824,14 @@ function opportunities(){
  const distance=s=>Math.min(...s.sites.map(l=>siteKm(l)))
  return ranked.sort((a,b)=>score(b)-score(a)||distance(a)-distance(b)||verifiedFirst(a,b)||b.updated.localeCompare(a.updated))
 }
-function savedTools(){
+function savedTools(rows,recommend){
  return `<div class="savedTools">
+ ${!recommend&&rows.length?`<button class="primary appointment" onclick="brief(this.dataset.ids.split(','))" data-ids="${rows.map(s=>s.id).join(',')}">${studyIcon('file')} Create appointment PDF</button>`:''}
  <button class="help" onclick="review()">Review answers</button>
- <button class="help" onclick="clearBrowserData()">Clear saved data</button>
- </div><p class="deviceNote">Saved only in this browser. Others using it can see your trials.</p>`
+ <details class="deviceInfo"><summary>Saved in this browser</summary>
+ <p>Anyone using this browser can see your saved trials and progress.</p>
+ <button class="help" onclick="clearBrowserData()">Clear saved data</button></details>
+ </div>`
 }
 function clearBrowserData(){
  if(!confirm('Remove saved trials, progress and answers from this browser?'))return
@@ -851,26 +856,47 @@ function dashboard(){
  const rows=recommend?opportunities():all.filter(s=>saved.has(s.id)).sort(verifiedFirst)
  const tabs=["Saved","Recommended"]
  $('#hits').innerHTML=`<div class="dashTabs">${tabs.map(t=>`<button aria-pressed="${section===t.toLowerCase()}" onclick="shortlist('${t.toLowerCase()}')">${t==='Recommended'?'For you':t} ${t==='Saved'?saved.size:''}</button>`).join('')}</div>
- ${savedTools()}
- ${rows.length?`<div class="${recommend?'cards':'savedRows'}">${rows.slice(0,limit).map(card).join('')}</div>${rows.length>limit?'<button class="pill more" onclick="limit+=9;draw()">Show more studies</button>':''}`:'<div class="sheet">'+(recommend?'Review your answers or browse all trials.':'Select Save on a trial to keep it here.')+' <button class="help" onclick="browse()">Find trials →</button></div>'}
+ ${savedTools(rows,recommend)}
+ ${rows.length?`<div class="${recommend?'cards':'savedRows'}">${rows.slice(0,limit).map(card).join('')}</div>${rows.length>limit?'<button class="pill more" onclick="limit+=9;draw()">Show more studies</button>':''}`:!recommend&&saved.size?'':'<div class="sheet">'+(recommend?'Review your answers or browse all trials.':'Select Save on a trial to keep it here.')+' <button class="help" onclick="browse()">Find trials →</button></div>'}
  ${recommend?'':[...saved].filter(id=>!findStudy(id)).map(id=>`<section class="sheet pastTrial"><strong>${esc(reviews[id]?.title||id)}</strong><p>${official(id,id)} · Outside current results. Check availability with the team.</p><div class="stepTrack" aria-hidden="true">${[true,trialProgress[id]&1,trialProgress[id]&2].map(v=>`<i class="${v?'isDone':''}"></i>`).join('')}</div><p>${['Saved',trialProgress[id]&1?'Shared':'Sharing not marked',trialProgress[id]&2?'Referral discussed':'Referral not marked'].join(' · ')}</p><button class="help" onclick="toggle('${id}')">Remove</button></section>`).join('')}`
 }
 function brief(ids){
+ const multiple=ids.length>1
  const studies=ids.map(findStudy).filter(Boolean)
- popup(`<h2>For my oncologist</h2><p>Review your PDF before sharing it. Nothing is sent automatically.</p>${studies.map(s=>`<p><b>${esc(s.name)}</b><br>${esc(siteText(selected(s)))}</p>`).join('')}
- <p>The PDF includes study details and the hospital, which may reveal your area.</p>
- ${Object.keys(answers).filter(i=>studies.some(s=>tests(s).some(r=>r[0]===+i))).map(i=>`<label class="shareAnswer"><input type="checkbox" value="${i}"> Include ${sharedFields[i]} · ${esc(answerName(+i))}</label>`).join('')}
+ const sites=new Map(studies.map(s=>[s.id,selected(s)]))
+ const fields=Object.keys(answers).filter(i=>studies.some(s=>tests(s).some(r=>r[0]===+i)))
+ popup(`<h2>For my oncologist</h2>
+ <p>${multiple?'Choose trials for one PDF. ':''}Hospital details are included. Nothing is sent automatically.</p>
+ ${studies.map(s=>`<label class="pdfTrial">${multiple?`<input type="checkbox" name="trial" value="${s.id}" checked>`:''}<span><b>${esc(s.name)}</b><br>${esc(siteText(sites.get(s.id)))}</span></label>`).join('')}
+ ${fields.length?`<details class="pdfAnswers"><summary>Include my answers (optional)</summary>${fields.map(i=>`<label class="shareAnswer"><input type="checkbox" name="answer" value="${i}"> ${esc(sharedFields[i]||quiz[i][0])} · ${esc(answerName(+i))}</label>`).join('')}</details>`:''}
  <button class="primary" id="createPDF">Download PDF ↓</button><div id="pdfNote" role="status"></div>`)
+ const selection=()=>multiple?studies.filter(s=>modal.querySelector('input[value="'+s.id+'"]').checked):studies
+ function syncSelection(){
+  const picked=selection()
+  $('#createPDF').disabled=!picked.length
+  $('#pdfNote').textContent=picked.length?'':'Choose at least one trial.'
+  for(const input of modal.querySelectorAll('[name=answer]')){
+   input.parentElement.hidden=!picked.some(s=>tests(s).some(r=>r[0]===+input.value))
+   if(input.parentElement.hidden)input.checked=false
+  }
+  if($('.pdfAnswers'))$('.pdfAnswers').hidden=!modal.querySelector('.shareAnswer:not([hidden])')
+ }
+ for(const input of modal.querySelectorAll('[name=trial]'))input.onchange=syncSelection
  $('#createPDF').onclick=async e=>{
+ const picked=selection()
+ if(!picked.length)return
+ const inputs=[...modal.querySelectorAll('input')]
+ inputs.forEach(input=>input.disabled=true)
  const button=e.currentTarget,note=$('#pdfNote')
  button.disabled=true;note.textContent='Preparing your PDF…'
- const labels=[...modal.querySelectorAll('input:checked')].map(x=>sharedFields[x.value]+' · '+answerName(+x.value))
+ const labels=[...modal.querySelectorAll('[name=answer]:checked')].map(x=>(sharedFields[x.value]||quiz[+x.value][0])+' · '+answerName(+x.value))
  try{
- if(!window.downloadReal)await new Promise((resolve,reject)=>{const el=document.createElement('script');el.src='./pdf-tools.js';el.onload=resolve;el.onerror=reject;document.body.append(el)})
- await Promise.all(studies.map(fullRecord))
- await downloadReal(studies,labels)
+ if(!window.downloadReal)await new Promise((resolve,reject)=>{const el=document.createElement('script');el.src='./pdf-tools.js?v=appointment1';el.onload=resolve;el.onerror=reject;document.body.append(el)})
+ await Promise.all(picked.map(fullRecord))
+ await downloadReal(picked,labels,sites)
  note.textContent='PDF ready. Check your downloads.'
  }catch{note.textContent='PDF unavailable. Try again when connected.'}
+ inputs.forEach(input=>input.disabled=false)
  button.disabled=false
  }
 }
