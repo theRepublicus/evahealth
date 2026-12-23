@@ -83,7 +83,7 @@ page('/sources/','Where Eva gets trial information and how matching works','Unde
 <h2>What is saved?</h2><p>Saved studies stay in this browser. Remembering answers is optional. Other people using this browser may see saved information.</p>
 <p><a href="/studies.json">Download the public study directory (JSON)</a></p>''')
 home=Path('index.html').read_text()
-metadata=head('/','Breast cancer clinical trials near you in Australia | Eva','Search Australian breast cancer trials by postcode. Find hospitals, check study requirements and save trials to discuss with your oncologist.',{'@type':'WebSite','name':'Eva','alternateName':'Eva Health'})
+metadata='<meta name="google-site-verification" content="GxI8U2J7UZjBO3RSmOK1_ZuJ-TR4UqdBWFrZwX8Vsv8" />'+head('/','Breast cancer clinical trials near you in Australia | Eva','Search Australian breast cancer trials by postcode. Find hospitals, check study requirements and save trials to discuss with your oncologist.',{'@type':'WebSite','name':'Eva','alternateName':'Eva Health'})
 home=re.sub('<meta name="robots"[^>]*><title>.*?</title>',lambda _:metadata,home,count=1)
 home=home.replace('<footer>','<footer><a href="/studies/">Study directory</a><a href="/cities/">Cities</a><a href="/guide/">Patient guide</a><a href="/sources/">Sources</a>')
 intro='<main><h1>Find breast cancer trials near you</h1><p>Explore Australian hospitals, check study requirements and save studies for your oncologist.</p><a href="/studies/">Browse studies without JavaScript</a></main>'
