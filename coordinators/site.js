@@ -40,6 +40,9 @@ function summary(){
 }
 function render(){
  summary()
+ el('siteLink').href=active.key
+ el('copyLink').disabled=false
+ el('copied').textContent=''
  const filter=el('filter').value
  const shown=active.rows.filter(s=>filter==='all'||(filter==='changed'?drafts.has(key(active,s)):statusOf(active,s)===filter))
  el('rows').replaceChildren(...shown.map(s=>row(active,s)))
@@ -52,6 +55,10 @@ function render(){
 function edit(site,s){
  editing={site,s}
  el('title').textContent=s.name
+ el('editor').querySelector('.brief').open=false
+ el('studyLink').href='/studies/'+s.id.toLowerCase()+'/'
+ el('who').textContent=s.who
+ el('ask').textContent=s.ask
  el('meta').textContent=site.name+' · '+s.id
  const select=el('status')
  select.replaceChildren(...[initial(site,s),'open','paused','closed'].map(v=>new Option(labels[v],v)))
@@ -106,6 +113,8 @@ async function load(){
   if(!site.rows.some(item=>item.id===s.id))site.rows.push(s)
  }
  const all=Array.from(sites.values()).sort((a,b)=>a.name.localeCompare(b.name,'en-AU'))
+ el('studyTotal').textContent=studies.length
+ el('siteTotal').textContent=all.length
  el('site').replaceChildren(...all.map(site=>new Option(site.name,site.key)))
  active=sites.get(king)
  el('site').value=king
@@ -126,3 +135,19 @@ el('viewAll').onclick=()=>{
  el('site').value=king
  el('site').onchange()
 }
+el('copyLink').onclick=async()=>{
+ const link=el('siteLink').href
+ try{
+  await navigator.clipboard.writeText(link)
+  if(el('siteLink').href===link)el('copied').textContent='Public link copied'
+ }catch{
+  const input=document.createElement('input')
+  input.readOnly=true
+  input.setAttribute('aria-label','Public hospital link')
+  input.value=link
+  el('copied').replaceChildren(input)
+  input.select()
+ }
+}
+el('privacyLink').onclick=()=>{el('privacy').open=true}
+el('referrals').onclick=()=>el('site').focus({preventScroll:true})
