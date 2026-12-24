@@ -74,6 +74,14 @@ def login(browser,i,key):
     page.locator('main input').first.fill(key)
     page.get_by_role('button',name='Sign in',exact=True).click()
     verify(page,i)
+    if HOSTS[i]=='EvaSupport':
+        # Verify the server-issued reviewer flag without reading reports or voting.
+        page.locator('a[href="/community/review"]').first.wait_for(state='attached')
+        visit(page,'/u/EvaSupport')
+        verify(page,i)
+        page.locator('main .prof').get_by_text(re.compile('👑 Moderator')).wait_for()
+        page.locator('main a[href="/community/review"]').first.wait_for(state='visible')
+        print('Verified EvaSupport moderator badge and review queue access')
     return page
 
 def listing(page,query=''):
