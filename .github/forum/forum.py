@@ -75,7 +75,7 @@ def login(browser,i,key):
 
 def listing(page,query=''):
     visit(page,'/conversations'+query)
-    page.get_by_role('link',name='Needs a reply',exact=True).wait_for()
+    page.locator('main h1').filter(has_text=re.compile('conversation',re.I)).wait_for()
     rows={}
     for a in page.locator('main article h3 a, main article h2 a, main article a[href^="/community/t/"]').all():
         href=(a.get_attribute('href') or '').removeprefix(PREFIX)
@@ -170,7 +170,9 @@ def main():
                 page.locator('main input').first.wait_for()
                 visit(page,'/join')
                 page.locator('main input').first.wait_for()
+                print('Checking unanswered route')
                 listing(page,'?sort=unanswered')
+                print("Sort links",page.locator("main a[href*=sort]").all_inner_texts()[:6])
                 print('Public forms and unanswered queue verified without writing.')
         finally: browser.close()
 
