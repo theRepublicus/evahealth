@@ -2,7 +2,7 @@
 let homeRoot,homeType=0,homeCode=''
 const homeEl=id=>homeRoot.getElementById(id)
 function onHomeRoute(){
- return ['#how','#questions','#quiz','#home'].includes(location.hash)||(!location.hash&&!location.pathname.endsWith('finder.html'))
+ return ['#teletrials','#how','#questions','#quiz','#home'].includes(location.hash)||(!location.hash&&!location.pathname.endsWith('finder.html'))
 }
 function jumpHome(id){
  const target=homeEl(id)
@@ -54,6 +54,7 @@ function homePage(push=true){
   homeCode='';homeEl('start').hidden=false;homeEl('travel').hidden=true
   homeEl('postcode').focus()
  }
+ homeEl('remoteSearch').onclick=showRemote
  homeEl('any').onclick=()=>homeSearch('',-1,0)
  homeEl('tx').onclick=()=>{homeType=0;refreshHome()}
  homeEl('rs').onclick=()=>{homeType=1;refreshHome()}
@@ -61,7 +62,7 @@ function homePage(push=true){
  draw();scrollTo(0,0)
 }
 function homeSearch(code,range,type){
- category=type;term='';lastInline=null;locationFilter='';limOnly=false;chosen.clear()
+ category=type;accessOnly=false;term='';lastInline=null;locationFilter='';limOnly=false;chosen.clear()
  answers[4]=code||-1
  if(code&&range!==undefined)answers[5]=range
  else delete answers[5]
@@ -109,6 +110,9 @@ function refreshHome(){
  }
  if(mode!=='home')return
  const candidates=all.filter(s=>!bad(s,answers))
+ const count=candidates.filter(accessFor).length
+ homeEl('remoteSearch').hidden=!count
+ homeEl('remoteSearch').textContent=count===1?'See study with remote or local visits →':'See '+count+' studies with remote or local visits →'
  if(homeCode){
   const treatment=candidates.filter(s=>s.type===choices[0])
   homeEl('ranges').querySelectorAll('small').forEach((node,i)=>{
@@ -142,6 +146,7 @@ function refreshHome(){
    return el
   }
   add('h3',s.name)
+  if(accessFor(s))add('small',visitLabel(accessFor(s)))
   const locationRow=fact('small','pin','')
   fact('p','flask',s.takeaways?.what||s.shortPlan)
   fact('p','people','Who it’s for · '+audience(s).replace(/[.]+$/,'')+'.')

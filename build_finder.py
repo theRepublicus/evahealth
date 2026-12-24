@@ -37,7 +37,13 @@ for study in snapshot['studies']:
     study['anchors']=[c[4] for c in checks if c[4].lower() in text]
 data=json.dumps(dict(snapshot=snapshot,reviews=reviews),ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')
 import hashlib
-bundle='window.evaSnapshot='+data+';\n'+'\n;\n'.join(read(name) for name in scripts)
+for nct,record in json.loads(read('access.json')).items():
+    assert re.fullmatch(r'NCT[0-9]{8}', nct) and record['source'].startswith('https://')
+    assert re.fullmatch(r'\d{4}-\d{2}-\d{2}', record['updated'])
+    for site in record['satellites']:
+        assert site['primary'] and site['name'] and site['source'].startswith('https://')
+        assert re.fullmatch(r'\d{4}',site['postcode'])
+bundle='window.evaAccess='+read('access.json')+';window.evaSnapshot='+data+';\n'+'\n;\n'.join(read(name) for name in scripts)
 version=hashlib.sha256(bundle.encode()).hexdigest()[:16]
 (root/'finder-app.js').write_text(bundle)
 startup='<script data-app="./finder-app.js?v='+version+'">'+read('start.js')+'</script>'

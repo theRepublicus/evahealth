@@ -76,13 +76,21 @@ def related(s):
  candidates=[t for t in rows if t['category']==s['category'] and t['id']!=s['id']]
  return sorted(candidates,key=lambda t:(-score(t),t['id']))[:3]
 
+access=json.loads(Path('access.json').read_text())
 for s in rows:
  n=s['id']
+ record=access.get(n,{})
+ travel='Eva hasn’t confirmed remote visits or a local partner hospital. Could your local hospital join this trial as a satellite site?'
+ if record.get('updated')==s['updated']:
+  travel=' '.join(e(record.get(k,'')) for k in ('remote','local','onsite'))+f' <a href="{e(record["source"])}">Study record</a>'
+  for satellite in record['satellites']:
+   travel+=f' <a href="{e(satellite["source"])}">{e(satellite["name"])} · Satellite of {e(satellite["primary"])}</a>'
  assert re.fullmatch('NCT[0-9]{8}',n)
  s['url']=base+url(s)
  body=f'''<div class="studyLabel">{s["category"]}</div><p class="studyIntro">{e(s["what"])}</p><aside class="audience"><h2>Who it’s for</h2><p>{e(s["who"].rstrip("."))}.</p><small>The study team makes the final decision.</small></aside>
  <div class="studyLinks"><a class="cta" href="/finder.html#{n}">Could I join? →</a><a href="#locations">View locations ↓</a></div>
  <h2>What’s involved</h2><p>{e(s["participation"])}</p>
+ <h2>Can I take part closer to home?</h2><p>{travel}</p>
  <h2 id="locations">Australian locations</h2><p class="recordNote">Listed as open on {pretty}. Call before you travel.</p><ul>'''
  for l in sorted(s['locations'],key=lambda l:(l['state'],l['city'])):
   name=e(l['name'])

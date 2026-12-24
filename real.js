@@ -43,11 +43,17 @@ function updateSaved(){
  $('.closing h2').textContent=hasSaved?'Pick up where you left off':'Find a trial near you'
  $('.closing p').textContent=hasSaved?'Your saved trials are on this browser.':'Answer a few questions to narrow your search.'
  $('.footSaved').hidden=home||(mode==='list'&&book)
- $('#saved').setAttribute('aria-label','My trials'+(saved.size?' ('+saved.size+')':''))
-
- $("#saved").hidden=home?!hasSaved:book
- $(".insideNav").hidden=!book&&(mode==="list"||mode==="detail"&&!history.state?.fromHome)
- $('#saved').innerHTML=icon('heart',17,saved.size?'#fda6ba':'none')+' My trials'+(saved.size?' ('+saved.size+')':'')}
+ const savedTab=$('#saved'),trialsTab=$('.insideNav')
+ const savedLabel=home?'My trials'+(saved.size?' ('+saved.size+')':''):'Saved'
+ savedTab.hidden=home&&!hasSaved
+ trialsTab.hidden=home
+ savedTab.setAttribute('aria-label',savedLabel)
+ savedTab.innerHTML=home?icon('heart',17,'#fda6ba')+' '+savedLabel:savedLabel
+ for(const tab of [trialsTab,savedTab]){
+  if(!home&&tab===(book?savedTab:trialsTab))tab.setAttribute('aria-current','page')
+  else tab.removeAttribute('aria-current')
+ }
+}
 function toast(s){clearTimeout(timer);$('#toast').textContent=s;timer=setTimeout(()=>$('#toast').textContent='',3500)}
 function popup(html){modal.innerHTML='<button aria-label="Close" class="close" onclick="modal.close()">'+icon('close')+'</button>'+html;if(!modal.open)modal.showModal();modal.scrollTop=0;const heading=modal.querySelector('h2');if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true})}}
 function about(){popup(`<h2>Data &amp; privacy</h2>
@@ -212,12 +218,11 @@ function searchSites(s,sites,query){
  const words=searchKey(query).split(' ').filter(word=>!s.search.includes(word))
  return words.length?sites.filter(l=>words.every(word=>l.searchKey.includes(word))):sites
 }
-function pool(maxKm=radius(),a=answers,code=originCode(),only=limOnly,query=term){
- return all.filter(s=>book?saved.has(s.id):!bad(s,a)&&searchSites(s,cardSites(s,maxKm,code),query).some(l=>!only||verifiedSite(s,l)))
+function pool(maxKm=radius(),a=answers,code=originCode(),only=limOnly,query=term,remote=accessOnly){
+ return all.filter(s=>book?saved.has(s.id):(!remote||accessFor(s))&&!bad(s,a)&&searchSites(s,cardSites(s,maxKm,code),query).some(l=>!only||verifiedSite(s,l)))
 }
 const originCode=()=>typeof answers[4]==='string'?answers[4]:''
-function siteKm(l,code=originCode()){
- if(!code)return Infinity
+function sitePoint(l){
  const zip=l.zip.match(/^(?:[A-Z]{2,3}\s*|0)?(\d{4})$/i)?.[1]
  // Prefer the specific campus area for known generic or conflicting registry addresses.
  const area=({
@@ -230,7 +235,11 @@ function siteKm(l,code=originCode()){
   'Melbourne|Peter MacCallum Cancer Centre-East Melbourne':'3002'
  })[l.city+'|'+siteLabel(l)] || (/^Melbourne( VIC)?$/.test(l.city)&&/^Peter MacCallum Cancer Cent/i.test(siteLabel(l))?'3052':zip)
  const point=postalPoints[area]||localityPoints[l.city]||(l.city==='Newcastle'&&/Calvary Mater/i.test(l.name)?postalPoints['2298']:null)
- if(!point)return Infinity
+ return point
+}
+function siteKm(l,code=originCode()){
+ const point=sitePoint(l)
+ if(!code||!point)return Infinity
  const [a,b]=postalPoints[code], [c,d]=point, rad=Math.PI/180
  const h=Math.sin((a-c)*rad/2)**2+Math.cos(a*rad)*Math.cos(c*rad)*Math.sin((b-d)*rad/2)**2
  return 12742*Math.asin(Math.sqrt(Math.min(1,h)))
@@ -345,7 +354,7 @@ function filtered(){
 function switchCat(i){editingAnswer=null;category=i;limit=9;draw()}
 function clearAll(){
  if(pillIndices().length&&!confirm('Clear your location and health answers across all trials? Saved trials will stay.'))return
- modal.close();lastInline=null;chosen.clear();limOnly=false;term='';locationFilter='';answers={};persist();limit=9;browse()}
+ modal.close();lastInline=null;chosen.clear();accessOnly=false;limOnly=false;term='';locationFilter='';answers={};persist();limit=9;browse()}
 function browse(){if(mode==='list'&&!book)history.replaceState(null,'','#results');else history.pushState(null,'','#results');book=false;showList()}
 const dashboardTabs=["saved","recommended"]
 function shortlist(tab='saved'){
@@ -357,6 +366,8 @@ function shortlist(tab='saved'){
 function filterPanel(){
  if(editingAnswer!==null){editingAnswer=null;draw()}
  const rows=filtered(),count=matching(radius(),answers,originCode(),true).length
+ const remoteRows=pool(radius(),answers,originCode(),limOnly,term,true)
+ const here=remoteRows.filter(s=>s.type===choices[category]).length
  const more=useful().some(i=>!(i in answers))
  const health=[0,1,2,3].find(i=>!(i in answers)&&rows.some(s=>tests(s).some(t=>t[0]===i)))
  popup(`<div class="kicker">${choices[category]}</div><h2>Filter studies</h2>
@@ -364,6 +375,8 @@ function filterPanel(){
  <button class="edit" onclick="locationPrompt(true)">Postcode <span>${originCode()||'Add postcode'} →</span></button>
  <button class="edit" onclick="travelPrompt()">Travel distance <span>${isFinite(radius())?radius()+' km':'Anywhere'} →</span></button>
  <label>State or territory<select id="region" onchange="locationFilter=this.value;chosen.clear();limit=9;draw();$('#region').focus()"><option value="">All Australia</option>${Object.entries(regions).map(([n,c])=>`<option value="${c}" ${c===locationFilter?'selected':''}>${n}</option>`).join('')}</select></label>
+ <label><input id="accessOnly" type="checkbox" ${accessOnly?'checked':''} onchange="accessOnly=this.checked;limit=9;draw();$('#accessOnly').focus()">Confirmed remote or local visits (${here})</label>
+ ${!here&&remoteRows.length?`<button class="help" onclick="modal.close();accessOnly=true;switchCat(1-category)">See ${trialTotal(remoteRows.length)} with remote or local visits in ${choices[1-category].toLowerCase()} →</button>`:'<small>Some visits may still require travel.</small>'}
  <label><input id="limOnly" type="checkbox" ${limOnly?'checked':''} onchange="limOnly=this.checked;history.replaceState(null,'',limOnly?'#verified':'#results');limit=9;draw();$('#limOnly').focus()">Kinghorn listings only (${count})</label>
  <small>Other hospitals may also offer these trials.</small>
  <button class="edit" onclick="${health!=null?'refine(&quot;&quot;,'+health+')':'review()'}">${health!=null?'Health questions':'Review my answers'}<span>→</span></button>
@@ -378,7 +391,7 @@ function showList(initial=false){
  editingAnswer=null
  mode='list';token++;focused='';updateSaved()
  main.innerHTML=`<section class="wide results">
- ${book?'<div class="myTrialsHeading vista"><h1>My trials</h1><span class="vistaArt" aria-hidden="true">'+studyIllustration(1)+'</span></div>':`
+ ${book?'<div class="myTrialsHeading vista"><h1>Saved trials</h1><span class="vistaArt" aria-hidden="true">'+studyIllustration(1)+'</span></div>':`
  <div class="categoryHeading vista"><h1></h1><span class="vistaArt" aria-hidden="true"></span><button id="switchCategory" onclick="switchCat(1-category)"></button></div>
  <div class="searchRow"><label>${icon('search',19)}<input id="query" type="search" aria-label="Search by treatment, hospital, suburb or trial ID" placeholder="Search trials" value="${esc(term)}" oninput="searchTrials(this.value)"></label>
  <button class="primary" id="refine" onclick="filterPanel()">${icon('filter',18)} <span>Add filters</span></button></div>
@@ -498,18 +511,8 @@ function answerInline(i,value){
  answers[i]=value
  if(i===4)sortBy='near'
  editingAnswer=i===4&&!(5 in answers)?5:null
- const panel=$('#hits section.filterNext')
- if(sequence&&panel){
-  const rows=filtered()
-  const next=rows.length&&nextFilter(rows,true)
-  if(next&&next.includes('id="inlineQuestion"')){
-   persist()
-   panel.outerHTML=next
-   focusInline()
-   return
-  }
- }
- redrawInline()
+ // Questions, filters and every card must reflect the same answer snapshot.
+ redrawInline(sequence)
 }
 function undoInline(){
  if(!lastInline)return
@@ -521,10 +524,10 @@ function undoInline(){
  editingAnswer=null
  redrawInline()
 }
-function redrawInline(){
+function redrawInline(inProgress=false){
  persist()
  limit=9
- draw()
+ draw(inProgress)
  focusInline()
 }
 function focusInline(){
@@ -533,7 +536,7 @@ function focusInline(){
  const box=heading.getBoundingClientRect()
  if(box.top<0||box.bottom>innerHeight-80)heading.scrollIntoView({block:'start'})
 }
-function draw(){
+function draw(inProgress=false){
  if(mode==='list'&&modal.open&&modal.querySelector('.answerChoice'))return
  updateSaved()
  if(mode==='home')return refreshHome()
@@ -558,7 +561,7 @@ function draw(){
  $('#resultTotal').textContent=ready?rows.length+(rows.length===1?' study':' studies'):'Loading…'
  $('#near').hidden=!!originCode()&&answers[5]>=0
  $('#near').innerHTML=icon('pin',16)+(originCode()?'Set travel distance':'Add postcode')
- $('#activeScope').textContent=[locationFilter,limOnly?'Kinghorn':''].filter(Boolean).join(' · ')
+ $('#activeScope').textContent=[locationFilter,limOnly?'Kinghorn':'',accessOnly?'Remote or local visits':''].filter(Boolean).join(' · ')
  $('#activeScope').hidden=!$('#activeScope').textContent
  const source=$('#source')
  source.parentElement.dataset.state=checking||!statusText?'loading':live?'live':'offline'
@@ -569,7 +572,7 @@ function draw(){
  $('#hits').innerHTML=`<div class="sr" role="status">${countText()}</div>
  ${!checking&&!live&&ready?`<div class="cacheNote">As of ${date(stamp)} · Confirm openings. <button class="help" onclick="load()">Refresh</button></div>`:''}
  ${answerPills()}
- ${rows.length||editingAnswer!==null?nextFilter(rows):''}
+ ${rows.length||editingAnswer!==null?nextFilter(rows,inProgress===true):''}
  ${rows.length?`<h2 class="sr">Study results</h2><div class="${listLayout?'studyList':'cards'}">${rows.slice(0,limit).map(card).join('')}</div>`:ready?'':checking?'Loading studies…':'Unable to load studies.'}
  ${rows.length>limit?`<button class="pill more" onclick="showMore()">Show ${Math.min(9,rows.length-limit)} more · ${rows.length-limit} left ↓</button>`:ready?moreOptions(rows,p):''}
 `
@@ -614,30 +617,26 @@ function countText(){
 function updateHint(){
  const btn=$('#refine')
  if(!btn)return
- const n=Number(!!locationFilter)+Number(limOnly)+pillIndices().filter(i=>answers[i]!==-1).length
+ const n=Number(!!locationFilter)+Number(limOnly)+Number(accessOnly)+pillIndices().filter(i=>answers[i]!==-1).length
  const complete=n>0
  btn.querySelector('span').textContent=complete?'Filters ('+n+')':'Add filters'
  if(!hinted&&!modal.open&&!complete&&ready){hinted=true;btn.classList.add('prompt')}
 }
 modal.addEventListener('close',updateHint)
-// Keep a study's answers private to the dialog until the last step or Show results.
-function applyCardChecks(id,draft){
+// Answers are shared immediately. Defer only the visual refresh until the dialog closes.
+function finishCardChecks(id,changes){
  const study=findStudy(id)
- modal.close()
- const keys=Object.keys(draft)
- if(!keys.length)return
- if(mode!=='list'||!study||keys.some(k=>!tests(study).some(row=>row[0]===Number(k))))return toast('Study updated. Please check the latest requirements.')
+ const keys=Object.keys(changes)
+ if(mode!=='list'||modal.open)return
+ if(keys.some(k=>answers[k]!==changes[k]))return draw()
+ if(!study||keys.some(k=>!tests(study).some(row=>row[0]===Number(k))))return draw()
  const cards=()=>Array.from(document.querySelectorAll('#hits [data-study]'))
  const original=cards().find(el=>el.dataset.study===id)
  const anchor=el=>el?.querySelector('.scorePanel,.cardCheck,.fit,.cardBottom')
  const y=anchor(original)?.getBoundingClientRect().top
  const index=cards().indexOf(original)
- const previous=keys.map(k=>[k,answers[k]])
- const change={draft}
- lastInline=change
+ lastInline=changes
  editingAnswer=null
- Object.assign(answers,draft)
- persist()
  draw()
  const list=cards(),same=list.find(el=>el.dataset.study===id)
  const target=same||list[Math.min(index,list.length-1)]
@@ -652,18 +651,16 @@ function applyCardChecks(id,draft){
  focus?.focus({preventScroll:true})
  const {matches,rows,failed}=checkResults(study)
  const message=failed.length?(same?'Saved study conflicts with this answer.':'This study no longer matches your answers.'):
-  keys.every(k=>draft[k]===-1)?'Marked as unsure. No studies ruled out.':
+  keys.every(k=>changes[k]===-1)?'Marked as unsure. No studies ruled out.':
   `${matches.length} of ${rows.length} checks met. Matches updated across studies.`
  clearTimeout(timer)
  const note=$('#toast'),undo=document.createElement('button')
  undo.textContent='Undo'
  note.replaceChildren(message,' ',undo)
  undo.onclick=()=>{
-  if(lastInline!==change||keys.some(k=>answers[k]!==draft[k]))return toast('Review your current answers to make changes.')
-  for(const [k,v] of previous){
-   if(v===undefined)delete answers[k]
-   else answers[k]=v
-  }
+  if(lastInline!==changes||keys.some(k=>answers[k]!==changes[k]))return toast('Review your current answers to make changes.')
+  // Next check only adds unanswered fields, so Undo leaves earlier answers intact.
+  for(const k of keys)delete answers[k]
   lastInline=null;persist()
   if(mode==='list')draw()
   else if(findStudy(focused))updateCheck(findStudy(focused))
@@ -674,8 +671,13 @@ function applyCardChecks(id,draft){
  }
  timer=setTimeout(()=>note.replaceChildren(),8000)
 }
-function refine(id='',i=null,fromCard=false,draft={}){
+function refine(id='',i=null,fromCard=false,changes={}){
  const t=all.find(s=>s.id===id),steps=t?tests(t).map(x=>x[0]):originCode()||!(4 in answers)?[4,5,0,1,2,3]:[4,0,1,2,3]
+ if(fromCard){
+  if(!t||bad(t))return modal.close()
+  i=steps.find(k=>!(k in answers))
+  if(i===undefined)return modal.close()
+ }
  if(book&&!id)browse()
  if(!t&&i!==null&&i<4&&!(4 in answers)){answers[4]=-1;steps.splice(1,1)}
  if(i===null)i=steps.find(k=>!(k in answers)&&(t||k>3||!ready||filtered().some(s=>tests(s).some(r=>r[0]===k))))
@@ -685,8 +687,8 @@ function refine(id='',i=null,fromCard=false,draft={}){
  if(i===5)return travelPrompt(true)
  const [q,opts]=quiz[i]
  const item=t&&tests(t).find(row=>row[0]===i)
- const answered=steps.filter(k=>k in answers||k in draft).length
- const remaining=steps.filter(k=>k!==i&&!(k in answers)&&!(k in draft))
+ const answered=steps.filter(k=>k in answers).length
+ const remaining=steps.filter(k=>k!==i&&!(k in answers))
  const header=t?`<div class="studyProgress">
  <div><span class="kicker">Study check</span><span id="answeredLabel">${answered} of ${steps.length} answered</span></div>
  <progress aria-label="Questions answered" value="${answered}" max="${steps.length}"></progress></div>`:
@@ -700,19 +702,21 @@ function refine(id='',i=null,fromCard=false,draft={}){
  <p class="feedback">${fromCard?'Your answer updates all studies.':t?'Only the study team can say if you can join.':'<span id="studyCount">'+countText()+'</span>'}</p>
  <div class="row"><button class="help" onclick="modal.close()">${fromCard?'Show results':t?'Back to study':Object.keys(answers).length?'Show results':'Skip to trials'}</button>${fromCard?'':`<button class="help" onclick="review('${id}')">Review answers</button>`}</div>
  ${t?`<div class="studyCriteria">${official(id,'Read the full study rules','#eligibility')}</div>`:''}`)
- if(fromCard){
-  modal.querySelector('.row button.help').onclick=()=>applyCardChecks(id,draft)
-  modal.querySelector('.close').setAttribute('aria-label','Cancel study check')
- }
  if(!t){
   if(i===0)$('#ageAnswer').oninput=refreshOptions
   refreshOptions()
  }
  window.pick=v=>{
  if(fromCard){
-  draft[i]=v
-  if(remaining.length)return refine(id,remaining[0],true,draft)
-  return applyCardChecks(id,draft)
+  if(i in answers)return refine(id,null,true,changes)
+  if(!Object.keys(changes).length){
+   modal.addEventListener('close',()=>finishCardChecks(id,changes),{once:true})
+  }
+  changes[i]=answers[i]=v
+  lastInline=null
+  editingAnswer=null
+  persist()
+  return refine(id,null,true,changes)
  }
  answers[i]=v;lastInline=null;persist();limit=9
  const current=id&&findStudy(id)
@@ -882,7 +886,7 @@ load().then(()=>{
 
 
 // Links from guides and directories enter the same homepage controls.
-if(mode==='home' && ['#how','#questions','#quiz'].includes(location.hash)){
+if(mode==='home' && ['#teletrials','#how','#questions','#quiz'].includes(location.hash)){
  const action=location.hash.slice(1)
  history.replaceState(null,'',location.pathname)
  if(action==='quiz')startQuiz()

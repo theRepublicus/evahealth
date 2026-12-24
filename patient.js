@@ -350,8 +350,8 @@ function relevance(s){
  const result=checkResults(s)
  if(result.failed.length)return '<div class="fit changed">Check your updated answers</div>'
  const {matches,rows}=result
- const next=rows.find(([i])=>!(i in answers))||rows.find(([i])=>answers[i]===-1)
- const action=next?`<button class="cardCheck" type="button" onclick="refine('${s.id}',${next[0]},true)"><span>${answers[next[0]]===-1?'Review check':'Next check'} · ${esc(sharedFields[next[0]]||next[1])}</span><span aria-hidden="true">→</span></button>`:''
+ const next=rows.find(([i])=>!(i in answers))
+ const action=next?`<button class="cardCheck" type="button" onclick="refine('${s.id}',null,true)"><span>Next check · ${esc(sharedFields[next[0]]||next[1])}</span><span aria-hidden="true">→</span></button>`:''
  if(!matches.length){
   const relatedTopics=flags(s)
   if(!relatedTopics.length)return action?`<div class="fit startCheck">${action}</div>`:''
@@ -427,7 +427,7 @@ function studyRow(s){
  return `<article class="trial scanRow" data-study="${s.id}">
  <div class="rowMain"><h3 class="trialTitle"><button class="openTitle" aria-label="View study · ${esc(s.name)}" onclick="openTrial('${s.id}')"></button>${medicalText(s.name)}</h3>
  ${locationStrip(s)}
- <div class="rowMeta">${listingBadge(s.id,true)}<details class="rowSummary"><summary>Study summary</summary>
+ <div class="rowMeta">${visitBadge(s)}${listingBadge(s.id,true)}<details class="rowSummary"><summary>Study summary</summary>
  ${cardBrief(s)}<small>${live?'Recruiting':'Snapshot'} · ${s.id}</small></details></div></div>
  <div class="rowMatch">${relevance(s)}</div>
  <div class="rowActions"><button class="primary" onclick="openTrial('${s.id}')">View study →</button>${saveAction(s)}</div>
@@ -440,11 +440,11 @@ function card(s){
  return `<article class="trial" data-study="${s.id}"><div class="copy">
  ${studyHeading(s,`<h3 class="trialTitle"><button class="openTitle" aria-label="View study · ${esc(s.name)}" onclick="openTrial('${s.id}')"></button>${medicalText(s.name)}</h3>`)}
  ${locationStrip(s)}
- ${compact?actions+savedTracker(s):''}
+ ${compact?actions+savedTracker(s)+savedVisits(s):''}
  ${(book?section==='saved':listLayout)?`<details class="listBrief"><summary>Study summary</summary>${cardBrief(s)}</details>`:cardBrief(s)}
  ${relevance(s)}
  ${compact?'':actions}
- <div class="sources">${listingBadge(s.id,true)}<span>${live?'Recruiting':'Snapshot'} · ${s.id}</span></div>
+ <div class="sources">${visitBadge(s)}${listingBadge(s.id,true)}<span>${live?'Recruiting':'Snapshot'} · ${s.id}</span></div>
  </div></article>`
 }
 
@@ -466,7 +466,7 @@ function enquiry(id){
  if(!s)return
  const site=selected(s)
  const place=unnamedSite(site)?siteLabel(site):[siteLabel(site),siteLabel(site).includes(site.city)?'':site.city,site.state].filter(Boolean).join(', ')
- const message=`Hello, I’m interested in study ${id} at ${place}. Is the breast cancer group open here? ${s.takeaways?.ask||'Could you tell me how often I would need to visit?'} How can I apply and do I need a referral?`
+ const message=`Hello, I’m interested in study ${id} at ${place}. Is the breast cancer group open here? ${s.takeaways?.ask||'Could you tell me how often I would need to visit?'} ${localQuestion(s)} How can I apply and do I need a referral?`
  popup(`<div class="enquiry"><div class="kicker">Study ${id}</div><h2>Contact the study team</h2>
  <strong>${esc(place)}</strong>
  <p>Ask if this hospital has places open. Contacting the team doesn’t sign you up.</p>
@@ -496,8 +496,11 @@ function recruitmentTiming(s,compact=false){
 const briefIcon='<svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.5 4c1.2 5.9 2.4 7.1 8 8.5-5.6 1.2-6.8 2.5-8 8.5-1.3-6-2.4-7.3-8.5-8.5C7.1 11.1 8.2 9.9 9.5 4ZM18 0c.6 3.4 1.5 4.2 5 5-3.5.7-4.4 1.6-5 5-.7-3.4-1.5-4.3-5-5 3.5-.8 4.3-1.6 5-5ZM19 15c.6 2.7 1.3 3.4 4 4-2.7.6-3.4 1.3-4 4-.6-2.7-1.3-3.4-4-4 2.7-.6 3.4-1.3 4-4Z"/></svg>'
 const briefTitle='Eva Summary'
 function cardBrief(s){
+ const summary=s.takeaways?.what||s.shortPlan
+ // Use the reviewed short description on dense cards. Keep full detail in the study.
+ const plan=summary?.length>110&&s.shortPlan?.length<summary.length?s.shortPlan:summary
  return `<div class="cardBrief">
- <div><b>What it is</b> · ${medicalText(s.takeaways?.what||s.shortPlan)}</div>
+ <div><b>What it is</b> · ${medicalText(plan)}</div>
  <div><b>Who it’s for</b> · ${medicalText(audience(s))}</div>
  <div>${esc(recruitmentTiming(s,true))}</div>
  </div>`
@@ -720,7 +723,7 @@ function openTrial(id){
  <aside class="station"><div class="sheet"><h2>Where can I take part?</h2><div id="studySites">${sitePanel(s)}</div><div class="sources" id="siteStatus">${listingBadge(id)}<span>${id}</span></div>
  <div class="applyDock"><button class="primary" id="contact" onclick="enquiry('${id}')"></button>
  <small id="contactHint"></small></div></div>
- <section class="sheet trialSteps">${stepGraphic(id)}</section></aside>
+ ${visitPanel(s)}<section class="sheet trialSteps">${stepGraphic(id)}</section></aside>
  <section class="sheet registry"><h2>Study details</h2>
  <div class="sources">${official(id,id)} · ${live?'Recruiting':'Snapshot only'} · ${esc(s.phase)} · Updated ${date(s.updated)}</div>
  <section id="eligibilitySummary"></section>
@@ -805,7 +808,7 @@ function broaden(kind,value){
  }
  if(kind==='words'){term='';$('#query').value=''}
  if(kind==='all'){
-  locationFilter='';limOnly=false;term='';$('#query').value=''
+  locationFilter='';accessOnly=false;limOnly=false;term='';$('#query').value=''
   if(location.hash==='#verified')history.replaceState(null,'','#results')
  }
  if(kind==='category')category=1-category
@@ -817,6 +820,10 @@ function moreOptions(rows,scope){
  const other=scope.filter(s=>s.type===choices[1-category]).length
  const anywhere=all.filter(s=>s.type===choices[category]&&!bad(s)&&s.sites.length).length
  const options=[]
+ if(!rows.length){
+  if(accessOnly)options.push(`<button onclick="accessOnly=false;draw()">Include visits of any kind</button>`)
+  if(all.some(s=>accessFor(s)&&!bad(s)))options.push(`<button onclick="showRemote()">Remote or local visits · All Australia and study types →</button>`)
+ }
  let reached=rows.length
  if(Number.isFinite(radius())){
   for(const [index,distance] of distances.entries()){
@@ -837,7 +844,7 @@ function moreOptions(rows,scope){
  if(other)options.push(`<button onclick="broaden('category')">View ${choices[1-category].toLowerCase()} (${other}) →</button>`)
  if(!options.length&&all.some(s=>s.type===choices[1-category]&&!bad(s)))options.push(`<button onclick="broaden('otherAll')">View ${choices[1-category].toLowerCase()} across Australia →</button>`)
  return `<section class="moreOptions" tabindex="-1"><h2>${rows.length?'More options':'Try a broader search'}</h2>
- <p>${options.length?'Keep your health answers and change your search.':'You can review your answers or check back for new studies.'}</p>
+ <p>${!rows.length&&accessOnly?'No confirmed remote or local visits match these filters. Other trials may still offer them.':options.length?'Keep your health answers and change your search.':'You can review your answers or check back for new studies.'}</p>
  <div>${options.join('')}<button class="help" onclick="filterPanel()">Review filters</button></div></section>`
 }
 
@@ -915,7 +922,7 @@ function brief(ids){
  button.disabled=true;note.textContent='Preparing your PDF…'
  const labels=[...modal.querySelectorAll('[name=answer]:checked')].map(x=>(sharedFields[x.value]||quiz[+x.value][0])+' · '+answerName(+x.value))
  try{
- if(!window.downloadReal)await new Promise((resolve,reject)=>{const el=document.createElement('script');el.src='./pdf-tools.js?v=appointment1';el.onload=resolve;el.onerror=reject;document.body.append(el)})
+ if(!window.downloadReal)await new Promise((resolve,reject)=>{const el=document.createElement('script');el.src='./pdf-tools.js?v=visits2';el.onload=resolve;el.onerror=reject;document.body.append(el)})
  await Promise.all(picked.map(fullRecord))
  await downloadReal(picked,labels,sites)
  note.textContent='PDF ready. Check your downloads.'

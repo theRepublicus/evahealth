@@ -293,7 +293,7 @@ const screeningQuestions={
   "Has your team confirmed that you are postmenopausal?"
  ],
  "ecog": [
-  "Activity score",
+  "ECOG activity score",
   "What is your most recent ECOG activity score, as confirmed by your team?"
  ],
  "cps": [

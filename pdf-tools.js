@@ -92,7 +92,10 @@ async function downloadReal(studies,labels,sites){
  line('Study rules to check with the team',14,bold)
  for(const [,label,req] of tests(s))line(label+' · '+req,11)
  if(labels.length){line('Answers I chose to share',14,bold);labels.forEach(v=>line(v,11))}
+ line('Taking part closer to home',14,bold)
+ for(const note of visitNotes(s).split('\n'))line(note,11)
  line('Questions for my cancer doctor',14,bold)
+ line(localQuestion(s))
  line('Is this group open at my hospital? Would I need a referral? Which tests and visits would I need?')
  line('Only the study team can say if you can join. Check current openings before travelling.',10)
  }

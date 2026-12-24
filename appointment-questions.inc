@@ -11,6 +11,7 @@
 <label><input type="checkbox">What benefits and side effects are known, and what’s still uncertain?</label>
 <label><input type="checkbox">What happens if I decide to stop?</label></fieldset>
 <fieldset><legend>Visits and costs</legend>
+<label><input type="checkbox">Could I have some visits by phone or video? Could my local hospital join as a satellite site for this trial?</label>
 <label><input type="checkbox">How often will I visit the hospital, and for how long?</label>
 <label><input type="checkbox">Which travel, tests and treatment costs will the study cover?</label>
 <label><input type="checkbox">Who can I call between visits if I feel unwell?</label></fieldset>
