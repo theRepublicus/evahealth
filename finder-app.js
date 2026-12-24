@@ -2078,9 +2078,6 @@ function updateSaved(){
  $('.footSaved').hidden=home||(mode==='list'&&book)
  const savedTab=$('#saved'),trialsTab=$('.insideNav')
  savedTab.textContent=hasSaved?'Saved ('+saved.size+')':'Saved'
- const trialsLink=$('.siteNav a:last-child')
- if(home)trialsLink.removeAttribute('aria-current')
- else trialsLink.setAttribute('aria-current','true')
  for(const tab of [trialsTab,savedTab]){
   if(!home&&tab===(book?savedTab:trialsTab))tab.setAttribute('aria-current','page')
   else tab.removeAttribute('aria-current')
@@ -2917,6 +2914,12 @@ load().then(()=>{
 })
 
 
+// The header's quiz link opens the questions in place instead of reloading.
+$('.quizCta').addEventListener('click',e=>{
+ if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
+ e.preventDefault()
+ startQuiz()
+})
 // Links from guides and directories enter the same homepage controls.
 if(mode==='home' && ['#teletrials','#how','#questions','#quiz'].includes(location.hash)){
  const action=location.hash.slice(1)

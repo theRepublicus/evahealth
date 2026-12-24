@@ -165,9 +165,7 @@ for pagefile in root.glob('**/index.html'):
  content=pagefile.read_text().replace('</head>',f'<script defer src="/public-words.js?v={wordversion}"></script></head>',1)
  original=re.search(r'<header[^>]*>.*?</header>',content,re.S)[0]
  extra=''.join(a for a in re.findall(r'<a [^>]+>[^<]+</a>',original) if '#saved' not in a and re.search(r'href="[^"]+"',a)[0] not in content.split('<footer>')[-1])
- section=pagefile.relative_to(root).parts[0]
- here=mast.replace('#results">','#results" aria-current="true">') if section in ('studies','cities','hospitals','treatments') else mast
- content=content.replace(original,here,1)
+ content=content.replace(original,mast,1)
  closing='</div></footer>' if '<footer><div class="wrap">' in content else '</footer>'
  content=content.replace(closing,extra+Path('site-links.html').read_text().strip()+closing,1)
  # These tiny styles are cheaper inline than a chain of blocking requests.

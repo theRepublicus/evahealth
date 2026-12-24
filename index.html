@@ -1373,12 +1373,14 @@ body .trial .sources:has(.visitBadge){flex-wrap:wrap}
  body .savedRows .trial .copy{grid-template-areas:"title steps" "location steps" "visits steps" "summary fit" "source buttons"}
 }
 </style><style>/* The same two links head every Eva page and the community forum. Keep the forum's copy in step. */
-body header nav.siteNav{display:flex;flex:none;width:auto;min-width:0;justify-content:flex-start;flex-wrap:nowrap;align-items:center;gap:2px!important;margin:0;padding:3px;background:#fffdfa;border:1px solid #e5cfcb;border-radius:32px;box-sizing:border-box}
-body header nav.siteNav>a{display:inline-flex!important;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border:0;border-radius:28px;background:none;color:#381c34;font:600 15px/1.2 Inter,-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;letter-spacing:0;text-decoration:none;white-space:nowrap}
+body header nav.siteNav{display:flex;flex:none;width:auto;min-width:0;justify-content:flex-end;flex-wrap:nowrap;align-items:center;gap:8px!important;margin:0;padding:0;background:none;border:0}
+body header nav.siteNav>a{display:inline-flex!important;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:0;border-radius:28px;background:none;color:#381c34;font:600 16px/1.2 Inter,-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;letter-spacing:0;text-decoration:none;white-space:nowrap}
 body header nav.siteNav>a:hover{background:#ffe4e9;color:#381c34}
-body header nav.siteNav>a[aria-current]{background:#381c34;color:#fff}
+body header nav.siteNav>a.quizCta{padding:0 22px;background:#a51f50;color:#fff}
+body header nav.siteNav>a.quizCta:hover{background:#381c34;color:#fff}
 body header nav.siteNav>a:focus-visible{outline:3px solid #93264d;outline-offset:2px}
-@media(max-width:420px){body header nav.siteNav>a{padding:0 12px;font-size:14px}}
+@media(max-width:420px){body header nav.siteNav{gap:2px!important}body header nav.siteNav>a{padding:0 10px;font-size:15px}body header nav.siteNav>a.quizCta{padding:0 15px}}
+@media(max-width:360px){body header nav.siteNav{gap:0!important}body header nav.siteNav>a{padding:0 4px;font-size:13px}body header nav.siteNav>a.quizCta{padding:0 9px}}
 .siteLinks{display:flex;flex-wrap:wrap;gap:0 24px;width:100%;margin:0;padding:0}
 .siteLinks a{display:inline-flex;align-items:center;min-height:44px}
 .trialTabs{display:flex;gap:26px;padding:0 6%;background:var(--paper,#fffdfa);border-bottom:1px solid var(--edge,#ead9d5)}
@@ -1719,7 +1721,7 @@ form:focus-within{box-shadow:0 0 0 4px #a51f5022,0 12px 28px #6e214619}
 <details><summary><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3M12 15v2"/></svg>What happens to my information?</summary><p>Eva estimates distances on your device. Anyone using this browser can see saved trials and any answers you choose to remember.</p></details>
 </div></section>
 </template>
-<header><div class="inline"><button class="logo" onclick="homePage()" aria-label="Eva trial finder"><svg width="39" height="39" viewBox="-24 -24 48 48" fill="#f15b72"><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(0)"/><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(45)"/><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(90)"/><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(135)"/><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(180)"/><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(225)"/><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(270)"/><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(315)"/><circle r="5" fill="#ffbf64"/></svg>eva</button><span class="brand">Breast cancer trial finder</span></div><nav class="siteNav" aria-label="Eva"><a href="https://eva-community.jack-3ac.workers.dev/">Community forum</a><a href="/finder.html#results">Trials</a></nav></header><div class="trialTabs"><button class="insideNav" onclick="browse()">All trials</button><button id="saved" onclick="shortlist()">Saved</button></div>
+<header><div class="inline"><button class="logo" onclick="homePage()" aria-label="Eva trial finder"><svg width="39" height="39" viewBox="-24 -24 48 48" fill="#f15b72"><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(0)"/><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(45)"/><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(90)"/><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(135)"/><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(180)"/><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(225)"/><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(270)"/><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(315)"/><circle r="5" fill="#ffbf64"/></svg>eva</button><span class="brand">Breast cancer trial finder</span></div><nav class="siteNav" aria-label="Eva"><a href="https://eva-community.jack-3ac.workers.dev/">Community forum</a><a class="quizCta" href="/#quiz">Guided quiz</a></nav></header><div class="trialTabs"><button class="insideNav" onclick="browse()">All trials</button><button id="saved" onclick="shortlist()">Saved</button></div>
 <main><h1>Find breast cancer trials near you</h1><p>Explore Australian hospitals, check study requirements and save studies for your cancer doctor.</p><a href="/studies/">Browse all studies</a></main>
 <footer id="evaFooter">
  <div class="closing">
@@ -1738,7 +1740,7 @@ form:focus-within{box-shadow:0 0 0 4px #a51f5022,0 12px 28px #6e214619}
  </div>
 </footer>
 
-<dialog></dialog><div id="toast" role="status"></div><script data-app="./finder-app.js?v=6676fdce4f40ca36">// Paint the homepage before loading matching, postcode data and the trial snapshot.
+<dialog></dialog><div id="toast" role="status"></div><script data-app="./finder-app.js?v=3e189e10c0ceca69">// Paint the homepage before loading matching, postcode data and the trial snapshot.
 (()=>{
  const src=document.currentScript.dataset.app
  const home=!location.pathname.endsWith('/finder.html')&&!location.hash
