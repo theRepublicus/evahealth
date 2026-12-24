@@ -12,38 +12,26 @@
 #care #biopsy:before{content:'+ ';font-size:18px}
 #controls label{display:flex;align-items:center;gap:10px}
 #controls select,#clinic select{width:auto;margin:0}
-#care #rated{width:20px;min-height:20px;margin:0;accent-color:#a51f50}
+#care #controls input{width:20px;min-height:20px;margin:0;accent-color:#a51f50}
 #totalcare,.loc{font-size:15px;color:#674e60;line-height:1.5}
 #totalcare{margin:16px 0}
 #care h2{margin:0 0 6px;font-size:clamp(26px,4vw,34px);line-height:1.2}
 #care small{font:600 15px system-ui;vertical-align:middle;background:#f6eae6;border-radius:20px;padding:4px 10px}
 #care p{font-size:16px;margin:6px 0 16px}
 #providers .specialty{margin:34px 0}
-#providers ul{margin:12px 0;padding:0;list-style:none;border:1px solid #ecdcd7;border-radius:18px;background:white}
-#providers li{margin:0;padding:18px 22px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(150px,1fr) minmax(155px,.8fr);gap:12px;align-items:center;overflow-wrap:anywhere}
-#providers li+li{border-top:1px solid #eee2de}
-#providers li::before{display:none}
-#providers strong{font-size:18px;font-weight:670}
-#providers details{background:none;border:0;margin:0;padding:0;font-size:15px}
-#providers summary{cursor:pointer;padding:6px 0;color:#65495a}
 #care .tag{display:inline-block;font-size:14px;line-height:1.4;font-weight:600;background:#f4f0f1;color:#644d5c;padding:5px 10px;border-radius:9px}
 #care .yes{color:#006347;background:#e0f5e9}
-#care .rating{font-size:15px;line-height:1.5}
-#providers li>:last-child{text-align:right}
 #san{padding:20px;background:white;border:1px solid #efdbd5;border-radius:18px;margin:20px 0}
 #san h3{margin:0 0 10px}
 .careInfo{border-top:1px solid #efe2dc;padding:16px 0;font-size:16px}
 .careInfo summary{font-weight:650;cursor:pointer;color:#921944}
 @media(max-width:740px){
 #care .careFilters{grid-template-columns:1fr;padding:16px;gap:10px}
-#providers li{padding:14px;grid-template-columns:1fr 1fr;gap:6px}
-#providers li>:first-child,#providers li:has(details[open]) details{grid-column:1/-1}
-#providers li:has(details[open])>:last-child{text-align:left;grid-column:1/-1}
 #care .toolbar button{font-size:14px;padding-inline:0}
 #controls label{flex-wrap:wrap}
 }
 #care small{display:inline-block;width:auto;margin:0}
-#providers li,#providers ul,#providers details{max-width:none}
+
 @media(max-width:740px){
 #care .careFilters{grid-template-columns:minmax(0,1fr) 105px}
 #care label:first-child{grid-column:1/-1}
@@ -53,3 +41,28 @@
 #providers .specialty{margin:22px 0}
 }
 @media(max-width:365px){#care .careFilters{grid-template-columns:1fr}}
+#providers table{border-collapse:separate;border-spacing:0;width:100%;max-width:none;table-layout:fixed;border:1px solid #eadbd7;border-radius:18px;overflow:hidden;background:white;font-size:15px;line-height:1.45;margin:16px 0;text-align:left}
+#providers th,#providers td{padding:16px;text-align:left;vertical-align:top;overflow-wrap:anywhere;border:0}
+#providers thead th{background:#f8efeb;font-size:14px;font-weight:650;color:#614454;padding-block:12px}
+#providers th:first-child{width:31%}
+#providers th:nth-child(2){width:18%}
+#providers th:nth-child(3){width:30%}
+#providers tbody th{font-size:17px;font-weight:680}
+#providers tbody tr+tr>*{border-top:1px solid #f0e5e2}
+#providers .loc{font-weight:400}
+#providers .note{margin:0;padding:0;border:0;background:none;font-size:15px}
+#providers .note div{color:#624657;padding:8px 0;font-size:14px}
+#providers .note p{font-size:15px;margin:5px 0}
+#providers .sources span{display:none}
+#providers a{font-size:15px;display:block;padding:3px 0;text-underline-offset:3px}
+@media(max-width:870px){
+#providers table,#providers tbody{display:block}
+#providers thead{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+#providers tbody tr{display:grid;grid-template-columns:1fr auto;gap:8px;padding:16px}
+#providers tbody tr+tr{border-top:1px solid #eadbd7}
+#providers tbody tr>*{padding:0!important;width:auto!important;border:0!important}
+#providers .feedback,#providers .sources{grid-column:1/-1}
+#providers .sources{display:flex;flex-wrap:wrap;align-items:center;gap:0 12px}
+#providers .sources span{display:block;font-weight:600;font-size:14px}
+#providers a{padding:6px 0}
+}

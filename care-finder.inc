@@ -20,14 +20,15 @@
 <ul><li>Do you perform MRI-guided breast biopsy at this location?</li><li>Can I book as a public patient? What will I pay?</li><li>Which referral and scans do you need? How soon can I come in?</li></ul>
 </div>
 <div id="controls"><label>Listing status <select id="status"><option value="">Verified first</option><option>Verified</option><option>Unverified</option></select></label>
-<label><input id="rated" type="checkbox"> With user reviews</label></div>
+<label><input id="rated" type="checkbox"> With user reviews</label><label><input id="community" type="checkbox"> BCNA discussions</label></div>
 <div id="totalcare" role="status">Loading listings…</div>
 <div id="providers"></div>
 </div>
 <details class="careInfo"><summary>How listings and reviews work</summary>
 <p>Verified means BreastSurgANZ and Canrefer list the same name and suburb. Unverified means Eva could not match both. This checks directory details only. It does not assess registration, care quality or availability.</p>
 <p>On 24 December 2026 we checked selected breast surgeon profiles. Doctify scores show the average and number of user reviews at the time we checked. Follow the link to read current reviews. A missing score means we have no confirmed rating.</p>
-<p>Coverage varies. BreastSurgANZ covers surgeons nationally. Other named specialists come from a selection of Canrefer breast cancer teams, mainly in NSW and the ACT. Suburb postcodes are approximate. Check the original profile for availability, location and fees.</p>
+<p>BCNA notes summarise community feedback supplied to Eva. We could not independently check the original replies. A thread link points to the discussion where available. These are personal accounts, not endorsements by Breast Cancer Network Australia. Only recommendations and published ratings appear under “With user reviews”.</p>
+<p>Coverage varies. BreastSurgANZ covers surgeons nationally. Other listings draw on Canrefer, hospital and professional directories. Select a source to check details. On BreastSurgANZ, search by name. Suburb postcodes are approximate. Check the original profile for availability, location and fees.</p>
 <p>Sources checked 24 December 2026. Selected names, roles and locations adapted from <a href="https://www.breastsurganz.org/find-a-surgeon/">BreastSurgANZ</a> and Canrefer. © State of NSW (Cancer Institute NSW). For current information go to <a href="https://www.canrefer.org.au/">www.canrefer.org.au</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <a href="https://github.com/matthewproctor/australianpostcodes">Postcode data</a>.</p></details>
 <details class="careInfo"><summary>What should I ask before booking?</summary>
 <ul><li>Do I need a referral? When is the next available appointment?</li><li>Can I attend a public clinic or have a video appointment?</li><li>Can I get a written estimate of fees, rebates and what I’ll pay?</li><li>Who will coordinate my care and discuss clinical trials?</li></ul></details>
