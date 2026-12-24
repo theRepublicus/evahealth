@@ -109,8 +109,8 @@ function siteButtons(rows){
 }
 function cityCard(s,i,facility){
  const sites=facility?s.sites.filter(l=>l.name===facility):s.sites
- const link='../../finder.html#'+s.id+'~'+sites[0].key
- return guideCard({...s,sites},'city',i).replaceAll('../../finder.html#'+s.id,()=>safe(link))
+ const link='../../trial.html?id='+s.id+'#'+sites[0].key
+ return guideCard({...s,sites},'city',i).replaceAll('../../trial.html?id='+s.id,()=>safe(link))
 }
 function cityLinks(groups,prefix,exclude){
  return areas.filter(a=>a.slug!==exclude).map(a=>`<a href="${prefix}${a.slug}/">${a.name} <small>${totalText(groups[a.slug].length)}</small></a>`).join('')

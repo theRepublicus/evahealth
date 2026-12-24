@@ -42,7 +42,7 @@ with sync_playwright() as p:
         page.locator('.mapChoice button').click()
         assert page.evaluate('isFixed(findStudy(focused))')
         page.evaluate('if(!saved.has(focused)) toggle(focused)')
-        page.locator('header #saved').click()
+        page.locator('#saved').click()
         page.locator('.closer summary').click()
         assert page.locator('.closer').bounding_box()['y']+page.locator('.closer').bounding_box()['height']<=page.locator('.listBrief:not(.closer)').bounding_box()['y']+1
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')

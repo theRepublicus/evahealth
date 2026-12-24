@@ -36,6 +36,7 @@ const date=s=>s?new Date(s+'T00:00:00Z').toLocaleDateString('en-AU',{day:'numeri
 function updateSaved(){
  $('.footSearch').hidden=mode==='list'&&!book
  const home=mode==='home'
+ document.title=home?'Breast cancer clinical trials near you in Australia | Eva':mode==='detail'?findStudy(focused).name+' · Eva':(book?section==='recommended'?'Recommended trials':'Saved trials':'Breast cancer trials in Australia')+' · Eva'
  const hasSaved=saved.size>0
  $('.closing .quizLink:not(.myTrialsLink)').hidden=hasSaved
  $('.myTrialsLink').hidden=!hasSaved
@@ -56,20 +57,20 @@ function about(){popup(`<h2>Data &amp; privacy</h2>
  <p>Eva checks <a href="https://clinicaltrials.gov/" target="_blank" rel="noreferrer">ClinicalTrials.gov</a> for breast cancer studies with an Australian site listed as recruiting. Your answers aren’t sent with these requests.</p>
  <p>Eva checks selected requirements only. Ask the team if the breast cancer group is open at your hospital.</p>
  <details><summary>How studies are listed</summary>
- <p>New treatments covers trials of therapies or combinations. General research includes scans, support, dose changes and studies awaiting review. Kinghorn listings have been confirmed with the site. Ask the study team about current openings.</p>
+ <p>New treatments covers trials of therapies or combinations. General research includes scans, support, dose changes and studies awaiting review. Verified listings have been confirmed with the site. So far these are all at The Kinghorn Cancer Centre. Ask the study team about current openings.</p>
  <p>Distances are straight-line estimates using <a href="https://www.geonames.org/" target="_blank" rel="noreferrer">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) and registry locations. Actual travel may be longer.</p>
  <a href="https://clinicaltrials.gov/about-site/terms-conditions" target="_blank" rel="noopener">Registry terms</a></details><p>${esc(statusText)}</p>`)}
 // Site-confirmed Kinghorn study listings. Availability is separate.
 const limIds=new Set(['NCT07173751','NCT04947189','NCT06926920','NCT06784193'])
-let limOnly=location.hash==='#verified'
+let limOnly=!!opened.verified
 function seal(verified){
  return `<svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.8" stroke="currentColor" stroke-width="1.5" fill="${verified?'currentColor':'none'}"/><path d="m5.9 10.1 2.7 2.7 5.6-5.6" fill="none" stroke="${verified?'white':'currentColor'}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>`
 }
 function listingBadge(id,onCard=false){
  const study=findStudy(id)
  const yes=onCard?cardSites(study).some(l=>verifiedSite(study,l)):verifiedSite(study,selected(study))
- const label=yes?'Kinghorn listing':'Registry listing'
- const note=yes?'This listing has been confirmed with the site. Ask the Kinghorn team about current openings.':'This hospital’s participation needs confirmation. Contact the study team to check whether this site is recruiting.'
+ const label=yes?'Verified listing':'Registry listing'
+ const note=yes?'The Kinghorn Cancer Centre has confirmed this listing. Ask its team about current openings.':'This hospital’s participation needs confirmation. Contact the study team to check whether this site is recruiting.'
  return `<span class="listing ${yes?'confirmed':''}"><button class="statusTick" aria-label="${label}" aria-describedby="tip-${id}" aria-expanded="false" onclick="toggleTip(this)">${seal(yes)}${label}</button>
  <span popover="manual" class="tickTip" id="tip-${id}"><strong>${label}</strong>${note}${yes?'':'<a href="https://clinicaltrials.gov/study/'+id+'" target="_blank" rel="noreferrer">View registry listing</a>'}</span></span>`
 }
@@ -350,12 +351,12 @@ function switchCat(i){editingAnswer=null;category=i;limit=9;draw()}
 function clearAll(){
  if(pillIndices().length&&!confirm('Clear your location and health answers across all trials? Saved trials will stay.'))return
  modal.close();lastInline=null;chosen.clear();accessOnly=false;limOnly=false;term='';locationFilter='';answers={};persist();limit=9;browse()}
-function browse(){if(mode==='list'&&!book)history.replaceState(null,'','#results');else history.pushState(null,'','#results');book=false;showList()}
+function browse(){history[mode==='list'&&!book?'replaceState':'pushState'](null,'',pageOf.trials);book=false;showList()}
 const dashboardTabs=["saved","recommended"]
 function shortlist(tab='saved'){
  section=tab;limit=9
- if(mode!=='list'||!book)history.pushState(null,'','#'+tab)
- else history.replaceState(null,'','#'+tab)
+ if(mode!=='list'||!book)history.pushState(null,'',pageOf[tab])
+ else history.replaceState(null,'',pageOf[tab])
  book=true;showList()
 }
 function filterPanel(){
@@ -372,7 +373,7 @@ function filterPanel(){
  <label>State or territory<select id="region" onchange="locationFilter=this.value;chosen.clear();limit=9;draw();$('#region').focus()"><option value="">All Australia</option>${Object.entries(regions).map(([n,c])=>`<option value="${c}" ${c===locationFilter?'selected':''}>${n}</option>`).join('')}</select></label>
  <label><input id="accessOnly" type="checkbox" ${accessOnly?'checked':''} onchange="accessOnly=this.checked;limit=9;draw();$('#accessOnly').focus()">Confirmed remote or local visits (${here})</label>
  ${!here&&remoteRows.length?`<button class="help" onclick="modal.close();accessOnly=true;switchCat(1-category)">See ${trialTotal(remoteRows.length)} with remote or local visits in ${choices[1-category].toLowerCase()} →</button>`:'<small>Some visits may still require travel.</small>'}
- <label><input id="limOnly" type="checkbox" ${limOnly?'checked':''} onchange="limOnly=this.checked;history.replaceState(null,'',limOnly?'#verified':'#results');limit=9;draw();$('#limOnly').focus()">Kinghorn listings only (${count})</label>
+ <label><input id="limOnly" type="checkbox" ${limOnly?'checked':''} onchange="limOnly=this.checked;history.replaceState(null,'',pageOf.trials+(limOnly?'?only=verified':''));limit=9;draw();$('#limOnly').focus()">Verified listings only (${count})</label>
  <small>Other hospitals may also offer these trials.</small>
  <button class="edit" onclick="${health!=null?'refine(&quot;&quot;,'+health+')':'review()'}">${health!=null?'Health questions':'Review my answers'}<span>→</span></button>
  ${more?'<button class="edit" onclick="extra()">Treatment history<span>→</span></button>':''}
@@ -393,7 +394,7 @@ function showList(initial=false){
  <div class="summaryRow"><span id="resultTotal" tabindex="-1" role="status"></span><button class="nearButton" id="near" onclick="editInline(originCode()?5:4)"></button>
  <button id="activeScope" onclick="filterPanel()"></button><div class="viewTools"><label class="sortControl">Sort by
  <select id="resultSort" onchange="changeSort(this.value)">
- <option value="verified">Kinghorn first</option><option value="match">Highest % matched</option><option value="near">Closest hospital</option>
+ <option value="verified">Verified first</option><option value="match">Highest % matched</option><option value="near">Closest hospital</option>
  </select></label><button id="viewSwitch" onclick="toggleLayout()"></button></div></div>`}
  <div id="hits"></div>
  <div class="registryStatus" ${book?'hidden':''}><span id="source" role="status"></span><button onclick="about()">Data &amp; privacy</button></div></section>`
@@ -556,7 +557,7 @@ function draw(inProgress=false){
  $('#resultTotal').textContent=ready?rows.length+(rows.length===1?' study':' studies'):'Loading…'
  $('#near').hidden=!!originCode()&&answers[5]>=0
  $('#near').innerHTML=icon('pin',16)+(originCode()?'Set travel distance':'Add postcode')
- $('#activeScope').textContent=[locationFilter,limOnly?'Kinghorn':'',accessOnly?'Remote or local visits':''].filter(Boolean).join(' · ')
+ $('#activeScope').textContent=[locationFilter,limOnly?'Verified':'',accessOnly?'Remote or local visits':''].filter(Boolean).join(' · ')
  $('#activeScope').hidden=!$('#activeScope').textContent
  const source=$('#source')
  source.parentElement.dataset.state=checking||!statusText?'loading':live?'live':'offline'
@@ -618,6 +619,8 @@ function updateHint(){
  if(!hinted&&!modal.open&&!complete&&ready){hinted=true;btn.classList.add('prompt')}
 }
 modal.addEventListener('close',updateHint)
+// Closing the quiz leaves the trials list, so the address follows.
+modal.addEventListener('close',()=>{if(!modal.open&&place().page==='quiz')history.replaceState(null,'',pageOf.trials)})
 // Answers are shared immediately. Defer only the visual refresh until the dialog closes.
 function finishCardChecks(id,changes){
  const study=findStudy(id)
@@ -813,8 +816,8 @@ async function load(){
   }catch{statusText='Checking ClinicalTrials.gov…'}
  }
  draw()
- const linked=location.hash.slice(1)
- if(mode==='list'&&findStudy(linked)){category=choices.indexOf(findStudy(linked).type);history.replaceState(null,'','#results');openTrial(linked)}
+ const linked=place().id
+ if(mode==='list'&&findStudy(linked)){category=choices.indexOf(findStudy(linked).type);history.replaceState(null,'',pageOf.trials);openTrial(linked)}
  // Give the cached results a paint before any registry traffic or parsing.
  if(ready&&!document.hidden)await new Promise(resolve=>{
   const timeout=setTimeout(resolve,350)
@@ -849,33 +852,38 @@ async function load(){
  if(!ready&&$('#hits'))$('#hits').innerHTML='<p>Couldn’t load studies. <button class="help" onclick="load()">Retry</button> or <a href="https://clinicaltrials.gov/search?cond=Breast%20Cancer&country=AU">search the registry</a>.</p>'
 }
 function unavailableStudy(id){
- history.replaceState(null,'',location.pathname)
+ history.replaceState(null,'',pageOf.trials)
  book=false;showList()
  popup(`<h2>This trial isn’t in Eva’s current list</h2><p>Check the study record for locations and recruitment updates.</p>${official(id,'View '+id+' on ClinicalTrials.gov')}<button class="primary" onclick="modal.close()">Browse other trials</button>`)
 }
 window.onpopstate=()=>{
  if(modal.open)modal.close()
  if(onHomeRoute()){const y=mode==='detail'&&history.state?.homeScroll!=null?history.state.homeScroll:0;homePage(false);scrollTo(0,y);return}
- const hash=location.hash.slice(1)
- const id=history.state?.study||hash
+ const here=place(),id=history.state?.study||here.id
  if(/^NCT\d{8}$/.test(id)){
   if(findStudy(id)){book=!!history.state?.book;mode='detail';openTrial(id)}
   else if(!checking)unavailableStudy(id)
   return
  }
- book=dashboardTabs.includes(hash)
- if(book)section=hash
+ book=dashboardTabs.includes(here.page)
+ if(book)section=here.page
+ if(here.page==='quiz')history.replaceState(null,'',pageOf.trials)
  back()
 }
 quiz.push(...followUps);sharedFields.push('Breast surgery','Current hormone treatment','PIK3CA change','Recurrence','Prior chemotherapy')
 registerQuestions()
 restoreProfile()
 if(originCode())sortBy='near'
-book=dashboardTabs.includes(location.hash.slice(1));if(book)section=location.hash.slice(1);if(onHomeRoute())homePage(false);else showList(true);
+book=dashboardTabs.includes(opened.page);if(book)section=opened.page
+if(opened.page==='home')homePage(false)
+else{
+ if(opened.page!=='trial')history.replaceState(null,'',pageOf[opened.page]+(limOnly?'?only=verified':''))
+ showList(true)
+}
 load().then(()=>{
- const id=location.hash.slice(1)
- if(mode!=='list'||!/^NCT\d{8}$/.test(id))return
- if(findStudy(id)){history.replaceState(null,'','#results');openTrial(id)}
+ const id=place().id
+ if(mode!=='list'||!id)return
+ if(findStudy(id)){history.replaceState(null,'',pageOf.trials);openTrial(id)}
  else unavailableStudy(id)
 })
 
@@ -887,9 +895,9 @@ $('.quizCta').addEventListener('click',e=>{
  startQuiz()
 })
 // Links from guides and directories enter the same homepage controls.
-if(mode==='home' && ['#teletrials','#how','#questions','#quiz'].includes(location.hash)){
+if(mode==='home' && ['#teletrials','#how','#questions'].includes(location.hash)){
  const action=location.hash.slice(1)
- history.replaceState(null,'',location.pathname)
- if(action==='quiz')startQuiz()
- else requestAnimationFrame(()=>jumpHome(action))
+ history.replaceState(null,'','/')
+ requestAnimationFrame(()=>jumpHome(action))
 }
+if(opened.page==='quiz')startQuiz()

@@ -180,7 +180,7 @@ function guideCard(s,topic,index,filter=''){
  const sites=s.sites.filter(l=>topic!=='travel'||!filter||l.state===filter)
  const site=sites[0]
  const published=publishedIds.includes(s.id)
- const finder='../../finder.html#'+s.id
+ const finder='../../trial.html?id='+s.id
  const target=published?'/studies/'+s.id.toLowerCase()+'/':finder
  const check=published&&topic==='city'?`<a class="site-check" href="${finder}" aria-label="Could I join ${s.id} at ${safe(site.name)}?">Could I join? →</a>`:''
  const line=topic==='referrals'?s.ask:s.who
@@ -194,7 +194,7 @@ function render(){
  const f=picker?.value
  const shown=current.filter(s=>!f||(topic==='her2'?s[f]:s.sites.some(l=>l.state===f)))
  document.querySelector('#count').textContent=shown.length+' '+(shown.length===1?'study':'studies')
- list.innerHTML=shown.slice(0,limit).map((s,i)=>guideCard(s,topic,i,f)).join('')||'<p>No studies listed for this selection. Try another group or <a href="../../#results">browse all trials</a>.</p>'
+ list.innerHTML=shown.slice(0,limit).map((s,i)=>guideCard(s,topic,i,f)).join('')||'<p>No studies listed for this selection. Try another group or <a href="../../trials.html">browse all trials</a>.</p>'
  more.hidden=limit>=shown.length
  more.textContent='Show '+Math.max(0,Math.min(6,shown.length-limit))+' more ↓'
 }

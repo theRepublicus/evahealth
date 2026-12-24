@@ -5,7 +5,7 @@ function render(){
  const f=picker?.value
  const shown=current.filter(s=>!f||(topic==='her2'?s[f]:s.sites.some(l=>l.state===f)))
  document.querySelector('#count').textContent=shown.length+' '+(shown.length===1?'study':'studies')
- list.innerHTML=shown.slice(0,limit).map((s,i)=>guideCard(s,topic,i,f)).join('')||'<p>No studies listed for this selection. Try another group or <a href="../../#results">browse all trials</a>.</p>'
+ list.innerHTML=shown.slice(0,limit).map((s,i)=>guideCard(s,topic,i,f)).join('')||'<p>No studies listed for this selection. Try another group or <a href="../../trials.html">browse all trials</a>.</p>'
  more.hidden=limit>=shown.length
  more.textContent='Show '+Math.max(0,Math.min(6,shown.length-limit))+' more ↓'
 }

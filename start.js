@@ -1,7 +1,7 @@
 // Paint the homepage before loading matching, postcode data and the trial snapshot.
 (()=>{
  const src=document.currentScript.dataset.app
- const home=!location.pathname.endsWith('/finder.html')&&!location.hash
+ const home=/\/(index\.html)?$/.test(location.pathname)&&!location.hash
  const large=matchMedia('(min-width: 751px)').matches
  const template=document.querySelector('#homeTemplate').content
  template.querySelector('.primaryPortrait').setAttribute('href',large?'/fast/portrait-large.webp':'/fast/portrait-small.webp')

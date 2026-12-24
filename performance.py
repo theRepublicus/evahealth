@@ -17,7 +17,7 @@ for page in root.rglob('*.html'):
             if (root/image).stat().st_size>180000: raise SystemExit(f'{image} exceeds hospital photo budget')
 for name,limit in [('portrait-small.webp',45000),('portrait-large.webp',110000)]:
     if (root/'fast'/name).stat().st_size>limit: raise SystemExit(name+' exceeds portrait budget')
-for f in ['index.html','finder.html']:
+for f in ['index.html','finder.html','trials.html','saved.html','recommended.html','quiz.html','trial.html']:
     raw=(root/f).read_text()
     if 'data-app="./finder-app.js?v=' not in raw or 'const postalPoints=' in raw:
         raise SystemExit(f'{f}: deferred matching bundle missing')

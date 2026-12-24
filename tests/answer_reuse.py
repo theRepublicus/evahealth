@@ -16,7 +16,7 @@ with sync_playwright() as p:
     errors = []
     page.on('pageerror', lambda e: errors.append(str(e)))
     page.route('https://**', lambda r: r.abort())
-    page.goto(f'http://127.0.0.1:{server.server_port}/finder.html#results')
+    page.goto(f'http://127.0.0.1:{server.server_port}/trials.html')
     page.wait_for_function('typeof ready !== "undefined" && ready && !checking')
     # Each study must use a shared question at most once, including after an unsure answer.
     print(page.evaluate("""() => {

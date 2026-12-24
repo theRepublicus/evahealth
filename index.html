@@ -1721,7 +1721,7 @@ form:focus-within{box-shadow:0 0 0 4px #a51f5022,0 12px 28px #6e214619}
 <details><summary><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3M12 15v2"/></svg>What happens to my information?</summary><p>Eva estimates distances on your device. Anyone using this browser can see saved trials and any answers you choose to remember.</p></details>
 </div></section>
 </template>
-<header><div class="inline"><button class="logo" onclick="homePage()" aria-label="Eva trial finder"><svg width="39" height="39" viewBox="-24 -24 48 48" fill="#f15b72"><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(0)"/><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(45)"/><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(90)"/><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(135)"/><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(180)"/><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(225)"/><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(270)"/><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(315)"/><circle r="5" fill="#ffbf64"/></svg>eva</button><span class="brand">Breast cancer trial finder</span></div><nav class="siteNav" aria-label="Eva"><a href="https://eva-community.jack-3ac.workers.dev/">Community forum</a><a class="quizCta" href="/#quiz">Guided quiz</a></nav></header><div class="trialTabs"><button class="insideNav" onclick="browse()">All trials</button><button id="saved" onclick="shortlist()">Saved</button></div>
+<header><div class="inline"><button class="logo" onclick="homePage()" aria-label="Eva trial finder"><svg width="39" height="39" viewBox="-24 -24 48 48" fill="#f15b72"><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(0)"/><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(45)"/><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(90)"/><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(135)"/><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(180)"/><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(225)"/><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(270)"/><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(315)"/><circle r="5" fill="#ffbf64"/></svg>eva</button><span class="brand">Breast cancer trial finder</span></div><nav class="siteNav" aria-label="Eva"><a href="https://eva-community.jack-3ac.workers.dev/">Community forum</a><a class="quizCta" href="/quiz.html">Guided quiz</a></nav></header><div class="trialTabs"><button class="insideNav" onclick="browse()">All trials</button><button id="saved" onclick="shortlist()">Saved</button></div>
 <main><h1>Find breast cancer trials near you</h1><p>Explore Australian hospitals, check study requirements and save studies for your cancer doctor.</p><a href="/studies/">Browse all studies</a></main>
 <footer id="evaFooter">
  <div class="closing">
@@ -1740,10 +1740,10 @@ form:focus-within{box-shadow:0 0 0 4px #a51f5022,0 12px 28px #6e214619}
  </div>
 </footer>
 
-<dialog></dialog><div id="toast" role="status"></div><script data-app="./finder-app.js?v=3e189e10c0ceca69">// Paint the homepage before loading matching, postcode data and the trial snapshot.
+<dialog></dialog><div id="toast" role="status"></div><script data-app="./finder-app.js?v=4d4f5837197b82ea">// Paint the homepage before loading matching, postcode data and the trial snapshot.
 (()=>{
  const src=document.currentScript.dataset.app
- const home=!location.pathname.endsWith('/finder.html')&&!location.hash
+ const home=/\/(index\.html)?$/.test(location.pathname)&&!location.hash
  const large=matchMedia('(min-width: 751px)').matches
  const template=document.querySelector('#homeTemplate').content
  template.querySelector('.primaryPortrait').setAttribute('href',large?'/fast/portrait-large.webp':'/fast/portrait-small.webp')

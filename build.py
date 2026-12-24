@@ -12,7 +12,7 @@ assert rows and len({s['id'] for s in rows})==len(rows)
 stamp=data['asOf']
 pretty=date.fromisoformat(stamp).strftime('%d %B %Y')
 root.mkdir()
-for f in 'favicon.png favicon.svg apple-touch-icon.png directory.css au.json review.json eva-rooftop.webp fraunces.ttf pdf-tools.js interface.css illustrations.js eva-sunlight.webp report-guide.js team.html finder.html'.split():shutil.copy(f,root)
+for f in 'favicon.png favicon.svg apple-touch-icon.png directory.css au.json review.json eva-rooftop.webp fraunces.ttf pdf-tools.js interface.css illustrations.js eva-sunlight.webp report-guide.js team.html finder.html trials.html saved.html recommended.html quiz.html trial.html'.split():shutil.copy(f,root)
 shutil.copytree('hospitals',root/'hospitals')
 e=html.escape
 shutil.copytree('hospital-images',root/'hospital-images')
@@ -88,7 +88,7 @@ for s in rows:
  assert re.fullmatch('NCT[0-9]{8}',n)
  s['url']=base+url(s)
  body=f'''<div class="studyLabel">{s["category"]}</div><p class="studyIntro">{e(s["what"])}</p><aside class="audience"><h2>Who it’s for</h2><p>{e(s["who"].rstrip("."))}.</p><small>The study team makes the final decision.</small></aside>
- <div class="studyLinks"><a class="cta" href="/finder.html#{n}">Could I join? →</a><a href="#locations">View locations ↓</a></div>
+ <div class="studyLinks"><a class="cta" href="/trial.html?id={n}">Could I join? →</a><a href="#locations">View locations ↓</a></div>
  <h2>What’s involved</h2><p>{e(s["participation"])}</p>
  <h2>Can I take part closer to home?</h2><p>{travel}</p>
  <h2 id="locations">Australian locations</h2><p class="recordNote">Listed as open on {pretty}. Call before you travel.</p><ul>'''
@@ -164,7 +164,7 @@ for pagefile in root.glob('**/index.html'):
  if pagefile in (root/'index.html',root/'hospitals/index.html'):continue
  content=pagefile.read_text().replace('</head>',f'<script defer src="/public-words.js?v={wordversion}"></script></head>',1)
  original=re.search(r'<header[^>]*>.*?</header>',content,re.S)[0]
- extra=''.join(a for a in re.findall(r'<a [^>]+>[^<]+</a>',original) if '#saved' not in a and re.search(r'href="[^"]+"',a)[0] not in content.split('<footer>')[-1])
+ extra=''.join(a for a in re.findall(r'<a [^>]+>[^<]+</a>',original) if 'saved.html' not in a and re.search(r'href="[^"]+"',a)[0] not in content.split('<footer>')[-1])
  content=content.replace(original,mast,1)
  closing='</div></footer>' if '<footer><div class="wrap">' in content else '</footer>'
  content=content.replace(closing,extra+Path('site-links.html').read_text().strip()+closing,1)

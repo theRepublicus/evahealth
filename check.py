@@ -49,7 +49,7 @@ for h in pages:
  if h.startswith('/hospitals/'):
   assert any(t.startswith('/studies/nct') for t in edges[h]),h
 assert 'noindex' in (root/'team.html').read_text()[:800]
-assert 'noindex' in (root/'finder.html').read_text()[:800]
+for f in ('finder','trials','saved','recommended','quiz','trial'):assert 'noindex' in (root/(f+'.html')).read_text()[:800]
 print(len(pages),'reachable unique URLs with canonical tags, unique titles and parsed JSON-LD;',len(records),'linked records')
 
 # Google checks the source markup for the homepage verification tag.

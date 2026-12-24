@@ -239,13 +239,12 @@ const fixedSites=new Map()
 
 // A city link carries a public registry site identity, never a patient location.
 let cityEntry=null
-const cityLink=location.hash.match(/^#(NCT\d{8})~(.+)$/)
-if(cityLink){
+if(opened.id&&location.hash){
  try{
-  const site=JSON.parse(decodeURIComponent(cityLink[2]))
-  if(Array.isArray(site)&&site.length===3&&site.every(x=>typeof x==='string'))cityEntry={id:cityLink[1],site}
+  const site=JSON.parse(decodeURIComponent(location.hash.replace(/^#(NCT\d{8}~)?/,'')))
+  if(Array.isArray(site)&&site.length===3&&site.every(x=>typeof x==='string'))cityEntry={id:opened.id,site}
  }catch{}
- history.replaceState(null,'',location.pathname+'#'+cityLink[1])
+ history.replaceState(null,'',trialUrl(opened.id))
 }
 function isFixed(s){
  return chosen.has(s.id)&&fixedSites.get(s.id)===selected(s)
@@ -681,7 +680,7 @@ function stepGraphic(id,compact=false){
  </li>`).join('')}</ol>`
 }
 async function copyTrialLink(id){
- const link=location.origin+location.pathname+'#'+id
+ const link=location.origin+trialUrl(id)
  try{
   await navigator.clipboard.writeText(link)
   toast('Trial link copied')
@@ -710,8 +709,8 @@ function openTrial(id){
   if(site){chosen.set(id,site);fixedSites.set(id,site);cityEntry=null}
   else if(!checking){cityEntry=null;toast('This site is no longer listed. Check the other sites.')}
  }
- if(mode==='list'){const shown=visibleSite(s);if(shown&&!isFixed(s))chosen.set(id,shown);scrollAt=scrollY;history.pushState({study:id,book},'',location.pathname+'#'+id)}
- else if(id!==focused)history.replaceState({study:id,fromHome:history.state?.fromHome},'',location.pathname+'#'+id)
+ if(mode==='list'){const shown=visibleSite(s);if(shown&&!isFixed(s))chosen.set(id,shown);scrollAt=scrollY;history.pushState({study:id,book},'',trialUrl(id))}
+ else if(id!==focused)history.replaceState({study:id,fromHome:history.state?.fromHome},'',trialUrl(id))
  mode='detail';focused=id;updateSaved()
  main.innerHTML=`<section class="wide navigator">
  <div class="navline"><button class="help" onclick="history.back()">← ${book?'My trials':history.state?.fromHome?'Home':'Results'}</button>${saveAction(s)}</div>
@@ -809,7 +808,7 @@ function broaden(kind,value){
  if(kind==='words'){term='';$('#query').value=''}
  if(kind==='all'){
   locationFilter='';accessOnly=false;limOnly=false;term='';$('#query').value=''
-  if(location.hash==='#verified')history.replaceState(null,'','#results')
+  if(place().verified)history.replaceState(null,'',pageOf.trials)
  }
  if(kind==='category')category=1-category
  limit=kind==='category'?9:Math.max(9,previous.length+9)

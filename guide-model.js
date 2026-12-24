@@ -22,7 +22,7 @@ function guideCard(s,topic,index,filter=''){
  const sites=s.sites.filter(l=>topic!=='travel'||!filter||l.state===filter)
  const site=sites[0]
  const published=publishedIds.includes(s.id)
- const finder='../../finder.html#'+s.id
+ const finder='../../trial.html?id='+s.id
  const target=published?'/studies/'+s.id.toLowerCase()+'/':finder
  const check=published&&topic==='city'?`<a class="site-check" href="${finder}" aria-label="Could I join ${s.id} at ${safe(site.name)}?">Could I join? →</a>`:''
  const line=topic==='referrals'?s.ask:s.who

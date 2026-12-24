@@ -50,7 +50,10 @@ startup='<script data-app="./finder-app.js?v='+version+'">'+read('start.js')+'</
 html=html.replace('</body>',startup+'</body>')
 # Direct study links need the finder immediately, unlike the homepage.
 finder_preload=f'<link rel="preload" as="script" fetchpriority="high" href="./finder-app.js?v={version}">'
-(root/'finder.html').write_text(html.replace('<style>',finder_preload+'<style>',1))
+finder=html.replace('<style>',finder_preload+'<style>',1)
+# finder.html stays for links shared before each screen had its own page.
+for name,title in [('finder','Australian breast cancer trials'),('trials','Breast cancer trials in Australia'),('saved','Saved trials'),('recommended','Recommended trials'),('quiz','Guided quiz'),('trial','Breast cancer trial')]:
+    (root/(name+'.html')).write_text(re.sub('<title>[^<]*</title>','<title>'+title+' · Eva</title>',finder,count=1))
 preload='<link rel="preload" as="font" type="font/woff2" href="/fast/fraunces.woff2" crossorigin>'
 for size,condition in [('small','max-width: 750px'),('large','min-width: 751px')]:
     preload+=f'<link rel="preload" as="image" fetchpriority="high" media="({condition})" href="/fast/portrait-{size}.webp">'

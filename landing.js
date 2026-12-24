@@ -2,7 +2,7 @@
 let homeRoot,homeType=0,homeCode=''
 const homeEl=id=>homeRoot.getElementById(id)
 function onHomeRoute(){
- return ['#teletrials','#how','#questions','#quiz','#home'].includes(location.hash)||(!location.hash&&!location.pathname.endsWith('finder.html'))
+ return place().page==='home'
 }
 function jumpHome(id){
  const target=homeEl(id)
@@ -11,7 +11,7 @@ function jumpHome(id){
 }
 function homePage(push=true){
  if(mode==='home'&&push){scrollTo(0,0);return}
- if(push)history.pushState(null,'',location.pathname+(location.pathname.endsWith('finder.html')?'#home':''))
+ if(push)history.pushState(null,'','/')
  book=false;mode='home';focused='';token++;homeCode='';editingAnswer=null
  document.body.classList.add('home')
  homeRoot=$('#patientHome')?.shadowRoot
@@ -68,7 +68,7 @@ function homeSearch(code,range,type){
  else delete answers[5]
  sortBy=code?'near':'verified';limit=innerWidth<700?3:9
  persist()
- history.pushState(null,'',location.pathname+'#results')
+ history.pushState(null,'',pageOf.trials)
  showList()
  $('.categoryHeading h1').tabIndex=-1
  $('.categoryHeading h1').focus({preventScroll:true})
@@ -277,7 +277,7 @@ function setupInstitutions(){
 function openHomeStudy(s){
  category=choices.indexOf(s.type)
  history.replaceState({...history.state,homeScroll:scrollY},'',location.href)
- history.pushState({study:s.id,fromHome:true},'',location.pathname+'#'+s.id)
+ history.pushState({study:s.id,fromHome:true},'',trialUrl(s.id))
  openTrial(s.id)
 }
 
@@ -293,6 +293,7 @@ function startQuiz(){
  }
  else if(mode!=='list'||book)browse()
  const next=[0,1,2,3].find(i=>!(i in answers))
+ history.replaceState(null,'',pageOf.quiz)
  if(next===undefined)return review()
  refine('',next)
 }
