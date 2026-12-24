@@ -7,8 +7,8 @@ class Forms(unittest.TestCase):
     def test_forum(self):
         from playwright.sync_api import sync_playwright
         title='Where can I find a travel calculator?'
-        header='<a href="/u/KateMakesLists">Your profile</a>'
-        body='<main><article><h1>'+title+'</h1><a href="/u/Member">Member</a></article>'
+        header='<a href="/community/u/KateMakesLists">Your profile</a>'
+        body='<main><article><h1>'+title+'</h1><a href="/community/u/Member">Member</a></article>'
         writes=[]
         def handler(route):
             path=route.request.url.removeprefix(BASE)
@@ -16,7 +16,7 @@ class Forms(unittest.TestCase):
                 html="""<main><h1>Start a conversation</h1>
                 <label>Space<select><option>Money, travel and daily life</option></select></label>
                 <label>Title<input></label><label>Details<textarea></textarea></label>
-                <button onclick="location.href='/t/fixture'">Post</button></main>"""
+                <button onclick="location.href='/community/t/fixture'">Post</button></main>"""
             elif path=='/t/fixture':
                 html=body
                 if writes: html+='<p>'+writes[0]+'</p>'

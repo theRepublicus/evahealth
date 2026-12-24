@@ -13,7 +13,7 @@ def configure(browser):
         secret='EVA_'+name.upper()
         if secret in existing: continue
         print('Set up',name)
-        if i in (1,2,3) and input('Register this new host using the approved privacy terms? [y/N] ').lower()=='y':
+        if i not in (0,4) and input('Register this new host using the approved privacy terms? [y/N] ').lower()=='y':
             page=browser.new_page()
             page.goto(BASE+'/join')
             page.get_by_label('Choose a username').fill(name)
@@ -36,7 +36,7 @@ def configure(browser):
         except Exception:
             print('Could not verify or store',name)
     input('Save any new keys before closing the browser. Press Enter once saved. ')
-    if all('EVA_'+name.upper() in existing for name in HOSTS):
+    if all('EVA_'+name.upper() in existing for name in HOSTS[:5]):
         if input('After pausing the previous posting task, type ENABLE to activate scheduled publishing: ')=='ENABLE':
             gh('variable','set','EVA_FORUM_ACTIVE','--body','true')
             print('Scheduled posting enabled.')

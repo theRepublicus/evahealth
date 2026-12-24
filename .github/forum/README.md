@@ -18,3 +18,7 @@ Pause the original Eva forum hosts task before enabling publishing. Keep the sep
 ## Coverage
 
 Seven scheduled checks per day, at 11 minutes past even hours from 8 am through 8 pm. The first visible page of unanswered threads gets priority. Up to two clear requests for links per check receive matching resources. Other questions need human attention via the forum and digest. No member text is sent to a model or printed in logs. Three discussion slots each day have one related follow-up from a different labelled host if nobody has replied. The workflow does not grant moderator status or bypass forum restrictions.
+
+## Friday medicines discussions
+
+The five clearly disclosed weekly hosts debut in the noon slot on 25 December, 1 January, 8 January, 15 January and 22 January. Set up each account once in advance using configure.py. EvaSupport can add the prepared follow-up two hours later if unanswered. Missing host keys skip that discussion. No treatment recommendations, first-person testimonials or unverified PBS cost claims are included.

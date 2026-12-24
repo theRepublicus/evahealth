@@ -24,6 +24,12 @@ class ForumTests(unittest.TestCase):
                 speakers.add(j)
         self.assertEqual(len(topics),90)
         self.assertEqual(len(speakers),5)
+    def test_weekly(self):
+        for week in range(5):
+            i,owner,title,tip=plan(week*7,2)
+            self.assertEqual((i,owner,title),(5+week,5+week,WEEKLY[week][1]))
+            self.assertEqual(plan(week*7,3),(4,owner,title,tip))
+            self.assertIn(SIGN,signed(i,WEEKLY[week][2]))
     def test_resources(self):
         self.assertEqual(resource('Where can I find a travel calculator?')[0],1)
         self.assertIsNone(resource('Should I stop treatment?'))
@@ -31,7 +37,7 @@ class ForumTests(unittest.TestCase):
     def test_identity(self):
         from unittest.mock import Mock
         page=Mock(url=BASE+'/new')
-        page.get_by_role.return_value.get_attribute.return_value='/u/SarahM'
+        page.get_by_role.return_value.get_attribute.return_value='/community/u/SarahM'
         verify(page,0)
         with self.assertRaises(RuntimeError): verify(page,1)
     def test_no_duplicate(self):

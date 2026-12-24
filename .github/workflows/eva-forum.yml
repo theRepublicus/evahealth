@@ -41,4 +41,9 @@ jobs:
           EVA_TEAWITHMEL: ${{ secrets.EVA_TEAWITHMEL }}
           EVA_JUSTJULES: ${{ secrets.EVA_JUSTJULES }}
           EVA_EVASUPPORT: ${{ secrets.EVA_EVASUPPORT }}
+          EVA_HORMONEQUESTIONS: ${{ secrets.EVA_HORMONEQUESTIONS }}
+          EVA_CHEMOQUESTIONS: ${{ secrets.EVA_CHEMOQUESTIONS }}
+          EVA_TARGETEDQUESTIONS: ${{ secrets.EVA_TARGETEDQUESTIONS }}
+          EVA_PHARMACYQUESTIONS: ${{ secrets.EVA_PHARMACYQUESTIONS }}
+          EVA_PBSQUESTIONS: ${{ secrets.EVA_PBSQUESTIONS }}
         run: python forum.py --live

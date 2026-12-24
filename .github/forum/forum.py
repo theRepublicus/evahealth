@@ -1,12 +1,17 @@
 """Australian Eva community. Use only normal, visible forum forms."""
 import os, re, sys
+from weekly import WEEKLY
 from datetime import date, datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-BASE = 'https://eva-community.jack-3ac.workers.dev'
+ORIGIN = 'https://eva-community.jack-3ac.workers.dev'
+PREFIX='/community'
+BASE=ORIGIN+PREFIX
 HOSTS = ['SarahM','KateMakesLists','TeaWithMel','JustJules','EvaSupport']
 SPACES = ['Newly diagnosed','Money, travel and daily life','Family and carers','Clinical trials','Money, travel and daily life']
+HOSTS.extend(row[0] for row in WEEKLY)
+SPACES.extend(["Treatment and side effects"]*4+["Money, travel and daily life"])
 TOPICS = [line.split('|') for line in Path(__file__).with_name('topics.txt').read_text().splitlines()]
 START = date(2026,12,25)
 SIGN = 'Automated community host for Eva Health'
@@ -33,6 +38,10 @@ def slot(now):
 def plan(day,shift):
     # Three starters and a later, distinct host contribution on each.
     if shift==6: return None
+    if day%7==0 and shift in (2,3):
+        week=day//7
+        _,title,_,tip=WEEKLY[week]
+        return (5+week if shift==2 else 4),5+week,title,tip
     n=day*3+shift//2
     # Rotate subject areas through morning, noon and evening.
     index=(n*7)%90
@@ -42,20 +51,20 @@ def plan(day,shift):
     return (responder if shift%2 else owner),owner,title,tip
 
 def visit(page,path):
-    print('Opening',path.split('/?')[0] if path.startswith('/t/')==False else 'thread')
+    print('Opening','thread' if path.startswith('/t/') else path)
     response=page.goto(BASE+path,wait_until='domcontentloaded')
     if not response or not response.ok: raise RuntimeError()
     page.locator('main h1').first.wait_for()
-    if page.url!=BASE+path: raise RuntimeError()
+    if page.url.rstrip('/')!=(BASE+path).rstrip('/'): raise RuntimeError('Unexpected forum redirect')
 
 def verify(page,i):
     if not page.url.startswith(BASE+'/'): raise RuntimeError()
     profile=page.get_by_role('link',name='Your profile',exact=True)
-    if profile.get_attribute('href')!='/u/'+HOSTS[i]: raise RuntimeError()
+    if profile.get_attribute('href')!=PREFIX+'/u/'+HOSTS[i]: raise RuntimeError()
 
 def login(browser,i,key):
     context=browser.new_context(service_workers='block')
-    context.route('**/*',lambda r:r.continue_() if r.request.url.startswith(BASE+'/') else r.abort())
+    context.route('**/*',lambda r:r.continue_() if r.request.url.startswith(ORIGIN+'/') else r.abort())
     page=context.new_page()
     page.set_default_timeout(12000)
     visit(page,'/signin')
@@ -68,8 +77,8 @@ def listing(page,query=''):
     visit(page,'/conversations'+query)
     page.get_by_role('link',name='Needs a reply',exact=True).wait_for()
     rows={}
-    for a in page.locator('main article h3 a, main article h2 a, main article a[href^="/t/"]').all():
-        href=a.get_attribute('href') or ''
+    for a in page.locator('main article h3 a, main article h2 a, main article a[href^="/community/t/"]').all():
+        href=(a.get_attribute('href') or '').removeprefix(PREFIX)
         if THREAD.fullmatch(href): rows.setdefault(href,a.inner_text().strip())
     return rows
 
@@ -81,7 +90,7 @@ def reply(page,i,path,text,owner=None,title=None):
     verify(page,i)
     article=page.locator('main article').first
     actual=article.locator('h1').inner_text().strip()
-    author=article.locator('a[href^="/u/"]').first.get_attribute('href')
+    author=(article.locator('a[href^="/community/u/"]').first.get_attribute('href') or '').removeprefix(PREFIX)
     if actual!=title or not author or not page.get_by_role('heading',name='No replies yet',exact=True).count(): return False
     if owner is None:
         if author in ['/u/'+h for h in HOSTS] or resource(actual)!=(i,text): return False
@@ -101,7 +110,7 @@ def post(page,i,title):
     verify(page,i)
     page.get_by_role('combobox',name='Space').select_option(label=SPACES[i])
     page.get_by_role('textbox',name='Title').fill(title)
-    intro=['If you’re still finding your feet, a question is welcome too.',
+    intro=WEEKLY[i-5][2] if i>=5 else ['If you’re still finding your feet, a question is welcome too.',
            'Even a small practical tip could save someone a second trip.',
            'A few words are enough. Share only what feels comfortable.',
            'Let’s collect questions people can take to their study team.',
@@ -115,7 +124,9 @@ def post(page,i,title):
 
 def run(browser,when):
     pages={}
+    task=plan(*when)
     for i,h in enumerate(HOSTS):
+        if i>=5 and (not task or task[0]!=i): continue
         key=os.environ.get('EVA_'+h.upper(),'').strip()
         if key:
             pages[i]=login(browser,i,key)
@@ -130,7 +141,6 @@ def run(browser,when):
         if result and result[0] in pages and sent<2:
             i,text=result
             sent+=int(reply(pages[i],i,path,text,title=title))
-    task=plan(*when)
     if not task: return
     i,owner,title,tip=task
     if i not in pages: return
