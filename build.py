@@ -148,14 +148,11 @@ for city in list((root/'cities').rglob('index.html'))+list((root/'hospitals').gl
   pages['/'+city.parent.relative_to(root).as_posix()+'/']=html.split('<title>')[1].split('</title>')[0]
 from resource_pages import build_resources
 build_resources(page,write,root,base)
-# Reuse the patient app's flower and heart on every public entry page.
+# Reuse the patient app's flower on every public entry page.
 flower=re.search(r'class="logo"[^>]*>(<svg.*?</svg>)',home)[1]
-heart=re.search(r"heart:'([^']+)'",Path('real.js').read_text())[1]
 mast=f'''<header class="evaNav"><a class="evaLogo" href="/" aria-label="Eva trial finder">{flower}eva</a>
-<nav aria-label="Main"><a href="/#how">How it works</a><a href="/#questions">FAQs</a><a class="evaAction" href="/#quiz">Find trials</a>
-<a class="evaAction" href="/#saved" hidden><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" fill="#fda6ba"><path d="{heart}"/></svg><span>My trials</span></a></nav></header>'''
-mast=mast.replace('</nav></header>',Path('patient-menu.html').read_text()+'</nav></header>',1)
-for asset in ('public-nav.css','public-nav.js'):
+{Path('site-nav.html').read_text().strip()}</header>'''
+for asset in ('public-nav.css',):
  shutil.copy(asset,root)
 import hashlib
 # Use the same definitions as the interactive finder.
@@ -168,16 +165,17 @@ for pagefile in root.glob('**/index.html'):
  content=pagefile.read_text().replace('</head>',f'<script defer src="/public-words.js?v={wordversion}"></script></head>',1)
  original=re.search(r'<header[^>]*>.*?</header>',content,re.S)[0]
  extra=''.join(a for a in re.findall(r'<a [^>]+>[^<]+</a>',original) if '#saved' not in a and re.search(r'href="[^"]+"',a)[0] not in content.split('<footer>')[-1])
- content=content.replace(original,mast,1)
+ section=pagefile.relative_to(root).parts[0]
+ here=mast.replace('#results">','#results" aria-current="true">') if section in ('studies','cities','hospitals','treatments') else mast
+ content=content.replace(original,here,1)
  closing='</div></footer>' if '<footer><div class="wrap">' in content else '</footer>'
- content=content.replace(closing,extra+closing,1)
+ content=content.replace(closing,extra+Path('site-links.html').read_text().strip()+closing,1)
  # These tiny styles are cheaper inline than a chain of blocking requests.
  def critical_css(match):
   css=(pagefile.parent/match[1] if not match[1].startswith('/') else root/match[1][1:]).read_text()
   return '<style>'+css+'</style>'
  content=re.sub(r'<link rel="stylesheet" href="([^"]+)">',critical_css,content)
- content=content.replace('</head>','<style>'+Path('public-nav.css').read_text()+Path('patient-menu.css').read_text()+Path('reading.css').read_text()+'</style></head>',1)
- content=content.replace('</header>','</header><script>'+Path('public-nav.js').read_text()+'</script>',1)
+ content=content.replace('</head>','<style>'+Path('public-nav.css').read_text()+Path('site-nav.css').read_text()+Path('reading.css').read_text()+'</style></head>',1)
  content=content.replace('<meta charset="utf-8">','<meta charset="utf-8"><link rel="preload" as="font" type="font/woff2" href="/fast/fraunces.woff2" crossorigin>',1)
  # Avoid mixing a cached script with a newer data schema.
  def version_script(m):

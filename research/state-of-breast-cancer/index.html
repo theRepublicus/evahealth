@@ -14,25 +14,23 @@
 @media(max-width:760px){.evaNav nav a:not(.evaAction){display:none}.evaNav nav .evaAction{font-size:15px;padding:10px 15px}}
 @media(max-width:750px){header.evaNav{height:68px;padding:0 5%}}
 @media(max-width:370px){header.evaNav{padding:0 3%}.evaNav nav .evaAction{font-size:14px;padding-inline:10px}}
-@media(min-width:761px){
- header.evaNav:has(+main>.hero>.land){position:absolute;inset:0 0 auto;z-index:5;background:transparent}
- .evaNav+main>.hero:has(>.land){padding-top:82px}
-}
-#patientMenu{position:relative;margin:0;padding:0;border:0;flex:none;background:none;color:#381c34;font:500 16px/1.35 system-ui,sans-serif}
-#patientMenu summary{display:flex!important;align-items:center;justify-content:center;gap:7px;min-height:44px;min-width:44px;margin:0;padding:0;border:0;cursor:pointer;color:inherit;list-style:none;font:600 15px system-ui}
-#patientMenu summary::-webkit-details-marker,#patientMenu summary:after,#patientMenu summary:before{display:none}
-#patientMenu div{position:absolute;z-index:500;top:calc(100% + 5px);right:0;width:min(330px,90vw);max-height:calc(100dvh - 92px);overflow:auto;overscroll-behavior:contain;background:white;padding:8px 12px 14px;border-radius:20px;box-shadow:0 12px 42px #351c3226;border:1px solid #efdfdf;box-sizing:border-box;text-align:left}
-#patientMenu strong{display:block;color:#9d214b;font-size:13px;margin:14px 12px 4px}
-#patientMenu a{display:flex!important;align-items:center;padding:8px 12px;min-height:44px;box-sizing:border-box;border:none;border-radius:10px;font:inherit;color:inherit;text-decoration:none;white-space:normal;background:none}
-#patientMenu a:is(:hover,:focus-visible),#patientMenu[open] summary{background:#fff1ed;border-radius:10px}
-#patientMenu :focus-visible{outline:2px solid #94234a;outline-offset:1px}
-body header:has(#patientMenu[open]){z-index:501;overflow:visible}
-@media(max-width:600px){
-body header nav:has(#patientMenu){gap:6px!important}
-#patientMenu summary span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
-body header nav #saved svg,.evaNav .evaAction svg{display:none}
-}
-body:not(.home) header:has(#patientMenu[open]){position:relative;z-index:501}
+/* The same two links head every Eva page and the community forum. Keep the forum's copy in step. */
+body header nav.siteNav{display:flex;flex:none;width:auto;min-width:0;justify-content:flex-start;flex-wrap:nowrap;align-items:center;gap:2px!important;margin:0;padding:3px;background:#fffdfa;border:1px solid #e5cfcb;border-radius:32px;box-sizing:border-box}
+body header nav.siteNav>a{display:inline-flex!important;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border:0;border-radius:28px;background:none;color:#381c34;font:600 15px/1.2 Inter,-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;letter-spacing:0;text-decoration:none;white-space:nowrap}
+body header nav.siteNav>a:hover{background:#ffe4e9;color:#381c34}
+body header nav.siteNav>a[aria-current]{background:#381c34;color:#fff}
+body header nav.siteNav>a:focus-visible{outline:3px solid #93264d;outline-offset:2px}
+@media(max-width:420px){body header nav.siteNav>a{padding:0 12px;font-size:14px}}
+.siteLinks{display:flex;flex-wrap:wrap;gap:0 24px;width:100%;margin:0;padding:0}
+.siteLinks a{display:inline-flex;align-items:center;min-height:44px}
+.trialTabs{display:flex;gap:26px;padding:0 6%;background:var(--paper,#fffdfa);border-bottom:1px solid var(--edge,#ead9d5)}
+.home .trialTabs{display:none}
+.trialTabs button{min-height:48px;padding:0;border:0;border-radius:0;border-bottom:3px solid transparent;background:none;color:#694258;font:600 16px/1.2 var(--system),Arial,sans-serif}
+.trialTabs button:hover{color:#93264d}
+.trialTabs button[aria-current=page]{color:#381c34;border-color:#a51f50}
+.trialTabs button:focus-visible{outline:3px solid #93264d;outline-offset:2px}
+@media(max-width:750px){.trialTabs{padding:0 5%}}
+@media print{.siteNav,.siteLinks,.trialTabs{display:none!important}}
 /* Page title, section, item and supporting text share a scale across patient pages. */
 @media screen{
 body main h1,body main .hero h1{
@@ -75,58 +73,7 @@ body main .reader .answer{font-size:1.125rem;line-height:1.5;margin:12px 0}
 }
 }
 </style></head><body><header class="evaNav"><a class="evaLogo" href="/" aria-label="Eva trial finder"><svg width="39" height="39" viewBox="-24 -24 48 48" fill="#f15b72"><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(0)"/><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(45)"/><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(90)"/><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(135)"/><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(180)"/><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(225)"/><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(270)"/><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(315)"/><circle r="5" fill="#ffbf64"/></svg>eva</a>
-<nav aria-label="Main"><a href="/#how">How it works</a><a href="/#questions">FAQs</a><a class="evaAction" href="/#quiz">Find trials</a>
-<a class="evaAction" href="/#saved" hidden><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" fill="#fda6ba"><path d="M12 21 3 12C-3 5 6 -1 12 6C18 -1 27 5 21 12Z"/></svg><span>My trials</span></a><details id="patientMenu">
-<summary><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span></summary>
-<div role="navigation" aria-label="Patient menu">
-<strong>Clinical trials</strong>
-<a href="/finder.html#results">Find trials</a>
-<a href="/finder.html#saved">My trials</a>
-<a href="/cities/">Browse by city</a>
-<strong>Plan a visit</strong>
-<a href="/tools/appointment-questions/">Questions for my doctor</a>
-<a href="/tools/travel-costs/">Estimate travel costs</a>
-<strong>Information and support</strong>
-<a href="/tools/pathology-report/">Read my pathology report</a>
-<a href="/resources/">Find support</a>
-<a href="https://eva-community.jack-3ac.workers.dev/">Community forum (test)</a>
-<a href="/research/state-of-breast-cancer/">Treatment research report</a>
-<a href="/#how">How Eva works</a>
-<a href="/#questions">Common questions</a>
-</div></details>
-<script>
-(()=>{
- const menu=document.getElementById('patientMenu')
- document.addEventListener('keydown',e=>{
-  if(menu.open&&e.key==='Escape'){menu.open=false;menu.querySelector('summary').focus()}
- })
- for(const event of ['click','focusin'])document.addEventListener(event,e=>{
-  if(!menu.contains(e.target))menu.open=false
- })
- menu.addEventListener('click',e=>{
-  const link=e.target.closest('a')
-  if(!link)return
-  menu.open=false
-  if(typeof browse!=='function'||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
-  const action={'#results':()=>browse(),'#saved':()=>shortlist(),'#how':()=>homeSection('how'),'#questions':()=>homeSection('questions')}[link.hash]
-  if(action){e.preventDefault();action()}
- })
-})()
-</script>
-</nav></header><script>(()=>{
- const quiz=document.querySelector('.evaNav [href="/#quiz"]'),saved=document.querySelector('.evaNav [href="/#saved"]')
- function sync(){
-  let count=0
-  try{count=new Set(JSON.parse(localStorage.getItem('eva.registry.bookmarks.1')||'[]').filter(id=>/^NCT\d{8}$/.test(id))).size}catch{}
-  quiz.hidden=!!count
-  saved.hidden=!count
-  saved.querySelector('span').textContent=count?'My trials ('+count+')':'My trials'
- }
- sync()
- addEventListener('pageshow',sync)
- addEventListener('storage',sync)
-})()
-</script><main><h1>The state of breast cancer treatment in Australia, 2026</h1><style>main{padding-top:24px}
+<nav class="siteNav" aria-label="Eva"><a href="https://eva-community.jack-3ac.workers.dev/">Community forum</a><a href="/finder.html#results">Trials</a></nav></header><main><h1>The state of breast cancer treatment in Australia, 2026</h1><style>main{padding-top:24px}
 main [hidden]{display:none!important}
 main h1{font-size:clamp(36px,5.2vw,58px);max-width:24ch}
 .lead{font-size:clamp(17px,2vw,20px);color:#5d4455;margin:0 0 20px;max-width:68ch}
@@ -178,4 +125,4 @@ main summary{cursor:pointer;font-weight:600;padding:18px 0}
 .reader aside li{padding:0}
 </style><div class="reader"><p class="lead">Which treatments could work for my cancer? Could I need less treatment? Explore what doctors use today and what clinical trials are testing in Australia.</p><small>Australia · Sources checked 23 December 2026 · No independent clinical review</small>
  <aside id="topics" tabindex="-1"><strong>Jump to a topic</strong><ol><li><a href="#diagnosis">What matters for my diagnosis?</a></li><li><a href="#hormone-sensitive">Hormone-sensitive cancer and gene changes</a></li><li><a href="#her2-positive">HER2-positive cancer after previous treatment</a></li><li><a href="#her2-low">Why a low HER2 result can matter</a></li><li><a href="#triple-negative">Triple-negative cancer after surgery</a></li><li><a href="#radiation">Could a smaller area need radiation?</a></li><li><a href="#access">Can I get this treatment in Australia?</a></li></ol></aside><section id="diagnosis"><h2>What matters for my diagnosis?</h2><p class="answer">Start with two questions. Where is the cancer, and what do the test results say about how it grows?</p><p>Stage describes how far the cancer has spread. Early breast cancer treatment usually aims to stop it coming back. Metastatic breast cancer has spread to distant parts of the body. Treatment usually aims to control it and help you live well for longer.</p><p>Subtype describes features of the cancer cells. Ask your team to point out oestrogen receptor (ER), progesterone receptor (PR) and HER2 on your pathology report. These results help explain which medicines might work.</p><p>Breast Cancer Network Australia (BCNA) estimates that 20,848 people in Australia will be diagnosed in 2026, around 57 a day. That estimate includes women and men. National figures cannot predict what will happen to one person.</p><details><summary>View sources</summary><div class="citations"><a href="https://www.bcna.org.au/resources/about-breast-cancer/breast-cancer-statistics-in-australia/">Breast Cancer Network Australia (BCNA) · Australian statistics →</a><a href="https://www.bcna.org.au/resources/about-breast-cancer/types-and-subtypes-of-breast-cancer/">BCNA · Types and subtypes →</a><a href="https://www.cancer.gov/types/breast/treatment">US National Cancer Institute · Treatment by stage →</a><a href="https://connect.cancer.org.au/cancer-information/types-of-cancer/breast-cancer">Cancer Council Australia · Breast cancer →</a></div></details><a href="#topics">Back to topics ↑</a></section><section id="hormone-sensitive"><h2>Hormone-sensitive cancer and gene changes</h2><p class="answer">Researchers are testing whether a change in a gene called PIK3CA could help guide the first treatment for advanced cancer.</p><p><strong>Treatment used today</strong> · If a cancer uses hormones to grow, hormone-blocking treatment can slow it down. For some people with advanced, hormone receptor-positive, HER2-negative cancer, doctors combine this with a medicine that slows cell division, called a CDK4/6 inhibitor.</p><p><strong>What researchers are testing</strong> · Trial <a href="/studies/nct06790693/">NCT06790693</a> focuses on people whose cancer is sensitive to hormone treatment and has a PIK3CA change. Both groups receive letrozole and a CDK4/6 inhibitor. One group also receives inavolisib and the other a placebo. Researchers are testing whether the extra medicine helps enough to justify its side effects.</p><p>Ask whether your tumour has been tested for PIK3CA and whether the answer would change your options now.</p><details><summary>View sources</summary><div class="citations"><a href="https://www.bcna.org.au/resources/treatments/targeted-therapies/">BCNA · Targeted therapies →</a><a href="https://www.cancer.gov/types/breast/hp/breast-treatment-pdq">US National Cancer Institute · Breast cancer treatment evidence →</a><a href="https://clinicaltrials.gov/study/NCT06790693">ClinicalTrials.gov · NCT06790693 →</a></div></details><a href="#topics">Back to topics ↑</a></section><section id="her2-positive"><h2>HER2-positive cancer after previous treatment</h2><p class="answer">What can you try if a medicine that targets HER2 stops working?</p><p><strong>Treatment used today</strong> · HER2 is a protein on the surface of cells. HER2-positive breast cancers have high levels of this protein or extra copies of the HER2 gene. Medicines such as trastuzumab can use this feature to target the cancer.</p><p><strong>What researchers are testing</strong> · The study is for people who previously received trastuzumab deruxtecan (Enhertu) and whose cancer grew despite it or who could not tolerate it. Trial <a href="/studies/nct06435429/">NCT06435429</a> compares two antibodies, zanidatamab and trastuzumab, in people with HER2-positive breast cancer that has spread. Both groups also receive chemotherapy. A trial listing alone cannot tell us which treatment works better.</p><details><summary>View sources</summary><div class="citations"><a href="https://www.bcna.org.au/resources/about-breast-cancer/types-and-subtypes-of-breast-cancer/">BCNA · Types and subtypes →</a><a href="https://www.bcna.org.au/resources/treatments/targeted-therapies/">BCNA · Targeted therapies →</a><a href="https://clinicaltrials.gov/study/NCT06435429">ClinicalTrials.gov · NCT06435429 →</a></div></details><a href="#topics">Back to topics ↑</a></section><section id="her2-low"><h2>Why a low HER2 result can matter</h2><p class="answer">Some medicines use small amounts of HER2 to deliver chemotherapy to cancer cells. This is why your team may ask for the exact HER2 test score.</p><p>HER2-low is different from HER2-positive. An antibody–drug conjugate is a medicine in two linked parts. An antibody attaches to a target on a cell and carries a chemotherapy drug with it. One example is trastuzumab deruxtecan, also called Enhertu.</p><p><strong>Trial result</strong> · In DESTINY-Breast06, 713 people in the HER2-low group had advanced hormone receptor-positive breast cancer. They had already had hormone treatment and had not had chemotherapy for advanced disease. The median time before the cancer worsened or the person died was 13.2 months with trastuzumab deruxtecan and 8.1 months with standard chemotherapy. These figures do not tell us how much longer people lived overall.</p><p>The median is the midpoint in each group. Severe side effects were more common with trastuzumab deruxtecan across the trial, including potentially fatal lung inflammation. Ask how your team would monitor this risk.</p><details><summary>View sources</summary><div class="citations"><a href="https://www.bcna.org.au/resources/treatments/targeted-therapies/">BCNA · Targeted therapies →</a><a href="https://www.fda.gov/drugs/cancer-approvals/fda-approves-fam-trastuzumab-deruxtecan-nxki-unresectable-or-metastatic-hr-positive-her2-low-or-her2">US FDA · DESTINY-Breast06 results →</a><a href="https://www.cancer.gov/types/breast/hp/breast-treatment-pdq">US National Cancer Institute · Breast cancer treatment evidence →</a></div></details><a href="#topics">Back to topics ↑</a></section><section id="triple-negative"><h2>Triple-negative cancer after surgery</h2><p class="answer">When invasive cancer remains after treatment and surgery, researchers are looking for better ways to reduce the chance it returns.</p><p><strong>Treatment used today</strong> · Triple-negative breast cancer tests negative for ER, PR and HER2. Some people with higher-risk early disease receive chemotherapy and pembrolizumab before surgery, then pembrolizumab afterwards. This medicine helps the immune system recognise cancer cells. It can also cause serious inflammation in healthy organs.</p><p><strong>What researchers are testing</strong> · ASCENT-05 (<a href="/studies/nct05633654/">NCT05633654</a>) is testing whether adding a chemotherapy-carrying antibody called sacituzumab govitecan to pembrolizumab after surgery improves outcomes compared with the doctor’s choice of treatment. The study focuses on people whose surgical tissue still contained invasive cancer after treatment before surgery.</p><details><summary>View sources</summary><div class="citations"><a href="https://www.bcna.org.au/resources/about-breast-cancer/types-and-subtypes-of-breast-cancer/">BCNA · Types and subtypes →</a><a href="https://www.bcna.org.au/resources/treatments/immunotherapy/">BCNA · Immunotherapy →</a><a href="https://www.cancer.gov/types/breast/hp/breast-treatment-pdq">US National Cancer Institute · Breast cancer treatment evidence →</a><a href="https://clinicaltrials.gov/study/NCT05633654">ClinicalTrials.gov · NCT05633654 →</a></div></details><a href="#topics">Back to topics ↑</a></section><section id="radiation"><h2>Could a smaller area need radiation?</h2><p class="answer">Some studies ask whether treating less tissue can control cancer just as well and reduce lasting changes to the breast.</p><p><strong>What researchers are testing</strong> · RAPID2 (<a href="/studies/nct05417516/">NCT05417516</a>) compares radiation to part of the breast with radiation to the whole breast after surgery to remove a lump. Both groups receive five treatments over one week. The difference is the area treated.</p><p>The study includes selected women with small tumours and no cancer found in the lymph nodes. Researchers are checking whether cancer returns in the breast and how participants feel about changes in its appearance. Your radiation specialist can use your surgery report to explain what this means for you.</p><details><summary>View sources</summary><div class="citations"><a href="https://www.bcna.org.au/resources/treatments/">BCNA · Treatments and therapies →</a><a href="https://clinicaltrials.gov/study/NCT05417516">ClinicalTrials.gov · NCT05417516 →</a></div></details><a href="#topics">Back to topics ↑</a></section><section id="access"><h2>Can I get this treatment in Australia?</h2><p class="answer">Ask if the treatment suits you, if it’s approved in Australia, where you can get it and what it costs.</p><p>The Therapeutic Goods Administration (TGA) assesses medicines for use in Australia. The Pharmaceutical Benefits Scheme (PBS) helps pay for medicines when you meet certain rules. A medicine may be approved for one use and still cost extra for another. A US approval alone cannot tell you what is available here.</p><p>Each of the four highlighted study records listed an Australian site recruiting when checked on 23 December 2026. Openings change. Before you plan travel, ask the team if you can join, where to go and how often.</p><p>This is a selection of research directions, not a complete review or personal medical advice. Discuss any changes to treatment with your oncology team.</p><details><summary>View sources</summary><div class="citations"><a href="https://www.bcna.org.au/resources/treatments/ways-to-access-new-breast-cancer-drugs/">BCNA · Access to new medicines →</a><a href="https://www.pbs.gov.au/about">Australian Government · About the PBS →</a><a href="https://clinicaltrials.gov/study/NCT05417516">ClinicalTrials.gov · NCT05417516 →</a><a href="https://clinicaltrials.gov/study/NCT06790693">ClinicalTrials.gov · NCT06790693 →</a><a href="https://clinicaltrials.gov/study/NCT06435429">ClinicalTrials.gov · NCT06435429 →</a><a href="https://clinicaltrials.gov/study/NCT05633654">ClinicalTrials.gov · NCT05633654 →</a></div></details><a href="#topics">Back to topics ↑</a></section><h2 id="questions">Questions for my cancer team</h2><ul><li>What is my stage and subtype, and which results on my report show this?</li><li>Would another test change my treatment choices now?</li><li>What is the main goal of treatment for me, and what are my options outside a trial?</li><li>How much benefit was seen in people like me, and what serious side effects should I know about?</li><li>Would the PBS cover this treatment for my situation? What visits or extra costs should I expect?</li></ul><div class="nextRead"><a href="/tools/appointment-questions/">Make a question list →</a><a href="/resources/">Find support →</a><a href="/studies/">Explore Australian studies →</a></div>
- <p>Download the report in <a href="report.md">Markdown</a> or <a href="report.json">JSON</a>.</p></div></main><footer><a href="/">Find nearby trials</a><a href="/sources/">Sources and matching</a><a href="/studies/">Study directory</a><a href="/guide/">Patient guide</a></footer></body></html>
+ <p>Download the report in <a href="report.md">Markdown</a> or <a href="report.json">JSON</a>.</p></div></main><footer><a href="/">Find nearby trials</a><a href="/sources/">Sources and matching</a><a href="/studies/">Study directory</a><a href="/guide/">Patient guide</a><nav class="siteLinks" aria-label="More from Eva"><a href="https://eva-community.jack-3ac.workers.dev/">Community forum</a><a href="/finder.html#saved">My trials</a><a href="/cities/">Trials by city</a><a href="/tools/appointment-questions/">Questions for my doctor</a><a href="/tools/travel-costs/">Estimate travel costs</a><a href="/tools/pathology-report/">Read my pathology report</a><a href="/resources/">Find support</a><a href="/research/state-of-breast-cancer/">Treatment research report</a><a href="/#how">How Eva works</a><a href="/#questions">Common questions</a></nav></footer></body></html>

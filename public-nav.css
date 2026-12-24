@@ -12,7 +12,3 @@ header.evaNav{display:flex;align-items:center;justify-content:space-between;flex
 @media(max-width:760px){.evaNav nav a:not(.evaAction){display:none}.evaNav nav .evaAction{font-size:15px;padding:10px 15px}}
 @media(max-width:750px){header.evaNav{height:68px;padding:0 5%}}
 @media(max-width:370px){header.evaNav{padding:0 3%}.evaNav nav .evaAction{font-size:14px;padding-inline:10px}}
-@media(min-width:761px){
- header.evaNav:has(+main>.hero>.land){position:absolute;inset:0 0 auto;z-index:5;background:transparent}
- .evaNav+main>.hero:has(>.land){padding-top:82px}
-}

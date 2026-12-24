@@ -1,0 +1,17 @@
+/* The same two links head every Eva page and the community forum. Keep the forum's copy in step. */
+body header nav.siteNav{display:flex;flex:none;width:auto;min-width:0;justify-content:flex-start;flex-wrap:nowrap;align-items:center;gap:2px!important;margin:0;padding:3px;background:#fffdfa;border:1px solid #e5cfcb;border-radius:32px;box-sizing:border-box}
+body header nav.siteNav>a{display:inline-flex!important;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border:0;border-radius:28px;background:none;color:#381c34;font:600 15px/1.2 Inter,-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;letter-spacing:0;text-decoration:none;white-space:nowrap}
+body header nav.siteNav>a:hover{background:#ffe4e9;color:#381c34}
+body header nav.siteNav>a[aria-current]{background:#381c34;color:#fff}
+body header nav.siteNav>a:focus-visible{outline:3px solid #93264d;outline-offset:2px}
+@media(max-width:420px){body header nav.siteNav>a{padding:0 12px;font-size:14px}}
+.siteLinks{display:flex;flex-wrap:wrap;gap:0 24px;width:100%;margin:0;padding:0}
+.siteLinks a{display:inline-flex;align-items:center;min-height:44px}
+.trialTabs{display:flex;gap:26px;padding:0 6%;background:var(--paper,#fffdfa);border-bottom:1px solid var(--edge,#ead9d5)}
+.home .trialTabs{display:none}
+.trialTabs button{min-height:48px;padding:0;border:0;border-radius:0;border-bottom:3px solid transparent;background:none;color:#694258;font:600 16px/1.2 var(--system),Arial,sans-serif}
+.trialTabs button:hover{color:#93264d}
+.trialTabs button[aria-current=page]{color:#381c34;border-color:#a51f50}
+.trialTabs button:focus-visible{outline:3px solid #93264d;outline-offset:2px}
+@media(max-width:750px){.trialTabs{padding:0 5%}}
+@media print{.siteNav,.siteLinks,.trialTabs{display:none!important}}

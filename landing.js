@@ -171,8 +171,7 @@ function setupTour(){
  if(area.dataset.ready)return
  const nearby=all.filter(s=>s.type===choices[0]&&s.sites.some(l=>siteKm(l,'2000')<=25)&&tests(s).some(t=>t[0]===0&&t[3](44)))
  const study=nearby.find(s=>s.id==='NCT07173751')||nearby[0]
- if(!study){area.hidden=true;document.querySelector('.homeNav').hidden=true;return}
- document.querySelector('.homeNav').hidden=false
+ if(!study){area.hidden=true;return}
  area.hidden=false
  area.dataset.ready='true'
  const site=study.sites.slice().sort((a,b)=>siteKm(a,'2000')-siteKm(b,'2000'))[0]

@@ -37,18 +37,16 @@ function updateSaved(){
  $('.footSearch').hidden=mode==='list'&&!book
  const home=mode==='home'
  const hasSaved=saved.size>0
- $('.homeAction.quizLink').hidden=hasSaved
  $('.closing .quizLink:not(.myTrialsLink)').hidden=hasSaved
  $('.myTrialsLink').hidden=!hasSaved
  $('.closing h2').textContent=hasSaved?'Pick up where you left off':'Find a trial near you'
  $('.closing p').textContent=hasSaved?'Your saved trials are on this browser.':'Answer a few questions to narrow your search.'
  $('.footSaved').hidden=home||(mode==='list'&&book)
  const savedTab=$('#saved'),trialsTab=$('.insideNav')
- const savedLabel=home?'My trials'+(saved.size?' ('+saved.size+')':''):'Saved'
- savedTab.hidden=home&&!hasSaved
- trialsTab.hidden=home
- savedTab.setAttribute('aria-label',savedLabel)
- savedTab.innerHTML=home?icon('heart',17,'#fda6ba')+' '+savedLabel:savedLabel
+ savedTab.textContent=hasSaved?'Saved ('+saved.size+')':'Saved'
+ const trialsLink=$('.siteNav a:last-child')
+ if(home)trialsLink.removeAttribute('aria-current')
+ else trialsLink.setAttribute('aria-current','true')
  for(const tab of [trialsTab,savedTab]){
   if(!home&&tab===(book?savedTab:trialsTab))tab.setAttribute('aria-current','page')
   else tab.removeAttribute('aria-current')

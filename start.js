@@ -37,15 +37,6 @@
  document.addEventListener('click',capture,true)
  if(!home){boot();return}
  document.body.classList.add('home')
- try{
-  const ids=new Set(JSON.parse(localStorage.getItem('eva.registry.bookmarks.1')||'[]').filter(id=>/^NCT[0-9]{8}$/.test(id)))
-  if(ids.size){
-   document.querySelector('.homeAction').hidden=true
-   const savedButton=document.querySelector('#saved')
-   savedButton.hidden=false
-   savedButton.textContent='My trials ('+ids.size+')'
-  }
- }catch{}
  const host=document.createElement('div')
  host.id='patientHome'
  const root=host.attachShadow({mode:'open'})

@@ -1197,7 +1197,7 @@ body.home #evaFooter .closing{display:block}
 #evaFooter .closing button,body.home header nav .quizLink{border-radius:50px;padding:14px 28px;line-height:1.25;font:600 17px/1.25 var(--system),Arial,sans-serif;border:1px solid #fffaf5;color:#fffaf5}
 #evaFooter .closing .quizLink{background:#a51f50;color:#fff;border-color:#a51f50}
 #evaFooter .closing button:hover,#evaFooter .closing button:focus-visible{background:#381c34;border-color:#381c34;color:white}
-#evaFooter .footLinks{display:grid;grid-template-columns:2.3fr 1fr 1fr 1fr 1.35fr;gap:24px;width:min(88%,1340px);margin:auto;padding:clamp(42px,5vw,72px) 0}
+#evaFooter .footLinks{display:grid;grid-template-columns:1.7fr 1fr 1fr 1.5fr 1fr 1.2fr;gap:24px;width:min(88%,1340px);margin:auto;padding:clamp(42px,5vw,72px) 0}
 #evaFooter .footLinks>div{display:flex;align-items:flex-start;flex-direction:column}
 #evaFooter h3,#evaFooter .footLinks p{color:#f0c7d1;font:inherit;margin:0 0 12px}
 #evaFooter .footLinks p{margin:16px 0 0;max-width:23ch}
@@ -1212,7 +1212,7 @@ body.home header nav .quizLink:hover{background:#93264d}
 body.home header nav{gap:clamp(14px,2vw,32px)}
 
 body:has(.navigator) #evaFooter{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
-@media(max-width:960px){#evaFooter .footLinks{grid-template-columns:repeat(4,1fr)}#evaFooter .footLinks>div:first-child{grid-column:1/-1}#evaFooter .footLinks p{max-width:none;margin-top:8px}}
+@media(max-width:960px){#evaFooter .footLinks{grid-template-columns:repeat(3,1fr)}#evaFooter .footLinks>div:first-child{grid-column:1/-1}#evaFooter .footLinks p{max-width:none;margin-top:8px}}
 @media(max-width:760px){
  #evaFooter .footLinks{grid-template-columns:1fr 1fr;gap:28px 12px;padding:46px 0;font-size:16px}
  #evaFooter .footLinks h3{margin-bottom:4px}
@@ -1339,7 +1339,7 @@ body .cards>.trial .copy .siteSlide strong+br{display:none}
 }
 
 /* Keep the two workspaces in view. The patient menu stays on the homepage. */
-body:not(.home) header nav #patientMenu{display:none}
+
 body:not(.home) header nav:has(#saved){display:flex;gap:0!important;padding:3px;background:var(--surface);border:1px solid var(--edge);border-radius:32px}
 body:not(.home) header nav :is(.insideNav,#saved){
  display:inline-flex;align-items:center;justify-content:center;border:0;background:transparent;
@@ -1372,21 +1372,23 @@ body .trial .sources:has(.visitBadge){flex-wrap:wrap}
 @media(min-width:851px){
  body .savedRows .trial .copy{grid-template-areas:"title steps" "location steps" "visits steps" "summary fit" "source buttons"}
 }
-</style><style>#patientMenu{position:relative;margin:0;padding:0;border:0;flex:none;background:none;color:#381c34;font:500 16px/1.35 system-ui,sans-serif}
-#patientMenu summary{display:flex!important;align-items:center;justify-content:center;gap:7px;min-height:44px;min-width:44px;margin:0;padding:0;border:0;cursor:pointer;color:inherit;list-style:none;font:600 15px system-ui}
-#patientMenu summary::-webkit-details-marker,#patientMenu summary:after,#patientMenu summary:before{display:none}
-#patientMenu div{position:absolute;z-index:500;top:calc(100% + 5px);right:0;width:min(330px,90vw);max-height:calc(100dvh - 92px);overflow:auto;overscroll-behavior:contain;background:white;padding:8px 12px 14px;border-radius:20px;box-shadow:0 12px 42px #351c3226;border:1px solid #efdfdf;box-sizing:border-box;text-align:left}
-#patientMenu strong{display:block;color:#9d214b;font-size:13px;margin:14px 12px 4px}
-#patientMenu a{display:flex!important;align-items:center;padding:8px 12px;min-height:44px;box-sizing:border-box;border:none;border-radius:10px;font:inherit;color:inherit;text-decoration:none;white-space:normal;background:none}
-#patientMenu a:is(:hover,:focus-visible),#patientMenu[open] summary{background:#fff1ed;border-radius:10px}
-#patientMenu :focus-visible{outline:2px solid #94234a;outline-offset:1px}
-body header:has(#patientMenu[open]){z-index:501;overflow:visible}
-@media(max-width:600px){
-body header nav:has(#patientMenu){gap:6px!important}
-#patientMenu summary span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
-body header nav #saved svg,.evaNav .evaAction svg{display:none}
-}
-body:not(.home) header:has(#patientMenu[open]){position:relative;z-index:501}
+</style><style>/* The same two links head every Eva page and the community forum. Keep the forum's copy in step. */
+body header nav.siteNav{display:flex;flex:none;width:auto;min-width:0;justify-content:flex-start;flex-wrap:nowrap;align-items:center;gap:2px!important;margin:0;padding:3px;background:#fffdfa;border:1px solid #e5cfcb;border-radius:32px;box-sizing:border-box}
+body header nav.siteNav>a{display:inline-flex!important;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border:0;border-radius:28px;background:none;color:#381c34;font:600 15px/1.2 Inter,-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;letter-spacing:0;text-decoration:none;white-space:nowrap}
+body header nav.siteNav>a:hover{background:#ffe4e9;color:#381c34}
+body header nav.siteNav>a[aria-current]{background:#381c34;color:#fff}
+body header nav.siteNav>a:focus-visible{outline:3px solid #93264d;outline-offset:2px}
+@media(max-width:420px){body header nav.siteNav>a{padding:0 12px;font-size:14px}}
+.siteLinks{display:flex;flex-wrap:wrap;gap:0 24px;width:100%;margin:0;padding:0}
+.siteLinks a{display:inline-flex;align-items:center;min-height:44px}
+.trialTabs{display:flex;gap:26px;padding:0 6%;background:var(--paper,#fffdfa);border-bottom:1px solid var(--edge,#ead9d5)}
+.home .trialTabs{display:none}
+.trialTabs button{min-height:48px;padding:0;border:0;border-radius:0;border-bottom:3px solid transparent;background:none;color:#694258;font:600 16px/1.2 var(--system),Arial,sans-serif}
+.trialTabs button:hover{color:#93264d}
+.trialTabs button[aria-current=page]{color:#381c34;border-color:#a51f50}
+.trialTabs button:focus-visible{outline:3px solid #93264d;outline-offset:2px}
+@media(max-width:750px){.trialTabs{padding:0 5%}}
+@media print{.siteNav,.siteLinks,.trialTabs{display:none!important}}
 </style></head><body><template id="homeTemplate"><style>
 
 *{box-sizing:border-box}:host{display:block;margin:0;font:17px/1.5 var(--system),Arial,sans-serif;color:#351c32;background:#fffdf9}a,button,summary{color:inherit;font-weight:650;text-decoration:none;cursor:pointer}button,input{font:inherit;border:0;background:none;padding:0;color:inherit}button{font-weight:650}a:hover,summary:hover,button:hover{text-decoration:underline;text-underline-offset:4px}:focus-visible{outline:3px solid #6349ae;outline-offset:4px}h1,h2,h3,p{margin:0}h1,h2{font:400 clamp(51px,5.55vw,88px)/1.01 EvaSerif,Georgia,serif;letter-spacing:-.058em}h2{font-size:clamp(34px,3.5vw,56px);line-height:1.1}h3{font-size:22px;line-height:1.23;letter-spacing:-.03em}
@@ -1717,44 +1719,7 @@ form:focus-within{box-shadow:0 0 0 4px #a51f5022,0 12px 28px #6e214619}
 <details><summary><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3M12 15v2"/></svg>What happens to my information?</summary><p>Eva estimates distances on your device. Anyone using this browser can see saved trials and any answers you choose to remember.</p></details>
 </div></section>
 </template>
-<header><div class="inline"><button class="logo" onclick="homePage()" aria-label="Eva trial finder"><svg width="39" height="39" viewBox="-24 -24 48 48" fill="#f15b72"><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(0)"/><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(45)"/><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(90)"/><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(135)"/><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(180)"/><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(225)"/><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(270)"/><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(315)"/><circle r="5" fill="#ffbf64"/></svg>eva</button><span class="brand">Breast cancer trial finder</span></div><nav><button class="homeNav" onclick="jumpHome('how')">How it works</button><button class="homeNav faqNav" onclick="jumpHome('questions')">FAQs</button><button class="insideNav" onclick="browse()">Trials</button><button class="pill" id="saved" hidden onclick="shortlist()">Saved</button><button class="homeAction quizLink" onclick="startQuiz()">Find trials</button><details id="patientMenu">
-<summary><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span></summary>
-<div role="navigation" aria-label="Patient menu">
-<strong>Clinical trials</strong>
-<a href="/finder.html#results">Find trials</a>
-<a href="/finder.html#saved">My trials</a>
-<a href="/cities/">Browse by city</a>
-<strong>Plan a visit</strong>
-<a href="/tools/appointment-questions/">Questions for my doctor</a>
-<a href="/tools/travel-costs/">Estimate travel costs</a>
-<strong>Information and support</strong>
-<a href="/tools/pathology-report/">Read my pathology report</a>
-<a href="/resources/">Find support</a>
-<a href="https://eva-community.jack-3ac.workers.dev/">Community forum (test)</a>
-<a href="/research/state-of-breast-cancer/">Treatment research report</a>
-<a href="/#how">How Eva works</a>
-<a href="/#questions">Common questions</a>
-</div></details>
-<script>
-(()=>{
- const menu=document.getElementById('patientMenu')
- document.addEventListener('keydown',e=>{
-  if(menu.open&&e.key==='Escape'){menu.open=false;menu.querySelector('summary').focus()}
- })
- for(const event of ['click','focusin'])document.addEventListener(event,e=>{
-  if(!menu.contains(e.target))menu.open=false
- })
- menu.addEventListener('click',e=>{
-  const link=e.target.closest('a')
-  if(!link)return
-  menu.open=false
-  if(typeof browse!=='function'||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
-  const action={'#results':()=>browse(),'#saved':()=>shortlist(),'#how':()=>homeSection('how'),'#questions':()=>homeSection('questions')}[link.hash]
-  if(action){e.preventDefault();action()}
- })
-})()
-</script>
-</nav></header>
+<header><div class="inline"><button class="logo" onclick="homePage()" aria-label="Eva trial finder"><svg width="39" height="39" viewBox="-24 -24 48 48" fill="#f15b72"><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(0)"/><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(45)"/><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(90)"/><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(135)"/><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(180)"/><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(225)"/><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(270)"/><ellipse cy="-11" rx="6.1" ry="11" transform="rotate(315)"/><circle r="5" fill="#ffbf64"/></svg>eva</button><span class="brand">Breast cancer trial finder</span></div><nav class="siteNav" aria-label="Eva"><a href="https://eva-community.jack-3ac.workers.dev/">Community forum</a><a href="/finder.html#results">Trials</a></nav></header><div class="trialTabs"><button class="insideNav" onclick="browse()">All trials</button><button id="saved" onclick="shortlist()">Saved</button></div>
 <main><h1>Find breast cancer trials near you</h1><p>Explore Australian hospitals, check study requirements and save studies for your cancer doctor.</p><a href="/studies/">Browse all studies</a></main>
 <footer id="evaFooter">
  <div class="closing">
@@ -1767,12 +1732,13 @@ form:focus-within{box-shadow:0 0 0 4px #a51f5022,0 12px 28px #6e214619}
    <p>Breast cancer trials across Australia.</p></div>
   <div><h3>Trials</h3><a href="./studies/">Study directory</a><a href="./cities/">Trials by city</a><button onclick="browse()" class="footSearch">Find trials</button><button class="footSaved" onclick="shortlist()">My trials</button><button onclick="startQuiz()" class="footQuiz">Find trials near me</button></div>
   <div><h3>Help</h3><a href="./guide/">Patient guide</a><button onclick="homeSection('how')">How it works</button><button onclick="homeSection('questions')">FAQs</button></div>
+  <div><h3>Tools and support</h3><a href="https://eva-community.jack-3ac.workers.dev/">Community forum</a><a href="./resources/">Find support</a><a href="./tools/appointment-questions/">Questions for my doctor</a><a href="./tools/travel-costs/">Estimate travel costs</a><a href="./tools/pathology-report/">Read my pathology report</a><a href="./research/state-of-breast-cancer/">Treatment research report</a></div>
   <div><h3>About Eva</h3><button onclick="about()">Data &amp; privacy</button><a href="./hospitals/">Photo credits</a></div>
   <div><h3>Study source</h3><a href="./sources/">Our sources</a><a href="https://clinicaltrials.gov/" target="_blank" rel="noopener noreferrer">ClinicalTrials.gov</a></div>
  </div>
 </footer>
 
-<dialog></dialog><div id="toast" role="status"></div><script data-app="./finder-app.js?v=28e010fc31ec2408">// Paint the homepage before loading matching, postcode data and the trial snapshot.
+<dialog></dialog><div id="toast" role="status"></div><script data-app="./finder-app.js?v=6676fdce4f40ca36">// Paint the homepage before loading matching, postcode data and the trial snapshot.
 (()=>{
  const src=document.currentScript.dataset.app
  const home=!location.pathname.endsWith('/finder.html')&&!location.hash
@@ -1811,15 +1777,6 @@ form:focus-within{box-shadow:0 0 0 4px #a51f5022,0 12px 28px #6e214619}
  document.addEventListener('click',capture,true)
  if(!home){boot();return}
  document.body.classList.add('home')
- try{
-  const ids=new Set(JSON.parse(localStorage.getItem('eva.registry.bookmarks.1')||'[]').filter(id=>/^NCT[0-9]{8}$/.test(id)))
-  if(ids.size){
-   document.querySelector('.homeAction').hidden=true
-   const savedButton=document.querySelector('#saved')
-   savedButton.hidden=false
-   savedButton.textContent='My trials ('+ids.size+')'
-  }
- }catch{}
  const host=document.createElement('div')
  host.id='patientHome'
  const root=host.attachShadow({mode:'open'})
