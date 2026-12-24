@@ -4,30 +4,40 @@ on:
     branches: [main]
     paths: ['.github/workflows/eva-forum.yml', '.github/forum/**']
   workflow_dispatch:
+  schedule:
+    # UTC. Sydney is UTC+11 during this campaign. Python enforces the year and end.
+    - cron: '11 21,23 24-31 12 *'
+    - cron: '11 1,3,5,7,9 25-31 12 *'
+    - cron: '11 21,23 1-22 1 *'
+    - cron: '11 1,3,5,7,9 1-23 1 *'
 permissions:
   contents: read
 concurrency:
   group: eva-au-forum
   cancel-in-progress: false
 jobs:
-  check:
+  forum:
+    if: github.repository == 'theRepublicus/evahealth' && github.ref == 'refs/heads/main' && (github.event_name != 'schedule' || vars.EVA_FORUM_ACTIVE == 'true')
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 8
+    defaults:
+      run:
+        working-directory: .github/forum
     steps:
-      - name: Check public forum forms (no sign-in or posts)
-        run: |
-          python -m pip install -q playwright==1.56.0
-          python - <<'PY'
-          from playwright.sync_api import sync_playwright
-          with sync_playwright() as p:
-              b = p.chromium.launch(channel='chrome')
-              page = b.new_page()
-              for route in ['/signin', '/conversations?sort=unanswered', '/join']:
-                  response = page.goto('https://eva-community.jack-3ac.workers.dev'+route)
-                  assert response.ok
-                  page.locator('main h1').first.wait_for(timeout=15000)
-                  print(route, page.url.split('/')[-1])
-                  if route == '/signin':
-                      print(page.locator('main').aria_snapshot()[:800])
-              b.close()
-          PY
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/forum
+      - run: python -m unittest -v
+      - run: python -m pip install -q playwright==1.56.0
+      - name: Verify public forms
+        run: python forum.py
+      - name: Run scheduled shift
+        if: github.event_name == 'schedule' && vars.EVA_FORUM_ACTIVE == 'true'
+        env:
+          EVA_SARAHM: ${{ secrets.EVA_SARAHM }}
+          EVA_KATEMAKESLISTS: ${{ secrets.EVA_KATEMAKESLISTS }}
+          EVA_TEAWITHMEL: ${{ secrets.EVA_TEAWITHMEL }}
+          EVA_JUSTJULES: ${{ secrets.EVA_JUSTJULES }}
+          EVA_EVASUPPORT: ${{ secrets.EVA_EVASUPPORT }}
+        run: python forum.py --live
