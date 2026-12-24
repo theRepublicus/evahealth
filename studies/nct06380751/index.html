@@ -16,13 +16,18 @@
 @media(max-width:370px){header.evaNav{padding:0 3%}.evaNav nav .evaAction{font-size:14px;padding-inline:10px}}
 /* The same two links head every Eva page and the community forum. Keep the forum's copy in step. */
 body header nav.siteNav{display:flex;flex:none;width:auto;min-width:0;justify-content:flex-end;flex-wrap:nowrap;align-items:center;gap:8px!important;margin:0;padding:0;background:none;border:0}
-body header nav.siteNav>a{display:inline-flex!important;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:0;border-radius:28px;background:none;color:#381c34;font:600 16px/1.2 Inter,-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;letter-spacing:0;text-decoration:none;white-space:nowrap}
+body header nav.siteNav>a{display:inline-flex!important;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:0;border-radius:28px;background:none;color:#381c34;font:600 16px/1.2 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;letter-spacing:0;text-decoration:none;white-space:nowrap}
 body header nav.siteNav>a:hover{background:#ffe4e9;color:#381c34}
 body header nav.siteNav>a.quizCta{padding:0 22px;background:#a51f50;color:#fff}
 body header nav.siteNav>a.quizCta:hover{background:#381c34;color:#fff}
 body header nav.siteNav>a:focus-visible{outline:3px solid #93264d;outline-offset:2px}
 @media(max-width:420px){body header nav.siteNav{gap:2px!important}body header nav.siteNav>a{padding:0 10px;font-size:15px}body header nav.siteNav>a.quizCta{padding:0 15px}}
 @media(max-width:360px){body header nav.siteNav{gap:0!important}body header nav.siteNav>a{padding:0 4px;font-size:13px}body header nav.siteNav>a.quizCta{padding:0 9px}}
+body footer:not(#evaFooter){width:100%;max-width:none;margin:0;box-sizing:border-box;padding:42px 6%;background:#381c34;border:0;color:#fffaf0;font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif}
+body footer:not(#evaFooter) .wrap{width:100%;max-width:none;margin:0}
+body footer:not(#evaFooter) a,body footer:not(#evaFooter) nav.siteLinks a{color:#fffaf0;background:none;border:0;border-radius:0;padding:0;text-decoration:none;font:inherit;min-height:44px;display:inline-flex;align-items:center}
+body footer:not(#evaFooter) a:hover{text-decoration:underline;text-underline-offset:4px}
+body footer:not(#evaFooter) a:focus-visible{outline:3px solid #ffc194;outline-offset:4px}
 .siteLinks{display:flex;flex-wrap:wrap;gap:0 24px;width:100%;margin:0;padding:0}
 .siteLinks a{display:inline-flex;align-items:center;min-height:44px}
 .trialTabs{display:flex;gap:26px;padding:0 6%;background:var(--paper,#fffdfa);border-bottom:1px solid var(--edge,#ead9d5)}
