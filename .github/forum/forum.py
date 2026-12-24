@@ -5,7 +5,9 @@ from datetime import date, datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-ORIGIN = 'https://eva-community.jack-3ac.workers.dev'
+ORIGIN = 'https://evahealth.com.au'
+# Posts and accounts come from this service.
+SERVICE = 'https://eva-community.jack-3ac.workers.dev'
 PREFIX='/community'
 BASE=ORIGIN+PREFIX
 HOSTS = ['SarahM','KateMakesLists','TeaWithMel','JustJules','EvaSupport']
@@ -53,7 +55,8 @@ def plan(day,shift):
 def visit(page,path):
     print('Opening','thread' if path.startswith('/t/') else path)
     response=page.goto(BASE+path,wait_until='domcontentloaded')
-    if not response or not response.ok: raise RuntimeError()
+    # GitHub Pages answers 404 for every screen but the first, then opens the forum there.
+    if not response or not (response.ok or response.status==404): raise RuntimeError()
     page.locator('main h1').first.wait_for()
     if page.url.rstrip('/')!=(BASE+path).rstrip('/'): raise RuntimeError('Unexpected forum redirect')
 
@@ -64,7 +67,7 @@ def verify(page,i):
 
 def login(browser,i,key):
     context=browser.new_context(service_workers='block')
-    context.route('**/*',lambda r:r.continue_() if r.request.url.startswith(ORIGIN+'/') else r.abort())
+    context.route('**/*',lambda r:r.continue_() if r.request.url.startswith((ORIGIN+'/',SERVICE+'/')) else r.abort())
     page=context.new_page()
     page.set_default_timeout(12000)
     visit(page,'/signin')

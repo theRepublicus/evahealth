@@ -57,7 +57,7 @@ What would you put on a one-page appointment summary?|Three headings to try are 
 How do you manage paperwork when travelling between clinics?|Before the trip, ask which documents the two clinics have already exchanged.
 How do you make it easier for a partner to talk about their day too?|A short walk together can leave space for ordinary conversation.
 What would you ask about bringing a support person to a trial visit?|Check whether a companion can attend the whole visit or only certain parts.
-Which website features help when reading on a small screen?|The forum has reading preferences at https://eva-community.jack-3ac.workers.dev/comfort
+Which website features help when reading on a small screen?|The forum has reading preferences at https://evahealth.com.au/community/comfort
 What makes a written explanation easy to revisit later?|A short summary with unfamiliar terms spelled out can be easier to scan at home.
 How do you manage a hospital visit without a car?|Ask which bus stop or station has the shortest accessible route to the clinic.
 What helps friends share practical tasks fairly?|A simple roster with one person coordinating changes can keep messages manageable.
