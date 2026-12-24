@@ -17,6 +17,7 @@ shutil.copytree('hospitals',root/'hospitals')
 e=html.escape
 shutil.copytree('hospital-images',root/'hospital-images')
 shutil.copy('planner.css',root)
+for asset in ['pathology.css','pathology.js']:shutil.copy(asset,root)
 shutil.copy('planner.js',root)
 shutil.copytree('institutions',root/'institutions')
 shutil.copytree('fast',root/'fast')
@@ -111,6 +112,7 @@ page('/sources/','Where Eva gets trial information and how matching works','Unde
 <p><a href="/studies.json">Download the public study directory (JSON)</a></p>''')
 # Standalone patient tools also work without a saved profile.
 for slug,title,description in [
+ ('pathology-report','Read your breast cancer pathology report','Explore a sample breast cancer report. Learn what HER2, ER, PR, grade, lymph nodes, margins and stage mean.'),
  ('travel-costs','Estimate trial travel costs','Estimate the cost of travelling to a clinical trial in Australia, including transport, parking and overnight stays.'),
  ('appointment-questions','Questions for your trial visit','Build a printable list of questions for your cancer doctor about eligibility, treatment choices, risks, visits and costs.')]:
  body=Path(slug+'.inc').read_text()

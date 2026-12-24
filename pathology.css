@@ -1,0 +1,49 @@
+#walk{display:grid;grid-template-columns:39% 1fr;gap:22px;align-items:start;margin:28px 0;scroll-margin-top:90px}
+#walk [hidden]{display:none}
+#walk .sheet,#walk .readerPanel{background:white;border:1px solid #eddcd9;border-radius:24px;box-shadow:0 10px 32px #45142b06;padding:20px;min-width:0}
+#walk .readerPanel{padding:clamp(18px,3vw,32px);background:linear-gradient(160deg,#fff0e4,white 46%)}
+.paperTitle{display:flex;gap:13px;align-items:center;margin:0 0 14px}
+.paperTitle strong{font-size:20px}
+.paperTitle small{margin:0;font-size:14px}
+#walk button,#line{cursor:pointer;font:600 16px/1.35 system-ui;color:inherit;background:white;border:none}
+#walk button:focus-visible,#line:focus-visible{outline:3px solid #ad2051;outline-offset:1px}
+#lines button{width:100%;text-align:left;display:block;padding:10px 36px 10px 13px;border-top:1px solid #eee5e3;position:relative}
+#lines button:after{content:'›';position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:23px}
+#lines button b{display:block;font-size:15px;font-weight:400;color:#66515c}
+#lines button:hover{background:#fff8f4}
+#lines button[aria-pressed=true]{background:#ffebef;color:#921644;border-radius:12px;border-color:transparent;box-shadow:inset 4px 0 #af204e}
+#track,#moves{display:flex;align-items:center;gap:16px;justify-content:space-between}
+#track{color:#921644;font-size:14px;font-weight:650}
+#track progress{width:46%;height:7px;border:none;border-radius:10px;overflow:hidden;background:#efdcdb;accent-color:#ae1e4f}
+#track progress::-webkit-progress-bar{background:#efdcdb}
+#track progress::-webkit-progress-value{background:#ae1e4f}
+#notes h2{margin:20px 0 8px;scroll-margin-top:100px}
+#notes section{scroll-margin-top:150px}
+#notes section>b{display:inline-block;border-radius:9px;background:#ffe0c3;padding:4px 10px;font-size:16px}
+#notes summary{cursor:pointer;color:#95143f;font-weight:650}
+#moves button{padding:12px 0}
+#moves #next{border-radius:24px;color:white;background:#381c34;padding:13px 19px}
+#moves button:disabled{visibility:hidden}
+#jump label,#line{display:none}
+@media(max-width:770px){
+ #walk{grid-template-columns:100%;gap:10px;margin:18px 0;font-size:16px}
+ #lines{display:none}
+ #jump label{display:block;font-size:14px;margin-bottom:4px}
+ #line{display:block;width:100%;border:1px solid #c696a7;border-radius:11px;padding:12px}
+ #walk .sheet{padding:14px 18px}
+ .paperTitle{margin-bottom:8px}
+ #moves{gap:8px}
+ #moves button{font-size:15px}
+ #moves #prev{flex:none}
+}
+@media print{#walk{display:block}#notes section[hidden]{display:block}#track,#jump,#moves{display:none}#notes section{break-inside:avoid}}
+
+#notes ul,.credits ul{padding-left:1.25em;margin:18px 0}
+#notes li,.credits li{padding:0 0 0 .25em;margin:0 0 .8em}
+#notes li::marker,.credits li::marker{color:#a51c50}
+#notes details,.credits details{border-top:1px solid #eddcd9;padding:15px 0 0;margin-top:18px}
+.credits{max-width:72ch;margin:32px 0}
+.credits h2{margin-bottom:12px}
+.credits p{margin:6px 0}
+.credits summary{cursor:pointer;color:#971744;font-weight:650}
+.credits h3{padding-top:22px}

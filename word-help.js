@@ -51,7 +51,7 @@ function enableWordHelp(root){
  tip.onpointerenter=()=>clearTimeout(timer)
  tip.onpointerleave=leave
  function mark(node){
-  if(!node.parentElement||node.parentElement.closest('a,button,label,svg,summary,select,textarea,noscript,script,style,.site,small.fact,[contenteditable]'))return
+  if(!node.parentElement||node.parentElement.closest('#notes h2,#notes section>b,.credits,a,button,label,svg,summary,select,textarea,noscript,script,style,.site,small.fact,[contenteditable]'))return
   const text=node.data
   let end=0,fragment
   for(const m of text.matchAll(termPattern)){

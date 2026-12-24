@@ -506,7 +506,7 @@ function her2Example(){
  <span class="sampleLine">Progesterone receptor (PR)<span>Positive</span></span>
  <span class="sampleLine her2Line">HER2 (IHC)<span>3+ · Positive</span></span>
  <span class="sampleHint">↑ Look for the HER2 row on your own report. If it says 2+, ask your team for the final result.</span>
- </span></span>`
+ </span></span> <a href="/tools/pathology-report/" target="_blank" rel="noopener">Walk through a report ↗</a>`
 }
 function showReport(button,show){
  const report=button.nextElementSibling

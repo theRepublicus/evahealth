@@ -575,7 +575,7 @@ function her2Example(){
  <span class="sampleLine">Progesterone receptor (PR)<span>Positive</span></span>
  <span class="sampleLine her2Line">HER2 (IHC)<span>3+ · Positive</span></span>
  <span class="sampleHint">↑ Look for the HER2 row on your own report. If it says 2+, ask your team for the final result.</span>
- </span></span>`
+ </span></span> <a href="/tools/pathology-report/" target="_blank" rel="noopener">Walk through a report ↗</a>`
 }
 function showReport(button,show){
  const report=button.nextElementSibling
@@ -1606,7 +1606,7 @@ function enableWordHelp(root){
  tip.onpointerenter=()=>clearTimeout(timer)
  tip.onpointerleave=leave
  function mark(node){
-  if(!node.parentElement||node.parentElement.closest('a,button,label,svg,summary,select,textarea,noscript,script,style,.site,small.fact,[contenteditable]'))return
+  if(!node.parentElement||node.parentElement.closest('#notes h2,#notes section>b,.credits,a,button,label,svg,summary,select,textarea,noscript,script,style,.site,small.fact,[contenteditable]'))return
   const text=node.data
   let end=0,fragment
   for(const m of text.matchAll(termPattern)){
