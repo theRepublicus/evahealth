@@ -161,7 +161,16 @@ def main():
     with sync_playwright() as p:
         browser=p.chromium.launch(channel='chrome')
         try:
-            if '--live' in sys.argv:
+            if '--verify' in sys.argv:
+                for i,name in enumerate(HOSTS):
+                    key=os.environ.get('EVA_'+name.upper(),'').strip()
+                    if key:
+                        print('Checking',name,flush=True)
+                        page=login(browser,i,key)
+                        page.context.close()
+                        print('Authenticated',name,flush=True)
+                    else: print('Not configured',name)
+            elif '--live' in sys.argv:
                 run(browser,when)
             else:
                 page=browser.new_page()
@@ -179,5 +188,5 @@ def main():
 if __name__=='__main__':
     try: main()
     except Exception:
-        if '--live' not in sys.argv: raise
+        if '--live' not in sys.argv and '--verify' not in sys.argv: raise
         sys.exit('Forum check failed. Check credentials, forum availability and form labels. Private details suppressed.')

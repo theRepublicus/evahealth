@@ -33,8 +33,7 @@ jobs:
       - run: EVA_FIXTURE=1 python -m unittest -v test_forms
       - name: Verify public forms
         run: python forum.py
-      - name: Run scheduled shift
-        if: github.event_name == 'schedule' && vars.EVA_FORUM_ACTIVE == 'true'
+      - name: Check configured identities or run the scheduled shift
         env:
           EVA_SARAHM: ${{ secrets.EVA_SARAHM }}
           EVA_KATEMAKESLISTS: ${{ secrets.EVA_KATEMAKESLISTS }}
@@ -46,4 +45,9 @@ jobs:
           EVA_TARGETEDQUESTIONS: ${{ secrets.EVA_TARGETEDQUESTIONS }}
           EVA_PHARMACYQUESTIONS: ${{ secrets.EVA_PHARMACYQUESTIONS }}
           EVA_PBSQUESTIONS: ${{ secrets.EVA_PBSQUESTIONS }}
-        run: python forum.py --live
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = schedule ]; then
+            python forum.py --live
+          else
+            python forum.py --verify
+          fi
