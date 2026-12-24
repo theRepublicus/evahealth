@@ -184,8 +184,9 @@ for pagefile in root.glob('**/index.html'):
   return '<script src="'+m[1]+'?v='+version+'" defer>'
  content=re.sub(r'<script src="([^"]+)" defer>',version_script,content)
  pagefile.write_text(content)
-# Only forwards to the forum, so it takes no shared header.
+# The forum's pages have their own header. 404.html passes links to conversations on to them.
 shutil.copytree('community',root/'community')
+shutil.copy('404.html',root)
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{base+p}</loc></url>\n' for p in sorted(pages))+'</urlset>')
 write('robots.txt','User-agent: *\nAllow: /\n\nSitemap: '+base+'/sitemap.xml\n')
 write('llms.txt',f'''# Eva Health
