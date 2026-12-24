@@ -1,0 +1,55 @@
+#care{--teal:#096250;margin:26px 0}#care *{box-sizing:border-box}
+#care button,#care input,#care select{font:inherit;color:inherit;border:1px solid #e5d4ce;background:white;border-radius:14px;padding:12px;min-height:46px;min-width:0}
+#care button{font-size:15px;font-weight:650;cursor:pointer;padding:10px 16px;border-radius:28px}
+#care button:hover{border-color:#a51f50}
+#care .careFilters{display:grid;grid-template-columns:1.18fr 1fr .55fr;padding:24px;gap:14px;border-radius:24px;background:linear-gradient(115deg,#ffefe1,#fbe8f1)}
+#care label{font-weight:650;min-width:0;font-size:15px}
+#care :is(select,input){width:100%;font-size:16px;font-weight:400;margin-top:7px}
+#care [hidden]{display:none!important}
+#care .toolbar,#controls{display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px}
+#care .toolbar{justify-content:space-between;margin:6px 0 16px;gap:6px}
+#care .toolbar button{padding:6px;background:none;border:0;color:#95174a}
+#care #biopsy:before{content:'+ ';font-size:18px}
+#controls label{display:flex;align-items:center;gap:10px}
+#controls select,#clinic select{width:auto;margin:0}
+#care #rated{width:20px;min-height:20px;margin:0;accent-color:#a51f50}
+#totalcare,.loc{font-size:15px;color:#674e60;line-height:1.5}
+#totalcare{margin:16px 0}
+#care h2{margin:0 0 6px;font-size:clamp(26px,4vw,34px);line-height:1.2}
+#care small{font:600 15px system-ui;vertical-align:middle;background:#f6eae6;border-radius:20px;padding:4px 10px}
+#care p{font-size:16px;margin:6px 0 16px}
+#providers .specialty{margin:34px 0}
+#providers ul{margin:12px 0;padding:0;list-style:none;border:1px solid #ecdcd7;border-radius:18px;background:white}
+#providers li{margin:0;padding:18px 22px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(150px,1fr) minmax(155px,.8fr);gap:12px;align-items:center;overflow-wrap:anywhere}
+#providers li+li{border-top:1px solid #eee2de}
+#providers li::before{display:none}
+#providers strong{font-size:18px;font-weight:670}
+#providers details{background:none;border:0;margin:0;padding:0;font-size:15px}
+#providers summary{cursor:pointer;padding:6px 0;color:#65495a}
+#care .tag{display:inline-block;font-size:14px;line-height:1.4;font-weight:600;background:#f4f0f1;color:#644d5c;padding:5px 10px;border-radius:9px}
+#care .yes{color:#006347;background:#e0f5e9}
+#care .rating{font-size:15px;line-height:1.5}
+#providers li>:last-child{text-align:right}
+#san{padding:20px;background:white;border:1px solid #efdbd5;border-radius:18px;margin:20px 0}
+#san h3{margin:0 0 10px}
+.careInfo{border-top:1px solid #efe2dc;padding:16px 0;font-size:16px}
+.careInfo summary{font-weight:650;cursor:pointer;color:#921944}
+@media(max-width:740px){
+#care .careFilters{grid-template-columns:1fr;padding:16px;gap:10px}
+#providers li{padding:14px;grid-template-columns:1fr 1fr;gap:6px}
+#providers li>:first-child,#providers li:has(details[open]) details{grid-column:1/-1}
+#providers li:has(details[open])>:last-child{text-align:left;grid-column:1/-1}
+#care .toolbar button{font-size:14px;padding-inline:0}
+#controls label{flex-wrap:wrap}
+}
+#care small{display:inline-block;width:auto;margin:0}
+#providers li,#providers ul,#providers details{max-width:none}
+@media(max-width:740px){
+#care .careFilters{grid-template-columns:minmax(0,1fr) 105px}
+#care label:first-child{grid-column:1/-1}
+#care .careFilters input,#care .careFilters select{padding-inline:8px}
+#controls{gap:12px}
+#care .toolbar{margin-bottom:5px}
+#providers .specialty{margin:22px 0}
+}
+@media(max-width:365px){#care .careFilters{grid-template-columns:1fr}}

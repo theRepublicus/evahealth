@@ -118,8 +118,10 @@ page('/sources/','Where Eva gets trial information and how matching works','Unde
 <h2>How should I read the percentage?</h2><p>A score of 40% means you meet 2 of 5 checks. It can’t tell you your chance of joining or how well treatment might work. Unknown answers leave a check open. A conflicting answer can remove a study from results.</p>
 <h2>What is saved?</h2><p>Saved studies stay in this browser. Remembering answers is optional. Other people using this browser may see saved information.</p>
 <p><a href="/studies.json">Download the public study directory (JSON)</a></p>''')
+for asset in ['care-data.json','care.js','care.css']:shutil.copy(asset,root)
 # Standalone patient tools also work without a saved profile.
 for slug,title,description in [
+ ('care-finder','Find your breast cancer care team','Search Australian breast cancer specialists by name, suburb or postcode and find nurses and allied health services.'),
  ('pathology-report','Read your breast cancer pathology report','Explore a sample breast cancer report. Learn what HER2, ER, PR, grade, lymph nodes, margins and stage mean.'),
  ('travel-costs','Estimate trial travel costs','Estimate the cost of travelling to a clinical trial in Australia, including transport, parking and overnight stays.'),
  ('appointment-questions','Questions for your trial visit','Build a printable list of questions for your cancer doctor about eligibility, treatment choices, risks, visits and costs.')]:
