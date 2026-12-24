@@ -1,0 +1,33 @@
+name: Eva forum
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/eva-forum.yml', '.github/forum/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: eva-au-forum
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Check public forum forms (no sign-in or posts)
+        run: |
+          python -m pip install -q playwright==1.56.0
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as p:
+              b = p.chromium.launch(channel='chrome')
+              page = b.new_page()
+              for route in ['/signin', '/conversations?sort=unanswered', '/join']:
+                  response = page.goto('https://eva-community.jack-3ac.workers.dev'+route)
+                  assert response.ok
+                  page.locator('main h1').first.wait_for(timeout=15000)
+                  print(route, page.url.split('/')[-1])
+                  if route == '/signin':
+                      print(page.locator('main').aria_snapshot()[:800])
+              b.close()
+          PY
