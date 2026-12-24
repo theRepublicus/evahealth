@@ -30,6 +30,7 @@ jobs:
           sparse-checkout: .github/forum
       - run: python -m unittest -v
       - run: python -m pip install -q playwright==1.56.0
+      - run: EVA_FIXTURE=1 python -m unittest -v test_forms
       - name: Verify public forms
         run: python forum.py
       - name: Run scheduled shift

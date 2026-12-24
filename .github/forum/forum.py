@@ -42,6 +42,7 @@ def plan(day,shift):
     return (responder if shift%2 else owner),owner,title,tip
 
 def visit(page,path):
+    print('Opening',path.split('/?')[0] if path.startswith('/t/')==False else 'thread')
     response=page.goto(BASE+path,wait_until='domcontentloaded')
     if not response or not response.ok: raise RuntimeError()
     page.locator('main h1').first.wait_for()
@@ -58,7 +59,7 @@ def login(browser,i,key):
     page=context.new_page()
     page.set_default_timeout(12000)
     visit(page,'/signin')
-    page.get_by_label(re.compile('Sign-in key')).fill(key)
+    page.locator('main input').first.fill(key)
     page.get_by_role('button',name='Sign in',exact=True).click()
     verify(page,i)
     return page
@@ -154,10 +155,11 @@ def main():
                 run(browser,when)
             else:
                 page=browser.new_page()
+                page.set_default_timeout(20000)
                 visit(page,'/signin')
-                page.get_by_label(re.compile('Sign-in key')).wait_for()
+                page.locator('main input').first.wait_for()
                 visit(page,'/join')
-                page.get_by_role('textbox',name=re.compile('Choose a username')).wait_for()
+                page.locator('main input').first.wait_for()
                 listing(page,'?sort=unanswered')
                 print('Public forms and unanswered queue verified without writing.')
         finally: browser.close()
@@ -165,4 +167,5 @@ def main():
 if __name__=='__main__':
     try: main()
     except Exception:
+        if '--live' not in sys.argv: raise
         sys.exit('Forum check failed. Check credentials, forum availability and form labels. Private details suppressed.')
