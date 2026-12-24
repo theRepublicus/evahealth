@@ -17,7 +17,8 @@ const guide={'Breast surgeon':'Discuss removing cancer, keeping the breast and o
 const safe=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
 const norm=v=>v.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replace(/[^a-z0-9]+/g,' ').trim()
 const status=el('status'),rated=el('rated'),access=el('access'),test='MRI-guided breast biopsy'
-const checked=d=>!!(d.links.Canrefer && d.links.BreastSurgANZ && d.locations.length===1 && d.locations[0][0])
+const checked=d=>new Set(d.verifiedBy||[]).size>=2 &&
+ d.verifiedBy.every(source=>d.links[source]||(source==='Doctify'&&d.review?.url))
 const textLoc=l=>l.filter(Boolean).join(' ')
 const title={'Breast physician':'Breast physicians','Cancer genetic specialist':'Cancer genetic specialists'}
 let rows=[]
@@ -28,10 +29,10 @@ function line(d){
  if(r)links.push(['Doctify',r.url])
  if(n?.thread)links.push(['BCNA thread',n.thread])
  const sources=links.map(([name,url])=>'<a rel="noreferrer" href="'+safe(url)+'" aria-label="'+safe(name+' for '+d.name+(name==='BreastSurgANZ'?' — search by name':''))+'">'+safe(name)+'</a>').join('')
- const rating=r?'<a class="rating" rel="noreferrer" href="'+safe(r.url)+'"><b>★ '+r.score.toFixed(2)+'/5</b> · '+r.count+' reviews</a>':''
+ const rating=r?'<a class="rating" aria-label="Read '+r.count+' Doctify reviews for '+safe(d.name)+', rated '+r.score.toFixed(2)+' out of 5" rel="noreferrer" href="'+safe(r.url)+'"><b>★ '+r.score.toFixed(2)+'/5</b> · '+r.count+' reviews on Doctify</a>':''
  const note=n?'<details class="note"><summary>BCNA · '+safe(n.kind)+'</summary><div><b>Unverified summary</b><p>'+safe(n.text)+'</p>'+(n.thread?'Original reply not checked.':'Original thread unavailable.')+'</div></details>':''
  return '<tr><th scope="row">'+safe(d.name)+'<div class="loc">'+safe(d.locations.map(textLoc).join(' · '))+'</div></th>'+
- '<td><span class="tag '+(v?'yes':'')+'">'+(v?'✓ Verified':'Unverified')+'</span></td>'+
+ '<td><span title="'+(v?'Listing matched on '+safe(d.verifiedBy.join(' and ')):'No confirmed second source')+'" class="tag '+(v?'yes':'')+'">'+(v?'✓ Verified':'Unverified')+'</span></td>'+
  '<td class="feedback">'+(rating+note||'<span class="loc">No reviews on Eva</span>')+'</td>'+
  '<td class="sources"><span>Sources</span>'+sources+'</td></tr>'
 }
@@ -54,8 +55,8 @@ function render(){
   list.innerHTML='<h2>'+safe(k)+'</h2><p>'+service[0]+'</p><a href="'+service[1]+'">Open service finder ↗</a>'
   return
  }
- const found=rows.filter(d=>(!k||d.roles.includes(k))&&(!status.value||checked(d)===(status.value==='Verified'))&&(!rated.checked||d.review||d.community?.kind==="Recommendation")&&(!community.checked||d.community)&&d.locations.some(l=>(!area.value||l[1]===area.value)&&q.split(' ').every(w=>norm(d.name+' '+(d.aliases||'')+' '+textLoc(l)+' '+d.roles.join(' ')).includes(w))))
- el('totalcare').textContent=found.length+' specialist'+(found.length===1?'':'s')+' · '+found.filter(checked).length+' verified in two directories · Name and suburb match'
+ const found=rows.filter(d=>(!k||d.roles.includes(k))&&(!status.value||checked(d)===(status.value==='Verified'))&&(!rated.checked||d.review)&&(!community.checked||d.community)&&d.locations.some(l=>(!area.value||l[1]===area.value)&&q.split(' ').every(w=>norm(d.name+' '+(d.aliases||'')+' '+textLoc(l)+' '+d.roles.join(' ')).includes(w))))
+ el('totalcare').textContent=found.length+' specialist'+(found.length===1?'':'s')+' · '+found.filter(checked).length+' verified across two sources'
  if(!found.length){
   list.innerHTML='<p>No matches in this directory. Try clearing a filter or <a href="'+health+'">search Healthdirect ↗</a>.</p>'
   return
