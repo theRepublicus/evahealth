@@ -27,7 +27,7 @@ function homePage(push=true){
  }
  setTimeout(swap,2500)
  homeEl("faqArt").innerHTML=studyIllustration(1,true)
- homeEl('explore').onclick=()=>jumpHome('heading')
+ homeEl('explore').onclick=()=>jumpHome('peerTitle')
  if(!homeEl('postcode').value)homeEl('postcode').value=originCode()
  homeEl('search').onsubmit=e=>{
   e.preventDefault()

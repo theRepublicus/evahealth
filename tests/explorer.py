@@ -25,7 +25,8 @@ with sync_playwright() as p:
             page.keyboard.press('Escape')
             page.keyboard.press('Escape')
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),path
-            if path=='/':
+            if path=='/explore/#tools':
+                assert page.locator('eva-explorer .switch button').count()==2
                 for tab in page.locator('eva-explorer .switch button').all():
                     tab.click()
                     for item in page.locator('eva-explorer .entry').all():

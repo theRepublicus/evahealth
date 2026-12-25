@@ -86,8 +86,7 @@ class Explorer extends HTMLElement{
  }else if(i===2){
  box.innerHTML='<p>Specialists listed in Eva’s directory</p><div class="tile">'+bars(data.roles)+'</div><small>Four most common roles. Some specialists have more than one role.</small>'
  }else if(i===3){
- box.innerHTML='<p>Try building a short list for your appointment.</p>'+['What do I need to join?','What side effects should I ask about?','How often would I visit?'].map(x=>'<label class="tick"><input type="checkbox">'+x+'</label>').join('')+'<output></output><small>Preview only. Build your printable list in the full tool.</small>'
- box.onchange=()=>{const n=box.querySelectorAll(':checked').length;q('output').innerHTML=n+' of 3 selected'+gauge(n/3*100)};box.onchange()
+ box.innerHTML='<p>Choose questions in the appointment planner and print them or save a PDF to take with you.</p><div class="tile"><b>Questions you might want to ask</b><ul><li>What are my other treatment options?</li><li>What side effects might I experience?</li><li>How often would I need to visit the hospital?</li></ul></div>'
  }else if(i===4){
  box.innerHTML='<small>Example budget · Australian dollars</small><strong aria-live="polite"></strong><label>Visits <b></b><input type="range" min="1" max="20" value="4"></label><label>Return travel per visit <b></b><input type="range" min="0" max="200" step="5" value="30"></label><p class="sub">Add parking and overnight stays in the full calculator.</p>'
  box.oninput=()=>{const [a,b]=box.querySelectorAll('input');a.previousElementSibling.textContent=a.value;b.previousElementSibling.textContent='$'+b.value;q('strong').textContent='$'+fmt(a.value*b.value)};box.oninput()
