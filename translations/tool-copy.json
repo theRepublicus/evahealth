@@ -1,0 +1,1390 @@
+{
+ "Questions for your trial visit": [
+  "临床试验就诊提问清单",
+  "臨牀試驗就診提問清單"
+ ],
+ "Choose questions to print or save for your next visit.": [
+  "勾选想问的问题，打印或保存，方便下次就诊时使用。",
+  "勾選想問的問題，打印或保存，方便下次就診時使用。"
+ ],
+ "Is this trial right for me?": [
+  "这项试验适合我吗？",
+  "這項試驗適合我嗎？"
+ ],
+ "Which study rules do I meet? What else needs checking?": [
+  "我符合哪些参加条件？还有哪些需要确认？",
+  "我符合哪些參加條件？還有哪些需要確認？"
+ ],
+ "Do I need any more tests or a referral?": [
+  "我还需要做检查或拿转诊信吗？",
+  "我還需要做檢查或拿轉診信嗎？"
+ ],
+ "What are my other treatment options?": [
+  "我还有哪些治疗选择？",
+  "我還有哪些治療選擇？"
+ ],
+ "Treatment and safety": [
+  "治疗与安全",
+  "治療與安全"
+ ],
+ "How is my treatment group chosen? Could I get a look-alike treatment without the study drug?": [
+  "如何决定我在哪一组？我会不会接受外观一样但不含研究药物的安慰剂？",
+  "如何決定我在哪一組？我會不會接受外觀一樣但不含研究藥物的安慰劑？"
+ ],
+ "What benefits and side effects are known, and what’s still uncertain?": [
+  "目前已知的益处和副作用有哪些？还有哪些不确定性？",
+  "目前已知的益處和副作用有哪些？還有哪些不確定性？"
+ ],
+ "What happens if I decide to stop?": [
+  "如果我决定退出，会怎么样？",
+  "如果我決定退出，會怎麼樣？"
+ ],
+ "Visits and costs": [
+  "就诊与费用",
+  "就診與費用"
+ ],
+ "Could I have some visits by phone or video? Could my local hospital join as a satellite site for this trial?": [
+  "有些随访能否通过电话或视频进行？我附近的医院能否作为协作中心参与这项试验？",
+  "有些隨訪能否通過電話或視頻進行？我附近的醫院能否作爲協作中心參與這項試驗？"
+ ],
+ "How often will I visit the hospital, and for how long?": [
+  "我需要多久去一次医院？每次要多久？",
+  "我需要多久去一次醫院？每次要多久？"
+ ],
+ "Which travel, tests and treatment costs will the study cover?": [
+  "研究会承担哪些交通、检查和治疗费用？",
+  "研究會承擔哪些交通、檢查和治療費用？"
+ ],
+ "Who can I call between visits if I feel unwell?": [
+  "两次就诊之间如果身体不适，可以联系谁？",
+  "兩次就診之間如果身體不適，可以聯繫誰？"
+ ],
+ "My questions": [
+  "我的问题",
+  "我的問題"
+ ],
+ "Choose a question to start.": [
+  "请先选择一个问题。",
+  "請先選擇一個問題。"
+ ],
+ "Print or save PDF": [
+  "打印或保存为 PDF",
+  "打印或保存爲 PDF"
+ ],
+ "Enable JavaScript to create a list or print this page with all the questions.": [
+  "请启用 JavaScript 以生成或打印清单。",
+  "請啓用 JavaScript 以生成或打印清單。"
+ ],
+ "Eva won’t keep your list. Save a PDF before you leave.": [
+  "Eva 不保存这份清单。离开前请保存 PDF。",
+  "Eva 不保存這份清單。離開前請保存 PDF。"
+ ],
+ "Estimate travel costs →": [
+  "估算交通费用 →",
+  "估算交通費用 →"
+ ],
+ "Breast cancer rates by age in Australia": [
+  "澳大利亚各年龄段乳腺癌发病率",
+  "澳大利亞各年齡段乳癌發病率"
+ ],
+ "Last updated": [
+  "更新日期",
+  "更新日期"
+ ],
+ "25 December 2026": [
+  "2026年12月25日",
+  "2026年12月25日"
+ ],
+ "Australia recorded": [
+  "2022年，澳大利亚女性中记录到",
+  "2022年，澳大利亞女性中記錄到"
+ ],
+ "19,674 new cases": [
+  "19,674 例",
+  "19,674 例"
+ ],
+ "of invasive breast cancer in women in 2022. AIHW projects": [
+  "新发浸润性乳腺癌。澳大利亚卫生与福利研究所预计",
+  "新發浸潤性乳癌。澳大利亞衛生與福利研究所預計"
+ ],
+ "20,656 cases for 2026": [
+  "2026年将有 20,656 例",
+  "2026年將有 20,656 例"
+ ],
+ ". The projection is an estimate.": [
+  "。预测值为估算数据。",
+  "。預測值爲估算資料。"
+ ],
+ "Data year": [
+  "数据年份",
+  "資料年份"
+ ],
+ "2022 · Observed": [
+  "2022年 · 实际记录",
+  "2022年 · 實際記錄"
+ ],
+ "2026 · Projected": [
+  "2026年 · 预测",
+  "2026年 · 預測"
+ ],
+ "Compare ages": [
+  "选择年龄组",
+  "選擇年齡組"
+ ],
+ "With ages": [
+  "与以下年龄组比较",
+  "與以下年齡組比較"
+ ],
+ "2022 · Observed cases": [
+  "2022年 · 实际病例数",
+  "2022年 · 實際病例數"
+ ],
+ "Cases": [
+  "病例数",
+  "病例數"
+ ],
+ "Per 100,000 women": [
+  "每10万名女性",
+  "每10萬名女性"
+ ],
+ "Download both years (CSV)": [
+  "下载两年数据（CSV）",
+  "下載兩年資料（CSV）"
+ ],
+ "Why are recorded figures older?": [
+  "为什么实际数据有滞后？",
+  "爲什麼實際資料有滯後？"
+ ],
+ "National registry records take time to compile and validate. AIHW uses projections for more recent years. The bars show new cases per 100,000 women in each age group over one year. They can’t predict your individual risk.": [
+  "全国登记数据需要时间汇总和核实。近年数据采用 AIHW 预测值。柱形图显示各年龄组每年每10万名女性中的新发病例数，不能预测个人风险。",
+  "全國登記資料需要時間彙總和核實。近年資料採用 AIHW 預測值。柱形圖顯示各年齡組每年每10萬名女性中的新發病例數，不能預測個人風險。"
+ ],
+ "Sources and method": [
+  "来源与方法",
+  "來源與方法"
+ ],
+ "Australian Institute of Health and Welfare,": [
+  "澳大利亚卫生与福利研究所，",
+  "澳大利亞衛生與福利研究所，"
+ ],
+ "Cancer data in Australia": [
+  "澳大利亚癌症数据",
+  "澳大利亞癌症資料"
+ ],
+ "Book 1a, Table S1a.1 (Excel)": [
+  "第1a册，表 S1a.1（Excel）",
+  "第1a冊，表 S1a.1（Excel）"
+ ],
+ ". Female breast cancer (C50), age-specific rates. Observed data through 2022.": [
+  "。女性乳腺癌（C50）分年龄发病率，实际记录截至2022年。",
+  "。女性乳癌（C50）分年齡發病率，實際記錄截至2022年。"
+ ],
+ "More Australian tools": [
+  "更多澳大利亚实用工具",
+  "更多澳大利亞實用工具"
+ ],
+ "Find free breast screening →": [
+  "查找免费乳腺筛查 →",
+  "查找免費乳腺篩查 →"
+ ],
+ "Explore trial access by state →": [
+  "按州查看临床试验 →",
+  "按州查看臨牀試驗 →"
+ ],
+ "Enter your postcode": [
+  "输入邮编",
+  "輸入郵編"
+ ],
+ "Find clinics": [
+  "查找筛查点",
+  "查找篩查點"
+ ],
+ "Choose a service under All BreastScreen contacts below.": [
+  "请在下方查看各地筛查联系方式。",
+  "請在下方查看各地篩查聯繫方式。"
+ ],
+ "Prepare questions for your doctor →": [
+  "准备就诊问题 →",
+  "準備就診問題 →"
+ ],
+ "Distances are estimates from postcode centres, not driving distances. The blue dot shows your search area. Round pins show clinics and square pins show mobile stops. Locality estimates are used for WA, ACT, NT and Tasmania. Listings include seasonal stops and do not confirm current availability.": [
+  "距离按邮编区域中心估算，为直线距离。蓝点代表搜索区域，圆形标记代表固定筛查点，方形标记代表流动筛查点。西澳、首都领地、北领地和塔州采用地区中心估算。部分地点仅季节性开放，请确认预约情况。",
+  "距離按郵編區域中心估算，爲直線距離。藍點代表搜索區域，圓形標記代表固定篩查點，方形標記代表流動篩查點。西澳、首都領地、北領地和塔州採用地區中心估算。部分地點僅季節性開放，請確認預約情況。"
+ ],
+ "Location directories ·": [
+  "各地目录 ·",
+  "各地目錄 ·"
+ ],
+ "NT bus": [
+  "北领地筛查车",
+  "北領地篩查車"
+ ],
+ "Postcode centres derived from": [
+  "邮编中心数据来自",
+  "郵編中心資料來自"
+ ],
+ "GeoNames": [
+  "GeoNames",
+  "GeoNames"
+ ],
+ "CC BY 4.0": [
+  "CC BY 4.0",
+  "CC BY 4.0"
+ ],
+ "). Map © Commonwealth of Australia (": [
+  "）。地图版权归澳大利亚联邦所有（",
+  "）。地圖版權歸澳大利亞聯邦所有（"
+ ],
+ "Geoscience Australia": [
+  "澳大利亚地球科学局",
+  "澳大利亞地球科學局"
+ ],
+ "Australian Government ·": [
+  "澳大利亚政府 ·",
+  "澳大利亞政府 ·"
+ ],
+ "Screening guidelines": [
+  "筛查指南",
+  "篩查指南"
+ ],
+ "and": [
+  "及",
+  "及"
+ ],
+ "national contact directory": [
+  "全国联系方式",
+  "全國聯繫方式"
+ ],
+ ". The service confirms eligibility and appointment times.": [
+  "。请向服务机构确认参加条件及预约时间。",
+  "。請向服務機構確認參加條件及預約時間。"
+ ],
+ "Compare breast cancer rates by age →": [
+  "按年龄比较乳腺癌发病率 →",
+  "按年齡比較乳癌發病率 →"
+ ],
+ "Find your breast cancer care team": [
+  "查找乳腺癌医疗团队",
+  "查找乳癌醫療團隊"
+ ],
+ "Find a specialist, support service or place for a test.": [
+  "查找专科医生、支持服务或检查地点。",
+  "查找專科醫生、支持服務或檢查地點。"
+ ],
+ "Care or procedure": [
+  "医疗服务或检查",
+  "醫療服務或檢查"
+ ],
+ "All specialists": [
+  "所有专科",
+  "所有專科"
+ ],
+ "Name, test or postcode": [
+  "姓名、检查或邮编",
+  "姓名、檢查或郵編"
+ ],
+ "State": [
+  "州或领地",
+  "州或領地"
+ ],
+ "Australia": [
+  "澳大利亚",
+  "澳大利亞"
+ ],
+ "MRI-guided breast biopsy": [
+  "磁共振引导下乳腺活检",
+  "磁共振引導下乳腺活檢"
+ ],
+ "Clear filters": [
+  "清除筛选",
+  "清除篩選"
+ ],
+ "The doctor uses MRI images to guide a needle to take a tissue sample. A centre offering breast MRI may not offer this biopsy.": [
+  "医生在磁共振影像引导下用针取出组织样本。提供乳腺磁共振检查的中心不一定提供此项活检。",
+  "醫生在磁共振影像引導下用針取出組織樣本。提供乳腺磁共振檢查的中心不一定提供此項活檢。"
+ ],
+ "Access": [
+  "服务类型",
+  "服務類型"
+ ],
+ "Public and private": [
+  "公立和私立",
+  "公立和私立"
+ ],
+ "Public": [
+  "公立",
+  "公立"
+ ],
+ "Private": [
+  "私立",
+  "私立"
+ ],
+ "No matching site confirmed in this directory. Other services may be available.": [
+  "此目录中没有已确认的匹配地点，其他机构也可能提供该服务。",
+  "此目錄中沒有已確認的匹配地點，其他機構也可能提供該服務。"
+ ],
+ "San Breast Care Imaging": [
+  "San Breast Care Imaging",
+  "San Breast Care Imaging"
+ ],
+ "Verified service": [
+  "已核实服务",
+  "已覈實服務"
+ ],
+ "Private · Wahroonga, NSW 2076": [
+  "私立 · Wahroonga, NSW 2076",
+  "私立 · Wahroonga, NSW 2076"
+ ],
+ "Sydney Adventist Hospital lists MRI-guided vacuum-assisted breast biopsy at this site.": [
+  "Sydney Adventist Hospital 列出此地点提供磁共振引导下真空辅助乳腺活检。",
+  "Sydney Adventist Hospital 列出此地點提供磁共振引導下真空輔助乳腺活檢。"
+ ],
+ "Call (02) 9480 9850": [
+  "致电 (02) 9480 9850",
+  "致電 (02) 9480 9850"
+ ],
+ "Hospital service page ↗": [
+  "医院服务页面 ↗",
+  "醫院服務頁面 ↗"
+ ],
+ "Before you travel": [
+  "出发前请确认",
+  "出發前請確認"
+ ],
+ "Do you perform MRI-guided breast biopsy at this location?": [
+  "这里提供磁共振引导下乳腺活检吗？",
+  "這裏提供磁共振引導下乳腺活檢嗎？"
+ ],
+ "Can I book as a public patient? What will I pay?": [
+  "能以公立患者身份预约吗？自费多少？",
+  "能以公立患者身份預約嗎？自費多少？"
+ ],
+ "Which referral and scans do you need? How soon can I come in?": [
+  "需要什么转诊信和影像资料？最快何时可以安排？",
+  "需要什麼轉診信和影像資料？最快何時可以安排？"
+ ],
+ "Listing status": [
+  "资料状态",
+  "資料狀態"
+ ],
+ "Unverified": [
+  "未核实",
+  "未覈實"
+ ],
+ "With user reviews": [
+  "有用户评价",
+  "有用戶評價"
+ ],
+ "BCNA discussions": [
+  "BCNA 讨论",
+  "BCNA 討論"
+ ],
+ "Loading listings…": [
+  "正在加载名录…",
+  "正在加載名錄…"
+ ],
+ "How listings and reviews work": [
+  "名录与评价说明",
+  "名錄與評價說明"
+ ],
+ "Verified means two sources match the specialist’s name, type of care and at least one location. We checked hospital and cancer centre profiles, professional directories and Doctify. Unverified means we couldn’t confirm a match across two sources. This checks directory details only. It does not assess registration, care quality or availability.": [
+  "已核实表示两个来源的医生姓名、专业及至少一个地点一致。资料来自医院、癌症中心、专业名录和 Doctify。未核实表示未能交叉确认。核实仅涉及名录信息，不代表医疗质量。不评估注册资格、医疗质量或能否预约。",
+  "已覈實表示兩個來源的醫生姓名、專業及至少一個地點一致。資料來自醫院、癌症中心、專業名錄和 Doctify。未覈實表示未能交叉確認。覈實僅涉及名錄資訊，不代表醫療質量。不評估註冊資格、醫療質量或能否預約。"
+ ],
+ "Ratings checked 24 December 2026. Doctify scores show the average and number of user reviews at the time we checked. Follow the link to read current reviews. A missing score means we have no confirmed rating.": [
+  "评分核对于2026年12月24日。Doctify 评分及评价数量为当时记录，点击链接查看最新评价。未显示评分表示没有已确认的评分。",
+  "評分覈對於2026年12月24日。Doctify 評分及評價數量爲當時記錄，點擊鏈接查看最新評價。未顯示評分表示沒有已確認的評分。"
+ ],
+ "BCNA notes summarise community feedback supplied to Eva. We could not independently check the original replies. A thread link points to the discussion where available. These are personal accounts, not endorsements by Breast Cancer Network Australia. Use “With user reviews” for linked Doctify ratings and “BCNA discussions” for community notes.": [
+  "BCNA 摘要来自提供给 Eva 的社区反馈。原始回复未经独立核实。有讨论链接时可打开原帖。这些是个人经历，不代表 BCNA 推荐。用户评价筛选仅适用于评分记录。",
+  "BCNA 摘要來自提供給 Eva 的社區反饋。原始回覆未經獨立覈實。有討論鏈接時可打開原帖。這些是個人經歷，不代表 BCNA 推薦。用戶評價篩選僅適用於評分記錄。"
+ ],
+ "Coverage varies. BreastSurgANZ covers surgeons nationally. Other listings draw on Canrefer, hospital and professional directories. Select a source to check details. On BreastSurgANZ, search by name. Suburb postcodes are approximate. Check the original profile for availability, location and fees.": [
+  "覆盖范围因地区而异。BreastSurgANZ 收录全国外科医生，其他资料来自 Canrefer、医院与专业名录。可在原网站按姓名搜索，邮编为估计值。请核实地点及预约情况。",
+  "覆蓋範圍因地區而異。BreastSurgANZ 收錄全國外科醫生，其他資料來自 Canrefer、醫院與專業名錄。可在原網站按姓名搜索，郵編爲估計值。請覈實地點及預約情況。"
+ ],
+ "Sources checked 24 December 2026. Selected names, roles and locations adapted from": [
+  "资料核对于2026年12月24日。部分姓名、职务及地点整理自",
+  "資料覈對於2026年12月24日。部分姓名、職務及地點整理自"
+ ],
+ "and Canrefer. © State of NSW (Cancer Institute NSW). For current information go to": [
+  "及 Canrefer。© 新南威尔士州（新州癌症研究所）。最新信息请见",
+  "及 Canrefer。© 新南威爾士州（新州癌症研究所）。最新資訊請見"
+ ],
+ "www.canrefer.org.au": [
+  "www.canrefer.org.au",
+  "www.canrefer.org.au"
+ ],
+ "Postcode data": [
+  "邮编数据",
+  "郵編資料"
+ ],
+ "What should I ask before booking?": [
+  "预约前可以问什么？",
+  "預約前可以問什麼？"
+ ],
+ "Do I need a referral? When is the next available appointment?": [
+  "需要转诊信吗？最快何时可以就诊？",
+  "需要轉診信嗎？最快何時可以就診？"
+ ],
+ "Can I attend a public clinic or have a video appointment?": [
+  "可以去公立门诊或视频就诊吗？",
+  "可以去公立門診或視頻就診嗎？"
+ ],
+ "Can I get a written estimate of fees, rebates and what I’ll pay?": [
+  "能否提供费用、报销和自费金额的书面估算？",
+  "能否提供費用、報銷和自費金額的書面估算？"
+ ],
+ "Who will coordinate my care and discuss clinical trials?": [
+  "谁负责协调我的治疗并和我讨论临床试验？",
+  "誰負責協調我的治療並和我討論臨牀試驗？"
+ ],
+ "Prepare questions for your visit →": [
+  "准备就诊问题 →",
+  "準備就診問題 →"
+ ],
+ "Read your breast cancer pathology report": [
+  "读懂乳腺癌病理报告",
+  "讀懂乳癌病理報告"
+ ],
+ "A pathology report explains what the lab found in a tissue sample. Choose a line in this fictional report to see what it means.": [
+  "病理报告说明实验室从组织样本中发现了什么。选择这份虚构报告中的任意一项，了解它的含义。",
+  "病理報告說明實驗室從組織樣本中發現了什麼。選擇這份虛構報告中的任意一項，瞭解它的含義。"
+ ],
+ "Sample report": [
+  "报告示例",
+  "報告示例"
+ ],
+ "Breast surgery · Example only": [
+  "乳腺手术 · 仅作示例",
+  "乳腺手術 · 僅作示例"
+ ],
+ "Choose a result": [
+  "选择一项结果",
+  "選擇一項結果"
+ ],
+ "HER2": [
+  "HER2",
+  "HER2"
+ ],
+ "IHC 2+ · ISH negative": [
+  "IHC 2+ · ISH 阴性",
+  "IHC 2+ · ISH 陰性"
+ ],
+ "HER2 is a protein that can help breast cancer cells grow.": [
+  "HER2 是一种可能促进乳腺癌细胞生长的蛋白质。",
+  "HER2 是一種可能促進乳癌細胞生長的蛋白質。"
+ ],
+ "The first test (IHC) checks how much HER2 protein is on the cells.": [
+  "初步检查（IHC）检测细胞表面的 HER2 蛋白含量。",
+  "初步檢查（IHC）檢測細胞表面的 HER2 蛋白含量。"
+ ],
+ "2+ means the result is unclear.": [
+  "2+ 表示结果尚不确定。",
+  "2+ 表示結果尚不確定。"
+ ],
+ "The follow-up test (ISH) checks for extra copies of the HER2 gene. Here, it was negative.": [
+  "进一步检查（ISH）检测 HER2 基因有没有额外拷贝。此例结果为阴性。",
+  "進一步檢查（ISH）檢測 HER2 基因有沒有額外拷貝。此例結果爲陰性。"
+ ],
+ "The final result in this example is": [
+  "本例的最终结果为",
+  "本例的最終結果爲"
+ ],
+ "What if my IHC score is different?": [
+  "如果我的 IHC 评分不同呢？",
+  "如果我的 IHC 評分不同呢？"
+ ],
+ "0 or 1+": [
+  "0 或 1+",
+  "0 或 1+"
+ ],
+ "usually means HER2-negative.": [
+  "通常表示 HER2 阴性。",
+  "通常表示 HER2 陰性。"
+ ],
+ "may be called “equivocal”. Look for ISH or FISH in the report or a later update. If the result is pending, choose “I’m not sure” in Eva.": [
+  "有时称为结果不确定。请查找报告中的 ISH 或 FISH 结果。",
+  "有時稱爲結果不確定。請查找報告中的 ISH 或 FISH 結果。"
+ ],
+ "usually means HER2-positive.": [
+  "通常表示 HER2 阳性。",
+  "通常表示 HER2 陽性。"
+ ],
+ "HER2-low": [
+  "HER2 低表达",
+  "HER2 低表達"
+ ],
+ "means some HER2 protein was found, below the level for HER2-positive cancer. Keep the exact score for trial checks.": [
+  "表示测到了部分 HER2 蛋白，但未达到阳性标准。请保留具体评分，以便核对试验条件。",
+  "表示測到了部分 HER2 蛋白，但未達到陽性標準。請保留具體評分，以便覈對試驗條件。"
+ ],
+ "Oestrogen receptor (ER)": [
+  "雌激素受体（ER）",
+  "雌荷爾蒙受體（ER）"
+ ],
+ "Positive · 90%": [
+  "阳性 · 90%",
+  "陽性 · 90%"
+ ],
+ "ER stands for oestrogen receptor. Some reports use the spelling “estrogen”.": [
+  "ER 指雌激素受体。有些英文报告会将 oestrogen 拼作 estrogen。",
+  "ER 指雌荷爾蒙受體。有些英文報告會將 oestrogen 拼作 estrogen。"
+ ],
+ "These receptors let cells respond to oestrogen, a hormone that can help some breast cancers grow.": [
+  "这些受体使细胞能对雌激素产生反应。雌激素是一种激素。",
+  "這些受體使細胞能對雌荷爾蒙產生反應。雌荷爾蒙是一種荷爾蒙。"
+ ],
+ "Here,": [
+  "本例中，",
+  "本例中，"
+ ],
+ "90 in 100 cancer cells": [
+  "每100个癌细胞中有90个",
+  "每100個癌細胞中有90個"
+ ],
+ "tested positive for ER.": [
+  "检测为 ER 阳性。",
+  "檢測爲 ER 陽性。"
+ ],
+ "The percentage describes the cells tested. It doesn’t tell you how likely the cancer is to come back.": [
+  "百分比描述的是受检细胞，不能表示癌症复发的概率。",
+  "百分比描述的是受檢細胞，不能表示癌症復發的概率。"
+ ],
+ "Progesterone receptor (PR)": [
+  "孕激素受体（PR）",
+  "孕荷爾蒙受體（PR）"
+ ],
+ "Positive · 40%": [
+  "阳性 · 40%",
+  "陽性 · 40%"
+ ],
+ "PR stands for progesterone receptor. Progesterone is a hormone.": [
+  "PR 指孕激素受体。孕酮是一种激素。",
+  "PR 指孕荷爾蒙受體。孕酮是一種荷爾蒙。"
+ ],
+ "40 in 100 cancer cells": [
+  "每100个癌细胞中有40个",
+  "每100個癌細胞中有40個"
+ ],
+ "tested positive for PR.": [
+  "检测为 PR 阳性。",
+  "檢測爲 PR 陽性。"
+ ],
+ "If ER, PR or both are positive, you may see “hormone receptor-positive” or “HR+”.": [
+  "ER 或 PR 任一阳性，或两者均阳性，可称为激素受体阳性（HR+）。",
+  "ER 或 PR 任一陽性，或兩者均陽性，可稱爲荷爾蒙受體陽性（HR+）。"
+ ],
+ "If ER, PR and HER2 are all negative, the cancer is called “triple-negative”.": [
+  "如果 ER、PR 和 HER2 均为阴性，则称为三阴性乳腺癌。",
+  "如果 ER、PR 和 HER2 均爲陰性，則稱爲三陰性乳癌。"
+ ],
+ "Cancer type": [
+  "癌症类型",
+  "癌症類型"
+ ],
+ "Invasive ductal carcinoma": [
+  "浸润性导管癌",
+  "浸潤性導管癌"
+ ],
+ "Look under “Diagnosis” or “Type of cancer”.": [
+  "请查看报告中的 Diagnosis（诊断）或 Type of cancer（癌症类型）。",
+  "請查看報告中的 Diagnosis（診斷）或 Type of cancer（癌症類型）。"
+ ],
+ "Ductal": [
+  "导管性",
+  "導管性"
+ ],
+ "means the cancer started in a milk duct.": [
+  "表示癌症起源于乳腺导管。",
+  "表示癌症起源於乳腺導管。"
+ ],
+ "Invasive": [
+  "浸润性",
+  "浸潤性"
+ ],
+ "means it grew into nearby breast tissue. This word alone doesn’t tell you whether cancer has spread to distant organs.": [
+  "表示癌细胞已长入附近乳腺组织。单凭这个词无法判断是否已扩散到远处器官。",
+  "表示癌細胞已長入附近乳腺組織。單憑這個詞無法判斷是否已擴散到遠處器官。"
+ ],
+ "You may also see": [
+  "报告中也可能写有",
+  "報告中也可能寫有"
+ ],
+ "DCIS": [
+  "导管原位癌（DCIS）",
+  "導管原位癌（DCIS）"
+ ],
+ ". This means abnormal cells are still inside the milk ducts.": [
+  "，表示异常细胞仍局限于乳腺导管内。",
+  "，表示異常細胞仍侷限於乳腺導管內。"
+ ],
+ "Grade": [
+  "组织学分级",
+  "組織學分級"
+ ],
+ "Grade 2 of 3": [
+  "2级（共3级）",
+  "2級（共3級）"
+ ],
+ "Grade describes how different the cancer cells look from healthy cells under a microscope.": [
+  "分级描述的是显微镜下癌细胞与健康细胞的差异程度。",
+  "分級描述的是顯微鏡下癌細胞與健康細胞的差異程度。"
+ ],
+ "Grade 1": [
+  "1级",
+  "1級"
+ ],
+ "cells look more like healthy cells and usually grow slowly.": [
+  "细胞更接近健康细胞，通常生长较慢。",
+  "細胞更接近健康細胞，通常生長較慢。"
+ ],
+ "Grade 2": [
+  "2级",
+  "2級"
+ ],
+ "cells are between grades 1 and 3.": [
+  "细胞介于1级与3级之间。",
+  "細胞介於1級與3級之間。"
+ ],
+ "Grade 3": [
+  "3级",
+  "3級"
+ ],
+ "cells look more unusual and often grow faster.": [
+  "细胞形态更异常，通常生长较快。",
+  "細胞形態更異常，通常生長較快。"
+ ],
+ "Grade 2 doesn’t mean stage 2. Stage also takes account of the size and spread of the cancer.": [
+  "2级并不等于第2期。分期还考虑肿瘤大小和扩散情况。",
+  "2級並不等於第2期。分期還考慮腫瘤大小和擴散情況。"
+ ],
+ "18 mm": [
+  "18毫米",
+  "18毫米"
+ ],
+ "Look for “invasive size” or “greatest dimension”.": [
+  "请查找 invasive size（浸润部分大小）或 greatest dimension（最大径）。",
+  "請查找 invasive size（浸潤部分大小）或 greatest dimension（最大徑）。"
+ ],
+ "Here, the widest part of the invasive cancer measures": [
+  "本例中，浸润癌最宽处为",
+  "本例中，浸潤癌最寬處爲"
+ ],
+ "18 mm, or 1.8 cm": [
+  "18毫米，即1.8厘米",
+  "18毫米，即1.8釐米"
+ ],
+ "“Specimen size” describes all the tissue removed. This can be larger than the cancer itself.": [
+  "标本大小指取出的所有组织，可能比肿瘤本身大。",
+  "標本大小指取出的所有組織，可能比腫瘤本身大。"
+ ],
+ "A biopsy takes a sample. A surgery report may give a fuller measurement.": [
+  "活检只取部分样本，手术报告可能提供更完整的测量结果。",
+  "活檢只取部分樣本，手術報告可能提供更完整的測量結果。"
+ ],
+ "Lymph nodes": [
+  "淋巴结",
+  "淋巴結"
+ ],
+ "0 of 3 involved": [
+  "3个中0个受累",
+  "3箇中0個受累"
+ ],
+ "Lymph nodes are small filters that help your body fight infection.": [
+  "淋巴结像小过滤器，帮助身体抵抗感染。",
+  "淋巴結像小過濾器，幫助身體抵抗感染。"
+ ],
+ "The first nodes that drain fluid from the breast are called sentinel nodes.": [
+  "最先接收乳腺淋巴液的淋巴结称为前哨淋巴结。",
+  "最先接收乳腺淋巴液的淋巴結稱爲前哨淋巴結。"
+ ],
+ "Here, the lab found cancer in": [
+  "本例中，实验室在",
+  "本例中，實驗室在"
+ ],
+ "none of the three nodes": [
+  "受检的3个淋巴结中均未",
+  "受檢的3個淋巴結中均未"
+ ],
+ "it checked.": [
+  "发现癌细胞。",
+  "發現癌細胞。"
+ ],
+ "You may see “0/3” or “negative”. This result only describes the nodes tested.": [
+  "报告可能写作 0/3 或阴性。这只说明受检淋巴结的情况。",
+  "報告可能寫作 0/3 或陰性。這隻說明受檢淋巴結的情況。"
+ ],
+ "Surgical margins": [
+  "手术切缘",
+  "手術切緣"
+ ],
+ "Margins are the edges of the tissue removed during surgery.": [
+  "切缘指手术切除组织的边缘。",
+  "切緣指手術切除組織的邊緣。"
+ ],
+ "Clear or negative": [
+  "切缘干净或阴性",
+  "切緣乾淨或陰性"
+ ],
+ "means the lab found no cancer cells at the edge.": [
+  "表示边缘未发现癌细胞。",
+  "表示邊緣未發現癌細胞。"
+ ],
+ "means cancer cells reached the edge.": [
+  "表示癌细胞到达边缘。",
+  "表示癌細胞到達邊緣。"
+ ],
+ "means cancer cells were near the edge.": [
+  "表示癌细胞靠近边缘。",
+  "表示癌細胞靠近邊緣。"
+ ],
+ "Ki-67": [
+  "Ki-67",
+  "Ki-67"
+ ],
+ "Ki-67 is a protein found in cells that are preparing to divide or dividing.": [
+  "Ki-67 是一种存在于准备分裂或正在分裂的细胞中的蛋白质。",
+  "Ki-67 是一種存在於準備分裂或正在分裂的細胞中的蛋白質。"
+ ],
+ "20 in 100 cancer cells": [
+  "每100个癌细胞中有20个",
+  "每100個癌細胞中有20個"
+ ],
+ "tested positive for Ki-67.": [
+  "检测为 Ki-67 阳性。",
+  "檢測爲 Ki-67 陽性。"
+ ],
+ "You may see the name “proliferation index”. Some reports leave this test out.": [
+  "这也称为增殖指数，部分报告不包含这项检查。",
+  "這也稱爲增殖指數，部分報告不包含這項檢查。"
+ ],
+ "This score alone can’t predict how fast the cancer will grow.": [
+  "仅凭这一数值无法预测肿瘤生长速度。",
+  "僅憑這一數值無法預測腫瘤生長速度。"
+ ],
+ "Stage and TNM": [
+  "分期与 TNM",
+  "分期與 TNM"
+ ],
+ "pT1c pN0": [
+  "pT1c pN0",
+  "pT1c pN0"
+ ],
+ "Stage describes how much cancer there is and where it is. A small “p” means the result comes from tissue examined after surgery.": [
+  "分期描述癌症的范围及位置。小写 p 代表结果来自术后组织检查。",
+  "分期描述癌症的範圍及位置。小寫 p 代表結果來自術後組織檢查。"
+ ],
+ "T describes the main tumour.": [
+  "T 描述原发肿瘤。",
+  "T 描述原發腫瘤。"
+ ],
+ "T1c means it measures more than 10 mm and up to 20 mm.": [
+  "T1c 表示肿瘤大于10毫米且不超过20毫米。",
+  "T1c 表示腫瘤大於10毫米且不超過20毫米。"
+ ],
+ "N describes nearby lymph nodes.": [
+  "N 描述附近淋巴结。",
+  "N 描述附近淋巴結。"
+ ],
+ "Here, N0 means the lab found no cancer in the nodes checked.": [
+  "本例中 N0 表示受检淋巴结未发现癌细胞。",
+  "本例中 N0 表示受檢淋巴結未發現癌細胞。"
+ ],
+ "M describes distant spread.": [
+  "M 描述远处转移。",
+  "M 描述遠處轉移。"
+ ],
+ "Scans may be reported separately. A missing M doesn’t mean M0.": [
+  "影像结果可能单独列出。未标注 M 不等于 M0。",
+  "影像結果可能單獨列出。未標註 M 不等於 M0。"
+ ],
+ "The full stage can also depend on grade and the ER, PR and HER2 results.": [
+  "完整分期还可能取决于分级及 ER、PR 和 HER2 结果。",
+  "完整分期還可能取決於分級及 ER、PR 和 HER2 結果。"
+ ],
+ "← Back": [
+  "← 上一项",
+  "← 上一項"
+ ],
+ "Where this information comes from": [
+  "信息来源",
+  "資訊來源"
+ ],
+ "Eva cross-referenced this guide with information from the": [
+  "Eva 编写本指南时对照了以下机构的资料：",
+  "Eva 編寫本指南時對照了以下機構的資料："
+ ],
+ "National Cancer Institute": [
+  "美国国家癌症研究所",
+  "美國國家癌症研究所"
+ ],
+ "Breast Cancer Network Australia": [
+  "澳大利亚乳腺癌网络",
+  "澳大利亞乳癌網絡"
+ ],
+ "Eva created the sample results. They are fictional.": [
+  "报告示例由 Eva 编写，结果均为虚构。",
+  "報告示例由 Eva 編寫，結果均爲虛構。"
+ ],
+ "Information taken from 6 resources": [
+  "参考了6份资料",
+  "參考了6份資料"
+ ],
+ "Understand your pathology report": [
+  "读懂病理报告",
+  "讀懂病理報告"
+ ],
+ "— biopsy and surgery reports, tumour size, grade, lymph nodes, margins and test results.": [
+  "— 活检及手术报告、肿瘤大小、分级、淋巴结、切缘和检测结果。",
+  "— 活檢及手術報告、腫瘤大小、分級、淋巴結、切緣和檢測結果。"
+ ],
+ "Surgical pathology reports": [
+  "手术病理报告",
+  "手術病理報告"
+ ],
+ "— tissue samples, diagnosis and surgical margins.": [
+  "— 组织样本、诊断与切缘。",
+  "— 組織樣本、診斷與切緣。"
+ ],
+ "Breast cancer biomarkers": [
+  "乳腺癌生物标志物",
+  "乳癌生物標誌物"
+ ],
+ "— ER, PR, HER2, triple-negative breast cancer and Ki-67.": [
+  "— ER、PR、HER2、三阴性乳腺癌及 Ki-67。",
+  "— ER、PR、HER2、三陰性乳癌及 Ki-67。"
+ ],
+ "Breast cancer types": [
+  "乳腺癌类型",
+  "乳癌類型"
+ ],
+ "— invasive ductal cancer and DCIS.": [
+  "— 浸润性导管癌与导管原位癌。",
+  "— 浸潤性導管癌與導管原位癌。"
+ ],
+ "Breast cancer stages": [
+  "乳腺癌分期",
+  "乳癌分期"
+ ],
+ "— grade, stage and the TNM system.": [
+  "— 分级、分期与 TNM 系统。",
+  "— 分級、分期與 TNM 系統。"
+ ],
+ "Breast cancer treatment (PDQ)": [
+  "乳腺癌治疗（PDQ）",
+  "乳癌治療（PDQ）"
+ ],
+ "— HER2 test scores and the size range for T1c. Written for health professionals.": [
+  "— HER2 评分及 T1c 大小范围，供医疗专业人员阅读。",
+  "— HER2 評分及 T1c 大小範圍，供醫療專業人員閱讀。"
+ ],
+ "Ask how many visits you’ll need. Enter costs in Australian dollars.": [
+  "先确认要去医院几次。请用澳元输入费用。",
+  "先確認要去醫院幾次。請用澳元輸入費用。"
+ ],
+ "Hospital visits": [
+  "去医院的次数",
+  "去醫院的次數"
+ ],
+ "Travel both ways per visit ($)": [
+  "每次往返交通费（澳元）",
+  "每次往返交通費（澳元）"
+ ],
+ "Parking per visit ($)": [
+  "每次停车费（澳元）",
+  "每次停車費（澳元）"
+ ],
+ "Total nights away": [
+  "住宿总晚数",
+  "住宿總晚數"
+ ],
+ "Cost per night ($)": [
+  "每晚住宿费（澳元）",
+  "每晚住宿費（澳元）"
+ ],
+ "Estimated total": [
+  "预计总费用",
+  "預計總費用"
+ ],
+ "Leave unused costs blank. The total leaves out meals, lost pay and any money you get back.": [
+  "没有的费用可留空。总计不含餐费、误工损失或任何报销。",
+  "沒有的費用可留空。總計不含餐費、誤工損失或任何報銷。"
+ ],
+ "Multiply visits by the return fare plus parking. Add the number of nights multiplied by the cost per night.": [
+  "就诊次数乘以每次往返交通费与停车费之和，再加上住宿晚数乘以每晚房费。",
+  "就診次數乘以每次往返交通費與停車費之和，再加上住宿晚數乘以每晚房費。"
+ ],
+ "Before you book": [
+  "预订前",
+  "預訂前"
+ ],
+ "Ask which visits can happen closer to home, what the trial pays for and which receipts you’ll need. Ask a hospital social worker about help with travel costs.": [
+  "请确认哪些就诊能在附近完成、试验承担哪些费用、需保留哪些收据。可向医院社工咨询交通补助。",
+  "請確認哪些就診能在附近完成、試驗承擔哪些費用、需保留哪些收據。可向醫院社工諮詢交通補助。"
+ ],
+ "Prepare questions for your appointment →": [
+  "准备就诊问题 →",
+  "準備就診問題 →"
+ ],
+ "Breast cancer trials by state": [
+  "按州查找乳腺癌临床试验",
+  "按州查找乳癌臨牀試驗"
+ ],
+ "88 studies list an Australian state or territory. ‘State only’ means Eva has no linked hospital for that study in that region. Ask the study team about places before travelling.": [
+  "88项研究列有澳大利亚州或领地。仅列地区表示 Eva 未能关联该地区的医院。出发前请向研究团队确认名额。",
+  "88項研究列有澳大利亞州或領地。僅列地區表示 Eva 未能關聯該地區的醫院。出發前請向研究團隊確認名額。"
+ ],
+ "Find a study by title or registry ID": [
+  "按研究名称或登记编号搜索",
+  "按研究名稱或登記編號搜索"
+ ],
+ "View full table and site counts": [
+  "查看完整表格及研究中心数量",
+  "查看完整表格及研究中心數量"
+ ],
+ "Region": [
+  "地区",
+  "地區"
+ ],
+ "Studies": [
+  "研究数量",
+  "研究數量"
+ ],
+ "Site pages": [
+  "研究中心页面",
+  "研究中心頁面"
+ ],
+ "Select a region to see its studies. The table always shows the full snapshot.": [
+  "选择地区查看研究，表格显示完整数据。",
+  "選擇地區查看研究，表格顯示完整資料。"
+ ],
+ "Download trial data (CSV)": [
+  "下载试验数据（CSV）",
+  "下載試驗資料（CSV）"
+ ],
+ "Eva Health, Australian breast cancer trial access snapshot.": [
+  "Eva Health 澳大利亚乳腺癌试验地区分布数据。",
+  "Eva Health 澳大利亞乳癌試驗地區分佈資料。"
+ ],
+ "ClinicalTrials.gov via Eva": [
+  "Eva 整理的 ClinicalTrials.gov 数据",
+  "Eva 整理的 ClinicalTrials.gov 資料"
+ ],
+ "(2026-12-25, 74 studies) and": [
+  "（2026年12月25日，74项研究）及",
+  "（2026年12月25日，74項研究）及"
+ ],
+ "ANZCTR": [
+  "ANZCTR",
+  "ANZCTR"
+ ],
+ "(2026-12-25, 14 additional studies after matching registrations). Each registry ID counts once per region and once nationally. Site counts use distinct linked facility pages. Locations without a known state or territory are excluded. A zero means a gap in this dataset. Listings don’t confirm local recruitment or eligibility.": [
+  "（2026年12月25日，登记匹配后另有14项研究）。每个登记编号在每个地区及全国各计一次。中心数按关联机构页面去重。未注明地区的地点不计入。零表示数据缺口，请向研究团队核实。",
+  "（2026年12月25日，登記匹配後另有14項研究）。每個登記編號在每個地區及全國各計一次。中心數按關聯機構頁面去重。未註明地區的地點不計入。零表示資料缺口，請向研究團隊覈實。"
+ ],
+ "Close": [
+  "切缘接近",
+  "切緣接近"
+ ],
+ "Clear": [
+  "切缘干净",
+  "切緣乾淨"
+ ],
+ "Positive": [
+  "阳性",
+  "陽性"
+ ],
+ "HER2-negative": [
+  "HER2 阴性",
+  "HER2 陰性"
+ ],
+ "Tumour size": [
+  "肿瘤大小",
+  "腫瘤大小"
+ ],
+ "Estimate trial travel costs": [
+  "试验差旅费用估算",
+  "試驗差旅費用估算"
+ ],
+ "Find nearby trials": [
+  "查找附近试验",
+  "查找附近試驗"
+ ],
+ "Sources and matching": [
+  "数据来源与匹配方法",
+  "資料來源與匹配方法"
+ ],
+ "Study directory": [
+  "研究目录",
+  "研究目錄"
+ ],
+ "Read my pathology report": [
+  "读懂病理报告",
+  "讀懂病理報告"
+ ],
+ "Treatment research report": [
+  "治疗研究报告",
+  "治療研究報告"
+ ],
+ "Verified first": [
+  "已核实优先",
+  "已覈實優先"
+ ],
+ "Verified": [
+  "已核实",
+  "已覈實"
+ ],
+ "Community forum": [
+  "社区论坛",
+  "社區論壇"
+ ],
+ "Guided quiz": [
+  "引导问卷",
+  "引導問卷"
+ ],
+ "Appointment questions": [
+  "就诊提问",
+  "就診提問"
+ ],
+ "Specialists": [
+  "专科医生",
+  "專科醫生"
+ ],
+ "Tests": [
+  "检查",
+  "檢查"
+ ],
+ "Care and support": [
+  "医疗和支持",
+  "醫療和支持"
+ ],
+ "Find free breast screening": [
+  "查找免费乳腺筛查",
+  "查找免費乳腺篩查"
+ ],
+ "Back to HER2 ↑": [
+  "返回 HER2 ↑",
+  "返回 HER2 ↑"
+ ],
+ "Next · ": [
+  "下一项 · ",
+  "下一項 · "
+ ],
+ "Choose two different groups.": [
+  "请选择两个不同的年龄组。",
+  "請選擇兩個不同的年齡組。"
+ ],
+ "No title or ID matches. Try a shorter term or clear the search.": [
+  "没有匹配的标题或编号。请缩短关键词或清空搜索。",
+  "沒有匹配的標題或編號。請縮短關鍵詞或清空搜索。"
+ ],
+ "Travel and parking": [
+  "交通与停车",
+  "交通與停車"
+ ],
+ "Accommodation": [
+  "住宿",
+  "住宿"
+ ],
+ "Enter a nightly cost, including 0 for a free stay.": [
+  "请输入每晚费用，免费请填0。",
+  "請輸入每晚費用，免費請填0。"
+ ],
+ "Enter the number of nights away.": [
+  "请输入住宿晚数。",
+  "請輸入住宿晚數。"
+ ],
+ "Check your entries. Use whole visits and nights, and costs to two decimal places.": [
+  "请检查输入。次数和晚数须为整数，金额最多保留两位小数。",
+  "請檢查輸入。次數和晚數須爲整數，金額最多保留兩位小數。"
+ ],
+ "Breast cancer by age": [
+  "按年龄查看乳腺癌发病率",
+  "按年齡查看乳癌發病率"
+ ],
+ "Trial access by state": [
+  "各州试验分布",
+  "各州試驗分佈"
+ ],
+ "New cases per 100,000 Australian women": [
+  "每10万名澳大利亚女性中的新发病例数",
+  "每10萬名澳大利亞女性中的新發病例數"
+ ],
+ "Age in years": [
+  "年龄（岁）",
+  "年齡（歲）"
+ ],
+ "Age group": [
+  "年龄组",
+  "年齡組"
+ ],
+ "Choose a bar to compare ages. Source · AIHW, Cancer data in Australia. Population rates can’t predict individual risk.": [
+  "选择柱形比较年龄组。来源为澳大利亚卫生与福利研究所。人群发病率不能预测个人风险。",
+  "選擇柱形比較年齡組。來源爲澳大利亞衛生與福利研究所。人羣發病率不能預測個人風險。"
+ ],
+ "Studies can appear in several states. Listings don’t confirm local openings.": [
+  "同一研究可能在多个州进行。请向研究团队核实当地名额。",
+  "同一研究可能在多個州進行。請向研究團隊覈實當地名額。"
+ ],
+ "Open service finder ↗": [
+  "打开服务查询网站 ↗",
+  "打開服務查詢網站 ↗"
+ ],
+ "1 confirmed private site · No public site confirmed by Eva yet.": [
+  "已确认1家私立机构，尚未确认公立机构。",
+  "已確認1傢俬立機構，尚未確認公立機構。"
+ ],
+ "0 confirmed sites for this search.": [
+  "当前搜索未找到已确认的机构。",
+  "當前搜索未找到已確認的機構。"
+ ],
+ "Search by location in this national directory.": [
+  "可在全国名录中按地点搜索。",
+  "可在全國名錄中按地點搜索。"
+ ],
+ "Unverified summary": [
+  "未经核实的英文摘要",
+  "未經覈實的英文摘要"
+ ],
+ "Original reply not checked.": [
+  "未核实原始回复。",
+  "未覈實原始回覆。"
+ ],
+ "Original thread unavailable.": [
+  "原始讨论不可用。",
+  "原始討論不可用。"
+ ],
+ "No reviews on Eva": [
+  "Eva 暂无评价",
+  "Eva 暫無評價"
+ ],
+ "No matches in this directory. Try clearing a filter or ": [
+  "没有匹配项，请减少筛选条件或",
+  "沒有匹配項，請減少篩選條件或"
+ ],
+ "search Healthdirect ↗": [
+  "搜索 Healthdirect ↗",
+  "搜索 Healthdirect ↗"
+ ],
+ "Specialist": [
+  "专科医生",
+  "專科醫生"
+ ],
+ "Listing": [
+  "名录状态",
+  "名錄狀態"
+ ],
+ "Reviews &amp; mentions": [
+  "评价与讨论",
+  "評價與討論"
+ ],
+ "Sources": [
+  "来源",
+  "來源"
+ ],
+ "Patient tools": [
+  "患者工具",
+  "患者工具"
+ ],
+ "Australian breast cancer tools": [
+  "澳大利亚乳腺癌患者工具",
+  "澳大利亞乳癌患者工具"
+ ],
+ "Other tools": [
+  "其他工具",
+  "其他工具"
+ ],
+ "Translation pending clinical review": [
+  "中文初译，尚待临床审核。医疗决定请咨询您的医疗团队。",
+  "中文初譯，尚待臨牀審覈。醫療決定請諮詢您的醫療團隊。"
+ ],
+ "English version": [
+  "英文版",
+  "英文版"
+ ],
+ "New South Wales": [
+  "新南威尔士州",
+  "新南威爾士州"
+ ],
+ "Queensland": [
+  "昆士兰州",
+  "昆士蘭州"
+ ],
+ "Victoria": [
+  "维多利亚州",
+  "維多利亞州"
+ ],
+ "South Australia": [
+  "南澳大利亚州",
+  "南澳大利亞州"
+ ],
+ "Western Australia": [
+  "西澳大利亚州",
+  "西澳大利亞州"
+ ],
+ "Tasmania": [
+  "塔斯马尼亚州",
+  "塔斯馬尼亞州"
+ ],
+ "Northern Territory": [
+  "北领地",
+  "北領地"
+ ],
+ "Australian Capital Territory": [
+  "首都领地",
+  "首都領地"
+ ],
+ "GP": [
+  "全科医生",
+  "全科醫生"
+ ],
+ "Can arrange referrals and help coordinate tests and ongoing care.": [
+  "可安排转诊，协调检查和持续照护。",
+  "可安排轉診，協調檢查和持續照護。"
+ ],
+ "Breast care nurse": [
+  "乳腺专科护士",
+  "乳腺專科護士"
+ ],
+ "Can explain your diagnosis and help plan appointments. McGrath nurses offer free support.": [
+  "帮助了解诊断并安排就诊。McGrath 护士提供免费支持。",
+  "幫助瞭解診斷並安排就診。McGrath 護士提供免費支持。"
+ ],
+ "Gynaecological surgeon": [
+  "妇科外科医生",
+  "婦科外科醫生"
+ ],
+ "Discuss surgery involving the ovaries or fallopian tubes if it’s relevant to your cancer risk.": [
+  "如与您的癌症风险有关，可咨询卵巢或输卵管手术。",
+  "如與您的癌症風險有關，可諮詢卵巢或輸卵管手術。"
+ ],
+ "Lymphoedema therapist": [
+  "淋巴水肿治疗师",
+  "淋巴水腫治療師"
+ ],
+ "Can assess swelling and help manage it after surgery or radiation.": [
+  "评估肿胀并协助手术或放疗后的康复。",
+  "評估腫脹並協助手術或放療後的康復。"
+ ],
+ "Oncology physiotherapist": [
+  "肿瘤物理治疗师",
+  "腫瘤物理治療師"
+ ],
+ "Can help with arm movement, tightness and recovery after surgery. Ask about breast cancer experience.": [
+  "协助手术后手臂活动和恢复，请询问乳腺癌康复经验。",
+  "協助手術後手臂活動和恢復，請詢問乳癌康復經驗。"
+ ],
+ "Exercise physiologist": [
+  "运动生理学家",
+  "運動生理學家"
+ ],
+ "Can plan exercise around treatment, fatigue and recovery.": [
+  "结合治疗、疲劳及恢复情况制定运动计划。",
+  "結合治療、疲勞及恢復情況制定運動計劃。"
+ ],
+ "Psychologist or counsellor": [
+  "心理医生或咨询师",
+  "心理醫生或諮詢師"
+ ],
+ "Can help with fear, changes at home and life after treatment. Search for cancer experience.": [
+  "协助应对恐惧、家庭变化和治疗后的生活。请询问肿瘤咨询经验。",
+  "協助應對恐懼、家庭變化和治療後的生活。請詢問腫瘤諮詢經驗。"
+ ],
+ "Fertility specialist": [
+  "生育专科医生",
+  "生育專科醫生"
+ ],
+ "If having children matters to you, ask about fertility preservation before treatment starts.": [
+  "如有生育计划，请在治疗前咨询生育力保存。",
+  "如有生育計劃，請在治療前諮詢生育力保存。"
+ ],
+ "Menopause specialist": [
+  "更年期专科医生",
+  "更年期專科醫生"
+ ],
+ "Can help manage symptoms caused by treatment.": [
+  "帮助应对治疗引起的更年期症状。",
+  "幫助應對治療引起的更年期症狀。"
+ ],
+ "Dietitian": [
+  "营养师",
+  "營養師"
+ ],
+ "Can help you plan meals when treatment changes your appetite or taste.": [
+  "治疗影响食欲或味觉时，可帮助安排饮食。",
+  "治療影響食慾或味覺時，可幫助安排飲食。"
+ ],
+ "Breast surgeon": [
+  "乳腺外科医生",
+  "乳腺外科醫生"
+ ],
+ "Discuss removing cancer, keeping the breast and options for reconstruction.": [
+  "讨论切除肿瘤、保乳及重建方案。",
+  "討論切除腫瘤、保乳及重建方案。"
+ ],
+ "Gynaecological oncologist": [
+  "妇科肿瘤医生",
+  "婦科腫瘤醫生"
+ ],
+ "Discuss surgery for inherited cancer risk, including options for the ovaries and fallopian tubes.": [
+  "讨论遗传性癌症风险相关手术，包括卵巢和输卵管手术。",
+  "討論遺傳性癌症風險相關手術，包括卵巢和輸卵管手術。"
+ ],
+ "General surgeon": [
+  "普通外科医生",
+  "普通外科醫生"
+ ],
+ "These general surgeons are listed with a breast cancer team. Check which breast procedures they offer.": [
+  "这些普外科医生列于乳腺癌团队中。请确认提供哪些乳腺手术。",
+  "這些普外科醫生列於乳癌團隊中。請確認提供哪些乳腺手術。"
+ ],
+ "Plastic surgeon": [
+  "整形外科医生",
+  "整形外科醫生"
+ ],
+ "Discuss breast reconstruction, timing and costs. Confirm which procedures are available.": [
+  "讨论乳房重建的时间、费用和可选手术。",
+  "討論乳房重建的時間、費用和可選手術。"
+ ],
+ "Medical oncologist": [
+  "肿瘤内科医生",
+  "腫瘤內科醫生"
+ ],
+ "Discuss medicines, second opinions and clinical trials.": [
+  "讨论药物、第二诊疗意见和临床试验。",
+  "討論藥物、第二診療意見和臨牀試驗。"
+ ],
+ "Radiation oncologist": [
+  "放射肿瘤医生",
+  "放射腫瘤醫生"
+ ],
+ "Discuss radiation, how often you’ll travel and possible out-of-pocket costs.": [
+  "讨论放疗、往返次数与自费费用。",
+  "討論放療、往返次數與自費費用。"
+ ],
+ "Cancer genetic specialist": [
+  "癌症遗传专科医生",
+  "癌症遺傳專科醫生"
+ ],
+ "Discuss inherited risk and whether genetic testing may help.": [
+  "讨论遗传风险以及基因检测是否有帮助。",
+  "討論遺傳風險以及基因檢測是否有幫助。"
+ ],
+ "Breast physician": [
+  "乳腺内科医生",
+  "乳腺內科醫生"
+ ],
+ "Discuss breast symptoms, test results and follow-up.": [
+  "讨论乳房症状、检查结果及随访。",
+  "討論乳房症狀、檢查結果及隨訪。"
+ ],
+ "Surgical oncologist": [
+  "肿瘤外科医生",
+  "腫瘤外科醫生"
+ ],
+ "Discuss surgery to treat cancer.": [
+  "讨论治疗癌症的手术。",
+  "討論治療癌症的手術。"
+ ]
+}

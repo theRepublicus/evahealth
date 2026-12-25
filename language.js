@@ -133,7 +133,16 @@ function paint(){
 }
 const observer=new MutationObserver(()=>{if(lang!=='en'||forum&&!menu.isConnected)paint()})
 function observe(root){if(lang!=='en'||forum)observer.observe(root,{childList:true,subtree:true,characterData:true})}
+const toolPath=location.pathname.match(/^\/(?:(zh|zh-hant)\/)?tools\/([^/]+\/)?$/)
+const fixedLocale=toolPath?.[1]==='zh'?'zh-Hans':toolPath?.[1]==='zh-hant'?'zh-Hant':''
 async function change(code,persist){
+ if(toolPath&&((fixedLocale&&fixedLocale!==code)||(!fixedLocale&&code.startsWith('zh')))){
+  const prefix=code==='zh-Hans'?'/zh':code==='zh-Hant'?'/zh-hant':''
+  const target=toolPath[2]?prefix+'/tools/'+toolPath[2]:prefix?prefix+'/tools/':'/explore/'
+  try{localStorage.setItem(key,code)}catch{}
+  location.replace(target+(prefix?'':'?lang='+code)+location.hash)
+  return
+ }
  if(!codes.includes(code))return
  const token=++request
  try{
@@ -169,6 +178,7 @@ function restore(){
  try{code=localStorage.getItem(key)}catch{}
  const url=new URL(location.href),chosen=url.searchParams.get('lang')
  if(codes.includes(chosen)){url.searchParams.delete('lang');history.replaceState(history.state,'',url);change(chosen,true)}
+ else if(fixedLocale)change(fixedLocale,true)
  else if(code&&code!==lang)change(code,false)
 }
 if(forum)observe(document.body)

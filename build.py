@@ -314,6 +314,8 @@ for route in routes:
 
 from languages import publish_languages
 publish_languages(write,pages)
+from chinese_tools import publish as publish_zh_tools
+publish_zh_tools(root,pages,base,write)
 from languages import forum_language
 for folder in ("community","c"):
  for shellfile in (root/folder).rglob("*.html"):

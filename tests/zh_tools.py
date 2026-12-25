@@ -1,0 +1,49 @@
+from playwright.sync_api import sync_playwright
+import os,threading,http.server,shutil,re
+class H(http.server.SimpleHTTPRequestHandler):
+ def log_message(self,*a): pass
+s=http.server.ThreadingHTTPServer(('127.0.0.1',0),H)
+threading.Thread(target=s.serve_forever,daemon=True).start()
+base='http://127.0.0.1:'+str(s.server_port)
+with sync_playwright() as p:
+ b=p.chromium.launch(executable_path=os.getenv('CHROMIUM') or shutil.which('chromium'),args=['--no-sandbox'])
+ for w in (360,1280):
+  t=b.new_page(viewport=dict(width=w,height=820),reduced_motion='reduce')
+  errors=[]
+  t.on('pageerror',lambda e:errors.append(str(e)))
+  t.on('response',lambda r:errors.append(r.url) if r.status>=400 else None)
+  t.route('https://**',lambda r:r.abort())
+  t.set_default_timeout(3200)
+  for prefix,code in [('zh','zh-Hans'),('zh-hant','zh-Hant')]:
+   for slug in ['','appointment-questions','travel-costs','care-finder','pathology-report','trial-access','breast-cancer-statistics','breast-screening']:
+    url=base+'/'+prefix+'/tools/'+(slug+'/' if slug else '')
+    print(url,w,flush=True)
+    t.goto(url)
+    t.wait_for_selector('.evaLang')
+    assert t.locator('html').get_attribute('lang')==code
+    assert t.locator('link[hreflang]').count()==4
+    if slug=='appointment-questions':
+     t.locator('main input').first.check()
+     assert '1' in t.inner_text('#count') and t.is_enabled('#printPlan')
+    if slug=='travel-costs':
+     t.fill('#visits','3');t.fill('#trip','20');t.fill('#hotel','90');t.fill('#nights','2')
+     assert '240' in t.inner_text('#total') and '交通' in t.inner_text('#breakdown')
+    if slug=='care-finder':
+     t.wait_for_selector('#providers tr')
+     t.select_option('#role','Breast surgeon');assert '乳' in t.inner_text('#providers h2')
+     t.click('#biopsy');assert t.is_visible('#clinic')
+    if slug=='pathology-report':
+     for i in range(10):
+      t.click('#next');assert '第' in t.inner_text('#step')
+    if slug=='trial-access':
+     t.fill('main input','NCT');assert '研究' in t.inner_text('output')
+    if slug=='breast-cancer-statistics':
+     t.select_option('#series',index=1);assert '2026' in t.inner_text('output')
+    if slug=='breast-screening':
+     t.fill('#bsPost','2000');t.press('#bsPost','Enter');t.wait_for_selector('.spot');assert '查' in t.locator('.kind').first.inner_text()
+    assert t.evaluate('document.documentElement.scrollWidth<=innerWidth'),url
+    assert not errors,errors
+    if w==360:t.screenshot(path='/tmp/z-'+slug+'.png')
+  t.goto(base+'/tools/travel-costs/?lang=zh-Hans');t.wait_for_url('**/zh/tools/travel-costs/')
+  t.click('.evaLang summary');t.click('.evaLang a[lang="en"]');t.wait_for_function("location.pathname==='/tools/travel-costs/' && document.documentElement.lang==='en-AU'")
+  t.close()
