@@ -62,7 +62,7 @@ function showRemote(){
  const candidates=all.filter(s=>accessFor(s)&&!bad(s))
  const type=candidates.find(s=>s.type===choices[category])?.type||candidates[0]?.type
  if(!type){toast('No confirmed remote or local visits match your answers.');return}
- accessOnly=true;category=choices.indexOf(type);term='';locationFilter='';limOnly=false;limit=9
+ accessOnly=true;category=choices.indexOf(type);term='';locationFilter='';siteFilter='';limOnly=false;limit=9
  if(originCode())answers[5]=4
  chosen.clear();persist();browse();scrollTo(0,0)
 }

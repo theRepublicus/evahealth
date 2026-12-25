@@ -308,7 +308,7 @@ function visibleSite(s){
 const pausedSites=new Set()
 function locationStrip(s){
  const sites=searchSites(s,cardSites(s),book?"":term).filter(l=>book||!limOnly||verifiedSite(s,l))
- const first=!book&&sortBy==='near'?sites[0]:sites.find(l=>l===chosen.get(s.id))||sites.find(l=>verifiedSite(s,l))||sites[0]
+ const first=!book&&(sortBy==='near'||sortBy==='site')?sites[0]:sites.find(l=>l===chosen.get(s.id))||sites.find(l=>verifiedSite(s,l))||sites[0]
  if(listLayout&&!book){
   const label=l=>esc(siteLabel(l))+(unnamedSite(l)?'':' · '+esc([l.city,l.state].filter(Boolean).join(', ')))+' '+distanceBadge(l)
   return `<div class="rowSite" data-rotation="${s.id}"><span class="siteSlide active" data-site="${s.sites.indexOf(first)}">${label(first)}</span>
@@ -344,7 +344,7 @@ function pauseSites(btn){
  btn.setAttribute('aria-label',(pausedSites.has(id)?'Resume':'Pause')+' location rotation')
 }
 setInterval(()=>{
- if(document.hidden||modal.open||motionPreference.matches||mode!=='list'||book||sortBy==='near')return
+ if(document.hidden||modal.open||motionPreference.matches||mode!=='list'||book||sortBy==='near'||sortBy==='site')return
  document.querySelectorAll('.locationStrip:has(.siteNav)').forEach(strip=>{
   if(pausedSites.has(strip.dataset.rotation)||strip.closest('.trial').matches(':hover,:has(:focus-visible)')||strip.querySelector('.siteSlide:focus-within'))return
   const rect=strip.getBoundingClientRect()
@@ -749,7 +749,7 @@ function broaden(kind,value){
  }
  if(kind==='words'){term='';$('#query').value=''}
  if(kind==='all'){
-  locationFilter='';accessOnly=false;limOnly=false;term='';$('#query').value=''
+  locationFilter='';siteFilter='';accessOnly=false;limOnly=false;term='';$('#query').value=''
   if(place().verified)history.replaceState(null,'',pageOf.trials)
  }
  if(kind==='category')category=1-category

@@ -62,7 +62,7 @@ function homePage(push=true){
  draw();scrollTo(0,0)
 }
 function homeSearch(code,range,type){
- category=type;accessOnly=false;term='';lastInline=null;locationFilter='';limOnly=false;chosen.clear()
+ category=type;accessOnly=false;term='';lastInline=null;locationFilter='';siteFilter='';limOnly=false;chosen.clear()
  answers[4]=code||-1
  if(code&&range!==undefined)answers[5]=range
  else delete answers[5]

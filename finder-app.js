@@ -743,7 +743,7 @@ function showRemote(){
  const candidates=all.filter(s=>accessFor(s)&&!bad(s))
  const type=candidates.find(s=>s.type===choices[category])?.type||candidates[0]?.type
  if(!type){toast('No confirmed remote or local visits match your answers.');return}
- accessOnly=true;category=choices.indexOf(type);term='';locationFilter='';limOnly=false;limit=9
+ accessOnly=true;category=choices.indexOf(type);term='';locationFilter='';siteFilter='';limOnly=false;limit=9
  if(originCode())answers[5]=4
  chosen.clear();persist();browse();scrollTo(0,0)
 }
@@ -1059,7 +1059,7 @@ function visibleSite(s){
 const pausedSites=new Set()
 function locationStrip(s){
  const sites=searchSites(s,cardSites(s),book?"":term).filter(l=>book||!limOnly||verifiedSite(s,l))
- const first=!book&&sortBy==='near'?sites[0]:sites.find(l=>l===chosen.get(s.id))||sites.find(l=>verifiedSite(s,l))||sites[0]
+ const first=!book&&(sortBy==='near'||sortBy==='site')?sites[0]:sites.find(l=>l===chosen.get(s.id))||sites.find(l=>verifiedSite(s,l))||sites[0]
  if(listLayout&&!book){
   const label=l=>esc(siteLabel(l))+(unnamedSite(l)?'':' · '+esc([l.city,l.state].filter(Boolean).join(', ')))+' '+distanceBadge(l)
   return `<div class="rowSite" data-rotation="${s.id}"><span class="siteSlide active" data-site="${s.sites.indexOf(first)}">${label(first)}</span>
@@ -1095,7 +1095,7 @@ function pauseSites(btn){
  btn.setAttribute('aria-label',(pausedSites.has(id)?'Resume':'Pause')+' location rotation')
 }
 setInterval(()=>{
- if(document.hidden||modal.open||motionPreference.matches||mode!=='list'||book||sortBy==='near')return
+ if(document.hidden||modal.open||motionPreference.matches||mode!=='list'||book||sortBy==='near'||sortBy==='site')return
  document.querySelectorAll('.locationStrip:has(.siteNav)').forEach(strip=>{
   if(pausedSites.has(strip.dataset.rotation)||strip.closest('.trial').matches(':hover,:has(:focus-visible)')||strip.querySelector('.siteSlide:focus-within'))return
   const rect=strip.getBoundingClientRect()
@@ -1500,7 +1500,7 @@ function broaden(kind,value){
  }
  if(kind==='words'){term='';$('#query').value=''}
  if(kind==='all'){
-  locationFilter='';accessOnly=false;limOnly=false;term='';$('#query').value=''
+  locationFilter='';siteFilter='';accessOnly=false;limOnly=false;term='';$('#query').value=''
   if(place().verified)history.replaceState(null,'',pageOf.trials)
  }
  if(kind==='category')category=1-category
@@ -1782,7 +1782,7 @@ function homePage(push=true){
  draw();scrollTo(0,0)
 }
 function homeSearch(code,range,type){
- category=type;accessOnly=false;term='';lastInline=null;locationFilter='';limOnly=false;chosen.clear()
+ category=type;accessOnly=false;term='';lastInline=null;locationFilter='';siteFilter='';limOnly=false;chosen.clear()
  answers[4]=code||-1
  if(code&&range!==undefined)answers[5]=range
  else delete answers[5]
@@ -2052,7 +2052,7 @@ const quiz=[
  ['Where are you based?',[], 'Your postcode helps us show the nearest trials first.'],
  ['How far can you travel?',['10 km','25 km','50 km','100 km','Anywhere in Australia'],'We estimate distance in a straight line. Driving may take you further.']
 ]
-let all=[],reviews={},locationFilter='',term='',category=0,limit=innerWidth<700?3:9,answers={},book=false,mode='list',stamp='',ready=false,statusText='',live=false,scrollAt=0,seen=0,token=0,focused='',timer
+let all=[],reviews={},locationFilter='',siteFilter='',term='',category=0,limit=innerWidth<700?3:9,answers={},book=false,mode='list',stamp='',ready=false,statusText='',live=false,scrollAt=0,seen=0,token=0,focused='',timer
 const date=s=>s?new Date(s+'T00:00:00Z').toLocaleDateString('en-AU',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}):'Not stated'
 function updateSaved(){
  $('.footSearch').hidden=mode==='list'&&!book
@@ -2317,9 +2317,15 @@ function travelPrompt(continueQuiz=false){
  modal.querySelectorAll('.rangeChoice').forEach(b=>b.onclick=()=>choose(Number(b.dataset.range)))
  $('#skipRange').onclick=()=>choose(-1)
 }
-function cardSites(s,maxKm=radius(),code=originCode()){
- if(!code&&!locationFilter)return s.sites
- const sites=s.sites.filter(l=>book||((!locationFilter||l.state===locationFilter)&&siteKm(l,code)<=maxKm))
+function facility(l){
+ const name=siteLabel(l)
+ return /^peter maccallum cancer cent(?:re|er)(?:-east melbourne| \(pmcc\))?$/i.test(name)?'Peter MacCallum Cancer Centre':name
+}
+function compareSites(a,b){return facility(a).localeCompare(facility(b),'en-AU',{sensitivity:'base'})}
+function cardSites(s,maxKm=radius(),code=originCode(),site=siteFilter){
+ if(!code&&!locationFilter&&!site&&sortBy!=='site')return s.sites
+ const sites=s.sites.filter(l=>book||((!site||facility(l)===site)&&(!locationFilter||l.state===locationFilter)&&siteKm(l,code)<=maxKm))
+ if(!book&&sortBy==='site')return sites.sort(compareSites)
  return code?sites.sort((a,b)=>siteKm(a,code)-siteKm(b,code)):sites
 }
 function locationPrompt(standalone=false,nearest=false){
@@ -2361,10 +2367,11 @@ function changeSort(value){
 }
 function filtered(){
  const rows=matching(radius())
- const distances=new Map(),scores=new Map()
+ const firstSites=new Map(),distances=new Map(),scores=new Map()
  for(const s of rows){
-  if(originCode()){
+  if(originCode()||sortBy==='site'){
    const site=searchSites(s,cardSites(s),term).find(l=>!limOnly||verifiedSite(s,l))
+   firstSites.set(s,site)
    distances.set(s,site?siteKm(site):Infinity)
   }
   if(sortBy==='match'){
@@ -2374,6 +2381,7 @@ function filtered(){
  }
  return rows.sort((a,b)=>{
   const distance=originCode()?distances.get(a)-distances.get(b):0
+  if(sortBy==='site'&&!book)return compareSites(firstSites.get(a),firstSites.get(b))||verifiedFirst(a,b)
   if(sortBy==='near'&&distance)return distance
   if(sortBy==='match'&&scores.get(a)!==scores.get(b))return scores.get(b)-scores.get(a)
   return verifiedFirst(a,b)||distance||0
@@ -2382,7 +2390,7 @@ function filtered(){
 function switchCat(i){editingAnswer=null;category=i;limit=9;draw()}
 function clearAll(){
  if(pillIndices().length&&!confirm('Clear your location and health answers across all trials? Saved trials will stay.'))return
- modal.close();lastInline=null;chosen.clear();accessOnly=false;limOnly=false;term='';locationFilter='';answers={};persist();limit=9;browse()}
+ modal.close();lastInline=null;chosen.clear();accessOnly=false;limOnly=false;term='';locationFilter='';siteFilter='';answers={};persist();limit=9;browse()}
 function browse(){history[mode==='list'&&!book?'replaceState':'pushState'](null,'',pageOf.trials);book=false;showList()}
 const dashboardTabs=["saved","recommended"]
 function shortlist(tab='saved'){
@@ -2390,6 +2398,33 @@ function shortlist(tab='saved'){
  if(mode!=='list'||!book)history.pushState(null,'',pageOf[tab])
  else history.replaceState(null,'',pageOf[tab])
  book=true;showList()
+}
+function pickSite(){
+ const counts=new Map()
+ for(const s of all){
+  if(s.type!==choices[category]||bad(s)||(accessOnly&&!accessFor(s)))continue
+  const sites=searchSites(s,cardSites(s,radius(),originCode(),''),term)
+  for(const name of new Set(sites.filter(l=>!limOnly||verifiedSite(s,l)).map(facility))){
+   counts.set(name,(counts.get(name)||0)+1)
+  }
+ }
+ const names=[...counts.keys()].sort((a,b)=>a.localeCompare(b,'en-AU'))
+ popup(`<button class="help" onclick="filterPanel()">← Filters</button><h2>Hospital or trial site</h2>
+ <input type="search" id="siteQuery" aria-label="Search hospitals and trial sites" placeholder="Search sites, e.g. Peter Mac">
+ <div id="siteChoices"></div>`)
+ const query=$('#siteQuery'),list=$('#siteChoices')
+ function renderSites(){
+  const matches=names.filter(name=>searchKey(name).includes(searchKey(query.value)))
+  list.innerHTML=['',...matches].map(name=>`<button class="edit" value="${esc(name)}" aria-pressed="${siteFilter===name}">${esc(name||'All sites')}<span>${name?trialTotal(counts.get(name)):''}</span></button>`).join('')+
+   (matches.length?'':'<p>No matching sites. Try another name or adjust your filters.</p>')
+ }
+ list.onclick=e=>{
+  const button=e.target.closest('button')
+  if(!button)return
+  siteFilter=button.value;chosen.clear();limit=9;draw();filterPanel();$('#pickSite').focus()
+ }
+ query.oninput=renderSites
+ renderSites();query.focus()
 }
 function filterPanel(){
  if(editingAnswer!==null){editingAnswer=null;draw()}
@@ -2400,17 +2435,23 @@ function filterPanel(){
  const health=[0,1,2,3].find(i=>!(i in answers)&&rows.some(s=>tests(s).some(t=>t[0]===i)))
  popup(`<div class="kicker">${choices[category]}</div><h2>Filter studies</h2>
  <div class="filterPanel">
- <button class="edit" onclick="locationPrompt(true)">Postcode <span>${originCode()||'Add postcode'} →</span></button>
- <button class="edit" onclick="travelPrompt()">Travel distance <span>${isFinite(radius())?radius()+' km':'Anywhere'} →</span></button>
+ <div class="kicker">Location</div>
+ <button class="edit" id="pickSite" onclick="pickSite()">Hospital or trial site <span>${esc(siteFilter||'All sites')} →</span></button>
  <label>State or territory<select id="region" onchange="locationFilter=this.value;chosen.clear();limit=9;draw();$('#region').focus()"><option value="">All Australia</option>${Object.entries(regions).map(([n,c])=>`<option value="${c}" ${c===locationFilter?'selected':''}>${n}</option>`).join('')}</select></label>
- <label><input id="accessOnly" type="checkbox" ${accessOnly?'checked':''} onchange="accessOnly=this.checked;limit=9;draw();$('#accessOnly').focus()">Confirmed remote or local visits (${here})</label>
- ${!here&&remoteRows.length?`<button class="help" onclick="modal.close();accessOnly=true;switchCat(1-category)">See ${trialTotal(remoteRows.length)} with remote or local visits in ${choices[1-category].toLowerCase()} →</button>`:'<small>Some visits may still require travel.</small>'}
+ <div class="travelPair">
+ <button class="edit" onclick="locationPrompt(true)">Postcode <span>${originCode()||'Add'} →</span></button>
+ <button class="edit" onclick="travelPrompt()">Travel distance <span>${isFinite(radius())?radius()+' km':'Anywhere'} →</span></button>
+ </div>
+ <div class="kicker">Trial options</div>
  <label><input id="limOnly" type="checkbox" ${limOnly?'checked':''} onchange="limOnly=this.checked;history.replaceState(null,'',pageOf.trials+(limOnly?'?only=verified':''));limit=9;draw();$('#limOnly').focus()">Verified listings only (${count})</label>
  <small>Other hospitals may also offer these trials.</small>
+ <label><input id="accessOnly" type="checkbox" ${accessOnly?'checked':''} onchange="accessOnly=this.checked;limit=9;draw();$('#accessOnly').focus()">Confirmed remote or local visits (${here})</label>
+ ${!here&&remoteRows.length?`<button class="help otherType" onclick="modal.close();accessOnly=true;switchCat(1-category)">See ${trialTotal(remoteRows.length)} with remote or local visits in ${choices[1-category].toLowerCase()} →</button>`:'<small>Some visits may still require travel.</small>'}
+ <div class="kicker">Your health</div>
  <button class="edit" onclick="${health!=null?'refine(&quot;&quot;,'+health+')':'review()'}">${health!=null?'Health questions':'Review my answers'}<span>→</span></button>
  ${more?'<button class="edit" onclick="extra()">Treatment history<span>→</span></button>':''}
- <button class="primary" onclick="modal.close()">Show ${trialTotal(rows.length)}</button>
  <button id="reset" class="help" onclick="clearAll()">Clear all filters and answers</button>
+ <div class="filterAction"> <button class="primary" onclick="modal.close()">Show ${trialTotal(rows.length)}</button></div>
  </div>`)
 }
 function showList(initial=false){
@@ -2426,7 +2467,7 @@ function showList(initial=false){
  <div class="summaryRow"><span id="resultTotal" tabindex="-1" role="status"></span><button class="nearButton" id="near" onclick="editInline(originCode()?5:4)"></button>
  <button id="activeScope" onclick="filterPanel()"></button><div class="viewTools"><label class="sortControl">Sort by
  <select id="resultSort" onchange="changeSort(this.value)">
- <option value="verified">Verified first</option><option value="match">Most checks matched</option><option value="near">Closest hospital</option>
+ <option value="verified">Verified first</option><option value="match">Most checks matched</option><option value="near">Closest hospital</option><option value="site">Site A–Z</option>
  </select></label><button id="viewSwitch" onclick="toggleLayout()"></button></div></div>`}
  <div id="hits"></div>
  <div class="registryStatus" ${book?'hidden':''}><span id="source" role="status"></span><button onclick="about()">Data &amp; privacy</button></div></section>`
@@ -2589,7 +2630,7 @@ function draw(inProgress=false){
  $('#resultTotal').textContent=ready?rows.length+(rows.length===1?' study':' studies'):'Loading…'
  $('#near').hidden=!!originCode()&&answers[5]>=0
  $('#near').innerHTML=icon('pin',16)+(originCode()?'Set travel distance':'Add postcode')
- $('#activeScope').textContent=[locationFilter,limOnly?'Verified':'',accessOnly?'Remote or local visits':''].filter(Boolean).join(' · ')
+ $('#activeScope').textContent=[siteFilter,locationFilter,limOnly?'Verified':'',accessOnly?'Remote or local visits':''].filter(Boolean).join(' · ')
  $('#activeScope').hidden=!$('#activeScope').textContent
  const source=$('#source')
  source.parentElement.dataset.state=checking||!statusText?'loading':live?'live':'offline'
@@ -2650,7 +2691,7 @@ function countText(){
 function updateHint(){
  const btn=$('#refine')
  if(!btn)return
- const n=Number(!!locationFilter)+Number(limOnly)+Number(accessOnly)+pillIndices().filter(i=>answers[i]!==-1).length
+ const n=Number(!!siteFilter)+Number(!!locationFilter)+Number(limOnly)+Number(accessOnly)+pillIndices().filter(i=>answers[i]!==-1).length
  const complete=n>0
  btn.querySelector('span').textContent=complete?'Filters ('+n+')':'Add filters'
  if(!hinted&&!modal.open&&!complete&&ready){hinted=true;btn.classList.add('prompt')}

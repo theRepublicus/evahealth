@@ -337,3 +337,24 @@ body .trial .sources:has(.visitBadge){flex-wrap:wrap}
 .conflictList button.help{display:block;text-align:left;white-space:normal;line-height:1.5;padding:12px 0}
 #siteReview label{display:block;margin:12px 0;font-weight:600}
 #siteReview :is(input,select,textarea){display:block;width:100%;font:inherit;font-size:16px;padding:10px;border:1px solid #bfaab4;border-radius:10px;margin-top:4px;background:white;color:#401c38}
+
+/* Finder filters */
+body .filterPanel{gap:0;grid-template-columns:minmax(0,1fr)}
+body .filterPanel .kicker{margin:20px 0 4px;color:var(--accent);font-size:12px}
+body .filterPanel .edit,body #siteChoices .edit{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:46px;text-align:left}
+body #pickSite span{text-align:right;max-width:55%;overflow-wrap:anywhere}
+body .filterPanel #region{min-width:0;flex:1}
+.travelPair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+body .travelPair .edit{display:grid;gap:2px;background:var(--surface);border-radius:12px;padding:10px 12px;border:0;margin-top:8px;font-size:14px}
+body .filterPanel label:has(input){display:flex;align-items:center;gap:10px;padding:7px 0;cursor:pointer}
+body .filterPanel input[type=checkbox]{appearance:auto;width:21px;height:21px;min-height:0;flex:none;padding:0;margin:0;accent-color:var(--accent)}
+body .filterPanel small,body .filterPanel .otherType{margin:0 0 3px 31px;padding:0;text-align:left;font-size:14px;line-height:1.4}
+body .filterPanel #reset{color:var(--muted);font-size:14px;margin-top:8px}
+.filterAction{position:sticky;bottom:0;background:var(--paper);padding:0 0 4px;z-index:1}
+body .filterAction .primary,body #siteQuery{width:100%}
+body #siteQuery{font-size:16px;padding:12px;border:1px solid var(--edge);border-radius:12px;position:sticky;top:0;background:white}
+body #siteChoices .edit{padding:12px 0;font-size:16px;border-bottom:1px solid var(--edge)}
+body #siteChoices span{white-space:nowrap;font-size:14px;color:var(--muted)}
+body #siteChoices [aria-pressed=true]{color:var(--accent);font-weight:700}
+.filterAction::after{content:"";position:absolute;top:100%;left:0;right:0;height:32px;background:var(--paper);pointer-events:none}
+body dialog:has(.filterPanel){scroll-padding-bottom:76px}
