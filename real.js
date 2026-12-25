@@ -45,7 +45,9 @@ function updateSaved(){
  $('.closing p').textContent=hasSaved?'Your saved trials are on this browser.':'Answer a few questions to narrow your search.'
  $('.footSaved').hidden=home||(mode==='list'&&book)
  const savedTab=$('#saved'),trialsTab=$('.insideNav')
- savedTab.textContent=hasSaved?'Saved ('+saved.size+')':'Saved'
+ const watched=watches()
+ const updates=ready&&!checking&&watched.some(w=>watchChanges(w,watchSnapshot(w.query)).length)
+ savedTab.textContent=(hasSaved?'Saved ('+saved.size+')':'Saved')+(updates?' · New':'')
  for(const tab of [trialsTab,savedTab]){
   if(!home&&tab===(book?savedTab:trialsTab))tab.setAttribute('aria-current','page')
   else tab.removeAttribute('aria-current')
@@ -58,7 +60,7 @@ function about(){popup(`<h2>Data &amp; privacy</h2>
  <p>Eva uses ANZCTR and ClinicalTrials.gov to find Australian breast cancer studies. Where available, we also check hospital listings, Australian trial directories and study team updates. Your answers aren’t sent with these requests. <a href="/sources/">How Eva checks sources</a>.</p>
  <p>Eva checks selected requirements only. Ask the team if the breast cancer group is open at your hospital.</p>
  <details><summary>How studies are listed</summary>
- <p>New treatments covers trials of therapies or combinations. General research includes scans, support, dose changes and studies awaiting review. Verified listings have been confirmed with the site. So far these are all at The Kinghorn Cancer Centre. Ask the study team about current openings.</p>
+ <p>New treatments covers trials of therapies or combinations. General research includes scans, support, dose changes and studies awaiting review. Verified listings have been confirmed with the site. Ask the study team about current openings.</p>
  <p>Distances are straight-line estimates using <a href="https://www.geonames.org/" target="_blank" rel="noreferrer">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) and registry locations. Actual travel may be longer.</p>
  <a href="https://clinicaltrials.gov/about-site/terms-conditions" target="_blank" rel="noopener">Registry terms</a></details><p>${esc(statusText)}</p>`)}
 // Site-confirmed Kinghorn study listings. Availability is separate.
@@ -517,7 +519,7 @@ function showList(initial=false){
  <div class="searchRow"><label>${icon('search',19)}<input id="query" type="search" aria-label="Search by treatment, hospital, suburb or trial ID" placeholder="Search trials" value="${esc(term)}" oninput="searchTrials(this.value)"></label>
  <button class="primary" id="refine" onclick="filterPanel()">${icon('filter',18)} <span>Add filters</span></button></div>
  <div class="summaryRow"><span id="resultTotal" tabindex="-1" role="status"></span><button class="nearButton" id="near" onclick="editInline(originCode()?5:4)"></button>
- <button id="activeScope" onclick="filterPanel()"></button><div class="viewTools"><label class="sortControl">Sort by
+ <button id="saveSearch" onclick="saveSearch()" disabled>Save search</button><button id="activeScope" onclick="filterPanel()"></button><div class="viewTools"><label class="sortControl">Sort by
  <select id="resultSort" onchange="changeSort(this.value)">
  <option value="verified">Verified first</option><option value="match">Most checks matched</option><option value="near">Closest hospital</option><option value="site">Site A–Z</option>
  </select></label><button id="viewSwitch" onclick="toggleLayout()"></button></div></div>`}
@@ -680,6 +682,9 @@ function draw(inProgress=false){
  if(listLayout)limit=Math.max(9,limit)
  $('#viewSwitch').innerHTML=layoutButton()
  $('#resultTotal').textContent=ready?rows.length+(rows.length===1?' study':' studies'):'Loading…'
+ const watchButton=$('#saveSearch')
+ watchButton.disabled=checking||!ready
+ watchButton.textContent=watches().some(w=>JSON.stringify(w.query)===JSON.stringify(currentQuery()))?'Search saved →':'Save search'
  $('#near').hidden=!!originCode()&&answers[5]>=0
  $('#near').innerHTML=icon('pin',16)+(originCode()?'Set travel distance':'Add postcode')
  $('#activeScope').textContent=[siteFilter,locationFilter,limOnly?'Verified':'',accessOnly?'Remote or local visits':''].filter(Boolean).join(' · ')
@@ -930,7 +935,9 @@ let checking=false
 async function load(){
  if(checking)return
  checking=true
- anzFeed=(await readANZ())||anzFeed
+ const incoming=await readANZ()
+ anzFeedReady=!!incoming
+ anzFeed=incoming||anzFeed
  if(!ready){
   const seed=window.evaSnapshot
   try{
@@ -957,7 +964,8 @@ async function load(){
  })
  if(ready)performance.mark('eva-cached-results')
  const [rows,feed]=await Promise.all([refreshRegistry().catch(()=>null),loadEvidence()])
- if(Array.isArray(feed)){
+ reviewFeedReady=Array.isArray(feed)
+ if(reviewFeedReady){
   siteEvidence=feed
   if(!rows)for(const study of all)applySiteSources(study)
  }

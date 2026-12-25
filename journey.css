@@ -428,3 +428,10 @@ body .savedRows .trial .copy .savedInfo .sources>.listing+span{flex-basis:auto}
  .savedRows .savedDetails details[open]{flex-basis:100%}
  .savedRows .savedDetails .closer{border-top:0}
 }
+body .watchPanel{margin:16px 0 24px}
+body .watchPanel h2{font-size:23px;margin:0 0 10px}
+body .watchPanel article{background:white;padding:16px 20px;border:1px solid var(--edge);border-radius:18px;margin:8px 0;overflow-wrap:anywhere}
+body .watchPanel p{font-size:15px;margin:5px 0;color:var(--muted)}
+body .watchPanel button,body #saveSearch{font-size:15px;font-weight:600;background:transparent;color:var(--accent);border:none;min-height:44px;padding:6px 14px 6px 0}
+body .watchPanel .changeLink{display:block;width:100%;text-align:left;line-height:1.5;padding:12px;border-radius:12px;margin:10px 0;background:#f8f3ef;color:var(--ink);overflow-wrap:anywhere}
+body #saveSearch:disabled{opacity:.6}

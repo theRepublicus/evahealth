@@ -209,7 +209,7 @@ function resolveSite(l,now=Date.now()){
 }
 function applySiteSources(s){
  for(const l of s.sites){
-  l.key=[s.id,l.name,l.city,l.zip].join('|')
+  l.key=[s.id,l.name,l.city,l.zip].join('|')+(s.id.startsWith('ACTRN')?'|'+l.state:'')
   l.local=localSites[l.key]
   l.review=s.id.startsWith('ACTRN')?{available:true,label:'ANZCTR location',note:'This location has not confirmed places.'}:resolveSite(l)
  }
@@ -327,7 +327,7 @@ function studyHeading(s,heading){
  return `<div class="studyHeading">${studyIllustration(s.art||0,s.type==='General research')}${heading}</div>`
 }
 function verifiedSite(s,l){
- return l.review?.available!==false&&limIds.has(s.id)&&/Kinghorn/i.test(l.name)
+ return l.review?.available!==false&&(l.review?.confirmed||limIds.has(s.id)&&/Kinghorn/i.test(l.name))
 }
 function verifiedFirst(a,b){
  return Number(cardSites(b).some(l=>verifiedSite(b,l)))-Number(cardSites(a).some(l=>verifiedSite(a,l)))
@@ -920,8 +920,8 @@ function savedTools(rows,recommend){
  </div>`
 }
 function clearBrowserData(){
- if(!confirm('Remove saved trials, progress and answers from this browser?'))return
- try{for(const key of [profileKey,savedKey,'eva.trialAccount.v1',progressKey])localStorage.removeItem(key)}
+ if(!confirm('Remove saved searches, trials, progress and answers from this browser?'))return
+ try{for(const key of [watchKey,profileKey,savedKey,'eva.trialAccount.v1',progressKey])localStorage.removeItem(key)}
  catch{toast('Clear site data in your browser to finish.');return}
  trialProgress={};remember=false;saved.clear();answers={};chosen.clear();fixedSites.clear();lastInline=null;shortlist()
 }
@@ -942,6 +942,7 @@ function dashboard(){
  const rows=recommend?opportunities():all.filter(s=>saved.has(s.id)).sort(verifiedFirst)
  const tabs=["Saved","Recommended"]
  $('#hits').innerHTML=`<div class="dashTabs">${tabs.map(t=>`<button aria-pressed="${section===t.toLowerCase()}" onclick="shortlist('${t.toLowerCase()}')">${t==='Recommended'?'For you':t} ${t==='Saved'?saved.size:''}</button>`).join('')}</div>
+ ${watchPanel()}
  ${savedTools(rows,recommend)}
  ${rows.length?`<h2 class="sr">${recommend?"Suggested studies":"Saved studies"}</h2><div class="${recommend?'cards':'savedRows'}">${renderCards(rows.slice(0,limit))}</div>${rows.length>limit?'<button class="pill more" onclick="limit+=9;draw()">Show more studies</button>':''}`:!recommend&&saved.size?'':'<div class="sheet">'+(recommend?'Review your answers or browse all trials.':'Choose Save on a study to find it here on this browser.')+' <button class="help" onclick="browse()">Find trials →</button></div>'}
  ${recommend?'':[...saved].filter(id=>!findStudy(id)).map(id=>`<section class="sheet pastTrial"><strong>${esc(reviews[id]?.title||id)}</strong><p>${official(id,id)} · Outside current results. Check availability with the team.</p><div class="stepTrack" aria-hidden="true">${[true,trialProgress[id]&1,trialProgress[id]&2].map(v=>`<i class="${v?'isDone':''}"></i>`).join('')}</div><p>${['Saved',trialProgress[id]&1?'Shared':'Sharing not marked',trialProgress[id]&2?'Referral discussed':'Referral not marked'].join(' · ')}</p><button class="help" onclick="toggle('${id}')">Remove</button></section>`).join('')}`

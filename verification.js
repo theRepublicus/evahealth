@@ -26,21 +26,40 @@
  const add=(p,t,v)=>{const n=document.createElement(t);n.textContent=v||'';p.append(n);return n}
  const date=t=>new Date(t).toLocaleDateString('en-AU')
  async function load(){
-  const [audit,feed]=await Promise.all([fetch('/site-audit.json',{cache:'no-store'}).then(r=>r.json()),fetch(api+'/reviews',{cache:'no-store',credentials:'omit'}).then(r=>r.json()).catch(()=>null)])
-  const latest=new Map((feed||[]).filter(x=>x.source==='coordinator').map(x=>[x.key,x]))
-  const day=86400000,now=Date.now()
-  const rows=audit.rows.map(r=>{
-   const review=latest.get(r.key),age=review?(now-review.at)/day:Infinity
-   return {...r,review,due:age>=14,current:age<30,conflict:r.conflict&&age>=30,unnamed:r.unidentified}
-  }).sort((a,b)=>b.conflict-a.conflict||b.due-a.due||a.site.localeCompare(b.site))
+  const get=url=>fetch(url,{cache:'no-store',credentials:'omit'}).then(r=>r.ok?r.json():null).catch(()=>null)
+  const [audit,responses,anz,catalogue]=await Promise.all(['/site-audit.json',api+'/reviews','/anzctr.json','/anzctr-catalogue.json'].map(get))
+  const day=86400000,now=Date.now(),feed=Array.isArray(responses)?responses:null,latest=new Map()
+  for(const r of feed||[]){
+   if(r.source==='coordinator'&&['open','closed','paused','waitlist','removed'].includes(r.status)&&Number.isFinite(r.at)&&r.at<=now&&r.at>(latest.get(r.key)?.at||0))latest.set(r.key,r)
+  }
+  const locations=(anz?.studies||[]).flatMap(s=>s.sites.map(l=>({
+   study:s.id,site:[l.name,l.city,l.state,l.zip].filter(Boolean).join(', '),
+   key:[s.id,l.name,l.city,l.zip,l.state].join('|'),anz:true,conflict:false,unidentified:!l.name||l.name==='Study site'
+  })))
+  const held=(catalogue?.studies||[]).filter(s=>s.status==='Recruiting'&&!s.current).map(s=>({
+   study:s.id,site:s.title,held:true,states:s.states.join(', '),
+   reason:s.parent?'Check linked registration '+s.parent:!s.states.length?'Check Australian locations':s.end?'Check recorded end date · '+s.end:'Confirm recruitment and dates'
+  }))
+  const rows=audit.rows.concat(locations).map(r=>{
+   const review=!r.anz&&latest.get(r.key),age=review?(now-review.at)/day:Infinity
+   return {...r,review,due:age>=14,current:age<30,expired:!!review&&age>=30,conflict:r.conflict&&age>=30,unnamed:r.unidentified}
+  }).sort((a,b)=>b.conflict-a.conflict||b.unnamed-a.unnamed||b.due-a.due||a.site.localeCompare(b.site))
   function draw(){
-   const q=$('input').value.toLowerCase(),f=$('#filter').value
-   const shown=rows.filter(r=>(f==='all'||r[f])&&(r.site+' '+r.study).toLowerCase().includes(q))
-   $('#stats').textContent=shown.length+' of '+rows.length+' locations · '+(feed?rows.filter(r=>r.current).length+' confirmed in 30 days · '+rows.filter(r=>r.due).length+' due':'Confirmation feed unavailable')+' · Registry snapshot '+date(audit.asOf)
+   const q=$('input').value.toLowerCase(),f=$('#filter').value,pool=f==='held'?held:rows
+   const shown=pool.filter(r=>(f==='all'||r[f])&&[r.site,r.study,r.states].join(' ').toLowerCase().includes(q))
+   const count=k=>rows.filter(r=>r[k]).length
+   $('#stats').textContent=f==='held'?(catalogue?shown.length+' of '+held.length+' registrations labelled recruiting outside the finder · Check before adding · '+date(catalogue.asOf):'Catalogue unavailable'):
+    shown.length+' of '+rows.length+' locations · '+(feed?count('current')+' recently confirmed · '+count('expired')+' expired · '+(rows.length-count('current')-count('expired'))+' without confirmation':'Confirmation feed unavailable')+' · ClinicalTrials.gov '+date(audit.asOf)+' · ANZCTR '+(anz?date(anz.asOf):'unavailable')
    const list=$('section');list.replaceChildren()
    for(const r of shown){
     const item=add(list,'article'),a=add(item,'div'),b=add(item,'div')
     add(a,'b',r.site)
+    if(r.held){
+     add(a,'small',[r.study,r.states].filter(Boolean).join(' · '))
+     add(a,'a','Review registration ↗').href='https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?ACTRN='+encodeURIComponent(r.study)
+     add(b,'b',r.reason)
+     continue
+    }
     add(a,'small',r.study+(r.unnamed?' · Hospital unconfirmed':''))
     add(a,'a','View trial →').href='/trial.html?id='+r.study
     add(b,'b',!feed?'Status unavailable':r.conflict?'Conflicting reports':r.due?'Review due':'Up to date')

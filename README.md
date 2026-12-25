@@ -1,4 +1,7 @@
 # evahealth
+
+[Product roadmap and release checks](ROADMAP.md)
+
 ## Publishing Eva
 
 Run `npm ci --ignore-scripts` to install the pinned forum minifier, then `python3 build_finder.py` from the repository root with Python 3.10+ and Node 20+. This stages the complete site in a temporary directory and checks crawl paths and metadata before copying the result back. Review the diff before publishing. Keep CNAME and .nojekyll. The finder and coordinator redirect stay outside the search index.
