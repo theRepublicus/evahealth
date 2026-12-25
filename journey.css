@@ -445,13 +445,18 @@ body #saveSearch:disabled{opacity:.6}
  body>header nav.siteNav.finderNav>a{font-size:14px;padding:0 8px}
  body>header nav.siteNav.finderNav>a.quizCta{padding:0 13px}
 }
-@media(max-width:390px){
+@media(max-width:435px){
  body>header nav.siteNav.finderNav>a{font-size:13px;padding:0 5px}
  body>header nav.siteNav.finderNav>a.quizCta{padding:0 10px}
 }
-@media(max-width:350px){
+@media(max-width:370px){
  body>header:has(.finderNav) .logo svg{display:none}
  body>header nav.siteNav.finderNav>a{padding:0 4px}
+}
+@media(max-width:340px){
+ body>header:has(.finderNav){padding:0 2.5%}
+ body>header:has(.finderNav) .logo{font-size:26px}
+ body>header nav.siteNav.finderNav>a.quizCta{padding:0 7px}
 }
 /* Keep the listing status attached to the title when the hospital changes. */
 .trial .titleBlock{display:flex;align-items:flex-start;gap:6px;min-width:0;flex:1}

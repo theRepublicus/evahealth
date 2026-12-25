@@ -162,7 +162,7 @@ home=home.replace('<footer>','<footer><a href="/studies/">Study directory</a><a 
 intro='<main><h1>Find breast cancer trials near you</h1><p>Explore Australian hospitals, check study requirements and save studies for your cancer doctor.</p><a href="/studies/">Browse all studies</a><p>Eva combines ANZCTR and ClinicalTrials.gov records with Australian hospital listings, local directories and study team updates where available. <a href="/sources/">How Eva checks trial information</a></p></main>'
 home=re.sub('<main>.*?</main>',intro,home,count=1,flags=re.S)
 directory=Path('landing.html').read_text().split('<!--DIRECTORY-->')[1]
-home=home.replace('</main>',directory+'<a href="/explore/">Explore tools and research</a> <a href="/zh/" lang="zh-Hans">中文</a></main>',1)
+home=home.replace('</main>',directory+'<a href="/explore/">Explore tools and research</a></main>',1)
 write('index.html',home)
 write('studies.json',json.dumps(data,ensure_ascii=False,indent=2))
 subprocess.run(['node','build_guides.cjs','--production'],check=True)
