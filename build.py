@@ -46,9 +46,20 @@ notice=f'<p class="recordNote">Recruiting in Australia as of {pretty} · Clinica
 def collection(path,name,desc,selected,region=None):
  listing=[]
  body=f'<p>{e(desc)}</p><a class="cta" href="/">Search by postcode →</a>'+notice
- if path=='/studies/':body+='<p><a href="/anzctr/">Browse all ANZCTR studies and past registrations →</a></p>'
+ if region:
+  locations={'VIC':['Melbourne','Geelong','Ballarat','Bendigo','Shepparton','Traralgon'],'NSW':['Sydney','Newcastle','Wollongong','Albury','Orange'],'QLD':['Brisbane','Gold Coast','Townsville','Cairns'],'SA':['Adelaide'],'WA':['Perth','Mandurah'],'TAS':['Hobart','Launceston']}.get(region,[])
+  areas=[c for c in locations if any(l['city']==c and l['state']==region for s in selected for l in s['locations'])]
+  local=', '.join(areas[:3])
+  name+=f' ({region})'
+  desc=f'Compare {len(selected)} breast cancer studies in {states[region]} ({region})'+(f', including {local}' if local else '')+'. See local sites and check who to contact.'
+  body=f'<p>As of <time datetime="{stamp}">{pretty}</time>, Eva lists <strong>{len(selected)} breast cancer studies with sites in {states[region]}</strong> from ClinicalTrials.gov. Each study counts once, even if it has multiple sites.</p>'
+  body+='<p>Recruitment can vary by hospital. Ask the study team about local openings and eligibility before travelling. <a href="/sources/">How Eva checks studies</a></p>'
+  if areas:
+   body+='<nav aria-label="Local trials">'+''.join(f'<a href="/cities/{c.lower().replace(" ","-")}/">{c}</a>' for c in areas)+'</nav>'
+  body+='<a class="cta" href="/quiz.html">Find trials near me →</a>'
+ if path=='/studies/': body+='<p><a href="/anzctr/">Browse all ANZCTR studies and past registrations →</a></p>'
  if not region:body+='<nav><a href=/treatments/>New treatments</a><a href=/research/>General research</a></nav><h2>Browse by state</h2>'+nav
- else:body+='<p><a href="/studies/">See all Australian studies</a></p>'
+ else:body+='<p><a href="/studies/">All Australian studies</a> · <a href="/anzctr/">Search ANZCTR separately</a></p>'
  for group in ['New treatments','General research']:
   studies=sorted((s for s in selected if s['category']==group),key=lambda s:s['name'])
   if not studies:continue
@@ -58,7 +69,7 @@ def collection(path,name,desc,selected,region=None):
    body+=f'<article><h3><a href="{url(s)}">{e(s["name"])}</a></h3><small>{e(places)} · {s["id"]}</small>{e(s["who"])}</article>'
    listing.append({'@type':'ListItem','position':len(listing)+1,'url':base+url(s),'name':s['name']})
   body+='</div>'
- page(path,name+' | Eva',desc,name,body,{'@type':'CollectionPage','mainEntity':{'@type':'ItemList','itemListElement':listing}})
+ page(path,name+' | Eva',desc,name,body,{'@type':'CollectionPage','dateModified':stamp,'spatialCoverage':{'@type':'Place','name':states.get(region,'Australia')},'mainEntity':{'@type':'ItemList','numberOfItems':len(listing),'itemListElement':listing}})
 for asset in ['anzctr.json','anzctr-catalogue.json']:shutil.copy(asset,root)
 page('/anzctr/','Australian breast cancer studies on ANZCTR | Eva','Search Australian breast cancer research by registry status, trial ID, state and sponsor.','ANZCTR breast cancer studies',Path('anzctr.inc').read_text(),{'@type':'CollectionPage'})
 collection('/studies/', 'Breast cancer clinical trials in Australia','Find a study by postcode, state or type of research.',rows)
@@ -303,6 +314,11 @@ write('llms.txt',f'''# Eva Health
 - [How Eva checks sources]({base}/sources/). Study sources include ClinicalTrials.gov and the Australian New Zealand Clinical Trials Registry (ANZCTR). See [ANZCTR catalogue]({base}/anzctr/) and [dated Australian registrations]({base}/anzctr-catalogue.json). Check the status and current flag before describing availability.
 - Site names and recruitment checks can draw on Peter MacCallum Cancer Centre, GenesisCare, Breast Cancer Research Centre – WA, Cancer Council Victoria and coordinator or sponsor updates. Coverage varies by hospital.
 - The ClinicalTrials.gov directory uses a registry snapshot dated {stamp}. The finder checks for newer records on load. This date does not confirm local recruitment or imply a fixed refresh schedule. Only study teams can confirm places and eligibility.
+
+## Breast cancer trials by state
+Count each study once per state. Do not sum state totals across Australia. Local openings and individual eligibility require confirmation by the study team.
+{chr(10).join(f'- [{v} ({k})]({base}{stateurl(k)})' for k,v in states.items())}
+- [Simplified Chinese]({base}/zh/) and [Traditional Chinese]({base}/zh-hant/) include translated briefs. Check each review label and compare with English.
 
 ## Public resources
 - [Australian support directory]({base}/resources/) · [Structured sources]({base}/resources/resources.json)

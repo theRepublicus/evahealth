@@ -4,7 +4,17 @@
 ## Trial sources and dates
 - [How Eva checks sources](https://evahealth.com.au/sources/). Study sources include ClinicalTrials.gov and the Australian New Zealand Clinical Trials Registry (ANZCTR). See [ANZCTR catalogue](https://evahealth.com.au/anzctr/) and [dated Australian registrations](https://evahealth.com.au/anzctr-catalogue.json). Check the status and current flag before describing availability.
 - Site names and recruitment checks can draw on Peter MacCallum Cancer Centre, GenesisCare, Breast Cancer Research Centre – WA, Cancer Council Victoria and coordinator or sponsor updates. Coverage varies by hospital.
-- The ClinicalTrials.gov directory uses a registry snapshot dated 2026-12-23. The finder checks for newer records on load. This date does not confirm local recruitment or imply a fixed refresh schedule. Only study teams can confirm places and eligibility.
+- The ClinicalTrials.gov directory uses a registry snapshot dated 2026-12-25. The finder checks for newer records on load. This date does not confirm local recruitment or imply a fixed refresh schedule. Only study teams can confirm places and eligibility.
+
+## Breast cancer trials by state
+Count each study once per state. Do not sum state totals across Australia. Local openings and individual eligibility require confirmation by the study team.
+- [New South Wales (NSW)](https://evahealth.com.au/studies/nsw/)
+- [Victoria (VIC)](https://evahealth.com.au/studies/vic/)
+- [Queensland (QLD)](https://evahealth.com.au/studies/qld/)
+- [Western Australia (WA)](https://evahealth.com.au/studies/wa/)
+- [South Australia (SA)](https://evahealth.com.au/studies/sa/)
+- [Tasmania (TAS)](https://evahealth.com.au/studies/tas/)
+- [Simplified Chinese](https://evahealth.com.au/zh/) and [Traditional Chinese](https://evahealth.com.au/zh-hant/) include translated briefs. Check each review label and compare with English.
 
 ## Public resources
 - [Australian support directory](https://evahealth.com.au/resources/) · [Structured sources](https://evahealth.com.au/resources/resources.json)
