@@ -1078,7 +1078,8 @@ body .navigator .studyTitle h1 {font-size:clamp(34px,3.25vw,47px)}
 body .navigator .studyTitle .medicalWord {font:inherit;letter-spacing:inherit;color:inherit}
 body .navigator .navline {margin:0 0 14px}
 body .navigator .intro {min-width:0}
-body .navigator .layout {gap:20px}
+/* Leave extra sidebar height below the last study card. */
+body .navigator .layout {gap:20px;grid-template-rows:max-content max-content 1fr}
 body #switchCategory {border:1px solid #dfc7c1;background:var(--paper);padding:12px 18px;flex-shrink:0;max-width:45%;text-wrap:balance}
 body #switchCategory:hover {background:#fff;color:#80143c}
 body .searchRow label,body .searchRow #refine,body .navigator #contact,body .checkNext,body .trial .copy .cardBottom .primary,body .saveAction,body .more,body dialog .primary {border-radius:40px}
@@ -1261,7 +1262,7 @@ body .trial .siteNav button{min-height:32px}
 body .trial .siteNav .pauseSites{background:transparent}
 body .trial .siteNav .pauseSites:hover{background:#faf0ec}
 body .trial .wordPair .medicalWord,body .filterNext .wordPair .medicalWord{text-decoration:underline solid #ceb9c4;text-decoration-thickness:1px;text-underline-offset:3px}
-body .trial .trialTitle .medicalWord{text-decoration:none}
+body .trial .wordPair .medicalWord{cursor:pointer;z-index:2;pointer-events:auto}
 body .trial .wordPair .medicalWord:is(:hover,:focus-visible,[aria-expanded=true]),body .filterNext .medicalWord:is(:hover,:focus-visible,[aria-expanded=true]){text-decoration:underline;color:var(--accent)}
 body .trialTitle .openTitle:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
 @media(max-width:420px){
@@ -1805,7 +1806,7 @@ form:focus-within{box-shadow:0 0 0 4px #a51f5022,0 12px 28px #6e214619}
  </div>
 </footer>
 
-<dialog></dialog><div id="toast" role="status"></div><script data-app="./finder-app.js?v=edc2354bc186bcd8">// Paint the homepage before loading matching, postcode data and the trial snapshot.
+<dialog></dialog><div id="toast" role="status"></div><script data-app="./finder-app.js?v=b26b7f3aa03a5af0">// Paint the homepage before loading matching, postcode data and the trial snapshot.
 (()=>{
  const src=document.currentScript.dataset.app
  const home=/\/(index\.html)?$/.test(location.pathname)&&!location.hash

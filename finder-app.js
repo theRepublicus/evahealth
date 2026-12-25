@@ -1105,7 +1105,7 @@ setInterval(()=>{
 },5500)
 function studyRow(s){
  return `<article class="trial scanRow" data-study="${s.id}">
- <div class="rowMain"><h3 class="trialTitle"><button class="openTitle" aria-label="View study · ${esc(s.name)}" onclick="openTrial('${s.id}')"></button>${medicalText(s.name)}</h3>
+ <div class="rowMain"><h3 class="trialTitle"><button class="openTitle" aria-label="View study · ${esc(s.name)}" onclick="openTrial('${s.id}')"></button>${medicalText(s.name,true)}</h3>
  ${locationStrip(s)}
  <div class="rowMeta">${visitBadge(s)}${listingBadge(s.id,true)}<details class="rowSummary"><summary>Study summary</summary>
  ${cardBrief(s)}<small>${live?'Listed as recruiting':'Snapshot'} · ${s.id}</small></details></div></div>
@@ -1117,7 +1117,7 @@ function card(s){
  const compact=book&&section==='saved'
  const actions=`<div class="cardBottom"><button class="primary" onclick="openTrial('${s.id}')">View study →</button>${saveAction(s)}</div>`
  return `<article class="trial" data-study="${s.id}"><div class="copy">
- ${studyHeading(s,`<h3 class="trialTitle"><button class="openTitle" aria-label="View study · ${esc(s.name)}" onclick="openTrial('${s.id}')"></button>${medicalText(s.name)}</h3>`)}
+ ${studyHeading(s,`<h3 class="trialTitle"><button class="openTitle" aria-label="View study · ${esc(s.name)}" onclick="openTrial('${s.id}')"></button>${medicalText(s.name,true)}</h3>`)}
  ${locationStrip(s)}
  ${compact?actions+savedTracker(s)+savedVisits(s):''}
  ${(book?section==='saved':listLayout)?`<details class="listBrief"><summary>Study summary</summary>${cardBrief(s)}</details>`:cardBrief(s)}
@@ -1231,7 +1231,7 @@ function cardBrief(s,detail=false){
  // Use the reviewed short description on dense cards. Keep full detail in the study.
  const plan=summary?.length>110&&s.shortPlan?.length<summary.length?s.shortPlan:summary
  return `<div class="cardBrief">
- <div><b>What it is</b> · ${medicalText(plan)}</div>
+ <div><b>What it is</b> · ${medicalText(plan,!detail)}</div>
  ${detail?`<div><b>Who it’s for</b> · ${medicalText(audience(s))}</div>`:''}
  <div>${esc(recruitmentTiming(s,true))}</div>
  </div>`
@@ -1300,13 +1300,16 @@ const patientTerms=[
 ]
 const termPattern=new RegExp('\\b(?:'+patientTerms.map(([re])=>'('+re.source+')').join('|')+')\\b','gi')
 let definitionId=0
-function medicalText(value){
+function medicalText(value,listing=false){
  const text=String(value??'')
  let result='',end=0
  for(const match of text.matchAll(termPattern)){
   const index=match.slice(1).findIndex(group=>group!==undefined)
   const [,title,meaning]=patientTerms[index],id='definition-'+(++definitionId)
-  result+=esc(text.slice(end,match.index))+`<span class="wordPair"><button type="button" class="medicalWord" aria-describedby="${id}" aria-expanded="false">${esc(match[0])}</button><span role="tooltip" popover="manual" class="definition" id="${id}"><strong>${esc(title)}</strong>${esc(meaning)}</span></span>`
+  const word=listing
+   ? `<span class="medicalWord" aria-describedby="${id}">${esc(match[0])}</span>`
+   : `<button type="button" class="medicalWord" aria-describedby="${id}" aria-expanded="false">${esc(match[0])}</button>`
+  result+=esc(text.slice(end,match.index))+`<span class="wordPair">${word}<span role="tooltip" popover="manual" class="definition" id="${id}"><strong>${esc(title)}</strong>${esc(meaning)}</span></span>`
   end=match.index+match[0].length
  }
  return result+esc(text.slice(end))
@@ -1318,7 +1321,7 @@ function hideWord(){
  const tip=activeWord.nextElementSibling
  tip.hidePopover?.()
  tip.classList.remove('visible')
- activeWord.setAttribute('aria-expanded','false')
+ if(activeWord.hasAttribute('aria-expanded'))activeWord.setAttribute('aria-expanded','false')
  activeWord=pinnedWord=null
 }
 function showWord(word){
@@ -1331,7 +1334,7 @@ function showWord(word){
  if(tip.showPopover)tip.showPopover()
  else tip.classList.add('visible')
  positionTip(tip)
- word.setAttribute('aria-expanded','true')
+ if(word.hasAttribute('aria-expanded'))word.setAttribute('aria-expanded','true')
 }
 document.addEventListener('pointerover',e=>{
  if(e.target.closest('.wordPair')?.contains(activeWord))clearTimeout(wordTimer)
@@ -1350,6 +1353,11 @@ document.addEventListener('pointerdown',e=>{if(!e.target.closest('.wordPair'))hi
 document.addEventListener('click',e=>{
  const word=e.target.closest('.medicalWord')
  if(!word)return
+ const listing=word.closest('.trial[data-study]')
+ if(listing){
+  hideWord()
+  return openTrial(listing.dataset.study)
+ }
  if(pinnedWord===word)return hideWord()
  showWord(word)
  pinnedWord=word
