@@ -1071,7 +1071,9 @@ function checkResults(s){
  return {rows,scored,matches,failed,conditional}
 }
 function scorePanel({rows,matches}){
- return `<div class="scorePanel"><strong>${matches.length} of ${rows.length} checks match</strong> · ${rows.length===matches.length?'Study team review needed':(rows.length-matches)+' to confirm'}</div>`
+ const remaining=rows.length-matches.length
+ const review=remaining?`<span>To confirm</span> ${remaining}`:'<span>Study team review needed</span>'
+ return `<div class="scorePanel"><strong><span>Checks matched</span> ${matches.length}/${rows.length}</strong> · ${review}</div>`
 }
 function saveAction(s,detail=false){
  const on=saved.has(s.id)
@@ -1180,8 +1182,12 @@ const comparePicks=new Map()
 function matchLine(s){
  const {matches,failed}=checkResults(s)
  if(failed.length||!matches.length)return ''
- const labels=matches.slice().sort(([a],[b])=>Number(a===0)-Number(b===0)).map(([i,label])=>esc((i===1?'Stage':label)+' · '+answerName(i)))
- return `<div class="matchLine"><strong>✓ Matches your answers</strong><div>${labels.slice(0,2).join(' / ')}${labels.length>2?' +'+(labels.length-2)+' more':''}</div></div>`
+ // Translate each field and value independently. Joining them in one text
+ // node makes a dynamic match impossible to look up in the language pack.
+ const labels=matches.slice().sort(([a],[b])=>Number(a===0)-Number(b===0)).slice(0,2)
+  .map(([i,label])=>`<span>${esc(i===1?'Stage':label)}</span> · <span>${esc(answerName(i))}</span>`)
+ const extra=matches.length>2?` +${matches.length-2} <span>more</span>`:''
+ return `<div class="matchLine"><strong>✓ Matches your answers</strong><div>${labels.join(' / ')}${extra}</div></div>`
 }
 function compareControl(s){
  const on=comparePicks.has(s.id)
@@ -2568,7 +2574,7 @@ function hiddenByAnswers(){
   <span>Study requires · ${esc(requirement)}</span>
   <span>Your answer · ${esc(answerName(i))}</span></div>
   <button class="help" aria-label="Edit answer for ${esc(label)}" onclick="editingAnswer=null;editInline(${i})">Edit answer</button></div>`
- return `<details class="hiddenStudies"><summary>${studies.length} ${studies.length===1?'study':'studies'} hidden by your answers</summary>
+ return `<details class="hiddenStudies"><summary>${studies.length} <span>${studies.length===1?"study hidden by your answers":"studies hidden by your answers"}</span></summary>
  <p>These studies have requirements that differ from your answers. You can still view each study and ask the study team if you can join.</p>
  <ul>${studies.map(s=>`<li><button class="studyLink" onclick="openTrial('${s.id}')">${esc(s.name)} →</button>
  ${tests(s).filter(row=>differsFromAnswer(row,answers)).map(reason).join('')}</li>`).join('')}</ul></details>`
@@ -2874,7 +2880,7 @@ function answerPills(){
   return `<span class="answerPill"><button type="button" class="changeAnswer" data-edit="${i}" aria-label="Change ${label}" aria-pressed="${editingAnswer===i}" onclick="editInline(${i})"><span>${esc(field)}</span><b>${esc(value)}</b></button><button type="button" class="removeAnswer" data-remove="${i}" aria-label="Remove ${label}" onclick="removeInline(${i})">×</button></span>`
  }
  const extra=active.slice(4),more=extra.length+unsure.length
- const expandLabel=extra.length?'Show '+more+' more':'Unsure ('+more+')'
+ const expandLabel=extra.length?'Show more answers ('+more+')':'Unsure ('+more+')'
  if(!active.length)answersExpanded=true
  return `<section class="answerReview" aria-label="Your answers">
  <div class="answerHead"><strong>${active.length?'Your filters':'Your answers'}</strong>
@@ -3011,7 +3017,15 @@ function draw(inProgress=false){
  $('#activeScope').hidden=!$('#activeScope').textContent
  const source=$('#source')
  source.parentElement.dataset.state=checking||!statusText?'loading':live?'live':'offline'
- source.textContent=(statusText||'Checking ClinicalTrials.gov…')+(anzFeed?' · ANZCTR snapshot '+date(anzFeed.asOf):' · ANZCTR unavailable')
+ source.replaceChildren()
+ for(const part of [statusText||'Checking ClinicalTrials.gov…',anzFeed?'ANZCTR snapshot '+date(anzFeed.asOf):'ANZCTR unavailable']){
+  if(source.childNodes.length)source.append(' · ')
+  const label=part.match(/^(ANZCTR snapshot|ClinicalTrials.gov checked) (.+)$/)
+  const node=document.createElement('span')
+  node.textContent=label?label[1]:part
+  source.append(node)
+  if(label)source.append(' '+label[2])
+ }
  const count=$('#studyCount')
  if(count)count.textContent=countText()
  updateHint()

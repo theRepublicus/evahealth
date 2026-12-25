@@ -28,7 +28,7 @@ with sync_playwright() as p:
   assert page.locator('#peers').bounding_box()['y']<page.locator('#institutions').bounding_box()['y']
   assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
   assert not errors,errors
-  page.locator('.stepLinks a').nth(1).click()
+  page.locator('.stepLinks a[href="/tools/appointment-questions/"]').click()
   page.locator('#questionsPlan input').first.check()
   expect(page.locator('#printPlan')).to_be_enabled()
   page.close()

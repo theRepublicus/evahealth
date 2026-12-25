@@ -578,3 +578,6 @@ body .reportActions .primary{width:auto;margin:0}
  .compareSheet th{scroll-snap-align:start}
  .compareSheet th,.compareSheet td{font-size:14px}
 }
+
+/* A static header cannot stack the open menu above the illustrated results banner. */
+body:not(.home)>header:has(.finderNav .evaLang[open]){position:relative;z-index:1050;overflow:visible}

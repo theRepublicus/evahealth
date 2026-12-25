@@ -830,8 +830,8 @@
   "Extensión de la enfermedad"
  ],
  "Treatment for this cancer": [
-  "本次癌症的治疗",
-  "本次癌症的治療",
+  "本次癌症治疗",
+  "本次癌症治療",
   "Tratamiento de este cáncer"
  ],
  "ECOG activity score": [
@@ -3068,5 +3068,1310 @@
   "10 或以上",
   "10 或以上",
   "10 o más"
+ ],
+ "✓ Matches your answers": [
+  "✓ 符合你的回答",
+  "✓ 符合你的回答",
+  "✓ Coincide con tus respuestas"
+ ],
+ "more": [
+  "项",
+  "項",
+  "más"
+ ],
+ "Your filters": [
+  "你的筛选条件",
+  "你的篩選條件",
+  "Tus filtros"
+ ],
+ "Narrow results with questions": [
+  "回答问题，缩小范围",
+  "回答問題，縮小範圍",
+  "Afinar con preguntas"
+ ],
+ "More options": [
+  "更多选项",
+  "更多選項",
+  "Más opciones"
+ ],
+ "Keep your health answers and change your search.": [
+  "保留健康问题的回答，调整搜索条件。",
+  "保留健康問題的回答，調整搜索條件。",
+  "Conserva tus respuestas de salud y cambia la búsqueda."
+ ],
+ "Review filters": [
+  "查看筛选条件",
+  "查看篩選條件",
+  "Revisar filtros"
+ ],
+ "View general research": [
+  "查看一般研究",
+  "查看一般研究",
+  "Ver investigación general"
+ ],
+ "View new treatments": [
+  "查看新疗法",
+  "查看新療法",
+  "Ver nuevos tratamientos"
+ ],
+ "View new treatments across Australia": [
+  "查看全澳新疗法",
+  "查看全澳新療法",
+  "Ver nuevos tratamientos en Australia"
+ ],
+ "View general research across Australia": [
+  "查看全澳一般研究",
+  "查看全澳一般研究",
+  "Ver investigación general en Australia"
+ ],
+ "Confirm location": [
+  "请确认地点",
+  "請確認地點",
+  "Confirmar ubicación"
+ ],
+ "Studies hidden by your answers": [
+  "根据你的回答隐藏的研究",
+  "根據你的回答隱藏的研究",
+  "Estudios ocultos según tus respuestas"
+ ],
+ "These studies have requirements that differ from your answers. You can still view each study and ask the study team if you can join.": [
+  "这些研究的部分条件与你的回答不符。你仍可查看研究，并向研究团队咨询能否参加。",
+  "這些研究的部分條件與你的回答不符。你仍可查看研究，並向研究團隊咨詢能否參加。",
+  "Algunos requisitos difieren de tus respuestas. Puedes ver cada estudio y preguntar al equipo si puedes participar."
+ ],
+ "Your answer": [
+  "你的回答",
+  "你的回答",
+  "Tu respuesta"
+ ],
+ "You": [
+  "你的回答",
+  "你的回答",
+  "Tu respuesta"
+ ],
+ "Matches": [
+  "符合",
+  "符合",
+  "Coincide"
+ ],
+ "Study team review needed": [
+  "需研究团队确认",
+  "需研究團隊確認",
+  "Requiere revisión del equipo"
+ ],
+ "Checks matched": [
+  "符合的条件",
+  "符合的條件",
+  "Criterios que coinciden"
+ ],
+ "To confirm": [
+  "待确认",
+  "待確認",
+  "Por confirmar"
+ ],
+ "Check with the study team": [
+  "请向研究团队确认",
+  "請向研究團隊確認",
+  "Consulta al equipo del estudio"
+ ],
+ "Ask the team": [
+  "询问研究团队",
+  "詢問研究團隊",
+  "Consultar al equipo"
+ ],
+ "Continue check": [
+  "继续核对",
+  "繼續核對",
+  "Continuar la revisión"
+ ],
+ "Some requirements differ from your answers. Ask the study team if you can join.": [
+  "部分条件与你的回答不符。请向研究团队咨询能否参加。",
+  "部分條件與你的回答不符。請向研究團隊咨詢能否參加。",
+  "Algunos requisitos difieren de tus respuestas. Pregunta al equipo si puedes participar."
+ ],
+ "No criteria are available for automatic comparison.": [
+  "暂无可自动比较的条件。",
+  "暫無可自動比較的條件。",
+  "No hay criterios para comparar automáticamente."
+ ],
+ "Your team will also check previous treatment, disease progression, organ function and the requirements for each study group.": [
+  "团队还会核对既往治疗、疾病进展、器官功能及每个研究组的条件。",
+  "團隊還會核對既往治療、疾病進展、器官功能及每個研究組的條件。",
+  "Tu equipo también revisará los tratamientos previos, la progresión, la función de los órganos y los requisitos de cada grupo."
+ ],
+ "Unsure": [
+  "不确定",
+  "不確定",
+  "No lo sé"
+ ],
+ "Show less": [
+  "收起",
+  "收起",
+  "Ver menos"
+ ],
+ "Show more answers": [
+  "查看更多回答",
+  "查看更多回答",
+  "Ver más respuestas"
+ ],
+ "These answers keep studies open.": [
+  "这些回答不会排除研究。",
+  "這些回答不會排除研究。",
+  "Estas respuestas no excluyen estudios."
+ ],
+ "Try a broader search": [
+  "试试扩大搜索范围",
+  "試試擴大搜索範圍",
+  "Amplía la búsqueda"
+ ],
+ "Change your answer": [
+  "修改回答",
+  "修改回答",
+  "Cambiar tu respuesta"
+ ],
+ "Filter by location": [
+  "按地点筛选",
+  "按地點篩選",
+  "Filtrar por ubicación"
+ ],
+ "Travel": [
+  "出行",
+  "出行",
+  "Viaje"
+ ],
+ "✓ Added": [
+  "✓ 已添加",
+  "✓ 已添加",
+  "✓ Añadido"
+ ],
+ "View selection": [
+  "查看所选研究",
+  "查看所選研究",
+  "Ver selección"
+ ],
+ "Clear answers for all studies": [
+  "清除所有研究的回答",
+  "清除所有研究的回答",
+  "Borrar respuestas de todos los estudios"
+ ],
+ "Location to confirm": [
+  "地点待确认",
+  "地點待確認",
+  "Ubicación por confirmar"
+ ],
+ "ANZCTR snapshot": [
+  "ANZCTR 记录",
+  "ANZCTR 記錄",
+  "Registro de ANZCTR"
+ ],
+ "ClinicalTrials.gov checked": [
+  "已核查 ClinicalTrials.gov",
+  "已核查 ClinicalTrials.gov",
+  "ClinicalTrials.gov consultado"
+ ],
+ "Checking ClinicalTrials.gov…": [
+  "正在核查 ClinicalTrials.gov…",
+  "正在核查 ClinicalTrials.gov…",
+  "Consultando ClinicalTrials.gov…"
+ ],
+ "Registry unavailable": [
+  "登记平台暂不可用",
+  "登記平台暫不可用",
+  "Registro no disponible"
+ ],
+ "ANZCTR unavailable": [
+  "ANZCTR 暂不可用",
+  "ANZCTR 暫不可用",
+  "ANZCTR no disponible"
+ ],
+ "Skipped": [
+  "已跳过",
+  "已跳過",
+  "Omitido"
+ ],
+ "Clear site filters": [
+  "清除地点筛选",
+  "清除地點篩選",
+  "Borrar filtros de centro"
+ ],
+ "Clear site filters and search": [
+  "清除地点筛选和搜索",
+  "清除地點篩選和搜索",
+  "Borrar filtros de centro y búsqueda"
+ ],
+ "No confirmed remote or local visits match these filters. Other trials may still offer them.": [
+  "没有已确认符合这些条件的远程或当地看诊。其他试验仍可能提供这些安排。",
+  "沒有已確認符合這些條件的遠程或當地看診。其他試驗仍可能提供這些安排。",
+  "No hay visitas locales o a distancia confirmadas con estos filtros. Otros ensayos podrían ofrecerlas."
+ ],
+ "You can review your answers or check back for new studies.": [
+  "你可以查看回答，或稍后再查看新研究。",
+  "你可以查看回答，或稍後再查看新研究。",
+  "Puedes revisar tus respuestas o volver más tarde para ver nuevos estudios."
+ ],
+ "Prior chemotherapy": [
+  "既往化疗",
+  "既往化療",
+  "Quimioterapia previa"
+ ],
+ "Breast surgery type": [
+  "乳腺手术类型",
+  "乳腺手術類型",
+  "Tipo de cirugía mamaria"
+ ],
+ "Underarm lymph nodes": [
+  "腋窝淋巴结",
+  "腋窩淋巴結",
+  "Ganglios axilares"
+ ],
+ "BRCA result": [
+  "BRCA 检测结果",
+  "BRCA 檢測結果",
+  "Resultado de BRCA"
+ ],
+ "Tumour size": [
+  "肿瘤大小",
+  "腫瘤大小",
+  "Tamaño del tumor"
+ ],
+ "Treatment for advanced cancer": [
+  "晚期癌症治疗",
+  "晚期癌症治療",
+  "Tratamiento de cáncer avanzado"
+ ],
+ "Fulvestrant": [
+  "氟维司群",
+  "氟維司群",
+  "Fulvestrant"
+ ],
+ "Ovarian surgery or ablation": [
+  "卵巢手术或消融",
+  "卵巢手術或消融",
+  "Cirugía o ablación ovárica"
+ ],
+ "Planned treatment": [
+  "计划治疗",
+  "計劃治療",
+  "Tratamiento previsto"
+ ],
+ "Inflammatory breast cancer": [
+  "炎性乳腺癌",
+  "炎性乳癌",
+  "Cáncer de mama inflamatorio"
+ ],
+ "Response at surgery": [
+  "术中评估的治疗反应",
+  "術中評估的治療反應",
+  "Respuesta en la cirugía"
+ ],
+ "CDK4/6 treatment": [
+  "CDK4/6 治疗",
+  "CDK4/6 治療",
+  "Terapia con inhibidores de CDK4/6"
+ ],
+ "CDK2 treatment": [
+  "CDK2 治疗",
+  "CDK2 治療",
+  "Terapia dirigida a CDK2"
+ ],
+ "Type 1 diabetes": [
+  "1 型糖尿病",
+  "1 型糖尿病",
+  "Diabetes tipo 1"
+ ],
+ "Sentinel node result": [
+  "前哨淋巴结结果",
+  "前哨淋巴結結果",
+  "Resultado del ganglio centinela"
+ ],
+ "Earlier breast surgery": [
+  "既往乳腺手术",
+  "既往乳腺手術",
+  "Cirugía mamaria previa"
+ ],
+ "Cancer in the nervous system": [
+  "神经系统受累",
+  "神經系統受累",
+  "Cáncer en el sistema nervioso"
+ ],
+ "Earlier HER2 treatment": [
+  "既往 HER2 治疗",
+  "既往 HER2 治療",
+  "Tratamiento anti-HER2 previo"
+ ],
+ "Chronic liver disease": [
+  "慢性肝病",
+  "慢性肝病",
+  "Enfermedad hepática crónica"
+ ],
+ "Measurable cancer": [
+  "可测量病灶",
+  "可測量病灶",
+  "Enfermedad medible"
+ ],
+ "PD-L1 and treatment": [
+  "PD-L1 与治疗",
+  "PD-L1 與治療",
+  "PD-L1 y tratamiento"
+ ],
+ "Active brain metastases": [
+  "活动性脑转移",
+  "活動性腦轉移",
+  "Metástasis cerebrales activas"
+ ],
+ "Previous Enhertu": [
+  "既往使用 Enhertu",
+  "既往使用 Enhertu",
+  "Uso previo de Enhertu"
+ ],
+ "Pregnancy or breastfeeding": [
+  "怀孕或哺乳",
+  "懷孕或哺乳",
+  "Embarazo o lactancia"
+ ],
+ "Metaplastic subtype": [
+  "化生性亚型",
+  "化生性亞型",
+  "Subtipo metaplásico"
+ ],
+ "Tumour test": [
+  "肿瘤检测",
+  "腫瘤檢測",
+  "Prueba del tumor"
+ ],
+ "Chemotherapy for advanced cancer": [
+  "晚期癌症化疗",
+  "晚期癌症化療",
+  "Quimioterapia para cáncer avanzado"
+ ],
+ "BCL-2 treatment": [
+  "BCL-2 治疗",
+  "BCL-2 治療",
+  "Tratamiento anti-BCL-2"
+ ],
+ "Treatment before surgery": [
+  "术前治疗",
+  "術前治療",
+  "Tratamiento preoperatorio"
+ ],
+ "Spread to the lining of the brain": [
+  "脑膜转移",
+  "腦膜轉移",
+  "Diseminación a las meninges"
+ ],
+ "Lung inflammation": [
+  "肺部炎症",
+  "肺部炎症",
+  "Inflamación pulmonar"
+ ],
+ "Inherited gene change": [
+  "遗传性基因变异",
+  "遺傳性基因變異",
+  "Alteración genética hereditaria"
+ ],
+ "Earlier blood cancer": [
+  "既往血液系统肿瘤",
+  "既往血液系統腫瘤",
+  "Cáncer hematológico previo"
+ ],
+ "Previous hormone combination": [
+  "既往内分泌联合治疗",
+  "既往內分泌聯合治療",
+  "Combinación hormonal previa"
+ ],
+ "Severe lung inflammation": [
+  "严重肺部炎症",
+  "嚴重肺部炎症",
+  "Inflamación pulmonar grave"
+ ],
+ "TROP-2 treatment": [
+  "TROP-2 治疗",
+  "TROP-2 治療",
+  "Tratamiento anti-TROP-2"
+ ],
+ "Breast MRI": [
+  "乳腺磁共振检查",
+  "乳腺磁共振檢查",
+  "Resonancia mamaria"
+ ],
+ "Chemotherapy after spread": [
+  "转移后化疗",
+  "轉移後化療",
+  "Quimioterapia tras la diseminación"
+ ],
+ "Menopause or ovarian suppression": [
+  "绝经或卵巢抑制",
+  "絕經或卵巢抑制",
+  "Menopausia o supresión ovárica"
+ ],
+ "Latest treatment": [
+  "最近一次治疗",
+  "最近一次治療",
+  "Tratamiento más reciente"
+ ],
+ "Docetaxel suitability": [
+  "是否适用多西他赛",
+  "是否適用多西他賽",
+  "Idoneidad del docetaxel"
+ ],
+ "Previous breast radiation": [
+  "既往乳腺放疗",
+  "既往乳腺放療",
+  "Radioterapia mamaria previa"
+ ],
+ "Tumour location": [
+  "肿瘤位置",
+  "腫瘤位置",
+  "Ubicación del tumor"
+ ],
+ "Surgical options": [
+  "手术选择",
+  "手術選擇",
+  "Opciones quirúrgicas"
+ ],
+ "Planned surgery": [
+  "计划手术",
+  "計劃手術",
+  "Cirugía prevista"
+ ],
+ "Reason for surgery": [
+  "手术原因",
+  "手術原因",
+  "Motivo de la cirugía"
+ ],
+ "Tumour samples": [
+  "肿瘤样本",
+  "腫瘤樣本",
+  "Muestras tumorales"
+ ],
+ "Nectin-4": [
+  "Nectin-4",
+  "Nectin-4",
+  "Nectin-4"
+ ],
+ "Severe skin reaction": [
+  "严重皮肤反应",
+  "嚴重皮膚反應",
+  "Reacción cutánea grave"
+ ],
+ "HER2 expression": [
+  "HER2 表达",
+  "HER2 表達",
+  "Expresión de HER2"
+ ],
+ "TP53 result": [
+  "TP53 检测结果",
+  "TP53 檢測結果",
+  "Resultado de TP53"
+ ],
+ "Previous HER3 treatment": [
+  "既往 HER3 治疗",
+  "既往 HER3 治療",
+  "Tratamiento anti-HER3 previo"
+ ],
+ "Previous KAT6 treatment": [
+  "既往 KAT6 治疗",
+  "既往 KAT6 治療",
+  "Tratamiento previo con inhibidores de KAT6"
+ ],
+ "Anxiety screening": [
+  "焦虑筛查",
+  "焦慮篩查",
+  "Evaluación de ansiedad"
+ ],
+ "Other trials": [
+  "其他试验",
+  "其他試驗",
+  "Otros ensayos"
+ ],
+ "LIPA deficiency": [
+  "LIPA 缺乏症",
+  "LIPA 缺乏症",
+  "Deficiencia de LIPA"
+ ],
+ "Recurrent infections": [
+  "反复感染",
+  "反復感染",
+  "Infecciones recurrentes"
+ ],
+ "Organ transplant": [
+  "器官移植",
+  "器官移植",
+  "Trasplante de órganos"
+ ],
+ "B7-H3 treatment": [
+  "B7-H3 治疗",
+  "B7-H3 治療",
+  "Tratamiento anti-B7-H3"
+ ],
+ "Tumour injection": [
+  "肿瘤注射",
+  "腫瘤注射",
+  "Inyección tumoral"
+ ],
+ "Diabetes control": [
+  "糖尿病控制",
+  "糖尿病控制",
+  "Control de la diabetes"
+ ],
+ "Lung history": [
+  "肺部病史",
+  "肺部病史",
+  "Antecedentes pulmonares"
+ ],
+ "Hormone replacement": [
+  "激素替代治疗",
+  "激素替代治療",
+  "Terapia hormonal sustitutiva"
+ ],
+ "Recent major surgery": [
+  "近期大手术",
+  "近期大手術",
+  "Cirugía mayor reciente"
+ ],
+ "Virus treatment": [
+  "病毒治疗",
+  "病毒治療",
+  "Terapia con virus"
+ ],
+ "Weight threshold": [
+  "体重要求",
+  "體重要求",
+  "Peso mínimo"
+ ],
+ "Radioactive medicines": [
+  "放射性药物",
+  "放射性藥物",
+  "Medicamentos radiactivos"
+ ],
+ "Location of measurable disease": [
+  "可测量病灶的位置",
+  "可測量病灶的位置",
+  "Ubicación de la enfermedad medible"
+ ],
+ "Heart failure": [
+  "心力衰竭",
+  "心力衰竭",
+  "Insuficiencia cardíaca"
+ ],
+ "GRPR test": [
+  "GRPR 检测",
+  "GRPR 檢測",
+  "Prueba de GRPR"
+ ],
+ "Radiation plan": [
+  "放疗计划",
+  "放療計劃",
+  "Plan de radioterapia"
+ ],
+ "Radiation scans": [
+  "放疗影像检查",
+  "放療影像檢查",
+  "Imágenes de radioterapia"
+ ],
+ "Menopause": [
+  "绝经",
+  "絕經",
+  "Menopausia"
+ ],
+ "PD-L1 test": [
+  "PD-L1 检测",
+  "PD-L1 檢測",
+  "Prueba de PD-L1"
+ ],
+ "Metastatic disease": [
+  "转移性疾病",
+  "轉移性疾病",
+  "Enfermedad metastásica"
+ ],
+ "Oestrogen receptor": [
+  "雌激素受体",
+  "雌激素受體",
+  "Receptor de estrógeno"
+ ],
+ "Ovarian suppression": [
+  "卵巢抑制",
+  "卵巢抑制",
+  "Supresión ovárica"
+ ],
+ "Active infection": [
+  "活动性感染",
+  "活動性感染",
+  "Infección activa"
+ ],
+ "Standard treatment options": [
+  "标准治疗选择",
+  "標準治療選擇",
+  "Opciones habituales de tratamiento"
+ ],
+ "PD-L1 result": [
+  "PD-L1 检测结果",
+  "PD-L1 檢測結果",
+  "Resultado de PD-L1"
+ ],
+ "Untreated scan target": [
+  "影像中未治疗的病灶",
+  "影像中未治療的病灶",
+  "Lesión sin tratar en las imágenes"
+ ],
+ "Adjustment disorder screening": [
+  "适应障碍筛查",
+  "適應障礙篩查",
+  "Evaluación del trastorno de adaptación"
+ ],
+ "Stored sample": [
+  "已保存的样本",
+  "已保存的樣本",
+  "Muestra almacenada"
+ ],
+ "Nerve symptoms": [
+  "神经症状",
+  "神經症狀",
+  "Síntomas neurológicos"
+ ],
+ "Heart scan": [
+  "心脏影像检查",
+  "心臟影像檢查",
+  "Prueba de imagen cardíaca"
+ ],
+ "Biopsy confirmation": [
+  "活检确认",
+  "活檢確認",
+  "Confirmación por biopsia"
+ ],
+ "Active leptomeningeal disease": [
+  "活动性软脑膜病变",
+  "活動性軟腦膜病變",
+  "Enfermedad leptomeníngea activa"
+ ],
+ "Severe pneumonitis": [
+  "严重非感染性肺炎",
+  "嚴重非感染性肺炎",
+  "Neumonitis grave"
+ ],
+ "Prior immunotherapy": [
+  "既往免疫治疗",
+  "既往免疫治療",
+  "Inmunoterapia previa"
+ ],
+ "Planned mastectomy": [
+  "计划乳房切除术",
+  "計劃乳房切除術",
+  "Mastectomía prevista"
+ ],
+ "Prior breast cancer": [
+  "既往乳腺癌",
+  "既往乳癌",
+  "Cáncer de mama previo"
+ ],
+ "Chemotherapy lines": [
+  "化疗线数",
+  "化療線數",
+  "Líneas de quimioterapia"
+ ],
+ "Eye history": [
+  "眼部病史",
+  "眼部病史",
+  "Antecedentes oculares"
+ ],
+ "Tumour tissue": [
+  "肿瘤组织",
+  "腫瘤組織",
+  "Tejido tumoral"
+ ],
+ "Blood sampling": [
+  "采血",
+  "採血",
+  "Extracción de sangre"
+ ],
+ "Lymph node assessment": [
+  "淋巴结评估",
+  "淋巴結評估",
+  "Evaluación de ganglios"
+ ],
+ "Breast-conserving surgery": [
+  "保乳手术",
+  "保乳手術",
+  "Cirugía conservadora de mama"
+ ],
+ "No evidence of cancer in the underarm lymph nodes": [
+  "没有证据表明腋窝淋巴结有癌细胞",
+  "沒有證據表明腋窩淋巴結有癌細胞",
+  "Sin indicios de cáncer en los ganglios axilares"
+ ],
+ "No known positive BRCA1 or BRCA2 result": [
+  "没有已知的 BRCA1 或 BRCA2 阳性结果",
+  "沒有已知的 BRCA1 或 BRCA2 陽性結果",
+  "Sin resultado positivo conocido para BRCA1 o BRCA2"
+ ],
+ "Tumour no larger than 3 cm": [
+  "肿瘤不超过 3 厘米",
+  "腫瘤不超過 3 釐米",
+  "Tumor de 3 cm o menos"
+ ],
+ "Locally advanced or Metastatic (stage 4)": [
+  "局部晚期或转移性（4 期）",
+  "局部晚期或轉移性（4 期）",
+  "Localmente avanzado o metastásico (estadio 4)"
+ ],
+ "ER-positive breast cancer": [
+  "雌激素受体阳性乳腺癌",
+  "雌激素受體陽性乳癌",
+  "Cáncer de mama con receptor de estrógeno positivo"
+ ],
+ "No previous drug treatment for inoperable locally advanced or metastatic breast cancer": [
+  "未曾因无法手术的局部晚期或转移性乳腺癌接受药物治疗",
+  "未曾因無法手術的局部晚期或轉移性乳癌接受藥物治療",
+  "Sin tratamiento farmacológico previo para cáncer de mama localmente avanzado inoperable o metastásico"
+ ],
+ "No previous fulvestrant": [
+  "未曾用过氟维司群",
+  "未曾用過氟維司群",
+  "Sin uso previo de fulvestrant"
+ ],
+ "Chemotherapy with a PD-1 or PD-L1 medicine planned before surgery": [
+  "计划术前化疗联合 PD-1 或 PD-L1 药物",
+  "計劃術前化療聯合 PD-1 或 PD-L1 藥物",
+  "Quimioterapia con un fármaco anti-PD-1 o anti-PD-L1 prevista antes de la cirugía"
+ ],
+ "Planned GnRH treatment with chemotherapy before surgery": [
+  "计划术前使用 GnRH 药物联合化疗",
+  "計劃術前使用 GnRH 藥物聯合化療",
+  "Tratamiento con GnRH y quimioterapia previsto antes de la cirugía"
+ ],
+ "No removal of both ovaries or ovarian ablation": [
+  "未切除双侧卵巢，也未接受卵巢消融",
+  "未切除雙側卵巢，也未接受卵巢消融",
+  "Sin extirpación de ambos ovarios ni ablación ovárica"
+ ],
+ "No previous chemotherapy": [
+  "未接受过化疗",
+  "未接受過化療",
+  "Sin quimioterapia previa"
+ ],
+ "No cancer in the underarm lymph nodes": [
+  "腋窝淋巴结无癌细胞",
+  "腋窩淋巴結無癌細胞",
+  "Sin cáncer en los ganglios axilares"
+ ],
+ "No invasive cancer left in the breast or lymph nodes after treatment": [
+  "治疗后乳房或淋巴结中无残留浸润性癌",
+  "治療後乳房或淋巴結中無殘留浸潤性癌",
+  "Sin cáncer invasivo residual en la mama ni en los ganglios tras el tratamiento"
+ ],
+ "No inflammatory breast cancer": [
+  "无炎性乳腺癌",
+  "無炎性乳癌",
+  "Sin cáncer de mama inflamatorio"
+ ],
+ "No cancer in multiple quadrants of the breast": [
+  "乳房内没有多个象限受癌症累及",
+  "乳房內沒有多個象限受癌症累及",
+  "Sin cáncer en varios cuadrantes de la mama"
+ ],
+ "Invasive cancer remained after treatment": [
+  "治疗后仍有残留浸润性癌",
+  "治療後仍有殘留浸潤性癌",
+  "Cáncer invasivo residual tras el tratamiento"
+ ],
+ "PIK3CA change reported. The team checks the exact variant.": [
+  "报告显示 PIK3CA 变异。具体变异由团队核实。",
+  "報告顯示 PIK3CA 變異。具體變異由團隊覈實。",
+  "Se ha observado una alteración de PIK3CA. El equipo comprueba la variante exacta."
+ ],
+ "Previous treatment with a CDK4/6 inhibitor": [
+  "既往接受过 CDK4/6 抑制剂治疗",
+  "既往接受過 CDK4/6 抑制劑治療",
+  "Tratamiento previo con un inhibidor de CDK4/6"
+ ],
+ "No type 1 diabetes": [
+  "无 1 型糖尿病",
+  "無 1 型糖尿病",
+  "Sin diabetes tipo 1"
+ ],
+ "No history of leptomeningeal disease": [
+  "无软脑膜病变史",
+  "無軟腦膜病變史",
+  "Sin antecedentes de enfermedad leptomeníngea"
+ ],
+ "Cancer cells found in a sentinel node after chemotherapy": [
+  "化疗后前哨淋巴结中发现癌细胞",
+  "化療後前哨淋巴結中發現癌細胞",
+  "Células cancerosas en un ganglio centinela tras la quimioterapia"
+ ],
+ "No earlier surgery for cancer in that breast within 10 years": [
+  "过去 10 年内未因癌症在该侧乳房做过手术",
+  "過去 10 年內未因癌症在該側乳房做過手術",
+  "Sin cirugía previa por cáncer en esa mama en los últimos 10 años"
+ ],
+ "Current or previously treated spread to the central nervous system": [
+  "目前存在或曾接受治疗的中枢神经系统转移",
+  "目前存在或曾接受治療的中樞神經系統轉移",
+  "Metástasis en el sistema nervioso central actuales o tratadas previamente"
+ ],
+ "Previous HER2-targeted treatment for advanced disease": [
+  "既往因晚期疾病接受过 HER2 靶向治疗",
+  "既往因晚期疾病接受過 HER2 靶向治療",
+  "Tratamiento anti-HER2 previo para enfermedad avanzada"
+ ],
+ "No chronic liver disease": [
+  "无慢性肝病",
+  "無慢性肝病",
+  "Sin enfermedad hepática crónica"
+ ],
+ "PD-L1 result rules out the standard immunotherapy and chemotherapy combination": [
+  "根据 PD-L1 结果不适合标准免疫治疗联合化疗",
+  "根據 PD-L1 結果不適合標準免疫治療聯合化療",
+  "El resultado de PD-L1 descarta la combinación habitual de inmunoterapia y quimioterapia"
+ ],
+ "A tumour measurable on scans under RECIST": [
+  "按 RECIST 标准可在影像上测量的肿瘤",
+  "按 RECIST 標準可在影像上測量的腫瘤",
+  "Tumor medible en imágenes según RECIST"
+ ],
+ "ECOG 0, 1 or 2": [
+  "ECOG 0、1 或 2",
+  "ECOG 0、1 或 2",
+  "ECOG 0, 1 o 2"
+ ],
+ "No active brain metastases": [
+  "无活动性脑转移",
+  "無活動性腦轉移",
+  "Sin metástasis cerebrales activas"
+ ],
+ "Not currently pregnant or breastfeeding": [
+  "目前未怀孕且未哺乳",
+  "目前未懷孕且未哺乳",
+  "Sin embarazo ni lactancia actuales"
+ ],
+ "Progression on or intolerance to Enhertu": [
+  "使用 Enhertu 期间病情进展或无法耐受该药",
+  "使用 Enhertu 期間病情進展或無法耐受該藥",
+  "Progresión con Enhertu o intolerancia al fármaco"
+ ],
+ "Consent to provide a tumour sample": [
+  "同意提供肿瘤样本",
+  "同意提供腫瘤樣本",
+  "Consentimiento para proporcionar una muestra tumoral"
+ ],
+ "No metaplastic breast cancer": [
+  "无化生性乳腺癌",
+  "無化生性乳癌",
+  "Sin cáncer de mama metaplásico"
+ ],
+ "No detected PIK3CA, AKT1 or PTEN change in tumour tissue": [
+  "肿瘤组织中未检测到 PIK3CA、AKT1 或 PTEN 变异",
+  "腫瘤組織中未檢測到 PIK3CA、AKT1 或 PTEN 變異",
+  "Sin alteraciones detectadas en PIK3CA, AKT1 o PTEN en el tejido tumoral"
+ ],
+ "No earlier chemotherapy for inoperable locally advanced or metastatic disease": [
+  "未因无法手术的局部晚期或转移性疾病接受过化疗",
+  "未因無法手術的局部晚期或轉移性疾病接受過化療",
+  "Sin quimioterapia previa para enfermedad localmente avanzada inoperable o metastásica"
+ ],
+ "No grade 2 or higher peripheral neuropathy": [
+  "无 2 级或以上周围神经病变",
+  "無 2 級或以上周圍神經病變",
+  "Sin neuropatía periférica de grado 2 o superior"
+ ],
+ "No previous BCL-2 inhibitor": [
+  "未用过 BCL-2 抑制剂",
+  "未用過 BCL-2 抑制劑",
+  "Sin uso previo de inhibidores de BCL-2"
+ ],
+ "Treatment based on KEYNOTE-522 before surgery": [
+  "术前采用基于 KEYNOTE-522 的治疗方案",
+  "術前採用基於 KEYNOTE-522 的治療方案",
+  "Tratamiento preoperatorio basado en KEYNOTE-522"
+ ],
+ "No history of documented severe dry eye syndrome": [
+  "无严重干眼症记录",
+  "無嚴重乾眼症記錄",
+  "Sin antecedentes documentados de ojo seco grave"
+ ],
+ "Screening heart pumping measurement of at least 55%": [
+  "筛查时心脏泵血功能测量值至少为 55%",
+  "篩查時心臟泵血功能測量值至少為 55%",
+  "Medición de la función de bombeo cardíaco de al menos el 55 % en la selección"
+ ],
+ "No previous non-infectious lung inflammation requiring steroids": [
+  "未曾因非感染性肺部炎症需要使用类固醇",
+  "未曾因非感染性肺部炎症需要使用類固醇",
+  "Sin inflamación pulmonar no infecciosa previa que requiriera corticoides"
+ ],
+ "An inherited loss-of-function change in BRCA1, BRCA2 or PALB2": [
+  "BRCA1、BRCA2 或 PALB2 遗传性功能缺失变异",
+  "BRCA1、BRCA2 或 PALB2 遺傳性功能缺失變異",
+  "Alteración hereditaria con pérdida de función en BRCA1, BRCA2 o PALB2"
+ ],
+ "No history of MDS or AML": [
+  "无骨髓增生异常综合征或急性髓系白血病史",
+  "無骨髓增生異常綜合徵或急性髓系白血病史",
+  "Sin antecedentes de síndrome mielodisplásico ni leucemia mieloide aguda"
+ ],
+ "PD-L1 combined positive score of at least 10": [
+  "PD-L1 联合阳性评分至少为 10",
+  "PD-L1 聯合陽性評分至少為 10",
+  "Puntuación positiva combinada de PD-L1 de al menos 10"
+ ],
+ "Progression on an aromatase inhibitor with palbociclib or ribociclib": [
+  "使用芳香化酶抑制剂联合哌柏西利或瑞波西利期间病情进展",
+  "使用芳香化酶抑制劑聯合哌柏西利或瑞波西利期間病情進展",
+  "Progresión con un inhibidor de la aromatasa combinado con palbociclib o ribociclib"
+ ],
+ "No previous grade 3 or 4 treatment-related interstitial lung disease": [
+  "未曾出现与治疗相关的 3 级或 4 级间质性肺病",
+  "未曾出現與治療相關的 3 級或 4 級間質性肺病",
+  "Sin enfermedad pulmonar intersticial previa de grado 3 o 4 relacionada con el tratamiento"
+ ],
+ "No prior TROP-2 antibody-drug conjugate": [
+  "未使用过 TROP-2 抗体偶联药物",
+  "未使用過 TROP-2 抗體偶聯藥物",
+  "Sin uso previo de conjugados anticuerpo-fármaco contra TROP-2"
+ ],
+ "No previous invasive breast cancer or DCIS": [
+  "无浸润性乳腺癌或导管原位癌病史",
+  "無浸潤性乳癌或導管原位癌病史",
+  "Sin cáncer de mama invasivo ni carcinoma ductal in situ previos"
+ ],
+ "No mastectomy planned for this cancer": [
+  "未计划为此次癌症进行乳房切除术",
+  "未計劃為此次癌症進行乳房切除術",
+  "Sin mastectomía prevista para este cáncer"
+ ],
+ "No medical reason preventing a breast MRI": [
+  "无妨碍乳腺磁共振检查的医学原因",
+  "無妨礙乳腺磁共振檢查的醫學原因",
+  "Sin contraindicaciones médicas para la resonancia mamaria"
+ ],
+ "PD-L1 combined positive score below 10": [
+  "PD-L1 联合阳性评分低于 10",
+  "PD-L1 聯合陽性評分低於 10",
+  "Puntuación positiva combinada de PD-L1 inferior a 10"
+ ],
+ "No prior chemotherapy for metastatic disease": [
+  "未因转移性疾病接受过化疗",
+  "未因轉移性疾病接受過化療",
+  "Sin quimioterapia previa para enfermedad metastásica"
+ ],
+ "Menopause or medical ovarian suppression": [
+  "已绝经或接受药物抑制卵巢功能",
+  "已絕經或接受藥物抑制卵巢功能",
+  "Menopausia o supresión ovárica farmacológica"
+ ],
+ "Cancer progressed after the latest treatment": [
+  "最近一次治疗后病情进展",
+  "最近一次治療後病情進展",
+  "Progresión después del tratamiento más reciente"
+ ],
+ "Docetaxel is a suitable treatment": [
+  "适合使用多西他赛",
+  "適合使用多西他賽",
+  "Docetaxel es una opción adecuada"
+ ],
+ "DCIS (stage 0) or Early invasive or Locally advanced": [
+  "导管原位癌（0 期）、早期浸润性或局部晚期",
+  "導管原位癌（0 期）、早期浸潤性或局部晚期",
+  "CDIS (estadio 0), invasivo temprano o localmente avanzado"
+ ],
+ "Breast-conserving surgery is an option": [
+  "可以选择保乳手术",
+  "可以選擇保乳手術",
+  "Es posible la cirugía conservadora de mama"
+ ],
+ "Planned primary breast surgery under general anaesthetic": [
+  "计划在全麻下接受原发乳腺肿瘤手术",
+  "計劃在全麻下接受原發乳腺腫瘤手術",
+  "Cirugía primaria de mama prevista con anestesia general"
+ ],
+ "Surgery is not for a local or regional recurrence": [
+  "手术并非针对局部或区域复发",
+  "手術並非針對局部或區域復發",
+  "La cirugía no se debe a una recidiva local o regional"
+ ],
+ "No uncontrolled diabetes": [
+  "无控制不佳的糖尿病",
+  "無控制不佳的糖尿病",
+  "Sin diabetes no controlada"
+ ],
+ "New tumour biopsies before and during treatment": [
+  "治疗前和治疗期间进行新的肿瘤活检",
+  "治療前和治療期間進行新的腫瘤活檢",
+  "Nuevas biopsias tumorales antes y durante el tratamiento"
+ ],
+ "A positive Nectin-4 test": [
+  "Nectin-4 检测阳性",
+  "Nectin-4 檢測陽性",
+  "Prueba de Nectin-4 positiva"
+ ],
+ "No history of severe skin toxicity": [
+  "无严重皮肤毒性史",
+  "無嚴重皮膚毒性史",
+  "Sin antecedentes de toxicidad cutánea grave"
+ ],
+ "HER2-positive or HER2-low disease": [
+  "HER2 阳性或低表达",
+  "HER2 陽性或低表達",
+  "Enfermedad HER2 positiva o con baja expresión de HER2"
+ ],
+ "18 or older, or 12–17 with Safety Review Committee approval": [
+  "18 岁及以上，或 12–17 岁且获安全审查委员会批准",
+  "18 歲及以上，或 12–17 歲且獲安全審查委員會批准",
+  "18 años o más, o de 12 a 17 años con la aprobación del comité de revisión de seguridad"
+ ],
+ "A TP53 Y220C change": [
+  "TP53 Y220C 变异",
+  "TP53 Y220C 變異",
+  "Alteración Y220C de TP53"
+ ],
+ "Exactly one line of chemotherapy for metastatic disease": [
+  "针对转移性疾病恰好接受过一线化疗",
+  "針對轉移性疾病恰好接受過一線化療",
+  "Exactamente una línea de quimioterapia para enfermedad metastásica"
+ ],
+ "No earlier anti-HER3 antibody treatment": [
+  "未接受过抗 HER3 抗体治疗",
+  "未接受過抗 HER3 抗體治療",
+  "Sin tratamiento previo con anticuerpos anti-HER3"
+ ],
+ "No earlier KAT6A/B inhibitor": [
+  "未用过 KAT6A/B 抑制剂",
+  "未用過 KAT6A/B 抑制劑",
+  "Sin inhibidores de KAT6A/B previos"
+ ],
+ "Screening ADNM-20 score of at least 47.5": [
+  "筛查时 ADNM-20 评分至少 47.5 分",
+  "篩查時 ADNM-20 評分至少 47.5 分",
+  "Puntuación ADNM-20 de al menos 47,5 en la selección"
+ ],
+ "Screening HAM-A score of at least 18": [
+  "筛查时 HAM-A 评分至少 18 分",
+  "篩查時 HAM-A 評分至少 18 分",
+  "Puntuación HAM-A de al menos 18 en la selección"
+ ],
+ "No other clinical trial within three months of enrolment": [
+  "入组前三个月内未参加其他临床试验",
+  "入組前三個月內未參加其他臨床試驗",
+  "Sin participación en otro ensayo clínico en los tres meses previos a la inclusión"
+ ],
+ "No effective standard treatment available": [
+  "没有有效的标准治疗可用",
+  "沒有有效的標準治療可用",
+  "Sin tratamiento estándar eficaz disponible"
+ ],
+ "No known LIPA deficiency": [
+  "无已知的 LIPA 缺乏症",
+  "無已知的 LIPA 缺乏症",
+  "Sin deficiencia conocida de LIPA"
+ ],
+ "No history of serious recurrent infections": [
+  "无反复严重感染史",
+  "無反復嚴重感染史",
+  "Sin antecedentes de infecciones graves recurrentes"
+ ],
+ "PD-L1 positive cancer": [
+  "PD-L1 阳性癌症",
+  "PD-L1 陽性癌症",
+  "Cáncer PD-L1 positivo"
+ ],
+ "No previous solid organ transplant": [
+  "未接受过实体器官移植",
+  "未接受過實體器官移植",
+  "Sin trasplante previo de órgano sólido"
+ ],
+ "No previous treatment targeting B7-H3": [
+  "未接受过 B7-H3 靶向治疗",
+  "未接受過 B7-H3 靶向治療",
+  "Sin tratamiento previo dirigido a B7-H3"
+ ],
+ "At least one tumour suitable for direct injection": [
+  "至少一个肿瘤适合直接注射",
+  "至少一個腫瘤適合直接注射",
+  "Al menos un tumor apto para inyección directa"
+ ],
+ "Biopsy-confirmed breast cancer": [
+  "经活检确诊的乳腺癌",
+  "經活檢確診的乳癌",
+  "Cáncer de mama confirmado por biopsia"
+ ],
+ "No prior CDK2 inhibitor": [
+  "未用过 CDK2 抑制剂",
+  "未用過 CDK2 抑制劑",
+  "Sin inhibidores de CDK2 previos"
+ ],
+ "No clinically significant active infection": [
+  "没有具有临床意义的活动性感染",
+  "沒有具有臨床意義的活動性感染",
+  "Sin infección activa clínicamente significativa"
+ ],
+ "No prior immune checkpoint inhibitor": [
+  "未用过免疫检查点抑制剂",
+  "未用過免疫檢查點抑制劑",
+  "Sin inhibidores de puntos de control inmunitario previos"
+ ],
+ "No current hormone replacement therapy": [
+  "目前未接受激素替代治疗",
+  "目前未接受激素替代治療",
+  "Sin terapia hormonal sustitutiva actualmente"
+ ],
+ "No history of interstitial lung disease or pneumonitis": [
+  "无间质性肺病或非感染性肺炎史",
+  "無間質性肺病或非感染性肺炎史",
+  "Sin antecedentes de enfermedad pulmonar intersticial ni neumonitis"
+ ],
+ "No active leptomeningeal disease": [
+  "无活动性软脑膜病变",
+  "無活動性軟腦膜病變",
+  "Sin enfermedad leptomeníngea activa"
+ ],
+ "At least one tumour on imaging that has not received radiation": [
+  "影像显示至少一个未接受放疗的肿瘤",
+  "影像顯示至少一個未接受放療的腫瘤",
+  "Al menos un tumor visible en imágenes que no haya recibido radioterapia"
+ ],
+ "No major surgery within 12 weeks of enrolment": [
+  "入组前 12 周内未接受大手术",
+  "入組前 12 周內未接受大手術",
+  "Sin cirugía mayor en las 12 semanas anteriores a la inclusión"
+ ],
+ "No previous oncolytic virus treatment": [
+  "未接受过溶瘤病毒治疗",
+  "未接受過溶瘤病毒治療",
+  "Sin tratamiento previo con virus oncolíticos"
+ ],
+ "No previous therapeutic radiopharmaceutical": [
+  "未使用过治疗性放射性药物",
+  "未使用過治療性放射性藥物",
+  "Sin radiofármacos terapéuticos previos"
+ ],
+ "A stored tumour sample": [
+  "有已保存的肿瘤样本",
+  "有已保存的腫瘤樣本",
+  "Una muestra tumoral almacenada"
+ ],
+ "Body weight of at least 35 kg": [
+  "体重至少 35 公斤",
+  "體重至少 35 公斤",
+  "Peso mínimo de 35 kg"
+ ],
+ "No past non-infectious pneumonitis of grade 3 or higher": [
+  "既往未出现过 3 级或以上非感染性肺炎",
+  "既往未出現過 3 級或以上非感染性肺炎",
+  "Sin neumonitis no infecciosa previa de grado 3 o superior"
+ ],
+ "At least one measurable lesion outside the skull": [
+  "颅外至少有一个可测量的病灶",
+  "顱外至少有一個可測量的病灶",
+  "Al menos una lesión medible fuera del cráneo"
+ ],
+ "Suitable veins for blood sampling": [
+  "有适合采血的静脉",
+  "有適合採血的靜脈",
+  "Venas adecuadas para extraer sangre"
+ ],
+ "No NYHA class III or IV heart failure": [
+  "无 NYHA III 或 IV 级心力衰竭",
+  "無 NYHA III 或 IV 級心力衰竭",
+  "Sin insuficiencia cardíaca de clase III o IV de la NYHA"
+ ],
+ "Confirmed GRPR expression": [
+  "已确认 GRPR 表达",
+  "已確認 GRPR 表達",
+  "Expresión de GRPR confirmada"
+ ],
+ "Radiation treatment at a participating centre": [
+  "在参与研究的中心接受放疗",
+  "在參與研究的中心接受放療",
+  "Radioterapia en un centro participante"
+ ],
+ "Planning CT and at least one cone beam CT": [
+  "定位 CT 和至少一次锥形束 CT",
+  "定位 CT 和至少一次錐形束 CT",
+  "TC de planificación y al menos una TC de haz cónico"
+ ],
+ "Postmenopausal status for the breast cancer group": [
+  "乳腺癌组要求已绝经",
+  "乳癌組要求已絕經",
+  "Posmenopausia para el grupo de cáncer de mama"
+ ],
+ "More than five years since previous breast radiation": [
+  "距上次乳腺放疗已超过五年",
+  "距上次乳腺放療已超過五年",
+  "Más de cinco años desde la última radioterapia mamaria"
+ ],
+ "study hidden by your answers": [
+  "项研究因你的回答而隐藏",
+  "項研究因你的回答而隱藏",
+  "estudio oculto según tus respuestas"
+ ],
+ "studies hidden by your answers": [
+  "项研究因你的回答而隐藏",
+  "項研究因你的回答而隱藏",
+  "estudios ocultos según tus respuestas"
+ ],
+ "Search saved": [
+  "已保存搜索",
+  "已保存搜索",
+  "Búsqueda guardada"
+ ],
+ "Set travel distance": [
+  "设置出行距离",
+  "設置出行距離",
+  "Indicar distancia"
+ ],
+ "Remote or local visits": [
+  "远程或当地看诊",
+  "遠程或當地看診",
+  "Visitas a distancia o locales"
+ ],
+ "Verified": [
+  "已核实",
+  "已覈實",
+  "Verificado"
+ ],
+ "50–120 years": [
+  "50–120 岁",
+  "50–120 歲",
+  "50–120 años"
+ ],
+ "18–42 years": [
+  "18–42 岁",
+  "18–42 歲",
+  "18–42 años"
+ ],
+ "18–99 years": [
+  "18–99 岁",
+  "18–99 歲",
+  "18–99 años"
+ ],
+ "18–74 years": [
+  "18–74 岁",
+  "18–74 歲",
+  "18–74 años"
+ ],
+ "18–45 years": [
+  "18–45 岁",
+  "18–45 歲",
+  "18–45 años"
+ ],
+ "21–80 years": [
+  "21–80 岁",
+  "21–80 歲",
+  "21–80 años"
+ ],
+ "18–80 years": [
+  "18–80 岁",
+  "18–80 歲",
+  "18–80 años"
+ ],
+ "18–100 years": [
+  "18–100 岁",
+  "18–100 歲",
+  "18–100 años"
+ ],
+ "18–75 years": [
+  "18–75 岁",
+  "18–75 歲",
+  "18–75 años"
  ]
 }

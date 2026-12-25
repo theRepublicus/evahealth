@@ -317,7 +317,9 @@ function checkResults(s){
  return {rows,scored,matches,failed,conditional}
 }
 function scorePanel({rows,matches}){
- return `<div class="scorePanel"><strong>${matches.length} of ${rows.length} checks match</strong> · ${rows.length===matches.length?'Study team review needed':(rows.length-matches)+' to confirm'}</div>`
+ const remaining=rows.length-matches.length
+ const review=remaining?`<span>To confirm</span> ${remaining}`:'<span>Study team review needed</span>'
+ return `<div class="scorePanel"><strong><span>Checks matched</span> ${matches.length}/${rows.length}</strong> · ${review}</div>`
 }
 function saveAction(s,detail=false){
  const on=saved.has(s.id)
@@ -426,8 +428,12 @@ const comparePicks=new Map()
 function matchLine(s){
  const {matches,failed}=checkResults(s)
  if(failed.length||!matches.length)return ''
- const labels=matches.slice().sort(([a],[b])=>Number(a===0)-Number(b===0)).map(([i,label])=>esc((i===1?'Stage':label)+' · '+answerName(i)))
- return `<div class="matchLine"><strong>✓ Matches your answers</strong><div>${labels.slice(0,2).join(' / ')}${labels.length>2?' +'+(labels.length-2)+' more':''}</div></div>`
+ // Translate each field and value independently. Joining them in one text
+ // node makes a dynamic match impossible to look up in the language pack.
+ const labels=matches.slice().sort(([a],[b])=>Number(a===0)-Number(b===0)).slice(0,2)
+  .map(([i,label])=>`<span>${esc(i===1?'Stage':label)}</span> · <span>${esc(answerName(i))}</span>`)
+ const extra=matches.length>2?` +${matches.length-2} <span>more</span>`:''
+ return `<div class="matchLine"><strong>✓ Matches your answers</strong><div>${labels.join(' / ')}${extra}</div></div>`
 }
 function compareControl(s){
  const on=comparePicks.has(s.id)

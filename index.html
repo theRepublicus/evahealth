@@ -1620,6 +1620,9 @@ body .reportActions .primary{width:auto;margin:0}
  .compareSheet th{scroll-snap-align:start}
  .compareSheet th,.compareSheet td{font-size:14px}
 }
+
+/* A static header cannot stack the open menu above the illustrated results banner. */
+body:not(.home)>header:has(.finderNav .evaLang[open]){position:relative;z-index:1050;overflow:visible}
 </style><style>
 header details.evaLang{position:relative;flex:none;padding:0;margin:0;background:none;color:#381c34;border:0;font:600 16px system-ui;letter-spacing:normal}
 body>header:has(.evaLang[open]){z-index:1050}
@@ -2156,7 +2159,7 @@ section.nextSteps{padding-block:clamp(22px,3vw,42px)}
  matchMedia('(max-width:960px)').addEventListener('change',()=>dismiss(null))
  mountEvaBrowse(document.querySelector('.resourceMenu')||document.querySelector('header nav.siteNav,header .verifyNav'))
 })()
-})();</script><script defer src="/explore.js"></script><script data-app="./finder-app.js?v=2ee072f43694bd33">// Paint the homepage before loading matching, postcode data and the trial snapshot.
+})();</script><script defer src="/explore.js"></script><script data-app="./finder-app.js?v=d5ec781ddaf4785a">// Paint the homepage before loading matching, postcode data and the trial snapshot.
 (()=>{
  const src=document.currentScript.dataset.app
  const home=/\/(index\.html)?$/.test(location.pathname)&&!location.hash
