@@ -146,10 +146,20 @@ def compile_feed(folder):
   if not set(states)<=set('ACT NSW QLD TAS VIC WA NT SA'.split()):raise ValueError('Unknown state')
   status=clean(x[51]);registered=day(x[3]);end=day(x[44]);last=day(x[49])
   # Keep old or contradictory recruitment flags searchable but out of default recommendations.
-  current=(key not in PARENTS and status=='Recruiting' and x[60]=='Approved' and states and not x[45] and not x[50]
-    and (not last or last>=TODAY.isoformat()) and (end>=TODAY.isoformat() if end else (TODAY-x[3].date()).days<=1095))
+  flags=[]
+  if key in PARENTS:flags.append('Check linked registration '+PARENTS[key])
+  if status!='Recruiting':flags.append('Not recruiting')
+  if x[60]!='Approved':flags.append('Check ethics approval')
+  if not states:flags.append('No recruitment state supplied')
+  if x[45]:flags.append('Actual end recorded '+day(x[45]))
+  if x[50]:flags.append('Actual last visit recorded '+day(x[50]))
+  if last and last<TODAY.isoformat():flags.append('Anticipated last visit passed '+last)
+  if end and end<TODAY.isoformat():flags.append('Anticipated end passed '+end)
+  if not end and (TODAY-x[3].date()).days>1095:flags.append('No anticipated end and registered over 1,095 days ago')
+  current=not flags
   archive.append(dict(id=key,title=clean(x[4]),registered=registered,states=states,status=status,parent=PARENTS.get(key),
     end=end,current=bool(current),sponsor=clean(x[58])))
+  if status=='Recruiting' and flags:archive[-1]['reviewReasons']=flags
   if not current:continue
   age=[int(x[i]) if x[i+1]=='Years' and str(x[i]).isdigit() else None for i in [13,15]]
   brief=briefs.get(str(k))
