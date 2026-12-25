@@ -411,6 +411,8 @@ function advanceSite(strip){
  const distance=strip.closest('.trial').querySelector('.distance')
  if(distance)distance.outerHTML=distanceBadge(site)
  badge.outerHTML=listingBadge(study.id,site)
+ const action=strip.closest('.savedStudy')?.querySelector('.siteAction')
+ if(action)action.innerHTML=savedContact(study,site)
 }
 setInterval(()=>{
  if(document.hidden||modal.open||motionPreference.matches||mode!=='list'||book||originCode()||sortBy==='near'||sortBy==='site')return
@@ -433,10 +435,11 @@ function matchLine(s){
  const extra=matches.length>2?` +${matches.length-2} <span>more</span>`:''
  return `<div class="matchLine"><strong>✓ Matches your answers</strong><div>${labels.join(' / ')}${extra}</div></div>`
 }
-function involvement(s){
+function involvement(s,visits=null){
  const info=facts(s)
  const plan=s.takeaways?.participation
- return `<details class="involvement"><summary>What’s involved</summary>
+ return `<details class="involvement${visits?' closer':''}"><summary>What’s involved${visits?' · '+visitLabel(visits):''}</summary>
+ ${visits?visitSummary(s)+'<p>'+localQuestion(s)+'</p>':''}
  ${plan?`<p>${esc(plan)}</p>`:''}
  ${info.slice(2,4).map(([k,v])=>`<p><b>${k}</b> · ${esc(v)}</p>`).join('')}</details>`
 }
@@ -449,19 +452,48 @@ function studyRow(s,sites,first,index){
  <div class="rowActions"><button class="primary" onclick="openTrial('${s.id}')">View study →</button>${saveAction(s)}</div>
  </article>`
 }
+function savedChecks(s){
+ const {rows,matches,failed,conditional}=checkResults(s)
+ const pending=[...failed,...conditional,...rows.filter(([i])=>answers[i]===-1||!(i in answers)).sort(([a],[b])=>Number(a===0)-Number(b===0))]
+ const labels=items=>items.slice(0,2).map(([i,label])=>`<span>${esc(i===1?'Stage':label)}</span>`).join(' · ')+(items.length>2?` +${items.length-2} <span>more</span>`:'')
+ if(!rows.length)return '<span>The study team checks the full rules before you can join.</span>'
+ return `<div>${matches.length?`<div class="agree"><strong>✓ Matches your answers</strong> ${labels(matches)}</div>`:''}
+ ${pending.length?`<div><strong>Still to confirm</strong> ${labels(pending)}</div>`:'<span>Study team review needed</span>'}</div>
+ ${rows.some(([i])=>!(i in answers))?`<button class="help" onclick="openTrial('${s.id}');refine('${s.id}')">Check answers →</button>`:''}`
+}
+function savedContact(s,l){
+ if(!l&&!isANZ(s.id))return ''
+ const label=isANZ(s.id)?'Find study contacts':verifiedSite(s,l)?'Contact study team':'Request status'
+ return `<button class="pill" onclick="enquiry('${s.id}')">${label}</button>`
+}
+function savedStudy(s,sites,first,index){
+ const follow=(window.followList?.()||[]).filter(r=>r.key.split('|')[0]===s.id)
+ const visits=accessFor(s)
+ return `<article class="trial savedStudy" data-study="${s.id}">
+ <div class="shortInfo">
+ <div class="shortTitle">${studyHeading(s,listingTitle(s,first))}<button class="unSave" aria-label="Remove from saved trials" onclick="toggle('${s.id}')">${heart(s.id)}</button></div>
+ <div class="cardPlace">${locationStrip(s,sites,first,index)}${first&&originCode()?distanceBadge(first):''}</div>
+ ${cardBrief(s)}</div>
+ <div class="shortCheck">${savedChecks(s)}
+ ${follow.map(r=>{
+  const l=s.sites.find(x=>x.key===r.key)
+  return l?`<button class="followLink" data-key="${esc(l.key)}" onclick="openFollow(this.dataset.key)">${planLabel(r.due)} · ${esc(siteLabel(l))} →</button>`:''
+ }).join('')}</div>
+ <div class="shortMore">${involvement(s,visits)}</div>
+ <div class="shortActions"><button class="primary" onclick="openTrial('${s.id}')">View study →</button><span class="siteAction">${savedContact(s,first)}</span></div>
+ </article>`
+}
 function card(s,sites,first,index){
  if(listLayout&&!book)return studyRow(s,sites,first,index)
- const compact=book&&section==='saved'
+ if(book&&section==='saved')return savedStudy(s,sites,first,index)
  const actions=`<div class="cardBottom"><button class="primary" onclick="openTrial('${s.id}')">View study →</button>${saveAction(s)}</div>`
  return `<article class="trial" data-study="${s.id}"><div class="copy">
- ${compact?'<div class="savedInfo">':''}
  ${studyHeading(s,listingTitle(s,first))}
  <div class="cardPlace">${locationStrip(s,sites,first,index)}${first&&originCode()?distanceBadge(first):''}</div>
- <div class="cardBody">${compact?'':cardBrief(s)}${matchLine(s)}</div>
+ <div class="cardBody">${cardBrief(s)}${matchLine(s)}</div>
  <div class="cardExtras">${visitBadge(s)}
  ${involvement(s)}</div>
  ${actions}
- ${compact?`<div class="savedDetails"><details class="listBrief"><summary>Study summary</summary>${cardBrief(s)}</details>${savedVisits(s)}</div></div>${savedTracker(s)}`:''}
  </div></article>`
 }
 
@@ -731,52 +763,11 @@ for(const event of ['scroll','resize'])window.addEventListener(event,()=>{
  else positionTip(activeWord.nextElementSibling)
 },{capture:true,passive:true})
 const progressKey='eva.trialSteps.1'
-let trialProgress={}
-function readProgress(){
- try{trialProgress=JSON.parse(localStorage.getItem(progressKey)||'{}')||{}}catch{trialProgress={}}
-}
-readProgress()
-function markStep(id,step){
- if(!step)return toggle(id)
- const flags=(trialProgress[id]||0)^step
- if(flags)trialProgress[id]=flags
- else delete trialProgress[id]
- try{localStorage.setItem(progressKey,JSON.stringify(trialProgress))}catch{toast('Progress saved for this page only')}
- refreshSteps(step,id)
-}
-function savedTracker(s){
- return `<section class="trialSteps savedSteps" data-progress="${s.id}" aria-label="Progress for ${esc(s.name)}">${stepGraphic(s.id,true)}</section>`
-}
-function refreshSteps(step,id=focused){
- const compact=mode==='list'
- const panel=compact?$(`[data-progress="${id}"]`):$('.trialSteps')
- if(!panel)return
- if(!compact){
-  const btn=$('.navline .saveAction')
-  if(btn){
-   btn.setAttribute('aria-pressed',String(saved.has(id)))
-   btn.innerHTML=heart(id)+(saved.has(id)?' Saved':' Save')
-  }
- }
- panel.innerHTML=stepGraphic(id,compact)
- if(step!==undefined&&!document.activeElement.closest('.navline'))panel.querySelectorAll('.stepControl')[step].focus({preventScroll:true})
-}
-function stepGraphic(id,compact=false){
- const flags=trialProgress[id]||0
- const done=[saved.has(id),!!(flags&1),!!(flags&2)]
- const count=done.filter(Boolean).length,current=done.indexOf(false)
- const titles=['Save this trial','Share with your cancer doctor','Ask if you need a referral']
- const complete=['Saved to My trials','Shared with your cancer doctor','Referral discussed']
- const symbols=['M6 3h12v18l-6-4-6 4z','M12 15V3m-5 5 5-5 5 5M5 12H3v9h18v-9h-2','M8 4H5v17h14V4h-3M9 2h6v4H9zM12 10v7m-3.5-3.5h7']
- return `<div class="stepsHead">${compact?'<h4>Your progress</h4>':'<h2>Next steps</h2>'}<span role="status">${count} of 3 complete</span></div>
- <div class="stepTrack" aria-hidden="true">${done.map(v=>`<i class="${v?'isDone':''}"></i>`).join('')}</div>
- <ol role="list">${titles.map((title,i)=>`<li class="${done[i]?'isDone':current===i?'isNext':''}" ${current===i?'aria-current="step"':''}>
- <button class="stepControl" ${i===0?(compact?'disabled':'id="heart"'):''} aria-pressed="${done[i]}" onclick="markStep('${id}',${i})">
- <span class="stepSymbol" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="${symbols[i]}"/></svg></span>
- <span><small>${compact?(done[i]?'Done':current===i?'Next step':''):(done[i]?'Done':i===0?'Next step':'Mark when done')}</small>${done[i]?complete[i]:title}</span>
- <span class="stepCheck" aria-hidden="true">${done[i]?'✓':''}</span></button>
- ${i===1?`<div class="stepLinks"><button onclick="copyTrialLink('${id}')">Copy link</button><button onclick="brief(['${id}'])">Download PDF ↓</button></div>`:''}
- </li>`).join('')}</ol>`
+function refreshSave(){
+ const btn=$('.navline .saveAction')
+ if(!btn)return
+ btn.setAttribute('aria-pressed',String(saved.has(focused)))
+ btn.innerHTML=heart(focused)+(saved.has(focused)?' Saved':' Save')
 }
 async function copyTrialLink(id){
  const link=location.origin+trialUrl(id)
@@ -812,14 +803,14 @@ function openTrial(id){
  else if(id!==focused)history.replaceState({study:id,fromHome:history.state?.fromHome},'',trialUrl(id))
  mode='detail';focused=id;updateSaved()
  main.innerHTML=`<section class="wide navigator">
- <div class="navline"><button class="help" onclick="history.back()">← ${book?'My trials':history.state?.fromHome?'Home':'Results'}</button>${saveAction(s)}</div>
+ <div class="navline"><button class="help" onclick="history.back()">← ${book?'My trials':history.state?.fromHome?'Home':'Results'}</button>${saveAction(s,true)}</div>
  <div class="studyTitle vista"><h1>${medicalText(s.name)}</h1><span class="vistaArt" aria-hidden="true">${studyIllustration(s.art||0,s.type==='General research')}</span></div>
  <div class="layout">
  <div class="intro">
  ${patientOverview(s)}</div>
  <section class="sheet" id="check" tabindex="-1" aria-live="polite"></section>
  <aside class="station"><div class="sheet" id="studySites">${sitePanel(s)}</div>
- ${visitPanel(s)}<section class="sheet trialSteps">${stepGraphic(id)}</section></aside>
+ ${visitPanel(s)}<button class="help" onclick="copyTrialLink('${id}')">Copy link</button></aside>
  </div></section>`
  updateCheck(s);scrollTo(0,0)
  evaCount('t')
@@ -984,35 +975,35 @@ function savedTools(rows){
  ${rows.length?`<button class="primary appointment" onclick="brief(this.dataset.ids.split(','),true)" data-ids="${rows.map(s=>s.id).join(',')}">${studyIcon('file')} Create appointment PDF</button>`:''}
 
  <details class="deviceInfo"><summary>Saved in this browser</summary>
- <p>Anyone using this browser can see your saved trials and progress.</p>
+ <p>Anyone using this browser can see your saved trials and follow-ups.</p>
  <button class="help" onclick="clearBrowserData()">Clear saved data</button></details>
  </div>`
 }
 function clearBrowserData(){
- if(!confirm('Remove saved searches, trials, progress and answers from this browser?'))return
+ if(!confirm('Remove saved searches, trials, follow-ups and answers from this browser?'))return
  try{for(const key of [watchKey,profileKey,savedKey,'eva.trialAccount.v1',progressKey,'eva.followups.v1'])localStorage.removeItem(key)}
  catch{toast('Clear site data in your browser to finish.');return}
- trialProgress={};remember=false;saved.clear();answers={};chosen.clear();fixedSites.clear();lastInline=null;shortlist()
+ remember=false;saved.clear();answers={};chosen.clear();fixedSites.clear();lastInline=null;shortlist()
 }
 addEventListener('storage',e=>{
  if(![savedKey,progressKey,'eva.followups.v1',null].includes(e.key))return
- readProgress()
  try{
  const ids=JSON.parse(localStorage.getItem(savedKey)||'[]')
  saved.clear();for(const id of ids)if(studyId.test(id))saved.add(id)
  }catch{}
  if(mode==='list'||mode==='home')draw()
- else {updateSaved();refreshSteps()}
+ else {updateSaved();refreshSave()}
 })
 
 
 function dashboard(){
  if(section==='profile')return profilePage()
  const rows=all.filter(s=>saved.has(s.id)).sort(verifiedFirst)
- $('#hits').innerHTML=`${watchPanel()}
+ $('#hits').innerHTML=`
  ${savedTools(rows)}
  ${rows.length?`<h2 class="sr">Saved studies</h2><div class="savedRows">${renderCards(rows.slice(0,limit))}</div>${rows.length>limit?'<button class="pill more" onclick="limit+=9;draw()">Show more studies</button>':''}`:saved.size?'':'<div class="sheet">Choose Save on a study to find it here on this browser. <button class="help" onclick="browse()">Find trials →</button></div>'}
- ${[...saved].filter(id=>!findStudy(id)).map(id=>`<section class="sheet pastTrial"><strong>${esc(reviews[id]?.title||id)}</strong><p>${official(id,id)} · Outside current results. Check availability with the team.</p><div class="stepTrack" aria-hidden="true">${[true,trialProgress[id]&1,trialProgress[id]&2].map(v=>`<i class="${v?'isDone':''}"></i>`).join('')}</div><p>${['Saved',trialProgress[id]&1?'Shared':'Sharing not marked',trialProgress[id]&2?'Referral discussed':'Referral not marked'].join(' · ')}</p><button class="help" onclick="toggle('${id}')">Remove</button></section>`).join('')}`
+ ${[...saved].filter(id=>!findStudy(id)).map(id=>`<section class="sheet pastTrial"><strong>${esc(reviews[id]?.title||id)}</strong><p>${official(id,id)} · Outside current results. Check availability with the team.</p><button class="help" onclick="toggle('${id}')">Remove</button></section>`).join('')}
+ ${watchPanel()}`
 }
 function brief(ids,appointment=false){
  const multiple=ids.length>1

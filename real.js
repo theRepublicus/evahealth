@@ -56,7 +56,7 @@ function updateSaved(){
 function toast(s){clearTimeout(timer);$('#toast').textContent=s;timer=setTimeout(()=>$('#toast').textContent='',3500)}
 function popup(html){modal.innerHTML='<button aria-label="Close" class="close" onclick="modal.close()">'+icon('close')+'</button>'+html;if(!modal.open)modal.showModal();modal.scrollTop=0;const heading=modal.querySelector('h2');if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true})}}
 function about(){popup(`<h2>Data &amp; privacy</h2>
- <p>Saved trials, progress and any answers you choose to remember stay in this browser. Anyone using it can see them. Avoid saving on shared devices.</p>
+ <p>Saved trials, follow-ups and any answers you choose to remember stay in this browser. Anyone using it can see them. Avoid saving on shared devices.</p>
  <p>Eva uses ANZCTR and ClinicalTrials.gov to find Australian breast cancer studies. Where available, we also check hospital listings, Australian trial directories and study team updates. Your answers aren’t sent with these requests. <a href="/sources/">How Eva checks sources</a>.</p>
  <p>Eva checks selected requirements only. Ask the team if the breast cancer group is open at your hospital.</p>
  <details><summary>How studies are listed</summary>
@@ -734,7 +734,7 @@ function toggle(id,undo=false){
  let stored=true
  try{localStorage.setItem(savedKey,JSON.stringify([...saved]))}catch{stored=false;toast('Storage unavailable. Saved for this page only.')}
  updateSaved()
- if(mode!=='list')refreshSteps(0)
+ if(mode!=='list')refreshSave()
  else if(book)draw()
  else{
   const btn=document.querySelector('[data-rotation="'+id+'"]')?.closest('.trial').querySelector('.saveAction')

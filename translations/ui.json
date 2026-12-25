@@ -4678,5 +4678,35 @@
   "查看我的回答",
   "查看我的回答",
   "Revisar mi respuesta"
+ ],
+ "Still to confirm": [
+  "仍需确认",
+  "仍需確認",
+  "Por confirmar"
+ ],
+ "Check answers": [
+  "核对回答",
+  "核對回答",
+  "Revisar respuestas"
+ ],
+ "Remove from saved trials": [
+  "取消收藏这项试验",
+  "取消收藏這項試驗",
+  "Quitar de ensayos guardados"
+ ],
+ "Anyone using this browser can see your saved trials and follow-ups.": [
+  "使用此浏览器的任何人都能看到你收藏的试验和跟进安排。",
+  "使用此瀏覽器的任何人都能看到你收藏的試驗和跟進安排。",
+  "Cualquier persona que use este navegador puede ver tus ensayos guardados y seguimientos."
+ ],
+ "Remove saved searches, trials, follow-ups and answers from this browser?": [
+  "要从此浏览器中删除已保存的搜索、试验、跟进安排和回答吗？",
+  "要從此瀏覽器中刪除已保存的搜索、試驗、跟進安排和回答嗎？",
+  "¿Eliminar las búsquedas, los ensayos, los seguimientos y las respuestas guardados en este navegador?"
+ ],
+ "Saved trials, follow-ups and any answers you choose to remember stay in this browser. Anyone using it can see them. Avoid saving on shared devices.": [
+  "你收藏的试验、跟进安排和选择记住的回答都保留在此浏览器中。任何使用此浏览器的人都能看到这些信息。请避免在共享设备上保存。",
+  "你收藏的試驗、跟進安排和選擇記住的回答都保留在此瀏覽器中。任何使用此瀏覽器的人都能看到這些信息。請避免在共享設備上保存。",
+  "Los ensayos guardados, los seguimientos y las respuestas que decidas guardar quedan en este navegador. Cualquiera que lo use puede verlos. Evita guardarlos en dispositivos compartidos."
  ]
 }
