@@ -134,6 +134,8 @@ button,.btn,.tile,.chip,.row h3 a,#side a{transition:background-color .12s,color
 .directory .forumHelp summary{padding:12px 0;min-height:44px}
 @media(max-width:760px){.directory .forumHelp{width:90%}}
 .unreadDot{display:inline-block;vertical-align:.08em;width:.56em;height:.56em;margin-right:.48em;border-radius:50%;background:#d22340}
+.cnt .unreadDot{font-size:.875rem;vertical-align:.2em}
+.boardPost small{white-space:nowrap}
 .dark .unreadDot{background:#ff7487}
 @media(forced-colors:active){.unreadDot{background:LinkText;forced-color-adjust:none}}
 .privacyPage{max-width:68ch;margin-inline:auto;line-height:1.6}

@@ -71,13 +71,13 @@ function markRead(p) {
 }
 function unread(p) {
   const active = p.active || p.created;
-  if (active < recentSince() || (p.mine && !p.replies) || active <= (readTimes()[p.created] || 0)) return '';
-  return '<span class="unreadDot" title="Unread discussion or reply"><span class="vh">Unread activity. </span></span>';
+  if (active < recentSince() || !p.replies || active <= (readTimes()[p.created] || 0)) return '';
+  return '<span class="unreadDot" title="Unread replies"><span class="vh">Unread replies. </span></span>';
 }
 addEventListener('storage', e => {
   if (e.key === readKey() || e.key === null) sessionReads.delete(readKey());
 });
-const row = (p, sp) => `<article class="row">${av(p.name, '', p.look)}<div>${sp === p.space && !p.fresh ? '' : `<div class="meta tag">${sp === p.space ? '' : `<a href="/community/s/${p.space}">${petal(p.space)}${esc(space(p.space).name)}</a>`}${p.fresh ? `<span class="nw">${p.fresh} new</span>` : ''}</div>`}<h3><a href="/community/?t=${p.id}${p.hit ? '#r-' + p.hit : ''}">${unread(p)}${esc(p.title)}</a></h3>${p.body ? `<p>${p.hit ? '<b>In a reply:</b> ' : ''}${esc(p.body)}</p>` : ''}<div class="meta">${name(p.name)}${p.host ? auto : ''}${p.role ? `<span class="dk">${esc(p.role)}</span>` : ''}<span class="dk">${p.replies && p.people[0] ? `${p.people[0].name === p.name ? 'Author' : esc(p.people[0].name)} replied` : 'Posted'} ${ago(p.active)}</span><span class="ph">${p.replies ? plural(p.replies, 'reply') + ' · ' : ''}${brief(p.active)}</span>${p.replies || p.mine ? '' : `<a class="first ph" href="/community/?t=${p.id}#reply">Be the first to reply</a>`}</div></div><div class="cnt">${p.replies ? `<b>${p.replies}</b> ${p.replies === 1 ? 'reply' : 'replies'}<div class="stack">${p.people.filter(n => n.name !== p.name).slice(0, 3).map(n => av(n.name, 's', n.look)).join('')}</div>` : p.mine ? 'No replies yet' : `<a class="first" href="/community/?t=${p.id}#reply">Be the first to reply</a>`}</div></article>`;
+const row = (p, sp) => `<article class="row">${av(p.name, '', p.look)}<div>${sp === p.space && !p.fresh ? '' : `<div class="meta tag">${sp === p.space ? '' : `<a href="/community/s/${p.space}">${petal(p.space)}${esc(space(p.space).name)}</a>`}${p.fresh ? `<span class="nw">${p.fresh} new</span>` : ''}</div>`}<h3><a href="/community/?t=${p.id}${p.hit ? '#r-' + p.hit : ''}">${esc(p.title)}</a></h3>${p.body ? `<p>${p.hit ? '<b>In a reply:</b> ' : ''}${esc(p.body)}</p>` : ''}<div class="meta">${name(p.name)}${p.host ? auto : ''}${p.role ? `<span class="dk">${esc(p.role)}</span>` : ''}<span class="dk">${p.replies && p.people[0] ? `${p.people[0].name === p.name ? 'Author' : esc(p.people[0].name)} replied` : 'Posted'} ${ago(p.active)}</span><span class="ph">${p.replies ? unread(p) + plural(p.replies, 'reply') + ' · ' : ''}${brief(p.active)}</span>${p.replies || p.mine ? '' : `<a class="first ph" href="/community/?t=${p.id}#reply">Be the first to reply</a>`}</div></div><div class="cnt">${p.replies ? `<b>${unread(p)}${p.replies}</b> ${p.replies === 1 ? 'reply' : 'replies'}<div class="stack">${p.people.filter(n => n.name !== p.name).slice(0, 3).map(n => av(n.name, 's', n.look)).join('')}</div>` : p.mine ? 'No replies yet' : `<a class="first" href="/community/?t=${p.id}#reply">Be the first to reply</a>`}</div></article>`;
 const lines = l => `<div class="lines">${l.map(([u, i, t, n]) => `<a href="${publicURL(u)}">${ic(i)}<span><b>${t}</b>${n ? `<small>${n}</small>` : ''}</span></a>`).join('')}</div>`;
 function afterPaint(visit, task) {
   requestAnimationFrame(() => setTimeout(() => { if (visit === seq) task(); }, 0));
@@ -85,8 +85,8 @@ function afterPaint(visit, task) {
 function categoryRows(space, posts) {
   if (!posts.length) return `<a class="boardEmpty" href="/community/new?space=${space.id}">Start the first conversation</a>`;
   return posts.map(p => `<a class="boardPost" href="/community/?t=${esc(p.id)}">
-    <span>${unread(p)}${esc(p.title)}${p.fresh ? ` <span class="nw">${p.fresh} new</span>` : ''}</span>
-    <small>${plural(p.replies, 'reply')}</small></a>`).join('');
+    <span>${esc(p.title)}${p.fresh ? ` <span class="nw">${p.fresh} new</span>` : ''}</span>
+    <small>${unread(p)}${plural(p.replies, 'reply')}</small></a>`).join('');
 }
 async function home() {
   const visit = seq;
@@ -238,7 +238,7 @@ const V = {
       ['report', 'How do I report exposed personal details?', `<p>Open the post or reply, select the three dots, then choose <strong>Report</strong>. Select the option for private details. You can report exposed personal details without signing in.</p>
       <p>If it’s your own post, use <strong>Edit</strong> or <strong>Delete</strong> in the same menu. Avoid repeating the details in a reply or quoting the post.</p>`],
       ['device', 'What stays on my device?', `<p>This browser remembers your sign-in session, text size and colour settings. Drafts are stored in the current tab. Signing out clears your sign-in and forum drafts. On a shared device, sign out before leaving.</p>
-      <p>A red dot marks recent activity you haven’t opened in this browser. The forum stores time stamps for discussions you open, without copying titles or messages into the read list. Dots cover the last seven days. Older entries are cleared the next time you open a discussion.</p>
+      <p>A red dot beside the reply count means there are replies you haven’t seen in this browser. The forum stores time stamps for discussions you open, without copying titles or messages into the read list. Dots cover the last seven days. Older entries are cleared the next time you open a discussion.</p>
       <button type="button" id="clearReads">Clear forum read markers</button><p id="readsStatus" role="status"></p>
       <p>Keep your sign-in key private. Eva stores a hashed version for verification. If you’re still signed in, you can get a new key from your profile. Without your key or an active session, we can’t recover your account.</p>`],
       ['counts', 'How are visits counted?', `<p>Eva counts forum visits, discussion opens and moves to the trial finder or a study page. We use these totals to understand which parts of Eva people use. Your tab remembers which actions it counted until 30 minutes of inactivity.</p>
@@ -260,7 +260,7 @@ const V = {
       ${sections.map(([id, q]) => `<a href="#${id}">${q}<span aria-hidden="true">↓</span></a>`).join('')}</nav>
       ${sections.map(([id, q, body]) => `<section><h2 id="${id}" tabindex="-1">${q}</h2>${body}<a class="faqBack" href="#faq">Back to questions ↑</a></section>`).join('')}
     </article>`;
-    $('#clearReads').onclick = () => { clearReads(); $('#readsStatus').textContent = 'Read markers cleared. Recent discussions will show as unread.'; };
+    $('#clearReads').onclick = () => { clearReads(); $('#readsStatus').textContent = 'Read markers cleared. Recent replies will show as unread.'; };
     return 'Forum privacy';
   },
   comfort() { const c = document.documentElement.classList, seg = (n, t, o, v) => `<fieldset class="seg s3"><legend>${t}</legend>${o.map(([k, l]) => `<label><input type="radio" name="${n}" value="${k}"${k === v ? ' checked' : ''}>${l}</label>`).join('')}</fieldset>`; let t = ''; try { t = localStorage.getItem('eva-theme') || ''; } catch {} M.innerHTML = `<h1>Reading comfort</h1><p class="m">Saved on this device.</p><form id="cf">${seg('size', 'Text size', [['', 'Standard'], ['l', 'Large'], ['xl', 'Larger']], c.contains('size-xl') ? 'xl' : c.contains('size-l') ? 'l' : '')}${seg('theme', 'Colours', [['', 'Light'], ['dark', 'Dark']], t === 'dark' ? t : '')}</form><div class="card"><h2>How it looks</h2><p>Share what helped you. Leave treatment decisions to each person and their care team.</p></div>`; return 'Reading comfort'; },
