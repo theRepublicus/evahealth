@@ -36,25 +36,12 @@ def publish(page,write,states,rows,stamp):
         body=f'<p style="font-size:15px;color:#70445a">Last updated <time datetime="{day}">{day.strftime("%d %B %Y").lstrip("0")}</time></p>'+body
         page(path,title+' | Eva Health',desc,h,style+'<div class="au">'+body+'<h2>Sources and method</h2>'+source+'<h2>More Australian tools</h2>'+links+'</div><script>(()=>{const q=s=>document.querySelector(".au "+s);'+script+'})()</script>',{'dateModified':updated[i],'mainEntity':{'@type':'WebApplication','name':h,'applicationCategory':'HealthApplication','operatingSystem':'Any','isAccessibleForFree':True}})
     base='https://www.health.gov.au/our-work/breastscreen-australia-program/having-a-breast-screen/'
-    services=dict(NSW='book.breastscreen.nsw.gov.au/',VIC='bookings.breastscreen.org.au/',QLD='www.breastscreen.qld.gov.au/make-an-appointment',WA='www.breastscreen.health.wa.gov.au/Breast-screening/Making-an-appointment/Book-Online',SA='bookings.breastscreen.sa.gov.au/',ACT='www.canberrahealthservices.act.gov.au/services-and-clinics/services/breastscreen-act',NT='nt.gov.au/wellbeing/cancer-services/breastscreennt',TAS='www.health.gov.au/our-work/breastscreen-australia-program/having-a-breast-screen/book-your-free-breastscreen-mammogram-appointment#breastscreen-tasmania')
-    options=''.join(f'<option value="{k}">{v}</option>' for k,v in states.items())
-    contacts=''
-    for k,v in states.items():
-        phone={'NT':'08 8922 6448','ACT':'02 6205 4444'}.get(k,'13 20 50')
-        contacts+=f'<div class="line" id="service{k}"><a href="https://{services[k]}">BreastScreen {v}</a> · <a href="tel:{phone.replace(" ","")}">{phone}</a></div>'
-    emit(0,'Free mammograms in Australia by age and state','When can I get a free mammogram?',
-        'Check BreastScreen Australia age guidelines for routine mammograms and find booking contacts for every Australian state and territory.',
-        f"""<p><strong>Found a lump or noticed a new breast change?</strong> See your GP promptly, even after a recent normal screen. Don’t wait for routine screening.</p>
-        <div class="panel"><label>Age group<select id="age"><option>Choose age</option><option>Under 40</option><option>40–49</option><option>50–74</option><option>75 or older</option></select></label>
-        <label>State or territory<select id="region"><option value="">Choose location</option>{options}</select></label>
-        <output aria-live="polite"></output><div id="contact"></div></div>
-        <h2>Who gets an invitation?</h2><p>BreastScreen Australia invites women aged 50–74 every two years. Women aged 40–49 and 75 or older without symptoms can also request a free screen. If you’ve had breast cancer or have a high inherited risk, ask your care team about your own follow-up plan.</p>
-        <h2>BreastScreen booking contacts</h2>{contacts}""",
-        """function refresh(){
-        const a=q('#age').selectedIndex,r=q('#region').value;
-        q('output').textContent=['Choose your age for routine screening guidance.','Routine BreastScreen starts at 40. Ask your GP about any concerns or family history.','Women without symptoms can request a free mammogram from age 40 without waiting for an invitation.','Women without symptoms are invited every two years. You can book directly if your invitation hasn’t arrived.','Women without symptoms can still request a free mammogram. Discuss continuing screening with your GP.'][a];
-        q('#contact').innerHTML=r&&a!==1?q('#service'+r).innerHTML:'';
-        }q('#age').onchange=q('#region').onchange=refresh;refresh();""",
+    services=dict(NSW='book.breastscreen.nsw.gov.au/',VIC='bookings.breastscreen.org.au/',QLD='www.breastscreen.qld.gov.au/make-an-appointment',WA='www.breastscreen.health.wa.gov.au/Breast-screening/Making-an-appointment/Book-Online',SA='bookings.breastscreen.sa.gov.au/',ACT='www.canberrahealthservices.act.gov.au/services-and-clinics/services/breastscreen-act',NT='nt.gov.au/wellbeing/cancer-services/breastscreennt',TAS=None)
+    from screening import finder
+    body,script=finder(states,services)
+    emit(0,'Free breast screening in Australia | BreastScreen bookings','Find free breast screening',
+        'Choose your state or territory for BreastScreen booking links and phone numbers. Check routine mammogram age guidance or what to do about a new breast change.',
+        body,script,
         f'<p>Australian Government · <a href="{base}who-should-have-a-breast-screen">Screening guidelines</a> and <a href="{base}book-your-free-breastscreen-mammogram-appointment">national contact directory</a>. The service confirms eligibility and appointment times.</p>')
     actual,forecast=stats['Actual'],stats['Projections']
     year,projected=stats['observed'],stats['projected']

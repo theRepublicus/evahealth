@@ -1924,6 +1924,14 @@ section.wrap.nextSteps{border-top:1px solid #e8dedd;padding-block:36px}
  .stepLinks{gap:10px}
  .nextSteps>a{font-size:15px;margin-right:12px}
 }
+#nextTitle{font-size:clamp(26px,3.6vw,40px);margin:0}
+section.nextSteps{padding-block:clamp(22px,3vw,42px)}
+.nextSteps .stepLinks{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}
+.nextSteps .stepLinks a{font-size:16px;line-height:1.35;padding:16px;gap:8px;color:#3b2036;min-height:74px;text-decoration:none}
+.nextSteps .stepLinks a:first-child{background:#fae3ea;border-color:#eac0cd;color:#891842}
+.nextSteps .stepLinks a:hover,.nextSteps .stepLinks a:focus-visible{border-color:#98214c;text-decoration:underline}
+@media(max-width:900px){.nextSteps .stepLinks{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.nextSteps .stepLinks{grid-template-columns:1fr;gap:8px}.nextSteps .stepLinks a{min-height:50px;padding:12px 14px}}
 </style>
 
 <div class=hero><svg class="art" viewBox="0 0 760 540" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -1961,6 +1969,16 @@ section.wrap.nextSteps{border-top:1px solid #e8dedd;padding-block:36px}
 </div></div>
 <button id=explore><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></span>Connect with others</button>
 </div>
+<section class="wrap nextSteps" aria-labelledby="nextTitle">
+<h2 id="nextTitle">What would help today?</h2>
+<div class="stepLinks">
+<a href="/tools/breast-screening/">Find free breast screening</a>
+<a href="/tools/pathology-report/">Understand my pathology report</a>
+<a href="/tools/appointment-questions/">Prepare questions for my doctor</a>
+<a href="/resources/">Find support for me or my family</a>
+</div>
+<a href="/explore/#tools">All tools →</a> <a href="/explore/#research">Explore research →</a>
+</section>
 <section id="peers" aria-labelledby="peerTitle">
 <div class="wrap peerGrid">
  <div class="peerIntro">
@@ -1991,15 +2009,7 @@ section.wrap.nextSteps{border-top:1px solid #e8dedd;padding-block:36px}
  </div>
 </section>
 <section class=wrap id=results><div class=flex><h2 tabindex="-1" id=heading>Explore studies</h2><div class=toggle><button id=tx aria-pressed=true>New treatments</button><button id=rs aria-pressed=false>General research</button></div></div><p class=sub id=scope aria-live="polite"></p><p class=sub><a href="/anzctr/">ANZCTR</a> and ClinicalTrials.gov · <a href="/sources/">Our sources</a></p><div class=grid id=cards></div><button class="pill more" id=more></button></section>
-<section class="wrap nextSteps" aria-labelledby="nextTitle">
-<h2 id="nextTitle">What would help today?</h2>
-<div class="stepLinks">
-<a href="/tools/pathology-report/">Understand my pathology report</a>
-<a href="/tools/appointment-questions/">Prepare questions for my doctor</a>
-<a href="/resources/">Find support for me or my family</a>
-</div>
-<a href="/explore/#tools">All tools →</a> <a href="/explore/#research">Explore research →</a>
-</section>
+
 <template><!--DIRECTORY--><div class="wrap resourceGroups">
 <section id="userTools" tabindex="-1" aria-labelledby="toolsLabel">
 <h2 id="toolsLabel">Tools for users</h2>
