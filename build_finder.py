@@ -55,7 +55,7 @@ html=html.replace('</body>',startup+'</body>')
 finder_preload=f'<link rel="preload" as="script" fetchpriority="high" href="./finder-app.js?v={version}">'
 finder=html.replace('<style>',finder_preload+'<style>',1)
 # finder.html stays for links shared before each screen had its own page.
-for name,title in [('finder','Australian breast cancer trials'),('trials','Breast cancer trials in Australia'),('saved','Saved trials'),('recommended','Recommended trials'),('quiz','Guided quiz'),('trial','Breast cancer trial')]:
+for name,title in [('finder','Australian breast cancer trials'),('trials','Breast cancer trials in Australia'),('saved','Saved trials'),('recommended','Saved trials'),('profile','Profile'),('quiz','Guided quiz'),('trial','Breast cancer trial')]:
     (root/(name+'.html')).write_text(re.sub('<title>[^<]*</title>','<title>'+title+' · Eva</title>',finder,count=1))
 preload='<link rel="preload" as="font" type="font/woff2" href="/fast/fraunces.woff2" crossorigin>'
 for size,condition in [('small','max-width: 750px'),('large','min-width: 751px')]:

@@ -37,19 +37,19 @@ const date=s=>s?new Date(s+'T00:00:00Z').toLocaleDateString('en-AU',{day:'numeri
 function updateSaved(){
  $('.footSearch').hidden=mode==='list'&&!book
  const home=mode==='home'
- document.title=home?'Breast cancer clinical trials near you in Australia | Eva':mode==='detail'?findStudy(focused).name+' · Eva':(book?section==='recommended'?'Recommended trials':'Saved trials':'Breast cancer trials in Australia')+' · Eva'
+ document.title=home?'Breast cancer clinical trials near you in Australia | Eva':mode==='detail'?findStudy(focused).name+' · Eva':(book?section==='profile'?'Profile':'Saved trials':'Breast cancer trials in Australia')+' · Eva'
  const hasSaved=saved.size>0
  $('.closing .quizLink:not(.myTrialsLink)').hidden=hasSaved
  $('.myTrialsLink').hidden=!hasSaved
  $('.closing h2').textContent=hasSaved?'Pick up where you left off':'Find a trial near you'
  $('.closing p').textContent=hasSaved?'Your saved trials are on this browser.':'Answer a few questions to narrow your search.'
  $('.footSaved').hidden=home||(mode==='list'&&book)
- const savedTab=$('#saved'),trialsTab=$('.insideNav')
+ const savedTab=$('#saved'),profileTab=$('#profileTab'),trialsTab=$('.insideNav')
  const watched=watches()
  const updates=ready&&!checking&&watched.some(w=>watchChanges(w,watchSnapshot(w.query)).length)
  savedTab.textContent=(hasSaved?'Saved ('+saved.size+')':'Saved')+(updates?' · New':'')
- for(const tab of [trialsTab,savedTab]){
-  if(!home&&tab===(book?savedTab:trialsTab))tab.setAttribute('aria-current','page')
+ for(const tab of [trialsTab,savedTab,profileTab]){
+  if(!home&&tab===(book?section==='profile'?profileTab:savedTab:trialsTab))tab.setAttribute('aria-current','page')
   else tab.removeAttribute('aria-current')
  }
 }
@@ -414,11 +414,10 @@ function clearAll(){
  if(pillIndices().length&&!confirm('Clear your location and health answers across all trials? Saved trials will stay.'))return
  modal.close();lastInline=null;chosen.clear();accessOnly=false;limOnly=false;term='';locationFilter='';siteFilter='';answers={};persist();limit=9;browse()}
 function browse(){history[mode==='list'&&!book?'replaceState':'pushState'](null,'',pageOf.trials);book=false;showList()}
-const dashboardTabs=["saved","recommended"]
+const dashboardTabs=["saved","profile"]
 function shortlist(tab='saved'){
+ if(place().page!==tab)history.pushState(null,'',pageOf[tab])
  section=tab;limit=9
- if(mode!=='list'||!book)history.pushState(null,'',pageOf[tab])
- else history.replaceState(null,'',pageOf[tab])
  book=true;showList()
 }
 function siteOptions(){
@@ -520,7 +519,7 @@ function showList(initial=false){
  editingAnswer=null
  mode='list';token++;focused='';updateSaved()
  main.innerHTML=`<section class="wide results">
- ${book?'<div class="myTrialsHeading vista"><h1>Saved trials</h1><span class="vistaArt" aria-hidden="true">'+studyIllustration(1)+'</span></div>':`
+ ${book?'<div class="myTrialsHeading vista"><h1>'+(section==='profile'?'Profile':'Saved trials')+'</h1><span class="vistaArt" aria-hidden="true">'+studyIllustration(1)+'</span></div>':`
  <div class="categoryHeading vista"><h1></h1><span class="vistaArt" aria-hidden="true"></span><button id="switchCategory" onclick="switchCat(1-category)"></button></div>
  <div class="searchRow"><label>${icon('search',19)}<input id="query" type="search" aria-label="Search by treatment, hospital, suburb or trial ID" placeholder="Search trials" value="${esc(term)}" oninput="searchTrials(this.value)"></label>
  <button class="primary" id="refine" onclick="filterPanel()">${icon('filter',18)} <span>Add filters</span></button></div>
@@ -1064,3 +1063,10 @@ if(mode==='home' && ['#teletrials','#how','#questions'].includes(location.hash))
  requestAnimationFrame(()=>jumpHome(action))
 }
 if(opened.page==='quiz')startQuiz()
+
+// Keep session-only answers when returning from Profile via the main navigation.
+$('.finderNav a[href="/trials.html"]').addEventListener('click',e=>{
+ if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
+ e.preventDefault()
+ browse()
+})

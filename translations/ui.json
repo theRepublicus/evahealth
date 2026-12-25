@@ -27,7 +27,7 @@
  "All trials": [
   "所有试验",
   "所有試驗",
-  "Todos los ensayos"
+  "Ensayos"
  ],
  "Saved": [
   "已收藏",
@@ -753,11 +753,6 @@
   "已收藏的试验",
   "已收藏的試驗",
   "Ensayos guardados"
- ],
- "For you": [
-  "为你推荐",
-  "為你推薦",
-  "Para ti"
  ],
  "Saved in this browser": [
   "已保存在此浏览器中",
@@ -4463,5 +4458,130 @@
   "访问英文网站 BreastScreen WA →",
   "瀏覽英文網站 BreastScreen WA →",
   "Visit BreastScreen WA →"
+ ],
+ "Profile": [
+  "个人档案",
+  "個人檔案",
+  "Perfil"
+ ],
+ "About you": [
+  "个人信息",
+  "個人信息",
+  "Sobre ti"
+ ],
+ "Clear answers": [
+  "清除回答",
+  "清除回答",
+  "Borrar respuestas"
+ ],
+ "No answers yet": [
+  "尚未回答问题",
+  "尚未回答問題",
+  "Aún no hay respuestas"
+ ],
+ "Your answers from the quiz, filters and study checks will appear here.": [
+  "问卷、筛选和研究条件核对中的回答会显示在这里。",
+  "問卷、篩選和研究條件核對中的回答會顯示在這裡。",
+  "Aquí verás tus respuestas al cuestionario, los filtros y las preguntas de cada estudio."
+ ],
+ "Clear all your answers?": [
+  "清除所有回答？",
+  "清除所有回答？",
+  "¿Borrar todas tus respuestas?"
+ ],
+ "Saved trials will stay.": [
+  "已收藏的试验将保留。",
+  "已收藏的試驗將保留。",
+  "Conservarás los ensayos guardados."
+ ],
+ "Remove answer": [
+  "删除回答",
+  "刪除回答",
+  "Eliminar respuesta"
+ ],
+ "Enter a valid Australian postcode.": [
+  "请输入有效的澳大利亚邮编。",
+  "請輸入有效的澳大利亞郵編。",
+  "Introduce un código postal australiano válido."
+ ],
+ "Remember my answers on this device": [
+  "在此设备上记住我的回答",
+  "在此設備上記住我的回答",
+  "Recordar mis respuestas en este dispositivo"
+ ],
+ "Anyone using this browser can see your saved health answers and postcode. Untick to delete this copy.": [
+  "使用此浏览器的其他人可查看你保存的健康回答和邮编。取消勾选即可删除本地副本。",
+  "使用此瀏覽器的其他人可查看你保存的健康回答和郵編。取消勾選即可刪除本地副本。",
+  "Quien use este navegador podrá ver tus respuestas de salud y tu código postal. Desmarca la casilla para eliminar esta copia."
+ ],
+ "Anyone using this browser can see your saved trials and progress.": [
+  "使用此浏览器的人可以看到你收藏的试验和进度。",
+  "使用此瀏覽器的人可以看到你收藏的試驗和進度。",
+  "Quien use este navegador podrá ver tus ensayos guardados y tu progreso."
+ ],
+ "Create appointment PDF": [
+  "生成就诊 PDF",
+  "生成就診 PDF",
+  "Crear PDF para la consulta"
+ ],
+ "Clear saved data": [
+  "清除已保存的数据",
+  "清除已保存的數據",
+  "Borrar datos guardados"
+ ],
+ "For my cancer doctor": [
+  "给我的肿瘤科医生",
+  "給我的腫瘤科醫生",
+  "Para mi oncólogo"
+ ],
+ "Choose up to four studies for one A4 page in English.": [
+  "最多选择四项研究，生成一页英文 A4 摘要。",
+  "最多選擇四項研究，生成一頁英文 A4 摘要。",
+  "Elige hasta cuatro estudios para una página A4 en inglés."
+ ],
+ "Include how my answers match each study": [
+  "包括我的回答与各研究条件的匹配情况",
+  "包括我的回答與各研究條件的匹配情況",
+  "Incluir cómo coinciden mis respuestas con cada estudio"
+ ],
+ "Match results can reveal health information. Only tick the answers below if you want to include their exact values.": [
+  "匹配结果可能透露健康信息。仅勾选你愿意提供具体内容的回答。",
+  "匹配結果可能透露健康信息。僅勾選你願意提供具體內容的回答。",
+  "Las coincidencias pueden revelar información de salud. Marca solo las respuestas cuyos valores exactos quieras incluir."
+ ],
+ "Include my answers (optional)": [
+  "包括我的回答（可选）",
+  "包括我的回答（可選）",
+  "Incluir mis respuestas (opcional)"
+ ],
+ "Choose up to four studies.": [
+  "最多选择四项研究。",
+  "最多選擇四項研究。",
+  "Elige hasta cuatro estudios."
+ ],
+ "Choose at least one trial.": [
+  "请至少选择一项试验。",
+  "請至少選擇一項試驗。",
+  "Elige al menos un ensayo."
+ ],
+ "Preparing your PDF…": [
+  "正在生成 PDF…",
+  "正在生成 PDF…",
+  "Preparando el PDF…"
+ ],
+ "PDF ready. Check your downloads.": [
+  "PDF 已生成，请查看下载内容。",
+  "PDF 已生成，請查看下載內容。",
+  "PDF listo. Revisa tus descargas."
+ ],
+ "PDF unavailable. Try again when connected.": [
+  "暂时无法生成 PDF。联网后请重试。",
+  "暫時無法生成 PDF。聯網後請重試。",
+  "PDF no disponible. Reinténtalo cuando tengas conexión."
+ ],
+ "Too much detail for one page. Choose fewer studies or answers.": [
+  "内容超出一页。请减少研究或回答的数量。",
+  "內容超出一頁。請減少研究或回答的數量。",
+  "El contenido no cabe en una página. Selecciona menos estudios o respuestas."
  ]
 }

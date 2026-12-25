@@ -11,7 +11,7 @@ body .trial,.sheet,.thread{background:#fff;border-radius:23px;box-shadow:0 4px 2
 body .trial .copy,.sheet,.thread{padding:22px}
 body .trial .copy{display:flex;flex-direction:column;align-items:stretch;height:100%}
 body .trial .save{position:static;width:42px;height:42px;flex-shrink:0;box-shadow:none;background:#f5f4f7;display:grid;place-items:center}
-.cardTop,.cardBottom,.sources,.navline,.dashTabs{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.cardTop,.cardBottom,.sources,.navline{display:flex;align-items:center;justify-content:space-between;gap:10px}
 body .trial h3{margin:8px 0 14px;font-size:23px;letter-spacing:-.035em;line-height:1.18}
 body .trial h3 button{letter-spacing:inherit;font-size:inherit;text-align:left;line-height:inherit}
 .local{display:flex;gap:7px;font-size:15px;color:var(--mint);line-height:1.4}
@@ -49,9 +49,6 @@ body .intro h1{font-size:clamp(30px,3.5vw,46px);margin:12px 0;letter-spacing:-.0
 .memory{padding:16px;background:#fff;border:1px solid var(--edge);border-radius:16px;margin:14px 0}
 .memory label,.shareAnswer{display:flex;align-items:center;gap:10px;padding:7px 0;cursor:pointer}
 body .memory input,body .shareAnswer input{width:21px;height:21px;min-height:0;margin:0;accent-color:var(--accent);flex-shrink:0}
-.dashTabs{justify-content:flex-start;flex-wrap:wrap;margin-top:18px}
-.dashTabs button{border-radius:18px;padding:10px 14px;background:white}
-.dashTabs button[aria-pressed=true]{color:white;background:var(--ink)}
 .thread{padding:20px;margin:12px 0;background:white}
 .thread span{color:var(--mint)}
 :focus-visible{outline:3px solid #8e285c;outline-offset:3px}
@@ -67,8 +64,6 @@ body .memory input,body .shareAnswer input{width:21px;height:21px;min-height:0;m
  body .navline .flex{gap:8px;flex-wrap:wrap}
  body .navline .pill{padding:8px 10px;font-size:14px}
  .fact{grid-template-columns:1fr;gap:3px}
- .dashTabs{display:grid;grid-template-columns:1fr 1fr;gap:6px}
- .dashTabs button{font-size:14px;padding:12px 4px}
 }
 @media(prefers-reduced-motion:reduce){body #refine.prompt,*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 body .trial .copy .primary:after{content:none}
@@ -558,8 +553,6 @@ body .definition.visible{display:block}
 body .definition:popover-open{display:block}
 body .definition strong{display:block;color:#ffd5e6;font-weight:650;margin-bottom:3px}
 #interestAction .realContact{margin-top:10px;min-height:44px;font-size:15px;text-decoration:underline;text-underline-offset:3px}
-body .dashTabs{flex-wrap:wrap}
-body .dashTabs button{white-space:normal}
 #interestForm textarea{min-height:64px;height:70px}
 #interestForm #submitError:empty{display:none}
 #interestForm label.agree{line-height:1.35}
