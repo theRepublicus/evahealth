@@ -184,7 +184,7 @@ for pagefile in root.glob('**/index.html'):
   return '<script src="'+m[1]+'?v='+version+'" defer>'
  content=re.sub(r'<script src="([^"]+)" defer>',version_script,content)
  pagefile.write_text(content)
-# The forum's pages have their own header. 404.html passes links to conversations on to them.
+# The forum's pages have their own header. GitHub Pages serves deep links via 404.html.
 shutil.copytree('community',root/'community')
 # Reuse the finder footer without its inline handlers or the trial database.
 forum=root/'community'
@@ -197,7 +197,7 @@ footer=re.sub(r'onclick="([^"]+)"',lambda m:'href="'+links[m[1]]+'"',footer)
 footer=footer.replace('class="footSaved"', 'class="footSaved" hidden')
 footer=footer.replace('="./' ,'="/').replace('<button','<a').replace('</button>','</a>')
 shell=forum/'index.html'
-shell.write_text(re.sub(footer_pattern,lambda _:footer,shell.read_text(),flags=re.S))
+markup=re.sub(footer_pattern,lambda _:footer,Path('forum.template.html').read_text(),flags=re.S)
 
 # Extract the footer rules and retain their original responsive breakpoints.
 rules=[]
@@ -219,7 +219,29 @@ cssfile=forum/'app.css'
 marker='/* Generated homepage footer */'
 cssfile.write_text(cssfile.read_text().split(marker)[0].rstrip()+'\n'+marker+'\n'+
                    '\n'.join(rules).replace('EvaSerif','Fraunces').replace('var(--system)','var(--sys)')+'\n')
-shutil.copy('404.html',root)
+# Start the API while the rest of the response streams. Allow only the exact
+# build-time script and style hashes. No patient data goes in either document.
+import base64,hashlib
+def digest(source):
+ return "'sha256-"+base64.b64encode(hashlib.sha256(source.encode()).digest()).decode()+"'"
+def bundle(fallback=False):
+ boot=(forum/'theme.js').read_text()+(forum/'boot.js').read_text()
+ app=(forum/'safety.js').read_text()+'\n'+(forum/'app.js').read_text()
+ app=re.sub(r'(?m)^[ \t]*//[^\n]*\n','',app)
+ css=cssfile.read_text()
+ page=markup
+ if fallback:
+  # Only run the forum on community URLs. Keep a plain error for other paths.
+  app="if(location.pathname.startsWith('/community/')){document.body.replaceChildren(document.querySelector('template').content);(()=>{\n"+app+"\n})()}else{document.title='Page not found | Eva'}"
+  error='<main id="missing"><h1>We can’t find that page</h1><p>It may have moved.</p><a href="/">Go to Eva</a> · <a href="/community/">Community forum</a></main>'
+  page=page.replace('<body>','<body>'+error+'<template>').replace('<!--APP-->','</template><!--APP-->')
+  css+='\n#missing{max-width:38rem;margin:20vh auto;padding:24px}'
+ assert '</script' not in (boot+app).lower() and '</style' not in css.lower()
+ page=page.replace("script-src 'self'",'script-src '+digest(boot)+' '+digest(app)).replace("style-src 'self'",'style-src '+digest(css))
+ return page.replace('<!--BOOT-->','<script>'+boot+'</script>').replace('<!--CSS-->','<style>'+css+'</style>').replace('<!--APP-->','<script>'+app+'</script>')
+shell.write_text(bundle())
+(root/'404.html').write_text(bundle(True))
+
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{base+p}</loc></url>\n' for p in sorted(pages))+'</urlset>')
 write('robots.txt','User-agent: *\nAllow: /\n\nSitemap: '+base+'/sitemap.xml\n')
 write('llms.txt',f'''# Eva Health

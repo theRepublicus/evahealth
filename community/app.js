@@ -18,35 +18,13 @@ const art = sp => { if (sp) { const [a, b] = TINT[sp], F = (x, y, s, r, o = 1) =
   const H = ['#f5a08d', '#cf5f7c', '#7a2a55']; const f = (x, y, s, n, c, e) => `<g transform="translate(${x} ${y}) scale(${s})">${flower(n, c, e)}</g>`; const stem = (d, c = '#7d3f6d') => `<path d="${d}" stroke="${c}" stroke-width="5" fill="none" stroke-linecap="round"/>`; const leaf = (x, y, r, c = '#5a2549') => `<path transform="translate(${x} ${y}) rotate(${r})" d="M0 0C14-16 14-42 0-60C-14-42-14-16 0 0Z" fill="${c}"/>`;
   return `<svg class="art" viewBox="0 0 720 300" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><circle cx="520" cy="150" r="118" fill="#ffc48a"/><path d="M0 300C130 196 230 214 330 200S560 130 720 170V300Z" fill="${H[0]}"/><path d="M60 300C170 222 300 240 420 232S620 190 720 215V300Z" fill="${H[1]}"/><path d="M150 300C260 255 400 272 520 258S660 250 720 246V300Z" fill="${H[2]}"/>${stem('M250 300C246 262 252 230 262 196')}${stem('M380 300C384 240 372 190 384 140')}${stem('M500 300C494 262 500 232 492 196')}${stem('M620 300C628 236 612 170 626 112')}${leaf(384, 238, 52)}${leaf(380, 256, -56)}${leaf(622, 232, -50)}${leaf(626, 210, 54)}${leaf(250, 262, -48)}${leaf(498, 262, 52)}${f(262, 188, 1.700, 8, '#fff0dc', '#f28c28')}${f(384, 128, 2.600, 8, '#f15b72', '#ffbf64')}${f(492, 190, 1.500, 8, '#ffb0b8', '#8b1741')}${f(626, 104, 3, 8, '#ffb0b8', '#8b1741')}${f(690, 236, 1.600, 8, '#fff0dc', '#f28c28')}${f(318, 276, 1.200, 8, '#ff8a65', '#381c34')}${f(560, 272, 1.300, 8, '#ffcf6e', '#a51f50')}</svg>`; };
 
-const API = document.querySelector('meta[name=forum-api]')?.content || '';
-let held = ''; const saved = { get: () => { try { return localStorage.getItem('eva-forum') || ''; } catch { return held; } }, set: v => { held = v; try { v ? localStorage.setItem('eva-forum', v) : localStorage.removeItem('eva-forum'); } catch {} } };
-async function send(p, d) {
-  let r, j;
-  // On evahealth.com.au the service has its own address, so the sign-in travels in a header. Elsewhere a cookie does it.
-  try {
-    const t = API && saved.get(), h = { ...(d && { 'content-type': 'application/json' }), ...(t && { authorization: 'Bearer ' + t }) };
-    r = await fetch(API + B + '/api/' + p, d ? { method: 'POST', headers: h, body: JSON.stringify(d) } : { headers: h }); j = await r.json();
-    const s = API && r.headers.get('x-eva-session'); if (s) saved.set(s === 'none' ? '' : s);
-  } catch { throw Error("We couldn't connect. Check your internet and try again."); }
-  if (!r.ok) throw Error(j.error); return j;
-}
-// A page someone has already left must never draw over the one they are on now, so its answers are dropped.
-// Only reuse in-flight reads on the first route and for the original session.
-const pending = new Map();
-function startRead(path) {
-  const request = send(path);
-  request.catch(() => {}); // The route handles errors, even if the request finishes before /me.
-  pending.set(path, { session: saved.get(), request });
-}
 const call = async (p, d) => {
-  const n = seq, early = !d && n === 1 && pending.get(p);
+  const n = seq, early = !d && (n === 1 || (n === 0 && p === 'me')) && pending.get(p);
   pending.delete(p);
   const r = await (early && early.session === saved.get() ? early.request : send(p, d));
   return (!d && !/^(me$|name\?|export$)/.test(p) || p === 'search') && n !== seq ? new Promise(() => {}) : r; };
 let tt; const toast = s => { $('#toast').textContent = s; $('#toast').classList.add('on'); clearTimeout(tt); tt = setTimeout(() => $('#toast').classList.remove('on'), 4500); };
 const busy = (b, on) => b.setAttribute('aria-disabled', on);
-// The forum lives under evahealth.com.au/community. Inside this file, addresses leave that part out.
-const B = '/community', here = () => location.pathname.slice(B.length) || '/';
 const swap = u => { history.replaceState(0, '', B + u); return route(); };
 const go = u => { if (u !== here() + location.search) (keep(), history.pushState(0, '', B + u)); return route(); };
 const draft = { get: k => { try { return JSON.parse(sessionStorage.getItem('d:' + k)) || {}; } catch { return {}; } }, set: (k, v) => { try { v ? sessionStorage.setItem('d:' + k, JSON.stringify(v)) : sessionStorage.removeItem('d:' + k); } catch {} } };
@@ -71,13 +49,18 @@ const row = (p, sp) => `<article class="row">${av(p.name, '', p.look)}<div>${sp 
 const lines = l => `<div class="lines">${l.map(([u, i, t, n]) => `<a href="${B}${u}">${ic(i)}<span><b>${t}</b>${n ? `<small>${n}</small>` : ''}</span></a>`).join('')}</div>`;
 const hero = c => `<div>${art()}<div class="in">${c}</div></div>`;
 async function home() {
-  const [d, un, n] = await Promise.all([call('feed'), call('feed?sort=unanswered'), me ? call('notices') : null]);
+  const visit = seq;
+  const waiting = call('feed?sort=unanswered').catch(() => null);
+  const [d, n] = await Promise.all([call('feed'), me ? call('notices').catch(() => null) : null]);
   const fresh = n ? n.items.filter(x => x.fresh).slice(0, 3) : [], total = fresh.reduce((n, x) => n + x.fresh, 0), shown = [...d.items.filter(p => p.fresh), ...d.items.filter(p => !p.fresh)].slice(0, 7), hi = d.items.filter(p => p.newbie && !p.mine && !shown.includes(p)).slice(0, 3);
   $('#hero').innerHTML = me ? '' : hero(`<h1>You don’t have to work it out alone</h1><p>A place for people in Australia affected by breast cancer to ask, share and support each other.</p><div class="acts"><a class="btn go" href="/community/join">Join the community</a><a class="btn txt" href="/community/signin">Sign in</a></div>`);
   const latest = `<section><div class="hd"><h2>Latest conversations</h2><a class="btn txt" href="/community/conversations">See all</a></div><div id="list">${shown.map(p => row(p)).join('') || empty('Start the first conversation', 'Ask something, or share what today was like.', '<a class="btn go" href="/community/new">Write a post</a>')}</div></section>`;
   const where = `<section><h2>Where are you right now?</h2><div class="tiles">${info.spaces.map(s => `<a href="/community/s/${s.id}">${petal(s.id)}<b>${esc(s.name)}</b><small>${esc(s.about)}</small></a>`).join('')}<a href="/community/conversations">${ic('grid')}<b>Everything</b><small>All conversations, newest first</small></a></div></section>`;
   M.innerHTML = (me ? `<div class="ban">${art()}<h1>Hello, ${esc(me.name)}</h1><p>${fresh.length ? `<a href="/community/inbox">${plural(total, 'new reply')} in ${plural(fresh.length, 'conversation')}</a>` : 'It’s good to see you.'}</p></div><a class="btn prompt" href="/community/new">${av(me.name, '', me.look)}What's on your mind?</a>${latest}${where}` : where + latest);
-  $('#rail').innerHTML = helpful('Waiting for a reply', un.items.filter(x => !shown.some(y => y.id === x.id)).slice(0, 3)) + (hi.length ? `<section><h2>Say hello</h2><p>These members joined in the last two weeks.</p><ul>${hi.map(p => `<li><a href="/community/t/${p.id}">${esc(p.title)}</a><br><small>${esc(p.name)}</small></li>`).join('')}</ul></section>` : '') + howCard();
+  waiting.then(un => {
+    if (un && visit === seq) $('#rail').insertAdjacentHTML('afterbegin', helpful('Waiting for a reply', un.items.filter(x => !shown.some(y => y.id === x.id)).slice(0, 3)));
+  });
+  $('#rail').innerHTML = (hi.length ? `<section><h2>Say hello</h2><p>These members joined in the last two weeks.</p><ul>${hi.map(p => `<li><a href="/community/t/${p.id}">${esc(p.title)}</a><br><small>${esc(p.name)}</small></li>`).join('')}</ul></section>` : '') + howCard();
   return '';
 }
 
@@ -148,7 +131,7 @@ const V = {
   async review() { const l = await call('review'); $('#rail').innerHTML = `<section><h2>Our guidelines</h2><ul>${RULES.map(r => `<li>${r[0]}</li>`).join('')}</ul></section>`; M.innerHTML = `<h1>Review queue</h1><p class="m">Does each post follow our guidelines? Three votes decide. You won't see posts you reported.</p><h2 class="vh">Posts to review</h2>${l.map(p => `<article class="card rq"><div class="meta"><span class="chip hl">${esc(why(p.reasons))}</span>${p.appealed ? '<span class="chip">Second review</span>' : ''}<span>${p.parent ? 'Reply' : 'Post'} in ${esc(space(p.space).name)} · ${ago(p.created)}</span></div>${p.title ? `<h3>${esc(p.title)}</h3>` : ''}<div class="body">${esc(p.body)}</div>${p.thread ? `<div class="quo">In reply to <b>${esc(p.thread)}</b><br>${esc(p.thread_body)}</div>` : ''}<div class="acts"><button data-vote="${p.id}" data-keep="1">Keep it up</button><button data-vote="${p.id}">Take it down</button><span class="m">${p.votes} of 3 votes in</span></div></article>`).join('') || empty('All caught up', 'There is nothing to review right now.')}`; return 'Review queue'; }
 };
 async function profile(n) {
-  const p = await call('member/' + n); 
+  const p = await call('member/' + n);
   M.innerHTML = `<div class="prof">${av(p.name, 'l', p.look)}<div><h1>${esc(p.name)}</h1><p class="m">${p.host ? 'Automated host · ' : p.role ? esc(p.role) + ' · ' : ''}Joined ${new Date(p.created).toLocaleDateString('en-AU', { month: 'long', year: 'numeric' })}</p></div></div>${p.bio ? `<div class="body">${esc(p.bio)}</div>` : ''}${p.spaces.length ? `<p class="m">Usually in ${p.spaces.map(x => `<a href="/community/s/${x}">${esc(space(x).name)}</a>`).join(' and ')}</p>` : ''}<div class="stats"><div><b>${p.posts.length}${p.posts.length === 30 ? '+' : ''}</b><small>recent posts</small></div><div><b>${p.thanks}</b><small>times helpful</small></div></div>${p.mine ? `<a class="btn" href="/community/edit">Edit profile</a>${lines([...(me.reviewer ? [['/review', 'shield', 'Review queue', info.queue ? plural(info.queue, 'post') + ' waiting for your vote' : 'Nothing waiting']] : []), ['/saved', 'mark', 'Saved', 'Posts and replies you kept'], ['/comfort', 'eye', 'Reading comfort', 'Text size and dark mode']])}` : ''}<h2 class="gap">Recent posts</h2>${p.posts.map(x => `<article class="rep"><small>${x.parent ? 'Replied' : 'Started'} ${ago(x.created)}</small><h3><a href="/community/t/${x.thread_id}${x.parent ? '#r-' + x.id : ''}">${esc(x.thread)}</a></h3>${x.body ? `<p class="m">${esc(x.body)}</p>` : ''}</article>`).join('') || '<p class="m">Nothing posted yet.</p>'}${me && !p.mine ? `<div class="acts far"><button data-mute="${esc(p.name)}">${p.muted ? 'Unmute' : 'Mute'} ${esc(p.name)}</button><small>${p.muted ? "You won't see their posts." : 'Hides their posts from you. They are not told.'}</small></div>` : ''}${p.mine ? '<h2 class="gap">Account and sign-in</h2><p class="m">Lost your key? Get a new one here while you are signed in.</p><div class="acts"><button data-newkey>Get a new sign-in key</button><button data-export>Download my data</button><button data-out>Sign out everywhere</button><button class="txt" data-leave>Delete account</button></div>' : ''}`;
   V.mine = p; return p.name;
 }
@@ -226,15 +209,6 @@ document.addEventListener('click', async e => {
 document.addEventListener('keydown', e => { const m = e.key === 'Escape' && $('.more[open]'); if (m) { m.open = false; m.firstElementChild.focus(); } });
 addEventListener('popstate', () => { if (here() + location.search !== last) route('back'); });
 // Phone lines, word meanings and the rules must still show when our own service is down.
-// evahealth.com.au sends deep links here as ?go=/t/…, because it only holds one page for the forum.
-{ const to = new URLSearchParams(location.search).get('go'); if (to?.[0] === '/') history.replaceState(0, '', B + to + location.hash); }
-const initialThread = here().match(/^\/t\/([a-z0-9-]+)\/?$/i);
-if (initialThread) startRead('thread/' + initialThread[1]);
-if (here() === '/') {
-  startRead('feed');
-  startRead('feed?sort=unanswered');
-  if (API && saved.get()) startRead('notices');
-}
 refresh().then(() => { if (!seq) return route(true); }).finally(() => pending.clear()).catch(e => { chrome(here(), ''); const x = here().slice(1); if (['guidelines', 'privacy'].includes(x)) V[x](); else M.innerHTML = empty('Sorry', esc(e.message), '<button class="go" data-retry>Try again</button>', 'h1'); });
 
 // Says what is missing beside the field, in our own words, instead of the browser's bubble.
