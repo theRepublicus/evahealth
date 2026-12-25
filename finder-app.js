@@ -766,14 +766,17 @@ function restoreProfile(){
  try{
  const a=JSON.parse(localStorage.getItem(profileKey))
  if(!a)return
- remember=true
+ remember=true;readAnswers(a)
+ }catch{}
+}
+function readAnswers(a){
  for(let i=0;i<quiz.length;i++){
  const v=a[i]
  if(v===-1||(i===4?typeof v==='string'&&/^\d{4}$/.test(v)&&postalPoints[v]:Number.isInteger(v)&&v>=0&&v<(i===0?121:quiz[i][1].length)))answers[i]=v
  }
- }catch{}
 }
 addEventListener('storage',e=>{
+ if(evaAccount.active)return
  if(e.key===profileKey||e.key===null){
  if(remember||e.newValue||e.key===null)answers={}
  remember=false
@@ -782,10 +785,12 @@ addEventListener('storage',e=>{
  }
 })
 function persist(){
+ if(evaAccount.active){if(evaAccount.syncAnswers)evaAccount.changed();return}
  if(!remember)return
  try{localStorage.setItem(profileKey,JSON.stringify(answers))}catch{remember=false;toast('Could not save answers on this device.')}
 }
 function memoryBox(){
+ if(evaAccount.active)return '<button class="help" onclick="evaAccount.open()">Manage answer sync</button>'
  return `<div class="memory"><label><input type="checkbox" ${remember?'checked':''} onchange="setMemory(this)"> Remember my answers on this device</label>
  <small>Anyone using this browser can see your saved health answers and postcode. Untick to delete this copy.</small></div>`
 }
@@ -1751,18 +1756,22 @@ function savedTools(rows){
  return `<div class="savedTools">
  ${rows.length?`<button class="primary appointment" onclick="brief(this.dataset.ids.split(','),true)" data-ids="${rows.map(s=>s.id).join(',')}">${studyIcon('file')} Create appointment PDF</button>`:''}
 
+ ${evaAccount.active?'<button class="help" onclick="evaAccount.open()">Manage account</button>':`
+ ${evaAccount.enabled?'<button class="help" onclick="evaAccount.open()">Save across devices</button>':''}
  <details class="deviceInfo"><summary>Saved in this browser</summary>
  <p>Anyone using this browser can see your saved trials and follow-ups.</p>
- <button class="help" onclick="clearBrowserData()">Clear saved data</button></details>
+ <button class="help" onclick="clearBrowserData()">Clear saved data</button></details>`}
  </div>`
 }
 function clearBrowserData(){
+ if(evaAccount.active)return
  if(!confirm('Remove saved searches, trials, follow-ups and answers from this browser?'))return
  try{for(const key of [watchKey,profileKey,savedKey,'eva.trialAccount.v1',progressKey,'eva.followups.v1'])localStorage.removeItem(key)}
  catch{toast('Clear site data in your browser to finish.');return}
  remember=false;saved.clear();answers={};chosen.clear();fixedSites.clear();lastInline=null;shortlist()
 }
 addEventListener('storage',e=>{
+ if(evaAccount.active)return
  if(![savedKey,progressKey,'eva.followups.v1',null].includes(e.key))return
  try{
  const ids=JSON.parse(localStorage.getItem(savedKey)||'[]')
@@ -1778,7 +1787,7 @@ function dashboard(){
  const rows=all.filter(s=>saved.has(s.id)).sort(verifiedFirst)
  $('#hits').innerHTML=`
  ${savedTools(rows)}
- ${rows.length?`<h2 class="sr">Saved studies</h2><div class="savedRows">${renderCards(rows.slice(0,limit))}</div>${rows.length>limit?'<button class="pill more" onclick="limit+=9;draw()">Show more studies</button>':''}`:saved.size?'':`<div class="sheet startSaved">${icon('heart',30)}<p>Choose Save on a study to find it here on this browser.</p><button class="primary" onclick="browse()"><span>Find trials</span> →</button></div>`}
+ ${rows.length?`<h2 class="sr">Saved studies</h2><div class="savedRows">${renderCards(rows.slice(0,limit))}</div>${rows.length>limit?'<button class="pill more" onclick="limit+=9;draw()">Show more studies</button>':''}`:saved.size?'':`<div class="sheet startSaved">${icon('heart',30)}<p>Choose Save on a study to find it here.</p><button class="primary" onclick="browse()"><span>Find trials</span> →</button></div>`}
  ${[...saved].filter(id=>!findStudy(id)).map(id=>`<section class="sheet pastTrial"><strong>${esc(reviews[id]?.title||id)}</strong><p>${official(id,id)} · Outside current results. Check availability with the team.</p><button class="help" onclick="toggle('${id}')">Remove</button></section>`).join('')}
  ${watchPanel()}`
 }
@@ -2233,14 +2242,14 @@ const watchKey='eva.searchUpdates.v1'
 let reviewFeedReady=false,anzFeedReady=false
 function watches(){
  try{
-  const rows=JSON.parse(localStorage.getItem(watchKey)||'[]')
+  const rows=JSON.parse(localStorage.getItem(evaAccount.deviceKey(watchKey))||'[]')
   return Array.isArray(rows)?rows.filter(w=>w?.query?.answers&&typeof w.query.term==='string'&&(!w.query.answers[4]||typeof w.query.answers[4]!=='string'||Object.hasOwn(postalPoints,w.query.answers[4]))&&w.seen&&typeof w.seen==='object'&&choices[w.query.category]).slice(0,10):[]
  }catch{return []}
 }
 function writeWatches(rows){
  try{
-  if(rows.length)localStorage.setItem(watchKey,JSON.stringify(rows))
-  else localStorage.removeItem(watchKey)
+  if(rows.length)localStorage.setItem(evaAccount.deviceKey(watchKey),JSON.stringify(rows))
+  else localStorage.removeItem(evaAccount.deviceKey(watchKey))
   return true
  }catch{popup('<h2>Couldn’t save changes</h2><p>Check browser storage settings and try again.</p>');return false}
 }
@@ -2392,7 +2401,7 @@ function updateSaved(){
  $('.closing .quizLink:not(.myTrialsLink)').hidden=hasSaved
  $('.myTrialsLink').hidden=!hasSaved
  $('.closing h2').textContent=hasSaved?'Pick up where you left off':'Find a trial near you'
- $('.closing p').textContent=hasSaved?'Your saved trials are on this browser.':'Answer a few questions to narrow your search.'
+ $('.closing p').textContent=hasSaved?(evaAccount.active?'Open your saved trials.':'Your saved trials are on this browser.'):'Answer a few questions to narrow your search.'
  $('.footSaved').hidden=home||(mode==='list'&&book)
  const savedTab=$('#saved'),profileTab=$('#profileTab'),trialsTab=$('.insideNav')
  const watched=watches()
@@ -2406,7 +2415,7 @@ function updateSaved(){
 function toast(s){clearTimeout(timer);$('#toast').textContent=s;timer=setTimeout(()=>$('#toast').textContent='',3500)}
 function popup(html){modal.innerHTML='<button aria-label="Close" class="close" onclick="modal.close()">'+icon('close')+'</button>'+html;if(!modal.open)modal.showModal();modal.scrollTop=0;const heading=modal.querySelector('h2');if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true})}}
 function about(){popup(`<h2>Data &amp; privacy</h2>
- <p>Saved trials, follow-ups and any answers you choose to remember stay in this browser. Anyone using it can see them. Avoid saving on shared devices.</p>
+ <p>${evaAccount.active?'Your saved trials sync to your account. Manage answer sync in Account. Follow-ups and saved searches stay on this device.':'Saved trials, follow-ups and any answers you choose to remember stay in this browser. Anyone using it can see them. Avoid saving on shared devices.'}</p>
  <p>Eva uses ANZCTR and ClinicalTrials.gov to find Australian breast cancer studies. Where available, we also check hospital listings, Australian trial directories and study team updates. Your answers aren’t sent with these requests. <a href="/sources/">How Eva checks sources</a>.</p>
  <p>Eva checks selected requirements only. Ask the team if the breast cancer group is open at your hospital.</p>
  <details><summary>How studies are listed</summary>
@@ -3092,7 +3101,8 @@ function toggle(id,undo=false){
   saved.add(id)
  }
  let stored=true
- try{localStorage.setItem(savedKey,JSON.stringify([...saved]))}catch{stored=false;toast('Storage unavailable. Saved for this page only.')}
+ if(evaAccount.active)evaAccount.changed()
+ else try{localStorage.setItem(savedKey,JSON.stringify([...saved]))}catch{stored=false;toast('Storage unavailable. Saved for this page only.')}
  updateSaved()
  if(mode!=='list')refreshSave()
  else if(book)draw()
@@ -3101,12 +3111,17 @@ function toggle(id,undo=false){
   if(btn){btn.setAttribute('aria-pressed',String(saved.has(id)));btn.innerHTML=heart(id)+(saved.has(id)?' Saved':' Save')}
  }
  if(!stored)return
- toast(saved.has(id)?'Saved in My trials':'Removed from My trials')
+ toast(evaAccount.active?'Updating My trials…':saved.has(id)?'Saved in My trials':'Removed from My trials')
  if(!undo&&!modal.open){
   const on=saved.has(id),action=document.createElement('button')
   action.textContent=on?'View saved':'Undo'
   action.onclick=()=>{if(on)shortlist();else if(!saved.has(id))toggle(id,true)}
   $('#toast').append(' ',action)
+  if(on&&saved.size===1&&evaAccount.enabled&&!evaAccount.active){
+   const sync=document.createElement('button')
+   sync.textContent='Save across devices';sync.onclick=evaAccount.open
+   $('#toast').append(' ',sync)
+  }
   clearTimeout(timer);timer=setTimeout(()=>$('#toast').textContent='',7000)
  }
 }
@@ -3420,7 +3435,8 @@ load().then(()=>{
 $('.quizCta').addEventListener('click',e=>{
  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
  e.preventDefault()
- startQuiz()
+ if(evaAccount.active)shortlist()
+ else startQuiz()
 })
 // Links from guides and directories enter the same homepage controls.
 if(mode==='home' && ['#teletrials','#how','#questions'].includes(location.hash)){
@@ -3429,6 +3445,7 @@ if(mode==='home' && ['#teletrials','#how','#questions'].includes(location.hash))
  requestAnimationFrame(()=>jumpHome(action))
 }
 if(opened.page==='quiz')startQuiz()
+evaAccount.init()
 
 // Keep session-only answers when returning from Profile via the main navigation.
 $('.finderNav a[href="/trials.html"]').addEventListener('click',e=>{

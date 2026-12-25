@@ -3,14 +3,14 @@ const watchKey='eva.searchUpdates.v1'
 let reviewFeedReady=false,anzFeedReady=false
 function watches(){
  try{
-  const rows=JSON.parse(localStorage.getItem(watchKey)||'[]')
+  const rows=JSON.parse(localStorage.getItem(evaAccount.deviceKey(watchKey))||'[]')
   return Array.isArray(rows)?rows.filter(w=>w?.query?.answers&&typeof w.query.term==='string'&&(!w.query.answers[4]||typeof w.query.answers[4]!=='string'||Object.hasOwn(postalPoints,w.query.answers[4]))&&w.seen&&typeof w.seen==='object'&&choices[w.query.category]).slice(0,10):[]
  }catch{return []}
 }
 function writeWatches(rows){
  try{
-  if(rows.length)localStorage.setItem(watchKey,JSON.stringify(rows))
-  else localStorage.removeItem(watchKey)
+  if(rows.length)localStorage.setItem(evaAccount.deviceKey(watchKey),JSON.stringify(rows))
+  else localStorage.removeItem(evaAccount.deviceKey(watchKey))
   return true
  }catch{popup('<h2>Couldn’t save changes</h2><p>Check browser storage settings and try again.</p>');return false}
 }

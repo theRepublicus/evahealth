@@ -10,6 +10,17 @@
   if(started)return
   started=true
   const script=document.createElement('script')
+  const account=document.createElement('script')
+  account.async=script.async=false
+  account.src='/account.js?v=ACCOUNT_VERSION'
+  account.onerror=()=>{
+   window.evaAccount={active:false,enabled:false,init(){},deviceKey:k=>k}
+   const message=document.createElement('p')
+   message.setAttribute('role','alert')
+   message.textContent='Accounts unavailable. You are browsing as a guest.'
+   document.body.prepend(message)
+  }
+  document.head.append(account)
   script.src=src
   script.onerror=()=>{
    document.removeEventListener('click',capture,true)

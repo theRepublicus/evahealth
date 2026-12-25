@@ -26,6 +26,7 @@ shutil.copytree('institutions',root/'institutions')
 shutil.copytree('fast',root/'fast')
 shutil.copy('finder-app.js',root)
 shutil.copy('next-steps.js',root)
+for asset in ['account.js','account.css']:shutil.copy(asset,root)
 pages={}
 def write(path,body):
  p=root/path.lstrip('/')

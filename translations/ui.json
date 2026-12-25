@@ -4708,5 +4708,215 @@
   "你收藏的试验、跟进安排和选择记住的回答都保留在此浏览器中。任何使用此浏览器的人都能看到这些信息。请避免在共享设备上保存。",
   "你收藏的試驗、跟進安排和選擇記住的回答都保留在此瀏覽器中。任何使用此瀏覽器的人都能看到這些信息。請避免在共享設備上保存。",
   "Los ensayos guardados, los seguimientos y las respuestas que decidas guardar quedan en este navegador. Cualquiera que lo use puede verlos. Evita guardarlos en dispositivos compartidos."
+ ],
+ "Account": [
+  "账户",
+  "帳戶",
+  "Cuenta"
+ ],
+ "Retry sync": [
+  "重试同步",
+  "重試同步",
+  "Reintentar"
+ ],
+ "Saving…": [
+  "保存中…",
+  "儲存中…",
+  "Guardando…"
+ ],
+ "Save across devices": [
+  "在多台设备上保存",
+  "在多部裝置上儲存",
+  "Guardar en otros dispositivos"
+ ],
+ "Sign in or create a free Eva account. No password needed.": [
+  "登录或免费创建 Eva 账户，无需密码。",
+  "登入或免費建立 Eva 帳戶，無需密碼。",
+  "Entra o crea una cuenta gratuita de Eva sin contraseña."
+ ],
+ "Eva will use your email for sign-in. You choose what to import. Forum accounts stay separate.": [
+  "Eva 使用邮箱验证登录。你可以选择导入哪些内容。论坛账户保持独立。",
+  "Eva 使用電郵驗證登入。你可以選擇匯入哪些內容。論壇帳戶保持獨立。",
+  "Eva usa tu correo para iniciar sesión. Tú eliges qué importar. La cuenta del foro es independiente."
+ ],
+ "Continue as a guest": [
+  "暂不登录，继续使用",
+  "暫不登入，繼續使用",
+  "Continuar sin cuenta"
+ ],
+ "Email me a code": [
+  "发送验证码",
+  "傳送驗證碼",
+  "Enviar código"
+ ],
+ "Check your email": [
+  "请查看邮件",
+  "請查看電郵",
+  "Revisa tu correo"
+ ],
+ "Enter the six-digit code sent to": [
+  "请输入发送至此邮箱的六位验证码",
+  "請輸入傳送至此電郵的六位驗證碼",
+  "Introduce el código de seis dígitos enviado a"
+ ],
+ "Verification code": [
+  "验证码",
+  "驗證碼",
+  "Código de verificación"
+ ],
+ "Resend code": [
+  "重新发送",
+  "重新傳送",
+  "Reenviar código"
+ ],
+ "Change email": [
+  "更改邮箱",
+  "更改電郵",
+  "Cambiar correo"
+ ],
+ "Verify and continue": [
+  "验证并继续",
+  "驗證並繼續",
+  "Verificar y continuar"
+ ],
+ "What would you like to keep?": [
+  "想保留哪些内容？",
+  "想保留哪些內容？",
+  "¿Qué quieres conservar?"
+ ],
+ "New saved trials will sync to your private account. They can reveal health information. Your guest copy stays on this browser.": [
+  "新收藏的试验将同步至私人账户，可能透露健康信息。访客数据仍保存在此浏览器。",
+  "新收藏的試驗將同步至私人帳戶，可能透露健康資訊。訪客資料仍保存在此瀏覽器。",
+  "Los nuevos ensayos guardados se sincronizarán con tu cuenta privada. Pueden revelar datos de salud. La copia de invitado se conserva en este navegador."
+ ],
+ "Import saved trials": [
+  "导入已收藏的试验",
+  "匯入已收藏的試驗",
+  "Importar ensayos guardados"
+ ],
+ "Import health answers and postcode and sync future answers": [
+  "导入健康问答和邮编，并同步今后的回答",
+  "匯入健康問答及郵遞區號，並同步日後的回答",
+  "Importar respuestas de salud y código postal y sincronizar respuestas futuras"
+ ],
+ "Existing account answers take priority. Searches and follow-ups stay on this device.": [
+  "账户中已有的回答优先。搜索和跟进记录保留在此设备上。",
+  "帳戶中已有的回答優先。搜尋和跟進記錄保留在此裝置上。",
+  "Se conservan las respuestas de tu cuenta en caso de conflicto. Las búsquedas y los seguimientos quedan en este dispositivo."
+ ],
+ "Answer sync is already on. You can turn it off in Account.": [
+  "回答同步已开启，可在账户中关闭。",
+  "回答同步已開啟，可在帳戶中關閉。",
+  "La sincronización de respuestas está activa. Puedes desactivarla en Cuenta."
+ ],
+ "Sign out without importing": [
+  "退出且不导入",
+  "登出且不匯入",
+  "Salir sin importar"
+ ],
+ "Use my account": [
+  "使用我的账户",
+  "使用我的帳戶",
+  "Usar mi cuenta"
+ ],
+ "Manage account": [
+  "管理账户",
+  "管理帳戶",
+  "Gestionar cuenta"
+ ],
+ "Manage answer sync": [
+  "管理回答同步",
+  "管理回答同步",
+  "Gestionar sincronización"
+ ],
+ "Your account": [
+  "你的账户",
+  "你的帳戶",
+  "Tu cuenta"
+ ],
+ "Saved trials sync across devices.": [
+  "收藏的试验在多台设备间同步。",
+  "收藏的試驗在多部裝置間同步。",
+  "Tus ensayos se sincronizan entre dispositivos."
+ ],
+ "Sync health answers and postcode": [
+  "同步健康问答和邮编",
+  "同步健康問答和郵遞區號",
+  "Sincronizar respuestas de salud y código postal"
+ ],
+ "Turning this off removes the account copy. Signing out restores this browser’s guest data.": [
+  "关闭后将删除账户中的回答。退出后可查看此浏览器的访客数据。",
+  "關閉後將刪除帳戶中的回答。登出後可查看此瀏覽器的訪客資料。",
+  "Al desactivar esta opción se elimina la copia de respuestas de la cuenta. Al salir vuelves a los datos de invitado de este navegador."
+ ],
+ "Delete account": [
+  "删除账户",
+  "刪除帳戶",
+  "Eliminar cuenta"
+ ],
+ "Permanently delete account": [
+  "永久删除账户",
+  "永久刪除帳戶",
+  "Eliminar cuenta definitivamente"
+ ],
+ "This permanently deletes your account, saved trials and synced answers. Guest data and forum posts stay separate.": [
+  "此操作将永久删除账户、收藏的试验和同步的回答。访客数据和论坛帖子不受影响。",
+  "此操作將永久刪除帳戶、收藏的試驗和同步的回答。訪客資料及論壇帖子不受影響。",
+  "Se eliminarán definitivamente tu cuenta, ensayos guardados y respuestas sincronizadas. Los datos de invitado y las publicaciones del foro se mantienen."
+ ],
+ "Account unavailable": [
+  "无法访问账户",
+  "無法存取帳戶",
+  "Cuenta no disponible"
+ ],
+ "Opening your account…": [
+  "正在打开账户…",
+  "正在開啟帳戶…",
+  "Abriendo tu cuenta…"
+ ],
+ "Return to guest mode": [
+  "返回访客模式",
+  "返回訪客模式",
+  "Volver sin cuenta"
+ ],
+ "Could not load your account. Guest data is unchanged.": [
+  "无法加载账户，访客数据未变。",
+  "無法載入帳戶，訪客資料未變。",
+  "No se pudo cargar tu cuenta. Los datos de invitado no han cambiado."
+ ],
+ "Incorrect or expired code. Try again or request a new one.": [
+  "验证码错误或已过期。请重试或重新获取。",
+  "驗證碼錯誤或已過期。請重試或重新取得。",
+  "Código incorrecto o caducado. Inténtalo de nuevo o solicita otro."
+ ],
+ "Too many attempts. Please wait a few minutes.": [
+  "尝试次数过多，请稍后重试。",
+  "嘗試次數過多，請稍後重試。",
+  "Demasiados intentos. Espera unos minutos."
+ ],
+ "Changes not synced. Retry before leaving.": [
+  "更改尚未同步，请在离开前重试。",
+  "更改尚未同步，請在離開前重試。",
+  "Cambios sin sincronizar. Reinténtalo antes de salir."
+ ],
+ "A newer version exists on another device. Your changes have not been saved.": [
+  "其他设备有较新版本。你的更改尚未保存。",
+  "其他裝置有較新版本。你的更改尚未儲存。",
+  "Hay una versión más reciente en otro dispositivo. Tus cambios no se han guardado."
+ ],
+ "Reload account": [
+  "重新加载账户",
+  "重新載入帳戶",
+  "Volver a cargar la cuenta"
+ ],
+ "Session expired. Sign out and sign in again.": [
+  "登录已过期，请退出后重新登录。",
+  "登入已過期，請登出後重新登入。",
+  "La sesión ha caducado. Sal y vuelve a entrar."
+ ],
+ "Saving changes…": [
+  "正在保存更改…",
+  "正在儲存更改…",
+  "Guardando cambios…"
  ]
 }

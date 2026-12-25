@@ -6,14 +6,17 @@ function restoreProfile(){
  try{
  const a=JSON.parse(localStorage.getItem(profileKey))
  if(!a)return
- remember=true
+ remember=true;readAnswers(a)
+ }catch{}
+}
+function readAnswers(a){
  for(let i=0;i<quiz.length;i++){
  const v=a[i]
  if(v===-1||(i===4?typeof v==='string'&&/^\d{4}$/.test(v)&&postalPoints[v]:Number.isInteger(v)&&v>=0&&v<(i===0?121:quiz[i][1].length)))answers[i]=v
  }
- }catch{}
 }
 addEventListener('storage',e=>{
+ if(evaAccount.active)return
  if(e.key===profileKey||e.key===null){
  if(remember||e.newValue||e.key===null)answers={}
  remember=false
@@ -22,10 +25,12 @@ addEventListener('storage',e=>{
  }
 })
 function persist(){
+ if(evaAccount.active){if(evaAccount.syncAnswers)evaAccount.changed();return}
  if(!remember)return
  try{localStorage.setItem(profileKey,JSON.stringify(answers))}catch{remember=false;toast('Could not save answers on this device.')}
 }
 function memoryBox(){
+ if(evaAccount.active)return '<button class="help" onclick="evaAccount.open()">Manage answer sync</button>'
  return `<div class="memory"><label><input type="checkbox" ${remember?'checked':''} onchange="setMemory(this)"> Remember my answers on this device</label>
  <small>Anyone using this browser can see your saved health answers and postcode. Untick to delete this copy.</small></div>`
 }
@@ -991,18 +996,22 @@ function savedTools(rows){
  return `<div class="savedTools">
  ${rows.length?`<button class="primary appointment" onclick="brief(this.dataset.ids.split(','),true)" data-ids="${rows.map(s=>s.id).join(',')}">${studyIcon('file')} Create appointment PDF</button>`:''}
 
+ ${evaAccount.active?'<button class="help" onclick="evaAccount.open()">Manage account</button>':`
+ ${evaAccount.enabled?'<button class="help" onclick="evaAccount.open()">Save across devices</button>':''}
  <details class="deviceInfo"><summary>Saved in this browser</summary>
  <p>Anyone using this browser can see your saved trials and follow-ups.</p>
- <button class="help" onclick="clearBrowserData()">Clear saved data</button></details>
+ <button class="help" onclick="clearBrowserData()">Clear saved data</button></details>`}
  </div>`
 }
 function clearBrowserData(){
+ if(evaAccount.active)return
  if(!confirm('Remove saved searches, trials, follow-ups and answers from this browser?'))return
  try{for(const key of [watchKey,profileKey,savedKey,'eva.trialAccount.v1',progressKey,'eva.followups.v1'])localStorage.removeItem(key)}
  catch{toast('Clear site data in your browser to finish.');return}
  remember=false;saved.clear();answers={};chosen.clear();fixedSites.clear();lastInline=null;shortlist()
 }
 addEventListener('storage',e=>{
+ if(evaAccount.active)return
  if(![savedKey,progressKey,'eva.followups.v1',null].includes(e.key))return
  try{
  const ids=JSON.parse(localStorage.getItem(savedKey)||'[]')
@@ -1018,7 +1027,7 @@ function dashboard(){
  const rows=all.filter(s=>saved.has(s.id)).sort(verifiedFirst)
  $('#hits').innerHTML=`
  ${savedTools(rows)}
- ${rows.length?`<h2 class="sr">Saved studies</h2><div class="savedRows">${renderCards(rows.slice(0,limit))}</div>${rows.length>limit?'<button class="pill more" onclick="limit+=9;draw()">Show more studies</button>':''}`:saved.size?'':`<div class="sheet startSaved">${icon('heart',30)}<p>Choose Save on a study to find it here on this browser.</p><button class="primary" onclick="browse()"><span>Find trials</span> →</button></div>`}
+ ${rows.length?`<h2 class="sr">Saved studies</h2><div class="savedRows">${renderCards(rows.slice(0,limit))}</div>${rows.length>limit?'<button class="pill more" onclick="limit+=9;draw()">Show more studies</button>':''}`:saved.size?'':`<div class="sheet startSaved">${icon('heart',30)}<p>Choose Save on a study to find it here.</p><button class="primary" onclick="browse()"><span>Find trials</span> →</button></div>`}
  ${[...saved].filter(id=>!findStudy(id)).map(id=>`<section class="sheet pastTrial"><strong>${esc(reviews[id]?.title||id)}</strong><p>${official(id,id)} · Outside current results. Check availability with the team.</p><button class="help" onclick="toggle('${id}')">Remove</button></section>`).join('')}
  ${watchPanel()}`
 }

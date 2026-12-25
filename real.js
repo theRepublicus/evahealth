@@ -42,7 +42,7 @@ function updateSaved(){
  $('.closing .quizLink:not(.myTrialsLink)').hidden=hasSaved
  $('.myTrialsLink').hidden=!hasSaved
  $('.closing h2').textContent=hasSaved?'Pick up where you left off':'Find a trial near you'
- $('.closing p').textContent=hasSaved?'Your saved trials are on this browser.':'Answer a few questions to narrow your search.'
+ $('.closing p').textContent=hasSaved?(evaAccount.active?'Open your saved trials.':'Your saved trials are on this browser.'):'Answer a few questions to narrow your search.'
  $('.footSaved').hidden=home||(mode==='list'&&book)
  const savedTab=$('#saved'),profileTab=$('#profileTab'),trialsTab=$('.insideNav')
  const watched=watches()
@@ -56,7 +56,7 @@ function updateSaved(){
 function toast(s){clearTimeout(timer);$('#toast').textContent=s;timer=setTimeout(()=>$('#toast').textContent='',3500)}
 function popup(html){modal.innerHTML='<button aria-label="Close" class="close" onclick="modal.close()">'+icon('close')+'</button>'+html;if(!modal.open)modal.showModal();modal.scrollTop=0;const heading=modal.querySelector('h2');if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true})}}
 function about(){popup(`<h2>Data &amp; privacy</h2>
- <p>Saved trials, follow-ups and any answers you choose to remember stay in this browser. Anyone using it can see them. Avoid saving on shared devices.</p>
+ <p>${evaAccount.active?'Your saved trials sync to your account. Manage answer sync in Account. Follow-ups and saved searches stay on this device.':'Saved trials, follow-ups and any answers you choose to remember stay in this browser. Anyone using it can see them. Avoid saving on shared devices.'}</p>
  <p>Eva uses ANZCTR and ClinicalTrials.gov to find Australian breast cancer studies. Where available, we also check hospital listings, Australian trial directories and study team updates. Your answers aren’t sent with these requests. <a href="/sources/">How Eva checks sources</a>.</p>
  <p>Eva checks selected requirements only. Ask the team if the breast cancer group is open at your hospital.</p>
  <details><summary>How studies are listed</summary>
@@ -742,7 +742,8 @@ function toggle(id,undo=false){
   saved.add(id)
  }
  let stored=true
- try{localStorage.setItem(savedKey,JSON.stringify([...saved]))}catch{stored=false;toast('Storage unavailable. Saved for this page only.')}
+ if(evaAccount.active)evaAccount.changed()
+ else try{localStorage.setItem(savedKey,JSON.stringify([...saved]))}catch{stored=false;toast('Storage unavailable. Saved for this page only.')}
  updateSaved()
  if(mode!=='list')refreshSave()
  else if(book)draw()
@@ -751,12 +752,17 @@ function toggle(id,undo=false){
   if(btn){btn.setAttribute('aria-pressed',String(saved.has(id)));btn.innerHTML=heart(id)+(saved.has(id)?' Saved':' Save')}
  }
  if(!stored)return
- toast(saved.has(id)?'Saved in My trials':'Removed from My trials')
+ toast(evaAccount.active?'Updating My trials…':saved.has(id)?'Saved in My trials':'Removed from My trials')
  if(!undo&&!modal.open){
   const on=saved.has(id),action=document.createElement('button')
   action.textContent=on?'View saved':'Undo'
   action.onclick=()=>{if(on)shortlist();else if(!saved.has(id))toggle(id,true)}
   $('#toast').append(' ',action)
+  if(on&&saved.size===1&&evaAccount.enabled&&!evaAccount.active){
+   const sync=document.createElement('button')
+   sync.textContent='Save across devices';sync.onclick=evaAccount.open
+   $('#toast').append(' ',sync)
+  }
   clearTimeout(timer);timer=setTimeout(()=>$('#toast').textContent='',7000)
  }
 }
@@ -1070,7 +1076,8 @@ load().then(()=>{
 $('.quizCta').addEventListener('click',e=>{
  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
  e.preventDefault()
- startQuiz()
+ if(evaAccount.active)shortlist()
+ else startQuiz()
 })
 // Links from guides and directories enter the same homepage controls.
 if(mode==='home' && ['#teletrials','#how','#questions'].includes(location.hash)){
@@ -1079,6 +1086,7 @@ if(mode==='home' && ['#teletrials','#how','#questions'].includes(location.hash))
  requestAnimationFrame(()=>jumpHome(action))
 }
 if(opened.page==='quiz')startQuiz()
+evaAccount.init()
 
 // Keep session-only answers when returning from Profile via the main navigation.
 $('.finderNav a[href="/trials.html"]').addEventListener('click',e=>{

@@ -1,0 +1,23 @@
+body .evaAccount{
+ width:min(430px,92vw);max-height:90dvh;background:#fffdfa;color:#381c34;
+ border:0;border-radius:24px;padding:clamp(18px,5vw,30px);margin:auto;overflow:auto
+}
+.evaAccount::backdrop{background:#29122580}
+.evaAccount form{display:grid;gap:16px;text-align:left}
+.evaAccount h2{font:400 30px/1.1 EvaSerif,Georgia,serif;letter-spacing:-.035em;margin:0}
+.evaAccount p,.evaAccount label{font:400 16px/1.5 var(--system),sans-serif;margin:0;overflow-wrap:anywhere}
+.evaAccount .fine{font-size:14px;color:#684959}
+.evaAccount input:not([type=checkbox]){display:block;width:100%;padding:12px;border-radius:12px;margin-top:6px;font-size:18px;border:1px solid #94657a;background:white;color:inherit}
+.evaAccount input[inputmode=numeric]{text-align:center;letter-spacing:.3em;font-size:24px}
+.evaAccount input[type=checkbox]{width:20px;height:20px;vertical-align:middle;accent-color:#a51f50}
+.evaAccount .acctRow{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap}
+.evaAccount button{min-height:44px}
+.evaAccount [role=alert]:empty{display:none}
+.evaAccount [role=alert],.trialTabs .syncIssue{color:#9d133c}
+.evaAccount form[inert]{opacity:.72;cursor:progress}
+.trialTabs #accountControl{margin-left:auto;color:#91224b}
+@media(max-width:420px){
+ .trialTabs:has(#accountControl){gap:8px;padding-inline:3%;justify-content:space-between}
+ .trialTabs #accountControl{margin:0}
+ .trialTabs:has(#accountControl) button{font-size:13px}
+}

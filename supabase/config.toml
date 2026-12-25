@@ -1,0 +1,4 @@
+project_id = "evahealth"
+[functions.delete-eva-account]
+# The function calls auth.getUser(jwt) before processing the one-time code.
+verify_jwt = false

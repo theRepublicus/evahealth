@@ -7,7 +7,7 @@ function planDay(offset=0){
 }
 function followList(){
  try{
-  const rows=JSON.parse(localStorage.getItem(followKey)||'[]')
+  const rows=JSON.parse(localStorage.getItem(evaAccount.deviceKey(followKey))||'[]')
   return rows.filter(r=>typeof r?.key==='string'&&[r.day,r.due].every(v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v))).sort((a,b)=>a.due.localeCompare(b.due))
  }catch{return []}
 }
@@ -43,7 +43,7 @@ function removeFollow(id,n){
 function storeFollow(key,entry,s){
  const list=followList().filter(r=>r.key!==key)
  if(entry)list.push(entry)
- try{localStorage.setItem(followKey,JSON.stringify(list))}
+ try{localStorage.setItem(evaAccount.deviceKey(followKey),JSON.stringify(list))}
  catch{return toast('Could not save changes on this device.')}
  if(mode==='detail'){
   refreshSite(s)

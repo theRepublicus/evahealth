@@ -49,7 +49,8 @@ bundle='const eligibilityBriefs='+json.dumps(json.loads(read('eligibility-briefs
 version=hashlib.sha256(bundle.encode()).hexdigest()[:16]
 (root/'finder-app.js').write_text(bundle)
 from browse import dropdown
-startup='<script>'+dropdown()+'</script><script defer src="/explore.js"></script><script data-app="./finder-app.js?v='+version+'">'+read('start.js').replace('STEPS_VERSION',hashlib.sha256(read('next-steps.js').encode()).hexdigest()[:16])+'</script>'
+html=html.replace('ACCOUNT_STYLE',hashlib.sha256(read('account.css').encode()).hexdigest()[:16])
+startup='<script>'+dropdown()+'</script><script defer src="/explore.js"></script><script data-app="./finder-app.js?v='+version+'">'+read('start.js').replace('ACCOUNT_VERSION',hashlib.sha256(read('account.js').encode()).hexdigest()[:16]).replace('STEPS_VERSION',hashlib.sha256(read('next-steps.js').encode()).hexdigest()[:16])+'</script>'
 html=html.replace('</body>',startup+'</body>')
 # Direct study links need the finder immediately, unlike the homepage.
 finder_preload=f'<link rel="preload" as="script" fetchpriority="high" href="./finder-app.js?v={version}">'
