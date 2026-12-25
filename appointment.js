@@ -18,7 +18,7 @@ async function appointmentPDF(studies,sites,shared,includeChecks){
    return {req,state,answer:shared.has(i)?answerName(i):''}
   })
   if(!checks.length)checks.push({req:audience(s)||'Check full criteria with the study team.',state:'Review'})
-  return {s,checks,site:site?unnamedSite(site)?siteLabel(site):[siteLabel(site),site.city,site.state].filter(Boolean).join(', '):'Site to confirm',
+  return {s,checks,site:handoutLocation(s,site),
    totals:!rows.length?'Manual review':includeChecks?matches.length+' match / '+failed.length+' differ / '+pending+' to check':'Criteria only'}
  })
  function wrap(s,width,size,font=normal){

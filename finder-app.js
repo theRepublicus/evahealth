@@ -723,9 +723,14 @@ function visitPanel(s){
 // Public domain Natural Earth coastline, 1:110m. Positions are approximate, rendered locally.
 function drawVisitMap(box,id){
  const s=findStudy(id), a=accessFor(s)
- const entries=s.sites.map((l,i)=>({label:siteText(l)+' · '+l.review.label,point:sitePoint(l),index:i}))
+ const entries=s.sites.flatMap((l,i)=>namedLocation(l)?[{label:siteText(l)+' · '+l.review.label,point:sitePoint(l),index:i}]:[])
  for(const sat of a?.satellites||[]){
+  if(!s.sites.some(l=>namedLocation(l)&&siteLabel(l)===sat.primary))continue
   entries.push({label:sat.name+' · Satellite of '+sat.primary,point:postalPoints[sat.postcode],sat})
+ }
+ if(!entries.length){
+  box.textContent='No hospital to map. Ask the study team to confirm the location before travelling.'
+  return
  }
  const xy=([lat,lon])=>[(lon-110)*8,(-lat-8)*9]
  const dot=(point,colour,r)=>{const [x,y]=xy(point);return `<circle cx="${x}" cy="${y}" r="${r}" stroke="white" stroke-width="2" fill="${colour}"/>`}
@@ -1018,7 +1023,7 @@ function hospitalImage(l,deferPhoto=false){
  const photo=l.local?[null,l.local.photo]:/moorabbin|east melbourne|mount kuring gai|mount druitt/.test(key)?null:hospitalPhotos.find(([pattern])=>pattern.test(key))
  return `<span class="hospitalThumb" aria-hidden="true"><svg viewBox="0 0 64 52" fill="none"><path fill="#d1e1f6" d="M0 0h64v52H0z"/><circle cx="51" cy="11" r="6" fill="#fff3c9"/><path fill="#7589ac" d="M6 23h52v23H6z"/><path fill="#fff" d="M20 10h24v36H20z"/><path stroke="#be3563" stroke-width="3" d="M32 14v10m-5-5h10"/><path stroke="#badef5" stroke-width="4" stroke-dasharray="5 3" d="M9 30h48M9 37h48"/><path fill="#455478" d="M27 38h10v9H27z"/><path stroke="#8296ab" stroke-width="2" d="M0 47h64"/></svg>${photo?`<img loading="lazy" alt="" ${deferPhoto?'data-src':'src'}="/fast/thumb-${photo[1]}.webp" onerror="this.remove()">`:''}</span>`
 }
-function siteText(l){return [siteLabel(l),...(unnamedSite(l)?[]:[l.city,l.state]),originCode()?kmLabel(siteKm(l)):''].filter(Boolean).join(' · ')}
+function siteText(l){return [siteLabel(l),...(unnamedSite(l)?[]:[l.city,l.state]),originCode()&&namedLocation(l)?kmLabel(siteKm(l)):''].filter(Boolean).join(' · ')}
 const motionPreference=matchMedia("(prefers-reduced-motion: reduce)")
 const fixedSites=new Map()
 
@@ -1034,9 +1039,16 @@ if(opened.id&&location.hash){
 function isFixed(s){
  return chosen.has(s.id)&&fixedSites.get(s.id)===selected(s)
 }
+function handoutLocation(s,l){
+ if(!l)return 'Site to confirm'
+ const status=!l.review.available?l.review.label:unnamedSite(l)?'Hospital unconfirmed':!l.state?'Location unconfirmed':verifiedSite(s,l)?'Confirm current places':'Places unconfirmed'
+ const place=unnamedSite(l)?siteLabel(l):[siteLabel(l),l.city,l.state].filter(Boolean).join(', ')
+ return status+' · '+place
+}
 function rotateOptions(s){
  const nearby=mode==="detail"?ordered(s):cardSites(s).filter(l=>!limOnly||book||verifiedSite(s,l))
- return nearby.includes(selected(s))?nearby:ordered(s)
+ const choices=nearby.filter(namedLocation)
+ return choices.includes(selected(s))?choices:[]
 }
 function refreshSite(s){
  const panel=$('#studySites')
@@ -1056,6 +1068,7 @@ function chooseSite(id,n){
 }
 function moveStudySite(direction){
  const s=findStudy(focused),sites=rotateOptions(s)
+ if(!sites.length)return
  const i=sites.indexOf(selected(s))
  chosen.set(s.id,sites[i<0?0:(i+direction+sites.length)%sites.length])
  fixedSites.set(s.id,chosen.get(s.id))
@@ -1256,7 +1269,7 @@ function sitePanel(s){
  const l=selected(s),sites=ordered(s),nearby=rotateOptions(s),index=nearby.indexOf(l)
  return `<div class="locationHead"><h2>Study site</h2>
  ${nearby.length>1?`<div class="siteArrows"><button aria-label="Previous site" onclick="moveStudySite(-1)">‹</button><span>${index+1} / ${nearby.length}</span><button aria-label="Next site" onclick="moveStudySite(1)">›</button></div>`:''}</div>
- <div aria-live="polite" aria-atomic="true"><div class="siteIdentity">${hospitalImage(l)}<div><b>${esc(siteLabel(l))}</b><div>${unnamedSite(l)?'':esc([l.city,l.state].filter(Boolean).join(', '))} ${distanceBadge(l)}</div>${siteSource(l)}</div></div></div>
+ <div aria-live="polite" aria-atomic="true"><div class="siteIdentity">${hospitalImage(l)}<div><b>${esc(siteLabel(l))}</b><div>${unnamedSite(l)?'':esc([l.city,l.state].filter(Boolean).join(', '))} ${namedLocation(l)?distanceBadge(l):''}</div>${siteSource(l)}</div></div></div>
  <div class="openingNote">${verifiedSite(s,l)?'Ask the team if this site has places available.':isANZ(s.id)?'Ask the team which locations have places.':'Ask Eva to check local availability.'}</div>
  <div class="applyDock"><button class="primary" id="contact" onclick="enquiry('${s.id}')">${verifiedSite(s,l)?'Contact study team':'Request status'} →</button>
  <small id="contactHint"></small></div>
@@ -1778,7 +1791,7 @@ function brief(ids,appointment=false){
  ${appointment?`<p>Choose up to four studies for one A4 page in English.</p>
  <label class="shareAnswer"><input type="checkbox" id="shareChecks" checked> Include how my answers match each study</label>
  <small>Match results can reveal health information. Only tick the answers below if you want to include their exact values.</small>`:`<p>Hospital details are included. Nothing is sent automatically.</p>`}
- ${studies.map((s,i)=>`<label class="pdfTrial">${multiple?`<input type="checkbox" name="trial" value="${s.id}" ${!appointment||i<4?'checked':''}>`:''}<span><b>${esc(s.name)}</b><br>${esc(siteText(sites.get(s.id)))}</span></label>`).join('')}
+ ${studies.map((s,i)=>`<label class="pdfTrial">${multiple?`<input type="checkbox" name="trial" value="${s.id}" ${!appointment||i<4?'checked':''}>`:''}<span><b>${esc(s.name)}</b><br>${esc(handoutLocation(s,sites.get(s.id)))}</span></label>`).join('')}
  ${fields.length?`<details class="pdfAnswers"><summary>Include my answers (optional)</summary>${fields.map(i=>`<label class="shareAnswer"><input type="checkbox" name="answer" value="${i}"> ${esc(sharedFields[i]||quiz[i][0])} · ${esc(answerName(+i))}</label>`).join('')}</details>`:''}
  <button class="primary" id="createPDF">Download PDF ↓</button><div id="pdfNote" role="status"></div>`)
  const selection=()=>multiple?studies.filter(s=>modal.querySelector('input[value="'+s.id+'"]').checked):studies
@@ -1809,9 +1822,9 @@ function brief(ids,appointment=false){
  const share=appointment&&$('#shareChecks').checked
  const initial=JSON.stringify(answers)
  try{
- if(!window.downloadReal)await new Promise((resolve,reject)=>{const el=document.createElement('script');el.src='./pdf-tools.js?v=e87d3927';el.onload=resolve;el.onerror=reject;document.body.append(el)})
+ if(!window.downloadReal)await new Promise((resolve,reject)=>{const el=document.createElement('script');el.src='./pdf-tools.js?v=location2';el.onload=resolve;el.onerror=reject;document.body.append(el)})
  if(appointment){
-  if(!window.appointmentPDF)await new Promise((resolve,reject)=>{const el=document.createElement('script');el.src='./appointment.js?v=1';el.onload=resolve;el.onerror=reject;document.body.append(el)})
+  if(!window.appointmentPDF)await new Promise((resolve,reject)=>{const el=document.createElement('script');el.src='./appointment.js?v=2';el.onload=resolve;el.onerror=reject;document.body.append(el)})
   if(!button.isConnected||!modal.open)return
   if(JSON.stringify(answers)!==initial){modal.close();brief(ids,true);return}
   await appointmentPDF(picked,sites,exact,share)

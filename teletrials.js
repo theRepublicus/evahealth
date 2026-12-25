@@ -40,9 +40,14 @@ function visitPanel(s){
 // Public domain Natural Earth coastline, 1:110m. Positions are approximate, rendered locally.
 function drawVisitMap(box,id){
  const s=findStudy(id), a=accessFor(s)
- const entries=s.sites.map((l,i)=>({label:siteText(l)+' · '+l.review.label,point:sitePoint(l),index:i}))
+ const entries=s.sites.flatMap((l,i)=>namedLocation(l)?[{label:siteText(l)+' · '+l.review.label,point:sitePoint(l),index:i}]:[])
  for(const sat of a?.satellites||[]){
+  if(!s.sites.some(l=>namedLocation(l)&&siteLabel(l)===sat.primary))continue
   entries.push({label:sat.name+' · Satellite of '+sat.primary,point:postalPoints[sat.postcode],sat})
+ }
+ if(!entries.length){
+  box.textContent='No hospital to map. Ask the study team to confirm the location before travelling.'
+  return
  }
  const xy=([lat,lon])=>[(lon-110)*8,(-lat-8)*9]
  const dot=(point,colour,r)=>{const [x,y]=xy(point);return `<circle cx="${x}" cy="${y}" r="${r}" stroke="white" stroke-width="2" fill="${colour}"/>`}

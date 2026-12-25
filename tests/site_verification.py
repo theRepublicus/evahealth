@@ -31,6 +31,18 @@ with sync_playwright() as p:
   page.click('#sites summary')
   expect(page.locator('.siteSelect')).to_have_count(7)
   expect(page.locator('#sites')).to_contain_text('Conflicting reports')
+  page.evaluate("""()=>{
+    const s=findStudy(focused),box=document.createElement('details')
+    drawVisitMap(box,s.id)
+    if(box.querySelectorAll('option').length!==2||/Austin|Sydney/.test(box.innerText))throw Error('unconfirmed map sites')
+    const hidden=findStudy('NCT05123482')
+    drawVisitMap(box,hidden.id)
+    if(box.querySelector('select')||!box.textContent.includes('No hospital'))throw Error('placeholder map')
+  }""")
+  page.locator('.siteSelect').filter(has_text='Austin').click()
+  assert page.evaluate("handoutLocation(findStudy(focused),selected(findStudy(focused)))").startswith('Conflicting reports')
+  assert page.evaluate("rotateOptions(findStudy(focused)).length")==0
+  page.click('#sites summary')
   page.locator('.siteSelect').filter(has_text='Sydney').click()
   expect(page.locator('.siteIdentity')).to_contain_text('Hospital name unconfirmed')
   assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
