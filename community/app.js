@@ -34,9 +34,9 @@ const REASON = { danger: 'Someone may be in danger', private: 'Shows private det
 
 function chrome(path, sp) {
   document.body.classList.toggle('in', !!me);
-  $('#top').innerHTML = `<div><a class="logo" href="${path === '/' ? '/' : '/community/'}" aria-label="${path === '/' ? 'Eva home' : 'Community conversations'}"><svg width="35" height="35" viewBox="-22 -22 44 44" aria-hidden="true">${flower(8, '#f15b72', '#ffbf64')}</svg>eva</a><form id="find" role="search">${ic('search')}<input name="q" type="search" aria-label="Search the community" placeholder="Search" maxlength="80" value="${esc(here() === '/search' ? draft.get('search').q || '' : '')}"></form>${me ? `${path === '/' || path === '/conversations' || sp || path === '/new' ? '' : `<a class="btn wide" href="/community/new">${ic('plus')}Post</a>`}<a class="btn ib dot wide" href="/community/inbox" aria-label="Inbox${info.unread ? ', ' + info.unread + ' with new replies' : ''}">${ic('bell')}${info.unread ? `<b>${info.unread}</b>` : ''}</a><a class="wide" href="/community/?u=${encodeURIComponent(me.name)}" aria-label="Your profile">${av(me.name, '', me.look)}</a>` : `<a class="btn txt" href="/community/signin">Sign in</a>`}</div>`;
+  $('#top').innerHTML = `<div><a class="logo" href="${path === '/' ? '/' : '/community/'}" aria-label="${path === '/' ? 'Eva home' : 'Community conversations'}"><svg width="35" height="35" viewBox="-22 -22 44 44" aria-hidden="true">${flower(8, '#f15b72', '#ffbf64')}</svg>eva</a><form id="find" role="search">${ic('search')}<input name="q" type="search" aria-label="Search the community" placeholder="Search" maxlength="80" value="${esc(here() === '/search' ? draft.get('search').q || '' : '')}"></form>${me ? `${path === '/' || path === '/spaces' || path === '/conversations' || sp || path === '/new' ? '' : `<a class="btn wide" href="/community/new">${ic('plus')}Post</a>`}<a class="btn ib dot wide" href="/community/inbox" aria-label="Inbox${info.unread ? ', ' + info.unread + ' with new replies' : ''}">${ic('bell')}${info.unread ? `<b>${info.unread}</b>` : ''}</a><a class="wide" href="/community/?u=${encodeURIComponent(me.name)}" aria-label="Your profile">${av(me.name, '', me.look)}</a>` : `<a class="btn txt" href="/community/signin">Sign in</a>`}</div>`;
   const phonePath = /^\/(conversations|search)$/.test(path) ? '/' : /^\/(review|saved|edit|comfort)$/.test(path) && me ? '/u/' + encodeURIComponent(me.name) : path, cu = c => c ? ' aria-current="page"' : '';
-  $('#side').innerHTML = `<a href="/community/"${cu(path === '/' || path === '/conversations')}>${ic('home')}Conversations</a>${me?.reviewer ? `<a href="/community/review"${cu(path === '/review')}>${ic('shield')}Review queue<span class="n">${info.queue || ''}</span></a>` : ''}${me ? `<a href="/community/saved"${cu(path === '/saved')}>${ic('mark')}Saved</a>` : ''}<h2>Spaces</h2>${info.spaces.map(s => `<a href="/community/s/${s.id}"${cu(sp === s.id)}>${petal(s.id)}${esc(s.name.replace('Money, travel and', 'Money and'))}<span class="n">${s.count > 4 ? s.count : ''}</span></a>`).join('')}`;
+  $('#side').innerHTML = `<a href="/community/"${cu(path === '/')}>${ic('home')}All categories</a><a href="/community/conversations"${cu(path === '/conversations')}>${ic('list')}All conversations</a>${me?.reviewer ? `<a href="/community/review"${cu(path === '/review')}>${ic('shield')}Review queue<span class="n">${info.queue || ''}</span></a>` : ''}${me ? `<a href="/community/saved"${cu(path === '/saved')}>${ic('mark')}Saved</a>` : ''}<h2>Categories</h2>${info.spaces.map(s => `<a href="/community/s/${s.id}"${cu(sp === s.id)}>${petal(s.id)}${esc(s.name.replace('Money, travel and', 'Money and'))}<span class="n">${s.count > 4 ? s.count : ''}</span></a>`).join('')}`;
   $('#tabs').innerHTML = !me ? '' : [['/', 'home', 'Home'], ['/new', 'plus', 'Post'], ['/inbox', 'bell', 'Inbox'], ['/u/' + encodeURIComponent(me.name), 'user', 'You']].map(([u, i, t]) => `<a href="${publicURL(u)}"${cu(phonePath === u)} aria-label="${t}${i === 'bell' && info.unread ? `, ${info.unread} new` : i === 'user' && info.queue ? `, ${info.queue} to review` : ''}"><span class="dot">${i === 'user' && me ? av(me.name, '', me.look) : ic(i)}${i === 'bell' && info.unread ? `<b>${info.unread}</b>` : i === 'user' && info.queue ? `<b>${info.queue}</b>` : ''}</span>${t}</a>`).join('');
 }
 const howCard = () => '<section class="how"><h2>Look out for each other</h2><p>If a post worries you, report it. Three reports hide a post until we check it.</p><a href="/community/guidelines">Read the guidelines</a></section>';
@@ -48,10 +48,46 @@ const lines = l => `<div class="lines">${l.map(([u, i, t, n]) => `<a href="${pub
 function afterPaint(visit, task) {
   requestAnimationFrame(() => setTimeout(() => { if (visit === seq) task(); }, 0));
 }
-const home = () => feed('');
+function categoryRows(space, posts) {
+  if (!posts.length) return `<a class="boardEmpty" href="/community/new?space=${space.id}">Start the first conversation</a>`;
+  return posts.map(p => `<a class="boardPost" href="/community/?t=${esc(p.id)}">
+    <span>${esc(p.title)}${p.fresh ? ` <span class="nw">${p.fresh} new</span>` : ''}</span>
+    <small>${plural(p.replies, 'reply')}</small></a>`).join('');
+}
+async function home() {
+  const visit = seq;
+  const spaces = info.spaces;
+  M.innerHTML = `<div class="boardTop"><h1>Breast cancer forums</h1>
+    <div class="boardActions"><a href="/community/conversations">All conversations</a>
+    <a class="btn go" href="/community/new">${ic('plus')}Start a conversation</a></div></div>
+    <div class="boards">${spaces.map(s => `<section>
+      <h2><a href="/community/s/${s.id}">${petal(s.id)}<span>${esc(s.name)}</span>
+      <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a></h2>
+      <div class="boardRows" aria-busy="true"><span class="boardLoading">Loading discussions…</span></div>
+    </section>`).join('')}</div>
+    <div class="boardLinks"><a href="/community/guidelines">Community guidelines</a>
+    ${me ? '<a href="/community/saved">Saved</a>' : ''}
+    ${me?.reviewer ? '<a href="/community/review">Review queue</a>' : ''}</div>`;
+  const rows = M.querySelectorAll('.boardRows');
+  // One feed request covers small forums. Only fetch missing previews if paginated.
+  const page = await call('feed').catch(() => null);
+  if (seq !== visit) return;
+  spaces.forEach(async (s, i) => {
+    const el = rows[i];
+    let posts = page?.items.filter(p => p.space === s.id).slice(0, 3);
+    if (page?.next && posts.length < 3) {
+      const extra = await call('feed?space=' + s.id).catch(() => null);
+      if (visit !== seq) return;
+      posts = extra ? extra.items.slice(0, 3) : posts.length ? posts : null;
+    }
+    el.innerHTML = posts ? categoryRows(s, posts) : `<a class="boardEmpty" href="/community/s/${s.id}">View discussions</a>`;
+    el.removeAttribute('aria-busy');
+  });
+  return 'Breast cancer forums';
+}
 function feedHeader(s) {
   const topics = info.spaces.map(x => `<option value="${x.id}"${s?.id === x.id ? ' selected' : ''}>${esc(x.name)}</option>`).join('');
-  return `<div class="feedHead"><h1>${s ? esc(s.name) : 'Breast cancer conversations'}</h1>
+  return `<div class="crumb"><a href="/community/">All categories</a></div><div class="feedHead"><h1>${s ? esc(s.name) : 'Breast cancer conversations'}</h1>
     <div class="feedActions"><select id="topic" aria-label="Browse topics"><option value="">All topics</option>${topics}</select>
     <a class="btn go" href="/community/new${s ? '?space=' + s.id : ''}">${ic('plus')}Start a conversation</a></div></div>`;
 }
@@ -68,16 +104,12 @@ async function feed(sp) {
   const sortMenu = $('#feedSort');
   if (sortMenu) sortMenu.onchange = () => go(link(sortMenu.value)).then(() => $('#feedSort')?.focus());
   const topic = $('#topic');
-  if (topic) topic.onchange = () => go(topic.value ? '/s/' + topic.value : '/');
+  if (topic) topic.onchange = () => go(topic.value ? '/s/' + topic.value : '/conversations');
   const more = n => { $('#more').innerHTML = n ? '<br><button>Show more</button>' : ''; const b = $('#more button'); if (b) b.onclick = async () => { b.disabled = true; try { const x = await get(n); const had = $('#list').children.length; $('#list').insertAdjacentHTML('beforeend', x.items.map(p => row(p, sp)).join('')); $('#list').children[had]?.querySelector('h3 a').focus(); more(x.next); } catch (e) { b.disabled = false; toast(e.message); } }; }; more(d.next);
   $('#rail').innerHTML = (s ? starters(sp, d.items) : '') + (s ? howLink : howCard());
   afterPaint(visit, () => {
     if (sort !== 'unanswered') call('feed?sort=unanswered&space=' + (sp || '')).then(un => {
       if (seq === visit) $('#rail').insertAdjacentHTML('afterbegin', helpful('Waiting for a reply', un.items.filter(x => !d.items.some(y => y.id === x.id)).slice(0, 3)));
-    }).catch(() => {});
-    if (s && !d.next && d.items.length < 4) call('feed').then(all => {
-      const elsewhere = all.items.filter(x => x.space !== sp).slice(0, 3);
-      if (seq === visit && elsewhere.length) M.insertAdjacentHTML('beforeend', `<section><h2>Active in other spaces</h2>${elsewhere.map(p => row(p)).join('')}</section>`);
     }).catch(() => {});
   });
   const w = $('#who'); if (w) w.onchange = () => { const x = new URLSearchParams(location.search); w.value ? x.set('role', w.value) : x.delete('role'); go(base + (x.size ? '?' + x : '')).then(() => $('#who')?.focus()); };
@@ -109,7 +141,7 @@ function replyHash(id) {
 }
 async function thread(id) {
   cur = await call('thread/' + encodeURIComponent(id)); order = 'old'; const p = cur, notes = note ? Safety.card(note) : ''; note = ''; const d = draft.get(id), s = space(p.space);
-  M.innerHTML = `<div class="crumb"><a href="/community/">Conversations</a><span aria-hidden="true">/</span><a href="/community/s/${p.space}">${esc(s.name)}</a></div><article class="card"><h1>${esc(p.title)}</h1>${by(p)}${p.body ? `<div class="body">${esc(p.body)}</div>` : ''}${urgent(p)}${acts(p, true)}</article>${notes}${best(p)}<div class="hd" id="rh" tabindex="-1"><h2>${p.replies.length ? plural(p.replies.length, 'reply') : 'No replies yet'}</h2><div class="acts rt">${p.replies.some(isNew) ? '<button class="txt" data-jump>Jump to new</button>' : p.replies.length > 10 ? '<button class="txt" data-latest>Jump to latest</button>' : ''}${p.replies.length > 2 ? '<label class="ord">Sort <select id="ord"><option value="old">Oldest first</option><option value="top">Most helpful</option></select></label>' : ''}${me ? `<button data-follow aria-pressed="${p.following}">${ic('bell')}<span>${p.following ? 'Following' : 'Follow'}</span></button>` : ''}</div></div><div id="reps"></div>${p.gone ? '<p class="note jn">The author deleted this post, so it is closed to new replies. Other people\'s replies are still here.</p>' : me ? `<form id="reply" class="card" data-f="replies"><div id="qt"></div><label><span id="rl">Add a reply</span><textarea name="body" required minlength="2" maxlength="4000" placeholder="Share what helped you, or just say you're here">${esc(d.body || '')}</textarea></label><p class="err" role="alert"></p><div class="hd"><small>Anyone can read this. <span class="left"></span></small><button class="go">Post reply</button></div></form><button id="say" data-write>${ic('reply')}Add a reply</button>` : `<div id="reply" tabindex="-1" class="card jn"><h2>Been through something similar?</h2><p>Join to reply. No email or real name needed.</p><div class="acts"><a class="btn go" href="/community/join">Join the community</a><a class="btn txt" href="/community/signin">Sign in</a></div></div>`}`;
+  M.innerHTML = `<div class="crumb"><a href="/community/">All categories</a><span aria-hidden="true">/</span><a href="/community/s/${p.space}">${esc(s.name)}</a></div><article class="card"><h1>${esc(p.title)}</h1>${by(p)}${p.body ? `<div class="body">${esc(p.body)}</div>` : ''}${urgent(p)}${acts(p, true)}</article>${notes}${best(p)}<div class="hd" id="rh" tabindex="-1"><h2>${p.replies.length ? plural(p.replies.length, 'reply') : 'No replies yet'}</h2><div class="acts rt">${p.replies.some(isNew) ? '<button class="txt" data-jump>Jump to new</button>' : p.replies.length > 10 ? '<button class="txt" data-latest>Jump to latest</button>' : ''}${p.replies.length > 2 ? '<label class="ord">Sort <select id="ord"><option value="old">Oldest first</option><option value="top">Most helpful</option></select></label>' : ''}${me ? `<button data-follow aria-pressed="${p.following}">${ic('bell')}<span>${p.following ? 'Following' : 'Follow'}</span></button>` : ''}</div></div><div id="reps"></div>${p.gone ? '<p class="note jn">The author deleted this post, so it is closed to new replies. Other people\'s replies are still here.</p>' : me ? `<form id="reply" class="card" data-f="replies"><div id="qt"></div><label><span id="rl">Add a reply</span><textarea name="body" required minlength="2" maxlength="4000" placeholder="Share what helped you, or just say you're here">${esc(d.body || '')}</textarea></label><p class="err" role="alert"></p><div class="hd"><small>Anyone can read this. <span class="left"></span></small><button class="go">Post reply</button></div></form><button id="say" data-write>${ic('reply')}Add a reply</button>` : `<div id="reply" tabindex="-1" class="card jn"><h2>Been through something similar?</h2><p>Join to reply. No email or real name needed.</p><div class="acts"><a class="btn go" href="/community/join">Join the community</a><a class="btn txt" href="/community/signin">Sign in</a></div></div>`}`;
   const ppl = [...new Map([p, ...p.replies].filter(x => !x.gone).map(x => [x.name, x])).values()]; $('#rail').innerHTML = `<section class="nophone"><h2>In this conversation</h2><div class="ppl">${ppl.slice(0, 12).map(x => `<a href="/community/?u=${encodeURIComponent(x.name)}">${av(x.name, '', x.look)}<span>${esc(x.name)}<small>${esc((x.host ? 'Automated host' : x.role) || 'Member')}</small></span></a>`).join('')}</div></section>` + helpful('More in ' + esc(s.name), p.related); replies(); if ($('#ord')) $('#ord').onchange = e => { order = e.target.value; replies(); }; if (me && d.quote) quote(d.quote); watch?.disconnect(); if ($('#reply')) { watch = new IntersectionObserver(([e]) => document.body.classList.toggle('replying', e.isIntersecting)); watch.observe($('#reply')); const top = $('main article.card>.acts'); if (top) { seen?.disconnect(); seen = new IntersectionObserver(([e]) => document.body.classList.toggle('opening', e.isIntersecting || e.boundingClientRect.top > 0)); seen.observe(top); } } if (p.seen) refresh();
   const hash = location.hash;
   const hits = p.replies.filter(r => hash === '#r-' + r.id || hash === '#' + r.id.slice(0,8));
@@ -139,7 +171,7 @@ const V = {
   edit() { if (!me) return V.join(); $('#rail').innerHTML = ''; const mineLook = me.look >= 0 ? me.look : lookOf(me.name); M.innerHTML = PROFILE(mineLook); return 'Edit profile'; },
   privacy() { M.innerHTML = `<h1>Your privacy here</h1><p class="note">A lawyer has not checked this page yet.</p>${[['What we keep', 'Your username, your role and profile if you add them, your posts, and what you react to, follow, save, report or mute. Your sign-in key is stored in scrambled form, so we can never read it.'], ['What we never ask for', 'Your email, your real name, your phone number or your date of birth.'], ['Who can read your posts', 'Anyone. Posts can reveal health information, and people may copy them. We ask search engines not to list this site.'], ['What stays on your device', 'Your sign-in, so you stay signed in, plus your text size and colours. Drafts last until you close the tab. Signing out clears your sign-in and drafts.'], ['Visit counts','We count forum visits, conversations opened and trial details viewed once per tab visit. Only daily totals are saved. We exclude posts, links, names and health answers. Your tab remembers which actions to count for 30 minutes.'], ['Who runs things', 'Three reports hide a post until we check it. We can also remove a post or close an account when the law or safety requires it.'], ['Leaving', 'Delete any post at any time, or your whole account from your profile. Backup copies may last up to 30 days. We keep a scrambled copy of your old username so nobody else can use it.']].map(([h, t]) => `<h2 class="gap">${h}</h2><p>${t}</p>`).join('')}`; return 'Privacy'; },
   comfort() { const c = document.documentElement.classList, seg = (n, t, o, v) => `<fieldset class="seg s3"><legend>${t}</legend>${o.map(([k, l]) => `<label><input type="radio" name="${n}" value="${k}"${k === v ? ' checked' : ''}>${l}</label>`).join('')}</fieldset>`; let t = ''; try { t = localStorage.getItem('eva-theme') || ''; } catch {} M.innerHTML = `<h1>Reading comfort</h1><p class="m">Saved on this device.</p><form id="cf">${seg('size', 'Text size', [['', 'Standard'], ['l', 'Large'], ['xl', 'Larger']], c.contains('size-xl') ? 'xl' : c.contains('size-l') ? 'l' : '')}${seg('theme', 'Colours', [['', 'Light'], ['dark', 'Dark']], t === 'dark' ? t : '')}</form><div class="card"><h2>How it looks</h2><p>Share what helped you. Leave treatment decisions to each person and their care team.</p><small>From the community guidelines</small></div>`; return 'Reading comfort'; },
-  spaces() { $('#rail').innerHTML = howCard(); M.innerHTML = `<h1>Spaces</h1><h2 class="vh">All spaces</h2>${info.spaces.map(s => `<article class="row">${petal(s.id, 'av')}<div><h3><a href="/community/s/${s.id}">${esc(s.name)}</a></h3><p>${esc(s.about)}</p>${s.count ? `<div class="meta"><span>${plural(s.count, 'conversation')}</span>${s.active ? `<span>Active ${ago(s.active)}</span>` : ''}</div>` : ''}</div></article>`).join('')}<h2 class="gap">Community</h2>${lines([['/guidelines', 'shield', 'Guidelines', 'How we look after each other'], ['/privacy', 'user', 'Privacy', 'What we keep and who can read it'], ['/comfort', 'eye', 'Reading comfort', 'Text size and dark mode']])}`; return 'Spaces'; },
+  spaces: home,
   async saved() { if (!me) return V.join(); const l = await call('saved'); M.innerHTML = `<h1>Saved</h1><p class="m">Only you can see this list.</p><h2 class="vh">Posts</h2>${l.map(x => `<article class="rep"><small>${x.parent ? 'Reply' : 'Post'} by ${esc(x.name)}</small><h3><a href="/community/?t=${x.thread_id}${x.parent ? '#r-' + x.id : ''}">${esc(x.thread)}</a></h3><p class="m">${esc(x.body)}</p></article>`).join('') || empty('Nothing saved yet', 'Choose More, then Save, on any reply, or Save on a post. It helps before an appointment.')}`; return 'Saved'; },
   decisions: () => swap('/guidelines'), help: () => swap('/'), words: () => swap('/'), questions: () => swap('/'),
   home, conversations: () => feed(''), search: () => feed(''),
@@ -159,6 +191,7 @@ async function route(first) {
   $('#toast').classList.remove('on');
   const n = ++seq, x = here(), [, a, b] = x.split('/'); cur = null;
   if (first !== true) refresh().catch(() => {}); chrome(x, a === 's' ? b : ''); $('#rail').innerHTML = '';
+  document.body.classList.toggle('directory', !a || a === 'spaces' || a === 'home');
   const own = Object.hasOwn(V, a); if (!own || a === 'inbox') M.innerHTML = '<div class="sk"></div>'.repeat(4);
   let t = ''; try { t = a === 't' ? await thread(b) : a === 'u' ? await profile(b) : own && a !== 'mine' ? await V[a]() : a === 's' && !space(b).id || a && a !== 's' ? (M.innerHTML = empty('Page not found', 'It may have moved.', '<a class="btn go" href="/community/">Go home</a>', 'h1'), '') : a === 's' ? await feed(b) : await home(); }
   catch (e) {
