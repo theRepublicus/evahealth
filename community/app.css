@@ -228,6 +228,35 @@ button,.btn,.tile,.chip,.row h3 a,#side a{transition:background-color .12s,color
  #evaFooter .forumSupport{font-size:15px;width:90%}
  #evaFooter .forumSupport strong{font-size:1rem}
 }
+/* Each direct response owns its follow-ups. Keep deeper replies full width. */
+#reps .response{background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin:0 0 18px}
+#reps .rep{padding:18px 20px 10px;margin:0;border:0;border-radius:var(--r)}
+#reps .rep .more{position:absolute;right:12px;top:14px}
+#reps .rep .by{padding-right:46px}
+#reps .rep .acts{gap:4px}
+#reps .rep .acts button[data-quote]{color:var(--link);font-weight:650}
+#reps .rep .to{display:flex;align-items:center;gap:6px;width:fit-content;font-size:.9rem;color:var(--link);padding:8px 0 0}
+#reps .to svg{width:16px;height:16px;flex:none}
+#reps .to:hover{text-decoration:underline}
+#reps .branch{border-top:1px solid var(--line);border-radius:0 0 var(--r) var(--r);background:var(--soft)}
+#reps .branch>summary{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 22px;cursor:pointer;color:var(--link);font-size:.95rem;font-weight:650;list-style:none}
+#reps .branch>summary::-webkit-details-marker{display:none}
+#reps .branch>summary:before{content:'';width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg)}
+#reps .branch[open]>summary:before{transform:rotate(45deg) translateY(-2px)}
+#reps .exchange{margin-left:26px;border-left:2px solid var(--line)}
+#reps .exchange .rep{padding-top:10px;border-radius:0}
+#reps .exchange .rep+.rep{border-top:1px solid var(--line)}
+#reps .exchange .more{top:6px}
+#reps .rep:target,#reps .rep:focus-visible{outline:2px solid var(--link);outline-offset:-2px}
+@media(max-width:760px){
+ #reps .rep{padding:14px 12px 8px}
+ #reps .exchange{margin-left:12px}
+ #reps .branch>summary{padding-inline:18px}
+ #reps .rep .more{right:4px;top:8px}
+ #reps .rep .by{padding-right:36px}
+ #reps .rep .acts button:not(.go){padding-inline:6px}
+ #reps .rep .acts{margin-left:-6px}
+}
 /* Generated homepage footer */
 body #evaFooter{display:block;width:100%;max-width:none;padding:0;background:#381c34;color:#fffaf5;text-align:left;margin:0;font:400 16px/1.5 var(--sys),Arial,sans-serif}
 #evaFooter .closing{display:none;background:linear-gradient(112deg,#fff1e8 15%,#ffe0de 100%);color:#381c34;text-align:center;padding:clamp(46px,5vw,80px) 5%}

@@ -185,9 +185,45 @@ function replies() {
   const t = l.length > 2 && [...l].filter(r => r.helped > 1 && r.name !== cur.name).sort((a, b) => b.helped - a.helped)[0];
   // The reply form can sit under a reply, so step it out before redrawing the list, then put it back.
   const form = $('#reply'), q = $('#qt [data-q]')?.dataset.q; if (form && $('#reps').contains(form)) $('#reps').after(form);
-  const answers = id => cur.replies.filter(r => r.quote === id);
-  const met = new Set([cur.name]), first = r => r.newbie && !met.has(r.name) && !!met.add(r.name);
-  $('#reps').innerHTML = l.map((r, i) => `<article class="rep${isNew(r) ? ' fresh' : ''}" id="r-${r.id}" tabindex="-1">${by({ ...r, newbie: first(r) }, r.name === cur.name, t && t.id === r.id)}${r.quote && order === 'old' && r.quoted && l[i - 1]?.id === r.quote ? `<a class="to" href="#r-${r.quote}">Replying to ${esc(r.quoted.name)}</a>` : r.quote ? (r.quoted ? `<a class="quo" href="#r-${r.quote}"><b>${esc(r.quoted.name)}</b> ${esc(r.quoted.body)}</a>` : '<span class="quo">The post this replies to is no longer here.</span>') : ''}<div class="body">${esc(r.body)}</div>${urgent(r)}${acts(r)}${(x => x.length && !(order === 'old' && x.length === 1 && l[i + 1]?.id === x[0].id) ? `<details class="ans"><summary>${ic('reply')}${x.length === 1 ? `1 answer from ${esc(x[0].name)}` : plural(x.length, 'answer')}</summary>${x.map(y => `<div class="sub">${by(y, y.name === cur.name)}<div class="body">${esc(y.body)}</div>${urgent(y)}<a href="#r-${y.id}">Go to this reply</a></div>`).join('')}</details>` : '')(answers(r.id))}</article>`).join('');
+  // Keep a single reading column within each branch, even for long exchanges.
+  const posts = new Map(cur.replies.map(r => [r.id, r]));
+  const roots = new Map(), groups = new Map();
+  for (const r of cur.replies) {
+    let root = r;
+    const path = new Set();
+    while (posts.has(root.quote) && !roots.has(root.id) && !path.has(root.id)) {
+      path.add(root.id);
+      root = posts.get(root.quote);
+    }
+    root = roots.get(root.id) || root;
+    roots.set(root.id, root);
+    for (const id of path) roots.set(id, root);
+    if (!groups.has(root.id)) groups.set(root.id, []);
+    if (r !== root) groups.get(root.id).push(r);
+  }
+  const expanded = new Map([...document.querySelectorAll('#reps .branch')].map(el => [el.dataset.root, el.open]));
+  const met = new Set([cur.name]);
+  function renderReply(r) {
+    const parent = posts.get(r.quote);
+    const context = parent && !parent.gone && parent !== r
+      ? `<a class="to" href="#r-${parent.id}">${ic('reply')}Replying to ${esc(parent.name)}</a>`
+      : r.quote ? '<small>The previous reply is unavailable.</small>' : '';
+    const newbie = r.newbie && !met.has(r.name);
+    met.add(r.name);
+    return `<article class="rep${isNew(r) ? ' fresh' : ''}" id="r-${r.id}" tabindex="-1">
+      ${by({ ...r, newbie }, r.name === cur.name, t && t.id === r.id)}
+      ${context}<div class="body">${esc(r.body)}</div>${urgent(r)}${acts(r)}
+    </article>`;
+  }
+  $('#reps').innerHTML = l.filter(r => groups.has(r.id)).map(r => {
+    const children = groups.get(r.id), fresh = children.filter(isNew).length;
+    const open = expanded.get(r.id) ?? (children.length <= 2 || groups.size === 1);
+    return `<div class="response">${renderReply(r)}${children.length ? `
+      <details class="branch" data-root="${r.id}"${open ? ' open' : ''}>
+        <summary><span>${plural(children.length, 'reply')}</span>${fresh ? `<span class="nw">${fresh} new</span>` : ''}</summary>
+        <div class="exchange">${children.map(renderReply).join('')}</div>
+      </details>` : ''}</div>`;
+  }).join('');
   if (q) quote(q);
 }
 function replyHash(id) {
@@ -207,12 +243,16 @@ async function thread(id) {
   return p.title;
 }
 const save = (n, t) => { const u = URL.createObjectURL(new Blob([t])), l = document.createElement('a'); l.href = u; l.download = n; l.click(); setTimeout(() => URL.revokeObjectURL(u), 1e4); };
-const focusPost = id => { const el = document.getElementById('r-' + id) || M; el.scrollIntoView({ block: el === M ? 'start' : 'center' }); el.focus({ preventScroll: true }); };
+function revealReply(el) {
+  const branch = el && el.closest('.branch');
+  if (branch) branch.open = true;
+}
+const focusPost = id => { const el = document.getElementById('r-' + id) || M; revealReply(el); el.scrollIntoView({ block: el === M ? 'start' : 'center' }); el.focus({ preventScroll: true }); };
 let back = '', pend = null, joinFor = '';
 const finish = async () => { if (pend) await call('react', pend).catch(() => {}); pend = null; };
 const showKey = (h, r) => { const b = back; back = ''; $('#rail').innerHTML = ''; M.innerHTML = `<h1>${h}</h1><p>Save this sign-in key. It's how you get back in on another device, and we can't recover it for you. While you're signed in, you can get a new one from your profile.</p><form id="kf"><label>Username<input name="username" autocomplete="username" readonly value="${esc(r.name)}"></label><label>Sign-in key<input class="key" id="key" name="password" autocomplete="new-password" readonly value="${esc(r.key)}"></label></form><div class="acts"><button data-dl="${esc(r.name)}">Download key</button><button data-copy>Copy key</button></div><br><label class="ck"><input type="checkbox" id="kept"><span>I've saved my key somewhere safe</span></label><div class="acts" id="next" hidden>${b ? `<a class="btn go" href="${esc(publicURL(b))}">${b.endsWith('#reply') ? 'Write your reply' : 'Back to where you were'}</a>` : '<a class="btn go" href="/community/new?title=Hello%2C%20I%E2%80%99m%20new%20here">Say hello</a><a class="btn" href="/community/edit">Choose your flower</a><a class="btn txt" href="/community/">Just read</a>'}</div>`; $('#kept').onchange = e => { $('#next').hidden = !e.target.checked; }; M.focus(); scrollTo(0, 0); };
 const forget = () => { clearReads(); try { localStorage.removeItem('eva-questions'); Object.keys(sessionStorage).filter(k => k.startsWith('d:')).forEach(k => sessionStorage.removeItem(k)); } catch {} };
-const quote = id => { const r = cur.replies.find(x => x.id === id), form = $('#reply'), under = r && document.getElementById('r-' + id); if (!form) return; if (under) under.append(form); else if ($('#reps').contains(form)) $('#reps').after(form); $('#rl').textContent = r ? 'Reply to ' + r.name : 'Add a reply'; $('#qt').innerHTML = r ? `<div class="qt" data-q="${id}"><button type="button" class="txt" data-unquote="${id}">Cancel</button></div>` : ''; };
+const quote = id => { const r = cur.replies.find(x => x.id === id), form = $('#reply'), under = r && document.getElementById('r-' + id); if (!form) return; if (under) { revealReply(under); under.append(form); } else if ($('#reps').contains(form)) $('#reps').after(form); $('#rl').textContent = r ? 'Reply to ' + r.name : 'Add a reply'; $('#qt').innerHTML = r ? `<div class="qt" data-q="${id}"><button type="button" class="txt" data-unquote="${id}">Cancel</button></div>` : ''; };
 const roleSel = v => `<label>Which fits you best? <small>Optional. Shown beside your posts.</small><select name="role">${info.roles.map(r => `<option value="${esc(r)}"${r === v ? ' selected' : ''}>${esc(r || 'Prefer not to say')}</option>`).join('')}</select></label>`;
 const PROFILE = (look, dr = draft.get('profile'), v = dr.look === undefined ? look : +dr.look) => `<h1>Edit profile</h1><form data-f="profile"><fieldset class="looks"><legend>Choose your flower</legend>${PAL.map((_, i) => `<label><input type="radio" name="look" value="${i}"${v === i ? ' checked' : ''} aria-label="Flower ${i + 1}">${av(me.name, '', i)}</label>`).join('')}</fieldset>${roleSel(dr.role ?? me.role)}<label>About you <small>Optional. Anyone can read this.</small><textarea name="bio" maxlength="300">${esc(draft.get('profile').bio ?? me.bio)}</textarea></label><p class="err" role="alert"></p><div class="acts"><button class="go">Save</button><a class="btn" href="/community/?u=${encodeURIComponent(me.name)}">Cancel</a></div></form>`;
 const SPACE = sp => `<label>Space<select name="space" required><option value="">Choose a space</option>${info.spaces.map(s => `<option value="${s.id}"${s.id === sp ? ' selected' : ''}>${esc(s.name)}</option>`).join('')}</select></label>`;
@@ -296,6 +336,7 @@ async function route(first) {
   const fragment = location.hash.slice(1);
   const matches = cur && /^[a-f0-9]{8}$/.test(fragment) ? cur.replies.filter(r => r.id.startsWith(fragment)) : [];
   const el = fragment && document.getElementById(matches.length === 1 ? 'r-' + matches[0].id : fragment);
+  revealReply(el);
   if (el && el.classList.contains('rep')) el.classList.add('linkedReply'); if (el?.id === 'reply') (el.querySelector('textarea') || el).focus({ preventScroll: true }); el ? el.scrollIntoView({ block: el.classList.contains('rep') || a === 'privacy' ? 'start' : 'center' })  : scrollTo(0, first === 'back' ? spots[currentRoute()] || 0 : 0); if (first !== true && el?.id !== 'reply') ((first === 'back' && prev && $(`main a[href="${B}${CSS.escape(prev).replace(/\\/g, '')}"]`)) || M).focus({ preventScroll: true });
 }
 const ask = (h, p, btns) => new Promise(ok => { const d = $('#dlg'); d.innerHTML = `<h2 id="dh">${h}</h2><p>${p}</p>${btns}<button class="txt" data-x="" autofocus>Cancel</button>`; d.onclick = e => { const b = e.target.closest('[data-x]'); if (b) { ok(b.dataset.x); d.close(); } }; d.oncancel = () => ok(''); d.showModal(); });
@@ -309,7 +350,7 @@ document.addEventListener('submit', async e => {
     if (k === 'join') { const r = await call('join', { ...d, agree: !!d.agree }); await refresh(); await finish(); return showKey(`Welcome, ${esc(r.name)}`, r); }
     if (k === 'signin') { await call(k, d); await refresh(); await finish(); const b = back; back = ''; return swap(b || '/'); }
     if (k === 'posts') { draft.set('new'); undo = () => draft.set('new', d); const r = await call(k, d); if (!f.isConnected) return toast('Your post is up.'); note = d.title + '\n' + d.body; return go('/t/' + r.id); }
-    if (k === 'replies') { const id = cur.id, q = $('#qt [data-q]')?.dataset.q; draft.set(id); undo = () => { if (!draft.get(id).body) draft.set(id, { body: d.body, quote: q }); }; const r = await call(k, { body: d.body, parent: id, quote: q }); undo = () => {}; f.reset(); if (!f.isConnected) { toast('Your reply is up.'); if (cur?.id === id && !$('#reply textarea')?.value) await thread(id); return; } try { await thread(id); } catch { return toast('Your reply is up. Refresh the page to see it.'); } if (Safety.card(d.body)) { document.getElementById('r-' + r.id).insertAdjacentHTML('beforebegin', Safety.card(d.body)); $('.safe').scrollIntoView({ block: 'center' }); $('.safe').focus({ preventScroll: true }); } else { focusPost(r.id); toast('Your reply is up.'); } return; }
+    if (k === 'replies') { const id = cur.id, q = $('#qt [data-q]')?.dataset.q; draft.set(id); undo = () => { if (!draft.get(id).body) draft.set(id, { body: d.body, quote: q }); }; const r = await call(k, { body: d.body, parent: id, quote: q }); undo = () => {}; f.reset(); if (!f.isConnected) { toast('Your reply is up.'); if (cur?.id === id && !$('#reply textarea')?.value) await thread(id); return; } try { await thread(id); } catch { return toast('Your reply is up. Refresh the page to see it.'); } revealReply(document.getElementById('r-' + r.id)); if (Safety.card(d.body)) { document.getElementById('r-' + r.id).insertAdjacentHTML('beforebegin', Safety.card(d.body)); $('.safe').scrollIntoView({ block: 'center' }); $('.safe').focus({ preventScroll: true }); } else { focusPost(r.id); toast('Your reply is up.'); } return; }
     if (k === 'edit') { const id = cur.id; await call(k, { post: f.dataset.id, body: d.body }); draft.set('e' + f.dataset.id); if (!f.isConnected) return toast('Saved.'); note = d.body; await thread(id); focusPost(f.dataset.id); return toast('Saved.'); }
     if (k === 'profile') { await call(k, d); draft.set('profile'); await refresh(); await go('/u/' + encodeURIComponent(me.name)); toast('Saved.'); }
   } catch (x) { undo(); er && f.isConnected ? er.textContent = x.message : toast(x.message); } finally { busy(b, false); areas.forEach(x => x.readOnly = false); }
@@ -325,7 +366,9 @@ let st; document.addEventListener('input', e => {
 });
 document.addEventListener('click', async e => {
   for (const x of document.querySelectorAll('.more[open]')) if (!x.contains(e.target)) x.open = false;
-  const a = e.target.closest('a'); if (a && a.origin === location.origin && (a.pathname + '/').startsWith(B + '/') && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.button) { if (a.getAttribute('href')[0] === '#') return; e.preventDefault();
+  const a = e.target.closest('a');
+  if (a?.getAttribute('href')?.startsWith('#r-')) revealReply(document.getElementById(a.hash.slice(1)));
+  if (a && a.origin === location.origin && (a.pathname + '/').startsWith(B + '/') && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.button) { if (a.getAttribute('href')[0] === '#') return; e.preventDefault();
     if (a.pathname === B + '/new' && here() === '/new' && $('#np')) {
       const title = $('#nt');
       (title.value.trim() ? $('#np textarea') : title).focus();
