@@ -7,11 +7,11 @@ function evaCount(action) {
     const now = Date.now();
     let {until=0, flags=''} = JSON.parse(sessionStorage.getItem(key) || '{}');
     if (until <= now) flags = '';
-    if (!flags && action === 't') return;
+    if (!flags && (action === 't' || action === 'f')) return;
     const events = flags ? [] : ['v'];
     if (action !== 'v' && !flags.includes(action)) {
       events.push(action);
-      if (flags.includes(action === 'c' ? 't' : 'c')) events.push('b');
+      if (action !== 'f' && flags.includes(action === 'c' ? 't' : 'c')) events.push('b');
     }
     sessionStorage.setItem(key, JSON.stringify({until:now + 1800000,flags:flags + events.join('')}));
     for (const code of events) {

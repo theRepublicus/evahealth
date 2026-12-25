@@ -7,11 +7,11 @@ function evaCount(action) {
     const now = Date.now();
     let {until=0, flags=''} = JSON.parse(sessionStorage.getItem(key) || '{}');
     if (until <= now) flags = '';
-    if (!flags && action === 't') return;
+    if (!flags && (action === 't' || action === 'f')) return;
     const events = flags ? [] : ['v'];
     if (action !== 'v' && !flags.includes(action)) {
       events.push(action);
-      if (flags.includes(action === 'c' ? 't' : 'c')) events.push('b');
+      if (action !== 'f' && flags.includes(action === 'c' ? 't' : 'c')) events.push('b');
     }
     sessionStorage.setItem(key, JSON.stringify({until:now + 1800000,flags:flags + events.join('')}));
     for (const code of events) {
@@ -2605,6 +2605,10 @@ function draw(inProgress=false){
  ${rows.length>limit?`<button class="pill more" onclick="showMore()">Show ${Math.min(9,rows.length-limit)} more · ${rows.length-limit} left ↓</button>`:ready?moreOptions(rows,p):''}
  ${conflictList()}
 `
+ if(ready) countFinderResults()
+}
+function countFinderResults(){
+ if(mode==='list' && !book && !modal.open && place().page==='trials' && ready) evaCount('f')
 }
 function heart(id){return icon('heart',20,saved.has(id)?'#f48ca4':'none')}
 function toggle(id,undo=false){
@@ -2653,7 +2657,7 @@ function updateHint(){
 }
 modal.addEventListener('close',updateHint)
 // Closing the quiz leaves the trials list, so the address follows.
-modal.addEventListener('close',()=>{if(!modal.open&&place().page==='quiz')history.replaceState(null,'',pageOf.trials)})
+modal.addEventListener('close',()=>{if(!modal.open&&place().page==='quiz')history.replaceState(null,'',pageOf.trials);countFinderResults()})
 // Answers are shared immediately. Defer only the visual refresh until the dialog closes.
 function finishCardChecks(id,changes){
  const study=findStudy(id)

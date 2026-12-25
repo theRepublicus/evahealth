@@ -584,6 +584,10 @@ function draw(inProgress=false){
  ${rows.length>limit?`<button class="pill more" onclick="showMore()">Show ${Math.min(9,rows.length-limit)} more · ${rows.length-limit} left ↓</button>`:ready?moreOptions(rows,p):''}
  ${conflictList()}
 `
+ if(ready) countFinderResults()
+}
+function countFinderResults(){
+ if(mode==='list' && !book && !modal.open && place().page==='trials' && ready) evaCount('f')
 }
 function heart(id){return icon('heart',20,saved.has(id)?'#f48ca4':'none')}
 function toggle(id,undo=false){
@@ -632,7 +636,7 @@ function updateHint(){
 }
 modal.addEventListener('close',updateHint)
 // Closing the quiz leaves the trials list, so the address follows.
-modal.addEventListener('close',()=>{if(!modal.open&&place().page==='quiz')history.replaceState(null,'',pageOf.trials)})
+modal.addEventListener('close',()=>{if(!modal.open&&place().page==='quiz')history.replaceState(null,'',pageOf.trials);countFinderResults()})
 // Answers are shared immediately. Defer only the visual refresh until the dialog closes.
 function finishCardChecks(id,changes){
  const study=findStudy(id)
