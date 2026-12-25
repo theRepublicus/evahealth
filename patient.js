@@ -431,12 +431,14 @@ function card(s,sites,first,index){
  const compact=book&&section==='saved'
  const actions=`<div class="cardBottom"><button class="primary" onclick="openTrial('${s.id}')">View study →</button>${saveAction(s)}</div>`
  return `<article class="trial" data-study="${s.id}"><div class="copy">
+ ${compact?'<div class="savedInfo">':''}
  ${studyHeading(s,`<h3 class="trialTitle"><button class="openTitle" aria-label="View study · ${esc(s.name)}" onclick="openTrial('${s.id}')"></button>${medicalText(s.name,true)}</h3>`)}
  ${locationStrip(s,sites,first,index)}
- ${compact?actions+savedTracker(s)+savedVisits(s):''}
- ${(book?section==='saved':listLayout)?`<details class="listBrief"><summary>Study summary</summary>${cardBrief(s)}</details>`:cardBrief(s)}
- ${compact?'':actions}
- <div class="sources">${visitBadge(s)}${first?listingBadge(s.id,first):''}<span>${isANZ(s.id)?'ANZCTR':live?'Registry listing':'Snapshot'} · ${s.id}${first?' '+distanceBadge(first):''}</span></div>
+ ${compact?`<div class="sources">${first?listingBadge(s.id,first):''}${visitBadge(s)}<span>${s.id}${first?' '+distanceBadge(first):''}</span></div>
+ ${actions}<div class="savedDetails"><details class="listBrief"><summary>Study summary</summary>${cardBrief(s)}</details>${savedVisits(s)}</div></div>${savedTracker(s)}`:`
+ ${cardBrief(s)}
+ ${actions}
+ <div class="sources">${visitBadge(s)}${first?listingBadge(s.id,first):''}<span>${isANZ(s.id)?'ANZCTR':live?'Registry listing':'Snapshot'} · ${s.id}${first?' '+distanceBadge(first):''}</span></div>`}
  </div></article>`
 }
 
@@ -742,12 +744,12 @@ function stepGraphic(id,compact=false){
  const titles=['Save this trial','Share with your cancer doctor','Ask if you need a referral']
  const complete=['Saved to My trials','Shared with your cancer doctor','Referral discussed']
  const symbols=['M6 3h12v18l-6-4-6 4z','M12 15V3m-5 5 5-5 5 5M5 12H3v9h18v-9h-2','M8 4H5v17h14V4h-3M9 2h6v4H9zM12 10v7m-3.5-3.5h7']
- return `<div class="stepsHead">${compact?'<h4>Next steps</h4>':'<h2>Next steps</h2>'}<span role="status">${count} of 3 complete</span></div>
+ return `<div class="stepsHead">${compact?'<h4>Your progress</h4>':'<h2>Next steps</h2>'}<span role="status">${count} of 3 complete</span></div>
  <div class="stepTrack" aria-hidden="true">${done.map(v=>`<i class="${v?'isDone':''}"></i>`).join('')}</div>
  <ol role="list">${titles.map((title,i)=>`<li class="${done[i]?'isDone':current===i?'isNext':''}" ${current===i?'aria-current="step"':''}>
  <button class="stepControl" ${i===0?(compact?'disabled':'id="heart"'):''} aria-pressed="${done[i]}" onclick="markStep('${id}',${i})">
  <span class="stepSymbol" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="${symbols[i]}"/></svg></span>
- <span><small>${done[i]?'Done':i===0?'Next step':'Mark when done'}</small>${done[i]?complete[i]:title}</span>
+ <span><small>${compact?(done[i]?'Done':current===i?'Next step':''):(done[i]?'Done':i===0?'Next step':'Mark when done')}</small>${done[i]?complete[i]:title}</span>
  <span class="stepCheck" aria-hidden="true">${done[i]?'✓':''}</span></button>
  ${i===1?`<div class="stepLinks"><button onclick="copyTrialLink('${id}')">Copy link</button><button onclick="brief(['${id}'])">Download PDF ↓</button></div>`:''}
  </li>`).join('')}</ol>`
