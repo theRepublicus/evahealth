@@ -2,60 +2,25 @@ name: Eva forum
 on:
   push:
     branches: [main]
-    paths: ['.github/workflows/eva-forum.yml']
+    paths: ['.github/workflows/eva-forum.yml', '.github/forum/**']
+  workflow_dispatch:
 permissions:
   contents: read
 concurrency:
   group: eva-au-forum
   cancel-in-progress: false
 jobs:
-  retire:
-    if: github.repository == 'theRepublicus/evahealth' && github.run_attempt == 1
+  forum:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 8
+    defaults:
+      run:
+        working-directory: .github/forum
     steps:
-      - name: Remove only the two confirmed automated contributions as their author
-        env:
-          HOST_KEY: ${{ secrets.EVA_SARAHM }}
-        shell: python
-        run: |
-          import json, os, urllib.request as http
-          from urllib.error import HTTPError
-          class Direct(http.HTTPRedirectHandler):
-              def redirect_request(self,*args): return None
-          client = http.build_opener(Direct)
-          url='https://eva-community.jack-3ac.workers.dev/community/api/'
-          origin='https://evahealth.com.au'
-          headers={'User-Agent':'EvaHealth-Forum-Administration/1.0 (+https://evahealth.com.au/community/)','Origin':origin, 'Referer':origin+'/community/', 'Content-Type':'application/json'}
-          def api(path, data=None):
-              request=http.Request(url+path,None if data is None else json.dumps(data).encode(),headers)
-              with client.open(request,timeout=12) as r:
-                  if path=='signin':
-                      headers['Authorization']='Bearer '+r.headers['x-eva-session']
-                  return json.load(r)
-          def require(ok):
-              if not ok: raise SystemExit('Identity or post safety check failed')
-          key=os.environ.pop('HOST_KEY').strip()
-          require(key)
-          api('signin',dict(key=key))
-          profile=api('member/SarahM')
-          require(profile['mine'] and profile['host'] and profile['name']=='SarahM')
-          reply='a049d86d-d412-4790-bc7d-dcd6aedc61a4'
-          thread='f31b2170-bd5a-48a0-b9c7-6c3070f4dced'
-          starter='79e4e89b-8945-4c5d-be80-4cf4f699e27a'
-          require({p['id'] for p in profile['posts']}=={reply,starter})
-          root=api('thread/'+starter)
-          original=api('thread/'+thread)
-          comment=next(r for r in original['replies'] if r['id']==reply)
-          require(not root['replies'] and root['id']==starter)
-          for post in (comment,root):
-              require(post['host'] and post['mine'] and post['name']=='SarahM')
-          for target in (reply,starter):
-              api('delete',dict(post=target))
-              print('Removed host contribution')
-          require(not api('member/SarahM')['posts'])
-          require(reply not in {p['id'] for p in api('thread/'+thread)['replies']})
-          try: api('thread/'+starter)
-          except HTTPError as e: require(e.code in (404,410))
-          else: raise SystemExit('Starter still visible')
-          print('Verified empty host profile and intact original discussion')
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/forum
+      - run: python -m unittest -v
+      - run: python -m pip install -q playwright==1.56.0
+      - run: EVA_FIXTURE=1 python -m unittest -v test_forms
