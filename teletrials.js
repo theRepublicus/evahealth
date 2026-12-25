@@ -29,10 +29,10 @@ function savedVisits(s){
  return '<details class="listBrief closer"><summary>Taking part closer to home</summary>'+visitSummary(s)+'<p>'+localQuestion(s)+'</p></details>'
 }
 function visitPanel(s){
- return `<section class="sheet visitPanel"><h2>Can I take part closer to home?</h2>
+ return `<section class="sheet visitPanel"><h2>Travel and local visits</h2>
  ${visitSummary(s)}
- <details ontoggle="if(this.open&&!this.querySelector('select'))drawVisitMap(this,'${s.id}')"><summary>View trial sites on a map</summary></details>
- <details><summary>Question for my cancer doctor</summary><p>${localQuestion(s)}</p></details>
+ <details ontoggle="if(this.open&&!this.querySelector('select'))drawVisitMap(this,'${s.id}')"><summary>View site map</summary></details>
+ <details><summary>What to ask my doctor</summary><p>${localQuestion(s)}</p></details>
  <a href="/tools/travel-costs/">Estimate travel costs →</a></section>`
 }
 // Public domain Natural Earth coastline, 1:110m. Positions are approximate, rendered locally.

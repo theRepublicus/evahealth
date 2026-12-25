@@ -710,10 +710,10 @@ function savedVisits(s){
  return '<details class="listBrief closer"><summary>Taking part closer to home</summary>'+visitSummary(s)+'<p>'+localQuestion(s)+'</p></details>'
 }
 function visitPanel(s){
- return `<section class="sheet visitPanel"><h2>Can I take part closer to home?</h2>
+ return `<section class="sheet visitPanel"><h2>Travel and local visits</h2>
  ${visitSummary(s)}
- <details ontoggle="if(this.open&&!this.querySelector('select'))drawVisitMap(this,'${s.id}')"><summary>View trial sites on a map</summary></details>
- <details><summary>Question for my cancer doctor</summary><p>${localQuestion(s)}</p></details>
+ <details ontoggle="if(this.open&&!this.querySelector('select'))drawVisitMap(this,'${s.id}')"><summary>View site map</summary></details>
+ <details><summary>What to ask my doctor</summary><p>${localQuestion(s)}</p></details>
  <a href="/tools/travel-costs/">Estimate travel costs →</a></section>`
 }
 // Public domain Natural Earth coastline, 1:110m. Positions are approximate, rendered locally.
@@ -1002,13 +1002,13 @@ function isFixed(s){
 }
 function rotateOptions(s){
  const nearby=cardSites(s).filter(l=>!limOnly||book||verifiedSite(s,l))
- return nearby.length?nearby:ordered(s)
+ return nearby.includes(selected(s))?nearby:ordered(s)
 }
 function refreshSite(s){
  const panel=$('#studySites')
  if(!panel)return
  panel.innerHTML=sitePanel(s)
- $('#siteStatus').innerHTML=listingBadge(s.id)+'<span>'+s.id+'</span>'
+ $('#reviewSiteName').textContent=siteLabel(selected(s))
  updateContact(s)
 }
 function chooseSite(id,n){
@@ -1024,8 +1024,9 @@ function moveStudySite(direction){
  const s=findStudy(focused),sites=rotateOptions(s)
  const i=sites.indexOf(selected(s))
  chosen.set(s.id,sites[i<0?0:(i+direction+sites.length)%sites.length])
- fixedSites.delete(s.id)
+ fixedSites.set(s.id,chosen.get(s.id))
  refreshSite(s)
+ document.querySelector(direction>0?'#studySites .siteArrows button:last-child':'#studySites .siteArrows button:first-child')?.focus({preventScroll:true})
 }
 function checkResults(s){
  const rows=tests(s)
@@ -1126,19 +1127,18 @@ function card(s){
 }
 
 function sitePanel(s){
- const l=selected(s),sites=rotateOptions(s),index=sites.indexOf(l),locked=isFixed(s)||index<0
- return `<div class="siteIdentity">${hospitalImage(l)}<div><b>${esc(siteLabel(l))}</b><div>${unnamedSite(l)?'':esc([l.city,l.state].filter(Boolean).join(', '))} ${distanceBadge(l)}</div>${siteSource(l)}</div></div>
- ${s.sites.length>1?`<div class="siteControls">
- ${locked?`<strong>✓ Selected site</strong>${sites.length>1?'<button class="help" onclick="moveStudySite(1)">Browse sites</button>':''}`:sites.length>1?`
- <div class="siteArrows"><button aria-label="Previous site" onclick="moveStudySite(-1)">‹</button><span>${index+1} / ${sites.length}</span><button aria-label="Next site" onclick="moveStudySite(1)">›</button></div>
- <button class="keepSite" onclick="chooseSite('${s.id}',${s.sites.indexOf(l)})">Choose this site</button>`:''}
- </div>`:''}
- <div class="openingNote">Places unconfirmed · Ask about this site’s breast cancer group.</div>
- <button type="button" class="help" onclick="siteReview('${s.id}')">Study team? Prepare a site update →</button>
+ const l=selected(s),sites=ordered(s),nearby=rotateOptions(s),index=nearby.indexOf(l)
+ return `<div class="locationHead"><h2>Study site</h2>
+ ${nearby.length>1?`<div class="siteArrows"><button aria-label="Previous site" onclick="moveStudySite(-1)">‹</button><span>${index+1} / ${nearby.length}</span><button aria-label="Next site" onclick="moveStudySite(1)">›</button></div>`:''}</div>
+ <div aria-live="polite" aria-atomic="true"><div class="siteIdentity">${hospitalImage(l)}<div><b>${esc(siteLabel(l))}</b><div>${unnamedSite(l)?'':esc([l.city,l.state].filter(Boolean).join(', '))} ${distanceBadge(l)}</div>${siteSource(l)}</div></div></div>
+ <div class="openingNote">Ask the team if this site has places available.</div>
+ <div class="applyDock"><button class="primary" id="contact" onclick="enquiry('${s.id}')">Contact study team →</button>
+ <small id="contactHint"></small></div>
+ ${sites.length>1?`<details id="sites"><summary>All Australian sites (${sites.length})</summary>
+ ${nearby.length<sites.length?'<p>Includes sites outside your filters.</p>':''}
+ ${sites.map(x=>`<button class="siteSelect" aria-pressed="${x===l}" onclick="chooseSite('${s.id}',${s.sites.indexOf(x)})">${hospitalImage(x)}<span>${x===l?'✓ ':''}${esc(siteText(x))}</span></button>`).join('')}</details>`:''}
  ${s.disputed.map(x=>`<div class="siteConflict">${hospitalImage(x)}<div><b>${esc(siteLabel(x))}, ${esc(x.city)}</b><br>Cancer Council Victoria lists this site as closed. ClinicalTrials.gov lists it as recruiting. Check with the team before travelling. ${siteSource(x)}</div></div>`).join('')}
- ${s.sites.length>1?`<details id="sites"><summary>All Australian sites (${s.sites.length})</summary>
- <p>Includes locations outside your filters.</p>
- ${ordered(s).map(x=>`<button class="siteSelect" aria-pressed="${locked&&x===l}" onclick="chooseSite('${s.id}',${s.sites.indexOf(x)})">${hospitalImage(x)}<span>${locked&&x===l?'✓ ':''}${esc(siteText(x))}</span></button>`).join('')}</details>`:''}`
+ <div class="sources" id="siteStatus">${listingBadge(s.id)}<span>${s.id}</span></div>`
 }
 // Local handoff only. Never include patient answers or treat drafts as verified.
 function siteReview(id){
@@ -1422,14 +1422,14 @@ function openTrial(id){
  <div class="intro">
  ${takeaways(s)}</div>
  <section class="sheet" id="check" tabindex="-1" aria-live="polite"></section>
- <aside class="station"><div class="sheet"><h2>Where can I take part?</h2><div id="studySites">${sitePanel(s)}</div><div class="sources" id="siteStatus">${listingBadge(id)}<span>${id}</span></div>
- <div class="applyDock"><button class="primary" id="contact" onclick="enquiry('${id}')"></button>
- <small id="contactHint"></small></div></div>
+ <aside class="station"><div class="sheet" id="studySites">${sitePanel(s)}</div>
  ${visitPanel(s)}<section class="sheet trialSteps">${stepGraphic(id)}</section></aside>
  <section class="sheet registry"><h2>Study details</h2>
  <div class="sources">${official(id,id)} · ${live?'Recruiting':'Snapshot only'} · ${esc(s.phase)} · Updated ${date(s.updated)}</div>
  <details><summary>${studyIcon("file")} Original study overview</summary><h3>${esc(s.title)}</h3><p>Lead sponsor · ${esc(s.sponsor)}</p><div class="bodyCopy">${medicalText(s.summary??"Loading overview…")}</div></details>
- <details><summary>${studyIcon("layers")} Full study rules from ClinicalTrials.gov</summary><p>Sex listed · ${esc(s.sex)}</p><div class="bodyCopy">${medicalText(s.criteria??"Loading criteria…")}</div>${official(id)}</details></section>
+ <details><summary>${studyIcon("layers")} Full study rules from ClinicalTrials.gov</summary><p>Sex listed · ${esc(s.sex)}</p><div class="bodyCopy">${medicalText(s.criteria??"Loading criteria…")}</div>${official(id)}</details>
+ <details class="coordinatorTools"><summary>For study coordinators</summary>
+ <p id="reviewSiteName">${esc(siteLabel(selected(s)))}</p><button class="help" onclick="siteReview('${id}')">Prepare a site update →</button></details></section>
  </div></section>`
  if(s.criteria===undefined){
   const [overview,criteria]=main.querySelectorAll('.registry details .bodyCopy')
