@@ -28,6 +28,10 @@ def publish(page,write,states,rows,stamp):
     def emit(i,title,h,desc,body,script,source):
         path='/tools/'+slugs[i]+'/'
         links=''.join(f'<a class="line" href="/tools/{s}/">{names[j]} →</a>' for j,s in enumerate(slugs) if j!=i)
+        if i==1:
+            body=body.replace('<div class="panel">','<eva-explorer single="6"></eva-explorer><script defer src="/explore.js"></script><div class="panel">',1)
+        if i==2:
+            body=body.replace('<h2>All studies by location</h2>','<eva-explorer single="7"></eva-explorer><script defer src="/explore.js"></script><details><summary>View full table and site counts</summary>').replace('</tbody></table>','</tbody></table></details>')
         day=date.fromisoformat(updated[i])
         body=f'<p style="font-size:15px;color:#70445a">Last updated <time datetime="{day}">{day.strftime("%d %B %Y").lstrip("0")}</time></p>'+body
         page(path,title+' | Eva Health',desc,h,style+'<div class="au">'+body+'<h2>Sources and method</h2>'+source+'<h2>More Australian tools</h2>'+links+'</div><script>(()=>{const q=s=>document.querySelector(".au "+s);'+script+'})()</script>',{'dateModified':updated[i],'mainEntity':{'@type':'WebApplication','name':h,'applicationCategory':'HealthApplication','operatingSystem':'Any','isAccessibleForFree':True}})
@@ -120,7 +124,7 @@ def publish(page,write,states,rows,stamp):
         <div class="panel"><label>Find a study by title or registry ID<input type="search" style="display:block;width:100%;font:inherit;border:1px solid #aa818d;border-radius:12px;padding:12px;margin-top:8px" placeholder="Try surgery or HER2"></label><output aria-live="polite"></output></div>
         <h2>All studies by location</h2>{summary}</tbody></table><p>Select a region to see its studies. The table always shows the full snapshot.</p>{lists}
         <a class="cta" href="sites.csv" download>Download trial data (CSV)</a>""",
-        """const lists=[...document.querySelectorAll('.au details')],input=q('input');
+        """const lists=[...document.querySelectorAll('.au details[id]')],input=q('input');
         function filter(){const term=input.value.trim().toLowerCase(),ids=new Set();
         lists.forEach(d=>{let n=0;d.querySelectorAll('a.line').forEach(a=>{a.hidden=!a.textContent.toLowerCase().includes(term);a.style.display=a.hidden?'none':'block';if(!a.hidden){ids.add(a.href);n++}});
         d.open=!!term&&!!n;d.querySelector('summary').textContent=d.querySelector('summary').textContent.split(' (')[0]+' ('+n+')'});

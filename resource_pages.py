@@ -49,7 +49,7 @@ def build_resources(page,write,root,base):
  ids=['diagnosis','hormone-sensitive','her2-positive','her2-low','triple-negative','radiation','access']
  assert len(ids)==len(sections)
  body=common+f'''<div class="reader"><p class="lead">{e(report['summary'])}</p><small>Australia · Sources checked 23 December 2026 · No independent clinical review</small>
- <aside id="topics" tabindex="-1"><strong>Jump to a topic</strong><ol>'''+''.join(f'<li><a href="#{key}">{e(s["heading"])}</a></li>' for key,s in zip(ids,sections))+'''</ol></aside>'''
+ <eva-explorer single="8"></eva-explorer><script defer src="/explore.js"></script><details id="topics" tabindex="-1"><summary>All research topics</summary><ol>'''+''.join(f'<li><a href="#{key}">{e(s["heading"])}</a></li>' for key,s in zip(ids,sections))+'''</ol></details>'''
  links=set()
  for key,s in zip(ids,sections):
   s['url']=base+reportURL+'#'+key

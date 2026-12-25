@@ -1,0 +1,34 @@
+#evaBrowse{display:flex;align-items:center;gap:4px;font:600 16px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#381c34;letter-spacing:normal;flex:none;position:relative;text-align:left}
+#evaBrowse *{box-sizing:border-box}
+#evaBrowse details{margin:0;padding:0;background:none;border:0;position:relative;color:inherit;font:inherit}
+#evaBrowse summary{display:flex;align-items:center;justify-content:center;gap:9px;cursor:pointer;list-style:none;padding:0 14px;min-height:44px;border-radius:24px;color:inherit;font:inherit;white-space:nowrap}
+#evaBrowse summary::-webkit-details-marker{display:none}
+#evaBrowse summary:before{display:none}
+#evaBrowse summary:after{content:"";display:block;width:7px;height:7px;transform:rotate(45deg);border:solid currentColor;border-width:0 1.8px 1.8px 0;margin:-4px 0 0}
+#evaBrowse details[open]>summary{color:#93234e;background:#ffe2e8}
+#evaBrowse details[open]>summary:after{transform:rotate(225deg);margin:4px 0 0}
+#evaBrowse .evPanel{position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);width:324px;max-width:94vw;padding:8px;background:#fffefa;color:#381c34;border:1px solid #ebdce3;border-radius:18px;box-shadow:0 14px 40px #42133222;z-index:1000;max-height:calc(100dvh - 92px);overflow:auto;overscroll-behavior:contain}
+#evaBrowse .evPanel a{display:flex;gap:12px;align-items:center;justify-content:space-between;min-height:46px;padding:11px 12px;margin:0;background:transparent;color:inherit;border:0;border-radius:10px;font:500 15px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:normal;text-decoration:none;white-space:normal;text-align:left}
+#evaBrowse .evPanel a:after{content:"→";color:#9c2554}
+#evaBrowse .evPanel a:is(:hover,:focus-visible,[aria-current]),#evaBrowse summary:hover{background:#fcedf0;color:#881845}
+#evaBrowse :focus-visible{outline:2px solid #a51f50;outline-offset:-2px}
+#evaBrowse .evMobile{display:none}
+body header:has(#evaBrowse){overflow:visible;z-index:101}
+body header.evaNav:has(#evaBrowse){position:relative}
+body header:has(#evaBrowse[open]),body header:has(#evaBrowse details[open]){z-index:1001}
+#top #evaBrowse{color:var(--text,#381c34)}
+.verifyNav #evaBrowse .evDesktop .evPanel{left:auto;right:0;transform:none}
+@media(max-width:960px){
+ #evaBrowse>.evDesktop,body header nav.siteNav:has(#evaBrowse)>a[href="/community/"]{display:none!important}
+ #evaBrowse .evMobile{display:block}
+ #evaBrowse .evMobile>.evPanel{position:fixed;top:78px;left:50%;width:420px;max-height:calc(100dvh - 96px)}
+ #evaBrowse .evMobile>.evPanel details summary{justify-content:space-between;border-radius:10px;min-height:48px;padding:0 12px}
+ #evaBrowse .evGroup{border-left:2px solid #efcfdd;margin:3px 0 5px 12px}
+ #evaBrowse .evGroup a{font-size:15px}
+ #evaBrowse summary{font-size:15px;padding:0 11px}
+ #top #evaBrowse summary{padding:0 6px}
+ #top #evaBrowse .evMobile>summary{font-size:14px}
+}
+@media(max-width:380px){#evaBrowse summary{padding:0 7px;font-size:14px}#top #evaBrowse .evMobile>summary:after{display:none}#top>div:has(#evaBrowse){gap:4px;padding-inline:3%}}
+@media print{#evaBrowse{display:none}}
+body:not(.home)>header:not(#top):has(#evaBrowse){position:relative;isolation:isolate}

@@ -150,7 +150,7 @@ home=home.replace('<footer>','<footer><a href="/studies/">Study directory</a><a 
 intro='<main><h1>Find breast cancer trials near you</h1><p>Explore Australian hospitals, check study requirements and save studies for your cancer doctor.</p><a href="/studies/">Browse all studies</a><p>Eva combines ANZCTR and ClinicalTrials.gov records with Australian hospital listings, local directories and study team updates where available. <a href="/sources/">How Eva checks trial information</a></p></main>'
 home=re.sub('<main>.*?</main>',intro,home,count=1,flags=re.S)
 directory=Path('landing.html').read_text().split('<!--DIRECTORY-->')[1]
-home=home.replace('</main>',directory+'</main>',1)
+home=home.replace('</main>',directory+'<a href="/explore/">Explore tools and research</a></main>',1)
 write('index.html',home)
 write('studies.json',json.dumps(data,ensure_ascii=False,indent=2))
 subprocess.run(['node','build_guides.cjs','--production'],check=True)
@@ -170,6 +170,10 @@ from resource_pages import build_resources
 build_resources(page,write,root,base)
 from australian_tools import publish
 publish(page,write,all_states,rows,stamp)
+from browse import dropdown,explorer
+explorer(root)
+write('browse.js',dropdown())
+page('/explore/','Explore Australian breast cancer tools and research | Eva','Compare Australian cancer statistics, explore clinical trial access and try practical tools for screening, appointments and costs.','Tools and research','<eva-explorer></eva-explorer>'+directory+'<script defer src="/explore.js"></script>')
 # Reuse the patient app's flower on every public entry page.
 flower=re.search(r'class="logo"[^>]*>(<svg.*?</svg>)',home)[1]
 mast=f'''<header class="evaNav"><a class="evaLogo" href="/" aria-label="Eva trial finder">{flower}eva</a>
@@ -179,7 +183,7 @@ for asset in ('public-nav.css',):
 import hashlib
 # Use the same definitions as the interactive finder.
 terms=Path('patient.js').read_text().split('const patientTerms=')[1].split('let definitionId=')[0]
-helpjs='(()=>{const patientTerms='+terms+Path('word-help.js').read_text()+'\nenableWordHelp(document.querySelector("main"))})()'
+helpjs=dropdown()+'(()=>{const patientTerms='+terms+Path('word-help.js').read_text()+'\nenableWordHelp(document.querySelector("main"))})()'
 (root/'public-words.js').write_text(helpjs)
 wordversion=hashlib.sha256(helpjs.encode()).hexdigest()[:12]
 for pagefile in root.glob('**/index.html'):
@@ -252,10 +256,10 @@ def compact_js(source):
  return subprocess.run(['node','node_modules/terser/bin/terser','--compress','--mangle'],input=source,text=True,capture_output=True,check=True).stdout
 def bundle(fallback=False):
  boot=(forum/'theme.js').read_text()+(forum/'boot.js').read_text().replace('/*threadIds*/',json.dumps(thread_ids)[1:-1])
- app=Path('forum-counts.js').read_text()+'\n'+(forum/'safety.js').read_text()+'\n'+(forum/'app.js').read_text()
+ app=dropdown(True)+';'+Path('forum-counts.js').read_text()+'\n'+(forum/'safety.js').read_text()+'\n'+(forum/'app.js').read_text()
  app=re.sub(r'(?m)^[ \t]*//[^\n]*\n','',app)
  boot=re.sub(r'(?m)^[ \t]*//[^\n]*\n','',boot)
- css=re.sub(r'/\*.*?\*/','',cssfile.read_text(),flags=re.S)
+ css=re.sub(r'/\*.*?\*/','',cssfile.read_text()+Path('dropdown.css').read_text(),flags=re.S)
  page=markup
  if fallback:
   # Only run the forum on community URLs. Keep a plain error for other paths.
@@ -266,7 +270,12 @@ def bundle(fallback=False):
  app=compact_js(app)
  assert '</script' not in (boot+app).lower() and '</style' not in css.lower()
  page=page.replace("script-src 'self'",'script-src '+digest(boot)+' '+digest(app)).replace("style-src 'self'",'style-src '+digest(css))
- return page.replace('<!--BOOT-->','<script>'+boot+'</script>').replace('<!--CSS-->','<style>'+css+'</style>').replace('<!--APP-->','<script>'+app+'</script>')
+ script='<script>'+app+'</script>'
+ if not fallback:
+  integrity=digest(app).strip("'")
+  (forum/'bundle.js').write_text(app)
+  script=f'<script src="/community/bundle.js?v={hashlib.sha256(app.encode()).hexdigest()[:12]}" integrity="{integrity}"></script>'
+ return page.replace('<!--BOOT-->','<script>'+boot+'</script>').replace('<!--CSS-->','<style>'+css+'</style>').replace('<!--APP-->',script)
 shell.write_text(bundle())
 # Pages resolves extensionless URLs to matching HTML files. All copies use
 # the same shell and load live data. New links use /community/?t=<id>.

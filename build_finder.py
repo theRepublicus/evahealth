@@ -46,7 +46,8 @@ for nct,record in json.loads(read('access.json')).items():
 bundle='const eligibilityBriefs='+json.dumps(json.loads(read('eligibility-briefs.json')),ensure_ascii=False,separators=(',',':'))+';\n'+read('forum-counts.js')+';\nwindow.evaAccess='+read('access.json')+';window.evaSnapshot='+data+';\n'+'\n;\n'.join(read(name) for name in scripts)
 version=hashlib.sha256(bundle.encode()).hexdigest()[:16]
 (root/'finder-app.js').write_text(bundle)
-startup='<script data-app="./finder-app.js?v='+version+'">'+read('start.js')+'</script>'
+from browse import dropdown
+startup='<script>'+dropdown()+'</script><script defer src="/explore.js"></script><script data-app="./finder-app.js?v='+version+'">'+read('start.js')+'</script>'
 html=html.replace('</body>',startup+'</body>')
 # Direct study links need the finder immediately, unlike the homepage.
 finder_preload=f'<link rel="preload" as="script" fetchpriority="high" href="./finder-app.js?v={version}">'
