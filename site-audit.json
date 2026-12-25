@@ -1,0 +1,3073 @@
+{
+ "asOf": "2026-12-23",
+ "hidden": [
+  "NCT07671092",
+  "NCT05123482",
+  "NCT07801508",
+  "NCT07115043",
+  "NCT07660055",
+  "NCT05867251"
+ ],
+ "rows": [
+  {
+   "key": "NCT06966700|Chris O'Brien Lifehouse ( Site 1206)|Camperdown|2050",
+   "study": "NCT06966700",
+   "site": "Chris O'Brien Lifehouse ( Site 1206), Camperdown, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06966700",
+   "updated": "2026-12-14"
+  },
+  {
+   "key": "NCT06966700|Macquarie University ( Site 1203)|North Ryde|2109",
+   "study": "NCT06966700",
+   "site": "Macquarie University ( Site 1203), North Ryde, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06966700",
+   "updated": "2026-12-14"
+  },
+  {
+   "key": "NCT06966700|Westmead Hospital ( Site 1200)|Westmead|2145",
+   "study": "NCT06966700",
+   "site": "Westmead Hospital ( Site 1200), NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06966700",
+   "updated": "2026-12-14"
+  },
+  {
+   "key": "NCT06966700|Monash Health ( Site 1201)|Clayton|3168",
+   "study": "NCT06966700",
+   "site": "Monash Health ( Site 1201), Clayton, VIC",
+   "state": "VIC",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06966700",
+   "updated": "2026-12-14"
+  },
+  {
+   "key": "NCT04802759|Flinders Medical Centre|Bedford Park|5042",
+   "study": "NCT04802759",
+   "site": "Flinders Medical Centre, Bedford Park, SA",
+   "state": "SA",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT04802759",
+   "updated": "2026-12-01"
+  },
+  {
+   "key": "NCT04802759|Peninsula Health-Frankston Hospital|Frankston|3199",
+   "study": "NCT04802759",
+   "site": "Peninsula Health-Frankston Hospital, VIC",
+   "state": "VIC",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT04802759",
+   "updated": "2026-12-01"
+  },
+  {
+   "key": "NCT04802759|Peter Maccallum Cancer Centre|Melbourne|3000",
+   "study": "NCT04802759",
+   "site": "Peter Maccallum Cancer Centre, Melbourne, VIC",
+   "state": "VIC",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT04802759",
+   "updated": "2026-12-01"
+  },
+  {
+   "key": "NCT04802759|Linear Clinical Research Limited|Nedlands|6009",
+   "study": "NCT04802759",
+   "site": "Linear Clinical Research Limited, Nedlands, WA",
+   "state": "WA",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT04802759",
+   "updated": "2026-12-01"
+  },
+  {
+   "key": "NCT05417516|GenesisCare Darlinghurst|Darlinghurst|2010",
+   "study": "NCT05417516",
+   "site": "GenesisCare Darlinghurst, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT05417516",
+   "updated": "2026-12-02"
+  },
+  {
+   "key": "NCT05417516|GenesisCare Hurstville|Hurstville|2220",
+   "study": "NCT05417516",
+   "site": "GenesisCare Hurstville, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT05417516",
+   "updated": "2026-12-02"
+  },
+  {
+   "key": "NCT05417516|GenesisCare Mater Hospital|North Sydney|2060",
+   "study": "NCT05417516",
+   "site": "GenesisCare Mater Hospital, North Sydney, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT05417516",
+   "updated": "2026-12-02"
+  },
+  {
+   "key": "NCT05417516|GenesisCare Bundaberg|Bundaberg|4670",
+   "study": "NCT05417516",
+   "site": "GenesisCare Bundaberg, QLD",
+   "state": "QLD",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT05417516",
+   "updated": "2026-12-02"
+  },
+  {
+   "key": "NCT05417516|GenesisCare Southport|Southport|4215",
+   "study": "NCT05417516",
+   "site": "GenesisCare Southport, QLD",
+   "state": "QLD",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT05417516",
+   "updated": "2026-12-02"
+  },
+  {
+   "key": "NCT05417516|GenesisCare Tugun|Tugun|4224",
+   "study": "NCT05417516",
+   "site": "GenesisCare Tugun, QLD",
+   "state": "QLD",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT05417516",
+   "updated": "2026-12-02"
+  },
+  {
+   "key": "NCT05417516|GenesisCare Hervey Bay|Urraween|4655",
+   "study": "NCT05417516",
+   "site": "GenesisCare Hervey Bay, Urraween, QLD",
+   "state": "QLD",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT05417516",
+   "updated": "2026-12-02"
+  },
+  {
+   "key": "NCT05417516|GenesisCare St Andrew's|Adelaide|5000",
+   "study": "NCT05417516",
+   "site": "GenesisCare St Andrew’s · 337 South Terrace, Adelaide, SA",
+   "state": "SA",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://www.genesiscare.com/au/clinical-trials/listings/rapid-2",
+   "updated": "2026-12-02"
+  },
+  {
+   "key": "NCT05417516|GenesisCare Bedford Park|Bedford Park|5042",
+   "study": "NCT05417516",
+   "site": "GenesisCare Bedford Park, SA",
+   "state": "SA",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT05417516",
+   "updated": "2026-12-02"
+  },
+  {
+   "key": "NCT05417516|GenesisCare Wembley|Wembley|6014",
+   "study": "NCT05417516",
+   "site": "GenesisCare Wembley, WA",
+   "state": "WA",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT05417516",
+   "updated": "2026-12-02"
+  },
+  {
+   "key": "NCT05417516|GenesisCare Fiona Stanley Hospital|Murdoch|6150",
+   "study": "NCT05417516",
+   "site": "GenesisCare Fiona Stanley Hospital, Murdoch, WA",
+   "state": "WA",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT05417516",
+   "updated": "2026-12-02"
+  },
+  {
+   "key": "NCT05417516|GenesisCare Hollywood|Nedlands|6009",
+   "study": "NCT05417516",
+   "site": "GenesisCare Hollywood, Nedlands, WA",
+   "state": "WA",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT05417516",
+   "updated": "2026-12-02"
+  },
+  {
+   "key": "NCT06757634|GenesisCare - St Andrews|Adelaide|5000",
+   "study": "NCT06757634",
+   "site": "GenesisCare St Andrew’s · 321 South Terrace, Adelaide, SA",
+   "state": "SA",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://www.genesiscare.com/au/clinical-trials/listings/viktoria-2",
+   "updated": "2026-10-09"
+  },
+  {
+   "key": "NCT06757634|Breast Cancer Research Centre|Nedlands|6009",
+   "study": "NCT06757634",
+   "site": "Breast Cancer Research Centre, Nedlands, WA",
+   "state": "WA",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06757634",
+   "updated": "2026-10-09"
+  },
+  {
+   "key": "NCT06757634|Icon Cancer Centre Southport|Southport|4215",
+   "study": "NCT06757634",
+   "site": "Icon Cancer Centre Southport, QLD",
+   "state": "QLD",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06757634",
+   "updated": "2026-10-09"
+  },
+  {
+   "key": "NCT06757634|Sydney Adventist Hospital|Wahroonga|2076",
+   "study": "NCT06757634",
+   "site": "Sydney Adventist Hospital, Wahroonga, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06757634",
+   "updated": "2026-10-09"
+  },
+  {
+   "key": "NCT06757634|Westmead Hospital|Westmead|2145",
+   "study": "NCT06757634",
+   "site": "Westmead Hospital, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06757634",
+   "updated": "2026-10-09"
+  },
+  {
+   "key": "NCT06757634|The Queen Elizabeth Hospital|Woodville|5011",
+   "study": "NCT06757634",
+   "site": "The Queen Elizabeth Hospital, Woodville, SA",
+   "state": "SA",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06757634",
+   "updated": "2026-10-09"
+  },
+  {
+   "key": "NCT07861932|Scientia Clinical Research|Randwick|2031",
+   "study": "NCT07861932",
+   "site": "Scientia Clinical Research, Randwick, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT07861932",
+   "updated": "2026-11-17"
+  },
+  {
+   "key": "NCT07861932|Linear Clinical Research|Nedlands|6009",
+   "study": "NCT07861932",
+   "site": "Linear Clinical Research, Nedlands, WA",
+   "state": "WA",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT07861932",
+   "updated": "2026-11-17"
+  },
+  {
+   "key": "NCT05866458|Tweed Valley Hospital|Cudgen|2487",
+   "study": "NCT05866458",
+   "site": "Tweed Valley Hospital, Cudgen, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT05866458",
+   "updated": "2026-11-25"
+  },
+  {
+   "key": "NCT05866458|Liverpool Hospital|Liverpool|1871",
+   "study": "NCT05866458",
+   "site": "Liverpool Hospital, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT05866458",
+   "updated": "2026-11-25"
+  },
+  {
+   "key": "NCT05866458|Mater Hospital Sydney|North Sydney|2060",
+   "study": "NCT05866458",
+   "site": "Mater Hospital Sydney, North Sydney, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT05866458",
+   "updated": "2026-11-25"
+  },
+  {
+   "key": "NCT05866458|Orange Health Services|Orange|2800",
+   "study": "NCT05866458",
+   "site": "Orange Health Services, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT05866458",
+   "updated": "2026-11-25"
+  },
+  {
+   "key": "NCT05866458|Westmead Hospital|Westmead|2145",
+   "study": "NCT05866458",
+   "site": "Westmead Hospital, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT05866458",
+   "updated": "2026-11-25"
+  },
+  {
+   "key": "NCT05866458|Royal Brisbane and Women's Hospital|Herston|4029",
+   "study": "NCT05866458",
+   "site": "Royal Brisbane and Women's Hospital, Herston, QLD",
+   "state": "QLD",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT05866458",
+   "updated": "2026-11-25"
+  },
+  {
+   "key": "NCT05866458|Princess Alexandra Hospital|Woolloongabba|4102",
+   "study": "NCT05866458",
+   "site": "Princess Alexandra Hospital, Woolloongabba, QLD",
+   "state": "QLD",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT05866458",
+   "updated": "2026-11-25"
+  },
+  {
+   "key": "NCT05866458|Monash Medical Centre -Moorabbin|Bentleigh East|3165",
+   "study": "NCT05866458",
+   "site": "Monash Medical Centre -Moorabbin, Bentleigh East, VIC",
+   "state": "VIC",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT05866458",
+   "updated": "2026-11-25"
+  },
+  {
+   "key": "NCT05866458|Victorian Breast & Oncology Care (VBOC)|East Melbourne|3002",
+   "study": "NCT05866458",
+   "site": "Victorian Breast & Oncology Care (VBOC), East Melbourne, VIC",
+   "state": "VIC",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT05866458",
+   "updated": "2026-11-25"
+  },
+  {
+   "key": "NCT05866458|Peter MacCallum Cancer Centre|Melbourne|3000",
+   "study": "NCT05866458",
+   "site": "Peter MacCallum Cancer Centre, Melbourne, VIC",
+   "state": "VIC",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT05866458",
+   "updated": "2026-11-25"
+  },
+  {
+   "key": "NCT05866458|St. Vincent's Hospital Melbourne|Melbourne|3065",
+   "study": "NCT05866458",
+   "site": "St. Vincent's Hospital Melbourne, VIC",
+   "state": "VIC",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT05866458",
+   "updated": "2026-11-25"
+  },
+  {
+   "key": "NCT05866458|Sir Charles Gairdner Hospital|Nedlands|6009",
+   "study": "NCT05866458",
+   "site": "Sir Charles Gairdner Hospital, Nedlands, WA",
+   "state": "WA",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT05866458",
+   "updated": "2026-11-25"
+  },
+  {
+   "key": "NCT05866458|Maroondah Hospital|Box Hill|3128",
+   "study": "NCT05866458",
+   "site": "Maroondah Hospital, Box Hill, VIC",
+   "state": "VIC",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT05866458",
+   "updated": "2026-11-25"
+  },
+  {
+   "key": "NCT05866458|Royal Perth Hospital|Perth|6000",
+   "study": "NCT05866458",
+   "site": "Royal Perth Hospital, WA",
+   "state": "WA",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT05866458",
+   "updated": "2026-11-25"
+  },
+  {
+   "key": "NCT05866458|Prince of Wales Hospital|Randwick|2031",
+   "study": "NCT05866458",
+   "site": "Prince of Wales Hospital, Randwick, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT05866458",
+   "updated": "2026-11-25"
+  },
+  {
+   "key": "NCT05866458|Latrobe Regional Health|Traralgon|3844",
+   "study": "NCT05866458",
+   "site": "Latrobe Regional Health, Traralgon, VIC",
+   "state": "VIC",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT05866458",
+   "updated": "2026-11-25"
+  },
+  {
+   "key": "NCT07545122|Sydney Adventist Hospital|Wahroonga|2076",
+   "study": "NCT07545122",
+   "site": "Sydney Adventist Hospital, Wahroonga, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT07545122",
+   "updated": "2026-11-16"
+  },
+  {
+   "key": "NCT07545122|Crown Princess Mary Cancer Centre Westmead Hospital|Westmead|",
+   "study": "NCT07545122",
+   "site": "Crown Princess Mary Cancer Centre Westmead Hospital, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT07545122",
+   "updated": "2026-11-16"
+  },
+  {
+   "key": "NCT07545122|Tasman Oncology Research|Gold Coast|",
+   "study": "NCT07545122",
+   "site": "Tasman Oncology Research, Gold Coast, QLD",
+   "state": "QLD",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT07545122",
+   "updated": "2026-11-16"
+  },
+  {
+   "key": "NCT07545122|Calvary Mater Hospital Newcastle|Newcastle|",
+   "study": "NCT07545122",
+   "site": "Calvary Mater Hospital Newcastle, QLD",
+   "state": "QLD",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT07545122",
+   "updated": "2026-11-16"
+  },
+  {
+   "key": "NCT07545122|Olivia Newton John Cancer Centre|Heidelberg|",
+   "study": "NCT07545122",
+   "site": "Olivia Newton John Cancer Centre, Heidelberg, VIC",
+   "state": "VIC",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT07545122",
+   "updated": "2026-11-16"
+  },
+  {
+   "key": "NCT07545122|Linear Clinical Research|Perth|",
+   "study": "NCT07545122",
+   "site": "Linear Clinical Research, Perth, WA",
+   "state": "WA",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT07545122",
+   "updated": "2026-11-16"
+  },
+  {
+   "key": "NCT07085767|Clinical Trial Site|Geelong|3220",
+   "study": "NCT07085767",
+   "site": "Barwon Health – University Hospital Geelong, VIC",
+   "state": "VIC",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://trials.cancervic.org.au/details/vctl_nct07085767",
+   "updated": "2026-12-08"
+  },
+  {
+   "key": "NCT07085767|Clinical Trial Site|Nedlands|6009",
+   "study": "NCT07085767",
+   "site": "Breast Cancer Research Centre – WA, Nedlands, WA",
+   "state": "WA",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://bcrc-wa.com.au/open-clinical-trials/",
+   "updated": "2026-12-08"
+  },
+  {
+   "key": "NCT07085767|Clinical Trial Site|Sydney|2109",
+   "study": "NCT07085767",
+   "site": "Sydney, NSW",
+   "state": "NSW",
+   "unidentified": true,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT07085767",
+   "updated": "2026-12-08"
+  },
+  {
+   "key": "NCT07085767|Clinical Trial Site|Waratah|2298",
+   "study": "NCT07085767",
+   "site": "Waratah, NSW",
+   "state": "NSW",
+   "unidentified": true,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT07085767",
+   "updated": "2026-12-08"
+  },
+  {
+   "key": "NCT07085767|Clinical Trial Site|South Brisbane|4101",
+   "study": "NCT07085767",
+   "site": "South Brisbane, QLD",
+   "state": "QLD",
+   "unidentified": true,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT07085767",
+   "updated": "2026-12-08"
+  },
+  {
+   "key": "NCT07085767|Clinical Trial Site|Adelaide|5000",
+   "study": "NCT07085767",
+   "site": "Adelaide, SA",
+   "state": "SA",
+   "unidentified": true,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT07085767",
+   "updated": "2026-12-08"
+  },
+  {
+   "key": "NCT07085767|Clinical Trial Site|Heidelberg|03084",
+   "study": "NCT07085767",
+   "site": "Austin Health, Heidelberg, VIC",
+   "state": "VIC",
+   "unidentified": false,
+   "conflict": true,
+   "source": "https://trials.cancervic.org.au/details/vctl_nct07085767",
+   "updated": "2026-12-08"
+  },
+  {
+   "key": "NCT06618287|Liverpool Hospital|Liverpool|2170",
+   "study": "NCT06618287",
+   "site": "Liverpool Hospital, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06618287",
+   "updated": "2026-12-17"
+  },
+  {
+   "key": "NCT06618287|Princess Alexandra Hospital|Woolloongabba|4102",
+   "study": "NCT06618287",
+   "site": "Princess Alexandra Hospital, Woolloongabba, QLD",
+   "state": "QLD",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06618287",
+   "updated": "2026-12-17"
+  },
+  {
+   "key": "NCT06618287|Peter MacCallum Cancer Centre|Melbourne|3000",
+   "study": "NCT06618287",
+   "site": "Peter MacCallum Cancer Centre, Melbourne, VIC",
+   "state": "VIC",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06618287",
+   "updated": "2026-12-17"
+  },
+  {
+   "key": "NCT06618287|St. John of God Subiaco Hospital|Subiaco|6008",
+   "study": "NCT06618287",
+   "site": "St. John of God Subiaco Hospital, WA",
+   "state": "WA",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06618287",
+   "updated": "2026-12-17"
+  },
+  {
+   "key": "NCT07671092|Research Facility|St Leonards|",
+   "study": "NCT07671092",
+   "site": "St Leonards, NSW",
+   "state": "NSW",
+   "unidentified": true,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT07671092",
+   "updated": "2026-10-13"
+  },
+  {
+   "key": "NCT07671092|Research Facility|Nedlands|",
+   "study": "NCT07671092",
+   "site": "Nedlands, WA",
+   "state": "WA",
+   "unidentified": true,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT07671092",
+   "updated": "2026-10-13"
+  },
+  {
+   "key": "NCT07671092|Research Facility|Perth|",
+   "study": "NCT07671092",
+   "site": "Perth, WA",
+   "state": "WA",
+   "unidentified": true,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT07671092",
+   "updated": "2026-10-13"
+  },
+  {
+   "key": "NCT05563220|Macquarie University|Sydney|2113",
+   "study": "NCT05563220",
+   "site": "Macquarie University, Sydney, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT05563220",
+   "updated": "2026-12-11"
+  },
+  {
+   "key": "NCT06790693|Blacktown Hospital|Blacktown|2148",
+   "study": "NCT06790693",
+   "site": "Blacktown Hospital, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06790693",
+   "updated": "2026-12-02"
+  },
+  {
+   "key": "NCT06790693|Royal North Shore Hospital|St Leonards|2065",
+   "study": "NCT06790693",
+   "site": "Royal North Shore Hospital, St Leonards, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06790693",
+   "updated": "2026-12-02"
+  },
+  {
+   "key": "NCT06790693|Lyell McEwin Hospital|Elizabeth Vale|5112",
+   "study": "NCT06790693",
+   "site": "Lyell McEwin Hospital, Elizabeth Vale, SA",
+   "state": "SA",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06790693",
+   "updated": "2026-12-02"
+  },
+  {
+   "key": "NCT06790693|Monash Health|Clayton|3168",
+   "study": "NCT06790693",
+   "site": "Monash Health, Clayton, VIC",
+   "state": "VIC",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06790693",
+   "updated": "2026-12-02"
+  },
+  {
+   "key": "NCT06790693|Maroondah hospital;Oncology clinical trials|Ringwood|3135",
+   "study": "NCT06790693",
+   "site": "Maroondah hospital;Oncology clinical trials, Ringwood, VIC",
+   "state": "VIC",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06790693",
+   "updated": "2026-12-02"
+  },
+  {
+   "key": "NCT04895709|Blacktown Hospital|Blacktown|2148",
+   "study": "NCT04895709",
+   "site": "Blacktown Hospital, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT04895709",
+   "updated": "2026-12-10"
+  },
+  {
+   "key": "NCT04895709|Liverpool Hospital|Liverpool|2170",
+   "study": "NCT04895709",
+   "site": "Liverpool Hospital, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT04895709",
+   "updated": "2026-12-10"
+  },
+  {
+   "key": "NCT04895709|Princess Alexandra Hospital|Brisbane|4102",
+   "study": "NCT04895709",
+   "site": "Princess Alexandra Hospital, Brisbane, QLD",
+   "state": "QLD",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT04895709",
+   "updated": "2026-12-10"
+  },
+  {
+   "key": "NCT04895709|Cabrini Hospital - Malvern|Malvern|3144",
+   "study": "NCT04895709",
+   "site": "Cabrini Hospital - Malvern, VIC",
+   "state": "VIC",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT04895709",
+   "updated": "2026-12-10"
+  },
+  {
+   "key": "NCT04895709|St Vincent's Hospital|Melbourne|3065",
+   "study": "NCT04895709",
+   "site": "St Vincent's Hospital, Melbourne, VIC",
+   "state": "VIC",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT04895709",
+   "updated": "2026-12-10"
+  },
+  {
+   "key": "NCT04895709|One Clinical Research|Nedlands|6009",
+   "study": "NCT04895709",
+   "site": "One Clinical Research, Nedlands, WA",
+   "state": "WA",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT04895709",
+   "updated": "2026-12-10"
+  },
+  {
+   "key": "NCT06982521|St. Vincent's Hospital Sydney|Darlinghurst|2010",
+   "study": "NCT06982521",
+   "site": "St. Vincent's Hospital Sydney, Darlinghurst, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06982521",
+   "updated": "2026-11-05"
+  },
+  {
+   "key": "NCT06982521|Lake Macquarie Hospital|Gateshead|2290",
+   "study": "NCT06982521",
+   "site": "Lake Macquarie Hospital, Gateshead, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06982521",
+   "updated": "2026-11-05"
+  },
+  {
+   "key": "NCT06982521|Mater Hospital Sydney|North Sydney|2060",
+   "study": "NCT06982521",
+   "site": "Mater Hospital Sydney, North Sydney, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06982521",
+   "updated": "2026-11-05"
+  },
+  {
+   "key": "NCT06982521|Sydney Adventist Hospital|Wahroonga|2076",
+   "study": "NCT06982521",
+   "site": "Sydney Adventist Hospital, Wahroonga, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06982521",
+   "updated": "2026-11-05"
+  },
+  {
+   "key": "NCT06982521|Monash Health|Clayton|3168",
+   "study": "NCT06982521",
+   "site": "Monash Health, Clayton, VIC",
+   "state": "VIC",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06982521",
+   "updated": "2026-11-05"
+  },
+  {
+   "key": "NCT06982521|Barwon Health|Geelong|3220",
+   "study": "NCT06982521",
+   "site": "Barwon Health, Geelong, VIC",
+   "state": "VIC",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06982521",
+   "updated": "2026-11-05"
+  },
+  {
+   "key": "NCT06982521|Peter MacCallum Cancer Center|Melbourne|3000",
+   "study": "NCT06982521",
+   "site": "Peter MacCallum Cancer Center, Melbourne, VIC",
+   "state": "VIC",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06982521",
+   "updated": "2026-11-05"
+  },
+  {
+   "key": "NCT06982521|Bayside Health (Alfred)|Melbourne|3004",
+   "study": "NCT06982521",
+   "site": "Bayside Health (Alfred), Melbourne, VIC",
+   "state": "VIC",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06982521",
+   "updated": "2026-11-05"
+  },
+  {
+   "key": "NCT06982521|Sunshine Hospital|Saint Albans|3021",
+   "study": "NCT06982521",
+   "site": "Sunshine Hospital, Saint Albans, VIC",
+   "state": "VIC",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06982521",
+   "updated": "2026-11-05"
+  },
+  {
+   "key": "NCT06982521|Ballarat Oncology & Haematology Clinical Research Fund|Wendouree|3355",
+   "study": "NCT06982521",
+   "site": "Ballarat Oncology & Haematology Clinical Research Fund, Wendouree, VIC",
+   "state": "VIC",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06982521",
+   "updated": "2026-11-05"
+  },
+  {
+   "key": "NCT03424005|Peter MacCallum Cancer Centre-East Melbourne|Melbourne|3000",
+   "study": "NCT03424005",
+   "site": "Peter MacCallum Cancer Centre-East Melbourne, VIC",
+   "state": "VIC",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT03424005",
+   "updated": "2026-12-07"
+  },
+  {
+   "key": "NCT03424005|Fiona Stanley Hospital - Medical Oncology|Murdoch|6150",
+   "study": "NCT03424005",
+   "site": "Fiona Stanley Hospital - Medical Oncology, Murdoch, WA",
+   "state": "WA",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT03424005",
+   "updated": "2026-12-07"
+  },
+  {
+   "key": "NCT04889924|GenesisCare Mater|Sydney|2060",
+   "study": "NCT04889924",
+   "site": "GenesisCare Mater, Sydney, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT04889924",
+   "updated": "2026-12-04"
+  },
+  {
+   "key": "NCT04889924|GenesisCare North Shore|Sydney|2065",
+   "study": "NCT04889924",
+   "site": "GenesisCare North Shore, Sydney, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT04889924",
+   "updated": "2026-12-04"
+  },
+  {
+   "key": "NCT04889924|GenesisCare Frenchs Forest|Sydney|2086",
+   "study": "NCT04889924",
+   "site": "GenesisCare Frenchs Forest, Sydney, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT04889924",
+   "updated": "2026-12-04"
+  },
+  {
+   "key": "NCT04889924|GenesisCare Norwest|Sydney|2153",
+   "study": "NCT04889924",
+   "site": "GenesisCare Norwest, Sydney, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT04889924",
+   "updated": "2026-12-04"
+  },
+  {
+   "key": "NCT04889924|GenesisCare Fiona Stanley Hospital|Murdoch|6150",
+   "study": "NCT04889924",
+   "site": "GenesisCare Fiona Stanley Hospital, Murdoch, WA",
+   "state": "WA",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT04889924",
+   "updated": "2026-12-04"
+  },
+  {
+   "key": "NCT04889924|GenesisCare St John of God Hospital Murdoch|Murdoch|6150",
+   "study": "NCT04889924",
+   "site": "GenesisCare St John of God Hospital Murdoch, WA",
+   "state": "WA",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT04889924",
+   "updated": "2026-12-04"
+  },
+  {
+   "key": "NCT04889924|GenesisCare Hollywood Private Hospital|Nedlands|6009",
+   "study": "NCT04889924",
+   "site": "GenesisCare Hollywood Private Hospital, Nedlands, WA",
+   "state": "WA",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT04889924",
+   "updated": "2026-12-04"
+  },
+  {
+   "key": "NCT04889924|GenesisCare Wembley|Wembley|6014",
+   "study": "NCT04889924",
+   "site": "GenesisCare Wembley, WA",
+   "state": "WA",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT04889924",
+   "updated": "2026-12-04"
+  },
+  {
+   "key": "NCT06445738|Mater Hospital, Sydney|North Sydney|2060",
+   "study": "NCT06445738",
+   "site": "Mater Hospital, Sydney, North Sydney, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06445738",
+   "updated": "2026-01-15"
+  },
+  {
+   "key": "NCT06445738|Monash Cancer Centre (MMC Moorabbin)|Clayton|3168",
+   "study": "NCT06445738",
+   "site": "Monash Cancer Centre (MMC Moorabbin), Clayton, VIC",
+   "state": "VIC",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06445738",
+   "updated": "2026-01-15"
+  },
+  {
+   "key": "NCT06445738|The Royal Melbourne Hospital|Melbourne|3000",
+   "study": "NCT06445738",
+   "site": "The Royal Melbourne Hospital, VIC",
+   "state": "VIC",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06445738",
+   "updated": "2026-01-15"
+  },
+  {
+   "key": "NCT06172478|Chris O'Brien Lifehouse|Camperdown|2050",
+   "study": "NCT06172478",
+   "site": "Chris O'Brien Lifehouse, Camperdown, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06172478",
+   "updated": "2026-11-24"
+  },
+  {
+   "key": "NCT06172478|Icon Cancer Centre Chermside|Chermside|4032",
+   "study": "NCT06172478",
+   "site": "Icon Cancer Centre Chermside, QLD",
+   "state": "QLD",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06172478",
+   "updated": "2026-11-24"
+  },
+  {
+   "key": "NCT06172478|Monash Medical Centre Clayton|Clayton|3168",
+   "study": "NCT06172478",
+   "site": "Monash Medical Centre Clayton, VIC",
+   "state": "VIC",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06172478",
+   "updated": "2026-11-24"
+  },
+  {
+   "key": "NCT06172478|Icon Cancer Centre Hobart|Hobart|7000",
+   "study": "NCT06172478",
+   "site": "Icon Cancer Centre Hobart, TAS",
+   "state": "TAS",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06172478",
+   "updated": "2026-11-24"
+  },
+  {
+   "key": "NCT06172478|Icon Cancer Centre Townsville|Hyde Park|4812",
+   "study": "NCT06172478",
+   "site": "Icon Cancer Centre Townsville, Hyde Park, QLD",
+   "state": "QLD",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06172478",
+   "updated": "2026-11-24"
+  },
+  {
+   "key": "NCT06465069|St Vincent's Hospital|Darlinghurst|2010",
+   "study": "NCT06465069",
+   "site": "St Vincent's Hospital, Darlinghurst, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06465069",
+   "updated": "2026-12-04"
+  },
+  {
+   "key": "NCT06465069|Linear Clinical Research|Nedlands|6009",
+   "study": "NCT06465069",
+   "site": "Linear Clinical Research, Nedlands, WA",
+   "state": "WA",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06465069",
+   "updated": "2026-12-04"
+  },
+  {
+   "key": "NCT06841354|Blacktown Hospital ( Site 5500)|Blacktown|2148",
+   "study": "NCT06841354",
+   "site": "Blacktown Hospital ( Site 5500), NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06841354",
+   "updated": "2026-12-22"
+  },
+  {
+   "key": "NCT06841354|Peninsula Health Frankston Hospital ( Site 5501)|Frankston|3199",
+   "study": "NCT06841354",
+   "site": "Peninsula Health Frankston Hospital ( Site 5501), VIC",
+   "state": "VIC",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06841354",
+   "updated": "2026-12-22"
+  },
+  {
+   "key": "NCT05123482|Research Site|Melbourne|VIC 3000",
+   "study": "NCT05123482",
+   "site": "Melbourne, VIC",
+   "state": "VIC",
+   "unidentified": true,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT05123482",
+   "updated": "2026-12-03"
+  },
+  {
+   "key": "NCT07413939|Blacktown Hospital|Blacktown|NSW 2148",
+   "study": "NCT07413939",
+   "site": "Blacktown Hospital, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT07413939",
+   "updated": "2026-12-04"
+  },
+  {
+   "key": "NCT07413939|Macquarie University Hospital|Macquarie Park|2109",
+   "study": "NCT07413939",
+   "site": "Macquarie University Hospital, Macquarie Park, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT07413939",
+   "updated": "2026-12-04"
+  },
+  {
+   "key": "NCT07413939|Monash Health|Clayton|3168",
+   "study": "NCT07413939",
+   "site": "Monash Health, Clayton, VIC",
+   "state": "VIC",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT07413939",
+   "updated": "2026-12-04"
+  },
+  {
+   "key": "NCT07413939|Barwon Health|Geelong|3220",
+   "study": "NCT07413939",
+   "site": "Barwon Health, Geelong, VIC",
+   "state": "VIC",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT07413939",
+   "updated": "2026-12-04"
+  },
+  {
+   "key": "NCT07413939|Peter MacCallum Cancer Centre|Melbourne|3000",
+   "study": "NCT07413939",
+   "site": "Peter MacCallum Cancer Centre, Melbourne, VIC",
+   "state": "VIC",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT07413939",
+   "updated": "2026-12-04"
+  },
+  {
+   "key": "NCT07413939|Sunshine Hospital|St Albans|3021",
+   "study": "NCT07413939",
+   "site": "Sunshine Hospital, St Albans, VIC",
+   "state": "VIC",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT07413939",
+   "updated": "2026-12-04"
+  },
+  {
+   "key": "NCT07413939|Sir Charles Gairdner Hospital|Perth|6009",
+   "study": "NCT07413939",
+   "site": "Sir Charles Gairdner Hospital, Perth, WA",
+   "state": "WA",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT07413939",
+   "updated": "2026-12-04"
+  },
+  {
+   "key": "NCT06380751|Research Site|Melbourne|VIC 3000",
+   "study": "NCT06380751",
+   "site": "Peter MacCallum Cancer Centre, Melbourne, VIC",
+   "state": "VIC",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://www.petermac.org/patients-and-carers/clinical-trials-information-for-patients/looking-for-a-clinical-trial/solid-cancer-clinical-trials/breast-cancer-clinical-trials",
+   "updated": "2026-12-21"
+  },
+  {
+   "key": "NCT06380751|Research Site|Concord|2139",
+   "study": "NCT06380751",
+   "site": "Concord, NSW",
+   "state": "NSW",
+   "unidentified": true,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06380751",
+   "updated": "2026-12-21"
+  },
+  {
+   "key": "NCT06380751|Research Site|Darlinghurst|2010",
+   "study": "NCT06380751",
+   "site": "Darlinghurst, NSW",
+   "state": "NSW",
+   "unidentified": true,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06380751",
+   "updated": "2026-12-21"
+  },
+  {
+   "key": "NCT05696626|Blacktown Hospital|Blacktown|",
+   "study": "NCT05696626",
+   "site": "Blacktown Hospital, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT05696626",
+   "updated": "2026-11-13"
+  },
+  {
+   "key": "NCT05696626|Concord Repatriation General Hospital|Concord|",
+   "study": "NCT05696626",
+   "site": "Concord Repatriation General Hospital, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT05696626",
+   "updated": "2026-11-13"
+  },
+  {
+   "key": "NCT05696626|Mater Misericordiae Ltd, South Brisbane|South Brisbane|",
+   "study": "NCT05696626",
+   "site": "Mater Misericordiae Ltd, South Brisbane, QLD",
+   "state": "QLD",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT05696626",
+   "updated": "2026-11-13"
+  },
+  {
+   "key": "NCT07801508|Novartis Investigative Site|Darlinghurst|2010",
+   "study": "NCT07801508",
+   "site": "Darlinghurst, NSW",
+   "state": "NSW",
+   "unidentified": true,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT07801508",
+   "updated": "2026-10-13"
+  },
+  {
+   "key": "NCT06103864|Research Site|Melbourne|3000",
+   "study": "NCT06103864",
+   "site": "Peter MacCallum Cancer Centre, Melbourne, VIC",
+   "state": "VIC",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://www.petermac.org/patients-and-carers/clinical-trials-information-for-patients/looking-for-a-clinical-trial/solid-cancer-clinical-trials/breast-cancer-clinical-trials",
+   "updated": "2026-11-20"
+  },
+  {
+   "key": "NCT06103864|Research Site|Camperdown|2050",
+   "study": "NCT06103864",
+   "site": "Camperdown, NSW",
+   "state": "NSW",
+   "unidentified": true,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06103864",
+   "updated": "2026-11-20"
+  },
+  {
+   "key": "NCT06103864|Research Site|Nedlands|6009",
+   "study": "NCT06103864",
+   "site": "Nedlands, WA",
+   "state": "WA",
+   "unidentified": true,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06103864",
+   "updated": "2026-11-20"
+  },
+  {
+   "key": "NCT06084481|Chris O'Brien Lifehouse /ID# 262765|Camperdown|2050",
+   "study": "NCT06084481",
+   "site": "Chris O'Brien Lifehouse /ID# 262765, Camperdown, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06084481",
+   "updated": "2026-10-14"
+  },
+  {
+   "key": "NCT06084481|Austin Health /ID# 256635|Heidelberg|3084",
+   "study": "NCT06084481",
+   "site": "Austin Health /ID# 256635, Heidelberg, VIC",
+   "state": "VIC",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06084481",
+   "updated": "2026-10-14"
+  },
+  {
+   "key": "NCT06435429|Sunshine Coast University Private Hospital|Birtinya|4575",
+   "study": "NCT06435429",
+   "site": "Sunshine Coast University Private Hospital, Birtinya, QLD",
+   "state": "QLD",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06435429",
+   "updated": "2026-02-10"
+  },
+  {
+   "key": "NCT06435429|Box Hill Hospital|Melbourne|3128",
+   "study": "NCT06435429",
+   "site": "Box Hill Hospital, Melbourne, VIC",
+   "state": "VIC",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06435429",
+   "updated": "2026-02-10"
+  },
+  {
+   "key": "NCT06435429|Peninsula and South Eastern Haematology and Oncology Group|Mount Waverly|3149",
+   "study": "NCT06435429",
+   "site": "Peninsula and South Eastern Haematology and Oncology Group, Mount Waverly, VIC",
+   "state": "VIC",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06435429",
+   "updated": "2026-02-10"
+  },
+  {
+   "key": "NCT06435429|HPS Pharmacies - Adelaide|Adelaide|5000",
+   "study": "NCT06435429",
+   "site": "HPS Pharmacies - Adelaide, SA",
+   "state": "SA",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06435429",
+   "updated": "2026-02-10"
+  },
+  {
+   "key": "NCT06435429|The Kinghorn Cancer Centre|Mount Kuring-Gai|2080",
+   "study": "NCT06435429",
+   "site": "The Kinghorn Cancer Centre, Mount Kuring-Gai, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06435429",
+   "updated": "2026-02-10"
+  },
+  {
+   "key": "NCT06435429|St John of God Hospital Subiaco|Subiaco|6008",
+   "study": "NCT06435429",
+   "site": "St John of God Hospital Subiaco, WA",
+   "state": "WA",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06435429",
+   "updated": "2026-02-10"
+  },
+  {
+   "key": "NCT06726148|Novartis Investigative Site|Clayton|3168",
+   "study": "NCT06726148",
+   "site": "Monash Health – Clayton, VIC",
+   "state": "VIC",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://trials.cancervic.org.au/details/vctl_nct06726148",
+   "updated": "2026-12-21"
+  },
+  {
+   "key": "NCT06726148|Novartis Investigative Site|Melbourne|3004",
+   "study": "NCT06726148",
+   "site": "The Alfred Hospital, Melbourne, VIC",
+   "state": "VIC",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://trials.cancervic.org.au/details/vctl_nct06726148",
+   "updated": "2026-12-21"
+  },
+  {
+   "key": "NCT05872295|Concord Repatriation General Hospital Medical Oncology Clinical Trials Unit|Concord|2139",
+   "study": "NCT05872295",
+   "site": "Concord Repatriation General Hospital Medical Oncology Clinical Trials Unit, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT05872295",
+   "updated": "2026-09-28"
+  },
+  {
+   "key": "NCT05872295|Macquarie University|Sydney|2109",
+   "study": "NCT05872295",
+   "site": "Macquarie University, Sydney, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT05872295",
+   "updated": "2026-09-28"
+  },
+  {
+   "key": "NCT05872295|Westmead Hospital|Westmead|2145",
+   "study": "NCT05872295",
+   "site": "Westmead Hospital, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT05872295",
+   "updated": "2026-09-28"
+  },
+  {
+   "key": "NCT05872295|Peninsula & South Eastern Haematology and Oncology Group (PSEHOG)|Frankston|3199",
+   "study": "NCT05872295",
+   "site": "Peninsula & South Eastern Haematology and Oncology Group (PSEHOG), Frankston, VIC",
+   "state": "VIC",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT05872295",
+   "updated": "2026-09-28"
+  },
+  {
+   "key": "NCT05872295|Alfred Health|Melbourne|3004",
+   "study": "NCT05872295",
+   "site": "Alfred Health, Melbourne, VIC",
+   "state": "VIC",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT05872295",
+   "updated": "2026-09-28"
+  },
+  {
+   "key": "NCT05872295|Linear Clinical Research|Nedlands|6009",
+   "study": "NCT05872295",
+   "site": "Linear Clinical Research, Nedlands, WA",
+   "state": "WA",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT05872295",
+   "updated": "2026-09-28"
+  },
+  {
+   "key": "NCT06120283|Blacktown Cancer and Haematology Centre|Blacktown|NSW 2148",
+   "study": "NCT06120283",
+   "site": "Blacktown Cancer and Haematology Centre, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06120283",
+   "updated": "2026-12-02"
+  },
+  {
+   "key": "NCT06120283|Southern Highlands Private Hospital|Bowral|NSW 2576",
+   "study": "NCT06120283",
+   "site": "Southern Highlands Private Hospital, Bowral, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06120283",
+   "updated": "2026-12-02"
+  },
+  {
+   "key": "NCT06120283|Concord Repatriation General Hospital|Concord|NSW 2139",
+   "study": "NCT06120283",
+   "site": "Concord Repatriation General Hospital, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06120283",
+   "updated": "2026-12-02"
+  },
+  {
+   "key": "NCT06120283|Macquarie University|North Ryde|NSW 2109",
+   "study": "NCT06120283",
+   "site": "Macquarie University, North Ryde, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06120283",
+   "updated": "2026-12-02"
+  },
+  {
+   "key": "NCT06120283|Townsville University Hospital|Douglas|QLD 4814",
+   "study": "NCT06120283",
+   "site": "Townsville University Hospital, Douglas, QLD",
+   "state": "QLD",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06120283",
+   "updated": "2026-12-02"
+  },
+  {
+   "key": "NCT06120283|Genesiscare St Andrews|Adelaide|SA 5000",
+   "study": "NCT06120283",
+   "site": "GenesisCare St Andrew’s · 337 South Terrace, Adelaide, SA",
+   "state": "SA",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://www.genesiscare.com/au/clinical-trials/listings/bgb-43395-101",
+   "updated": "2026-12-02"
+  },
+  {
+   "key": "NCT06120283|Peter Maccallum Cancer Centre|Melbourne|VIC 3000",
+   "study": "NCT06120283",
+   "site": "Peter Maccallum Cancer Centre, Melbourne, VIC",
+   "state": "VIC",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06120283",
+   "updated": "2026-12-02"
+  },
+  {
+   "key": "NCT07222267|Blacktown Cancer and Haematology Centre|Blacktown|NSW 2148",
+   "study": "NCT07222267",
+   "site": "Blacktown Cancer and Haematology Centre, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT07222267",
+   "updated": "2026-11-12"
+  },
+  {
+   "key": "NCT07222267|Chris Obrien Lifehouse|Camperdown|NSW 2050",
+   "study": "NCT07222267",
+   "site": "Chris Obrien Lifehouse, Camperdown, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT07222267",
+   "updated": "2026-11-12"
+  },
+  {
+   "key": "NCT07222267|Cancer Research South Australia|Adelaide|SA 5000",
+   "study": "NCT07222267",
+   "site": "Cancer Research South Australia, Adelaide, SA",
+   "state": "SA",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT07222267",
+   "updated": "2026-11-12"
+  },
+  {
+   "key": "NCT07222267|Austin Health|Heidelberg|VIC 3084",
+   "study": "NCT07222267",
+   "site": "Austin Health, Heidelberg, VIC",
+   "state": "VIC",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT07222267",
+   "updated": "2026-11-12"
+  },
+  {
+   "key": "NCT07222267|Peter Maccallum Cancer Centre|Melbourne|VIC 3000",
+   "study": "NCT07222267",
+   "site": "Peter Maccallum Cancer Centre, Melbourne, VIC",
+   "state": "VIC",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT07222267",
+   "updated": "2026-11-12"
+  },
+  {
+   "key": "NCT07661641|Melbourne Theranostic Innovation Center|Melbourne N.|3051",
+   "study": "NCT07661641",
+   "site": "Melbourne Theranostic Innovation Center, Melbourne N., VIC",
+   "state": "VIC",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT07661641",
+   "updated": "2026-09-04"
+  },
+  {
+   "key": "NCT07623369|Calvary Mater Newcastle|Waratah|2298",
+   "study": "NCT07623369",
+   "site": "Calvary Mater Newcastle, Waratah, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT07623369",
+   "updated": "2026-08-21"
+  },
+  {
+   "key": "NCT07623369|Tasman Health Care|Southport|4215",
+   "study": "NCT07623369",
+   "site": "Tasman Health Care, Southport, QLD",
+   "state": "QLD",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT07623369",
+   "updated": "2026-08-21"
+  },
+  {
+   "key": "NCT07174336|Ballarat Health Services|Ballarat Central|3350",
+   "study": "NCT07174336",
+   "site": "Ballarat Health Services, Ballarat Central, VIC",
+   "state": "VIC",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT07174336",
+   "updated": "2026-12-04"
+  },
+  {
+   "key": "NCT07174336|The Prince Charles Hospital|Brisbane|4032",
+   "study": "NCT07174336",
+   "site": "The Prince Charles Hospital, Brisbane, QLD",
+   "state": "QLD",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT07174336",
+   "updated": "2026-12-04"
+  },
+  {
+   "key": "NCT07174336|St Vincent's Hospital|Darlinghurst|2010",
+   "study": "NCT07174336",
+   "site": "St Vincent's Hospital, Darlinghurst, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT07174336",
+   "updated": "2026-12-04"
+  },
+  {
+   "key": "NCT07174336|Peter MacCallum Cancer Centre|Melbourne|3000",
+   "study": "NCT07174336",
+   "site": "Peter MacCallum Cancer Centre, Melbourne, VIC",
+   "state": "VIC",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT07174336",
+   "updated": "2026-12-04"
+  },
+  {
+   "key": "NCT07174336|Lake Macquarie Private Hospital|Newcastle|2290",
+   "study": "NCT07174336",
+   "site": "Lake Macquarie Private Hospital, Newcastle, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT07174336",
+   "updated": "2026-12-04"
+  },
+  {
+   "key": "NCT07174336|Macquarie University|North Ryde|2109",
+   "study": "NCT07174336",
+   "site": "Macquarie University, North Ryde, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT07174336",
+   "updated": "2026-12-04"
+  },
+  {
+   "key": "NCT07174336|Goulburn Valley Health|Shepparton|3630",
+   "study": "NCT07174336",
+   "site": "Goulburn Valley Health, Shepparton, VIC",
+   "state": "VIC",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT07174336",
+   "updated": "2026-12-04"
+  },
+  {
+   "key": "NCT07174336|St. John of God Subiaco Hospital|Subiaco|6008",
+   "study": "NCT07174336",
+   "site": "St. John of God Subiaco Hospital, WA",
+   "state": "WA",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT07174336",
+   "updated": "2026-12-04"
+  },
+  {
+   "key": "NCT07174336|The Townsville Hospital|Townsville|4814",
+   "study": "NCT07174336",
+   "site": "The Townsville Hospital, QLD",
+   "state": "QLD",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT07174336",
+   "updated": "2026-12-04"
+  },
+  {
+   "key": "NCT07368998|Blacktown Hospital|Blacktown|NSW 2148",
+   "study": "NCT07368998",
+   "site": "Blacktown Hospital, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT07368998",
+   "updated": "2026-12-02"
+  },
+  {
+   "key": "NCT07368998|Coffs Harbour Health Campus|Coffs Harbour|2450",
+   "study": "NCT07368998",
+   "site": "Coffs Harbour Health Campus, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT07368998",
+   "updated": "2026-12-02"
+  },
+  {
+   "key": "NCT07368998|Bendigo Cancer Centre|Bendigo|3550",
+   "study": "NCT07368998",
+   "site": "Bendigo Cancer Centre, VIC",
+   "state": "VIC",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT07368998",
+   "updated": "2026-12-02"
+  },
+  {
+   "key": "NCT07368998|Sir Charles Gairdner Hospital|Perth|6009",
+   "study": "NCT07368998",
+   "site": "Sir Charles Gairdner Hospital, Perth, WA",
+   "state": "WA",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT07368998",
+   "updated": "2026-12-02"
+  },
+  {
+   "key": "NCT05633654|Macarthur Cancer Therapy Centre, Campbelltown Hospital|Campbelltown|2560",
+   "study": "NCT05633654",
+   "site": "Macarthur Cancer Therapy Centre, Campbelltown Hospital, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT05633654",
+   "updated": "2026-12-15"
+  },
+  {
+   "key": "NCT05633654|Lake Macquarie Private Hospital|Gateshead|2290",
+   "study": "NCT05633654",
+   "site": "Lake Macquarie Private Hospital, Gateshead, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT05633654",
+   "updated": "2026-12-15"
+  },
+  {
+   "key": "NCT05633654|Port Macquarie Base Hospital|Port Macquarie|2444",
+   "study": "NCT05633654",
+   "site": "Port Macquarie Base Hospital, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT05633654",
+   "updated": "2026-12-15"
+  },
+  {
+   "key": "NCT05633654|Cairns Hospital|Cairns|4870",
+   "study": "NCT05633654",
+   "site": "Cairns Hospital, QLD",
+   "state": "QLD",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT05633654",
+   "updated": "2026-12-15"
+  },
+  {
+   "key": "NCT05633654|Townsville University Hospital|Douglass|4818",
+   "study": "NCT05633654",
+   "site": "Townsville University Hospital, Douglass, QLD",
+   "state": "QLD",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT05633654",
+   "updated": "2026-12-15"
+  },
+  {
+   "key": "NCT05633654|Princess Alexandra Hospital|Woolloongabba|4102",
+   "study": "NCT05633654",
+   "site": "Princess Alexandra Hospital, Woolloongabba, QLD",
+   "state": "QLD",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT05633654",
+   "updated": "2026-12-15"
+  },
+  {
+   "key": "NCT05633654|Cancer Research SA|Adelaide|5000",
+   "study": "NCT05633654",
+   "site": "Cancer Research SA, Adelaide, SA",
+   "state": "SA",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT05633654",
+   "updated": "2026-12-15"
+  },
+  {
+   "key": "NCT05633654|Bendigo Health|Bendigo|3551",
+   "study": "NCT05633654",
+   "site": "Bendigo Health, VIC",
+   "state": "VIC",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT05633654",
+   "updated": "2026-12-15"
+  },
+  {
+   "key": "NCT05633654|Monash Medical Centre|Clayton|3168",
+   "study": "NCT05633654",
+   "site": "Monash Medical Centre, Clayton, VIC",
+   "state": "VIC",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT05633654",
+   "updated": "2026-12-15"
+  },
+  {
+   "key": "NCT05633654|Fiona Stanley Hospital|Murdoch|6150",
+   "study": "NCT05633654",
+   "site": "Fiona Stanley Hospital, Murdoch, WA",
+   "state": "WA",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT05633654",
+   "updated": "2026-12-15"
+  },
+  {
+   "key": "NCT07115043|Research Site|East Melbourne|3002",
+   "study": "NCT07115043",
+   "site": "East Melbourne, VIC",
+   "state": "VIC",
+   "unidentified": true,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT07115043",
+   "updated": "2026-12-07"
+  },
+  {
+   "key": "NCT06393374|Macquarie University-MQ Health Clinical Trials Unit ( Site 2703)|Macquarie University|2109",
+   "study": "NCT06393374",
+   "site": "Macquarie University-MQ Health Clinical Trials Unit ( Site 2703), NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06393374",
+   "updated": "2026-12-14"
+  },
+  {
+   "key": "NCT06393374|Westmead Hospital ( Site 2700)|Westmead|2145",
+   "study": "NCT06393374",
+   "site": "Westmead Hospital ( Site 2700), NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06393374",
+   "updated": "2026-12-14"
+  },
+  {
+   "key": "NCT06393374|Royal Brisbane and Women's Hospital-Medical Oncology Clinical Trials Unit, Cancer Care Services ( Site 2701)|Brisbane|4029",
+   "study": "NCT06393374",
+   "site": "Royal Brisbane and Women's Hospital-Medical Oncology Clinical Trials Unit, Cancer Care Services ( Site 2701), QLD",
+   "state": "QLD",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06393374",
+   "updated": "2026-12-14"
+  },
+  {
+   "key": "NCT06393374|Frankston Hospital-Oncology and Haematology ( Site 2704)|Frankston|3199",
+   "study": "NCT06393374",
+   "site": "Frankston Hospital-Oncology and Haematology ( Site 2704), VIC",
+   "state": "VIC",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06393374",
+   "updated": "2026-12-14"
+  },
+  {
+   "key": "NCT07524855|Cancer Research SA|Adelaide|5000",
+   "study": "NCT07524855",
+   "site": "Cancer Research SA, Adelaide, SA",
+   "state": "SA",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT07524855",
+   "updated": "2026-12-18"
+  },
+  {
+   "key": "NCT07608848|Icon Cancer Centre Hollywood|Perth|6009",
+   "study": "NCT07608848",
+   "site": "Icon Cancer Centre Hollywood, Perth, WA",
+   "state": "WA",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT07608848",
+   "updated": "2026-06-10"
+  },
+  {
+   "key": "NCT06401304|Westmead Breast Cancer Institute|Sydney|",
+   "study": "NCT06401304",
+   "site": "Westmead Breast Cancer Institute, Sydney, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06401304",
+   "updated": "2024-05-06"
+  },
+  {
+   "key": "NCT06533332|Macquarie University Health|Ryde|2109",
+   "study": "NCT06533332",
+   "site": "Macquarie University Health, Ryde, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06533332",
+   "updated": "2026-05-29"
+  },
+  {
+   "key": "NCT06533332|The Kinghorn Cancer Center|Sydney|2010",
+   "study": "NCT06533332",
+   "site": "The Kinghorn Cancer Center, Sydney, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06533332",
+   "updated": "2026-05-29"
+  },
+  {
+   "key": "NCT06533332|Westmead Hospital|Westmead|2145",
+   "study": "NCT06533332",
+   "site": "Westmead Hospital, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06533332",
+   "updated": "2026-05-29"
+  },
+  {
+   "key": "NCT06533332|Cancer Research SA|Adelaide|5000",
+   "study": "NCT06533332",
+   "site": "Cancer Research SA, Adelaide, SA",
+   "state": "SA",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06533332",
+   "updated": "2026-05-29"
+  },
+  {
+   "key": "NCT06533332|Icon Cancer Centre Adelaide|Adelaide|5037",
+   "study": "NCT06533332",
+   "site": "Icon Cancer Centre Adelaide, SA",
+   "state": "SA",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06533332",
+   "updated": "2026-05-29"
+  },
+  {
+   "key": "NCT04585750|Chris O'Brien Lifehouse Hospital|Camperdown|",
+   "study": "NCT04585750",
+   "site": "Chris O'Brien Lifehouse Hospital, Camperdown, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT04585750",
+   "updated": "2026-12-10"
+  },
+  {
+   "key": "NCT04585750|Mater Cancer Care Centre|South Brisbane|",
+   "study": "NCT04585750",
+   "site": "Mater Cancer Care Centre, South Brisbane, QLD",
+   "state": "QLD",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT04585750",
+   "updated": "2026-12-10"
+  },
+  {
+   "key": "NCT04585750|Flinders Medical Center|Bedford Park|",
+   "study": "NCT04585750",
+   "site": "Flinders Medical Center, Bedford Park, SA",
+   "state": "SA",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT04585750",
+   "updated": "2026-12-10"
+  },
+  {
+   "key": "NCT04585750|Monash Medical Centre|Clayton|",
+   "study": "NCT04585750",
+   "site": "Monash Medical Centre, Clayton, VIC",
+   "state": "VIC",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT04585750",
+   "updated": "2026-12-10"
+  },
+  {
+   "key": "NCT04585750|Linear Clinical Research|Nedlands|",
+   "study": "NCT04585750",
+   "site": "Linear Clinical Research, Nedlands, WA",
+   "state": "WA",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT04585750",
+   "updated": "2026-12-10"
+  },
+  {
+   "key": "NCT06784193|The Kinghorn Cancer Centre|Darlinghurst|2010",
+   "study": "NCT06784193",
+   "site": "The Kinghorn Cancer Centre, Darlinghurst, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06784193",
+   "updated": "2026-11-20"
+  },
+  {
+   "key": "NCT06784193|Liverpool Hospital|Liverpool|2170",
+   "study": "NCT06784193",
+   "site": "Liverpool Hospital, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06784193",
+   "updated": "2026-11-20"
+  },
+  {
+   "key": "NCT06784193|Macquarie University Clinical Trials Unit|Macquarie|2109",
+   "study": "NCT06784193",
+   "site": "Macquarie University Clinical Trials Unit, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06784193",
+   "updated": "2026-11-20"
+  },
+  {
+   "key": "NCT06784193|Cancer Research South Australia|Adelaide|5000",
+   "study": "NCT06784193",
+   "site": "Cancer Research South Australia, Adelaide, SA",
+   "state": "SA",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06784193",
+   "updated": "2026-11-20"
+  },
+  {
+   "key": "NCT07072728|Mind Medicine Australia Clinic|Abbotsford|3067",
+   "study": "NCT07072728",
+   "site": "Mind Medicine Australia Clinic, Abbotsford, VIC",
+   "state": "VIC",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT07072728",
+   "updated": "2026-10-29"
+  },
+  {
+   "key": "NCT07072728|Neurocentrix|Melbourne|3053",
+   "study": "NCT07072728",
+   "site": "Neurocentrix, Melbourne, VIC",
+   "state": "VIC",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT07072728",
+   "updated": "2026-10-29"
+  },
+  {
+   "key": "NCT07072728|Ramsay Northside Clinic|Melbourne|3053",
+   "study": "NCT07072728",
+   "site": "Ramsay Northside Clinic, Melbourne, VIC",
+   "state": "VIC",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT07072728",
+   "updated": "2026-10-29"
+  },
+  {
+   "key": "NCT07072728|Paratus Clinical Research Melbourne|Northcote|3070",
+   "study": "NCT07072728",
+   "site": "Paratus Clinical Research Melbourne, Northcote, VIC",
+   "state": "VIC",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT07072728",
+   "updated": "2026-10-29"
+  },
+  {
+   "key": "NCT07072728|Empax Centre|Leederville|6007",
+   "study": "NCT07072728",
+   "site": "Empax Centre, Leederville, WA",
+   "state": "WA",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT07072728",
+   "updated": "2026-10-29"
+  },
+  {
+   "key": "NCT07527819|Icon Cancer Centre|Hobart|7000",
+   "study": "NCT07527819",
+   "site": "Icon Cancer Centre, Hobart, TAS",
+   "state": "TAS",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT07527819",
+   "updated": "2026-12-08"
+  },
+  {
+   "key": "NCT07527819|Eastern Health|Box Hill|3128",
+   "study": "NCT07527819",
+   "site": "Eastern Health, Box Hill, VIC",
+   "state": "VIC",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT07527819",
+   "updated": "2026-12-08"
+  },
+  {
+   "key": "NCT07527819|Peter MacCallum Cancer Centre|Melbourne|3000",
+   "study": "NCT07527819",
+   "site": "Peter MacCallum Cancer Centre, Melbourne, VIC",
+   "state": "VIC",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT07527819",
+   "updated": "2026-12-08"
+  },
+  {
+   "key": "NCT07341737|The Southern Oncology Clinical Research Unit (SOCRU)|Adelaide|5042",
+   "study": "NCT07341737",
+   "site": "The Southern Oncology Clinical Research Unit (SOCRU), Adelaide, SA",
+   "state": "SA",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT07341737",
+   "updated": "2026-09-15"
+  },
+  {
+   "key": "NCT06305962|Nepean Hospital|Kingswood|2747",
+   "study": "NCT06305962",
+   "site": "Nepean Hospital, Kingswood, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06305962",
+   "updated": "2026-11-02"
+  },
+  {
+   "key": "NCT06305962|Wollongong Hospital|Wollongong|2500",
+   "study": "NCT06305962",
+   "site": "Wollongong Hospital, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06305962",
+   "updated": "2026-11-02"
+  },
+  {
+   "key": "NCT06305962|Gold Coast University Hospital|Southport|4215",
+   "study": "NCT06305962",
+   "site": "Gold Coast University Hospital, Southport, QLD",
+   "state": "QLD",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06305962",
+   "updated": "2026-11-02"
+  },
+  {
+   "key": "NCT06305962|GenesisCare Murdoch|Murdoch|6150",
+   "study": "NCT06305962",
+   "site": "GenesisCare St John of God Hospital, Murdoch, WA",
+   "state": "WA",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://www.genesiscare.com/au/clinical-trials/listings/rad204",
+   "updated": "2026-11-02"
+  },
+  {
+   "key": "NCT04606446|Cancer Research South Australia|Adelaide|5000",
+   "study": "NCT04606446",
+   "site": "Cancer Research South Australia, Adelaide, SA",
+   "state": "SA",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT04606446",
+   "updated": "2026-10-21"
+  },
+  {
+   "key": "NCT04606446|Peter MacCallum Cancer Centre|Melbourne|3000",
+   "study": "NCT04606446",
+   "site": "Peter MacCallum Cancer Centre, Melbourne, VIC",
+   "state": "VIC",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT04606446",
+   "updated": "2026-10-21"
+  },
+  {
+   "key": "NCT04606446|Royal Melbourne Hospital|Parkville|3050",
+   "study": "NCT04606446",
+   "site": "Royal Melbourne Hospital, Parkville, VIC",
+   "state": "VIC",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT04606446",
+   "updated": "2026-10-21"
+  },
+  {
+   "key": "NCT04606446|Western Health-Sunshine & Footscray Hospitals|St Albans|3021",
+   "study": "NCT04606446",
+   "site": "Western Health-Sunshine & Footscray Hospitals, St Albans, VIC",
+   "state": "VIC",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT04606446",
+   "updated": "2026-10-21"
+  },
+  {
+   "key": "NCT04606446|St. John of God Subiaco Hospital|Subiaco|6008",
+   "study": "NCT04606446",
+   "site": "St. John of God Subiaco Hospital, WA",
+   "state": "WA",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT04606446",
+   "updated": "2026-10-21"
+  },
+  {
+   "key": "NCT07100106|St Vincent's Hospital Sydney|Darlinghurst|2010",
+   "study": "NCT07100106",
+   "site": "St Vincent's Hospital Sydney, Darlinghurst, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT07100106",
+   "updated": "2026-12-17"
+  },
+  {
+   "key": "NCT07100106|Cancer Research SA|Adelaide|5000",
+   "study": "NCT07100106",
+   "site": "Cancer Research SA, Adelaide, SA",
+   "state": "SA",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT07100106",
+   "updated": "2026-12-17"
+  },
+  {
+   "key": "NCT07492641|Blacktown Cancer and Haematology Centre|Blacktown|NSW 2148",
+   "study": "NCT07492641",
+   "site": "Blacktown Cancer and Haematology Centre, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT07492641",
+   "updated": "2026-12-08"
+  },
+  {
+   "key": "NCT07492641|Liverpool Hospital|Liverpool|NSW 2170",
+   "study": "NCT07492641",
+   "site": "Liverpool Hospital, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT07492641",
+   "updated": "2026-12-08"
+  },
+  {
+   "key": "NCT07492641|Wollongong Hospital|Wollongong|NSW 2500",
+   "study": "NCT07492641",
+   "site": "Wollongong Hospital, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT07492641",
+   "updated": "2026-12-08"
+  },
+  {
+   "key": "NCT07492641|Sunshine Coast University Private Hospital|Birtinya|QLD 4575",
+   "study": "NCT07492641",
+   "site": "Sunshine Coast University Private Hospital, Birtinya, QLD",
+   "state": "QLD",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT07492641",
+   "updated": "2026-12-08"
+  },
+  {
+   "key": "NCT07492641|Townsville University Hospital|Douglas|QLD 4814",
+   "study": "NCT07492641",
+   "site": "Townsville University Hospital, Douglas, QLD",
+   "state": "QLD",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT07492641",
+   "updated": "2026-12-08"
+  },
+  {
+   "key": "NCT07492641|Peter Maccallum Cancer Centre|Melbourne|VIC 3000",
+   "study": "NCT07492641",
+   "site": "Peter Maccallum Cancer Centre, Melbourne, VIC",
+   "state": "VIC",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT07492641",
+   "updated": "2026-12-08"
+  },
+  {
+   "key": "NCT07492641|Fiona Stanley Hospital|Murdoch|WA 6150",
+   "study": "NCT07492641",
+   "site": "Fiona Stanley Hospital, Murdoch, WA",
+   "state": "WA",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT07492641",
+   "updated": "2026-12-08"
+  },
+  {
+   "key": "NCT07492641|One Clinical Research|Nedlands|WA 6009",
+   "study": "NCT07492641",
+   "site": "One Clinical Research, Nedlands, WA",
+   "state": "WA",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT07492641",
+   "updated": "2026-12-08"
+  },
+  {
+   "key": "NCT07060807|Blacktown Hospital-Blacktown Cancer and Haematology Centre - Medical Oncology ( Site 2300)|Blacktown|2148",
+   "study": "NCT07060807",
+   "site": "Blacktown Hospital-Blacktown Cancer and Haematology Centre - Medical Oncology ( Site 2300), NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT07060807",
+   "updated": "2026-11-03"
+  },
+  {
+   "key": "NCT07060807|Chris O'Brien Lifehouse ( Site 2302)|Camperdown|2050",
+   "study": "NCT07060807",
+   "site": "Chris O'Brien Lifehouse ( Site 2302), Camperdown, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT07060807",
+   "updated": "2026-11-03"
+  },
+  {
+   "key": "NCT07060807|Monash Medical Centre ( Site 2301)|Clayton|3168",
+   "study": "NCT07060807",
+   "site": "Monash Medical Centre ( Site 2301), Clayton, VIC",
+   "state": "VIC",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT07060807",
+   "updated": "2026-11-03"
+  },
+  {
+   "key": "NCT07060807|The Alfred Hospital ( Site 2305)|Melbourne|3004",
+   "study": "NCT07060807",
+   "site": "The Alfred Hospital ( Site 2305), Melbourne, VIC",
+   "state": "VIC",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT07060807",
+   "updated": "2026-11-03"
+  },
+  {
+   "key": "NCT07060807|Sir Charles Gairdner Hospital ( Site 2304)|Nedlands|6009",
+   "study": "NCT07060807",
+   "site": "Sir Charles Gairdner Hospital ( Site 2304), Nedlands, WA",
+   "state": "WA",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT07060807",
+   "updated": "2026-11-03"
+  },
+  {
+   "key": "NCT06756932|Calvary Mater Newcastle|Waratah|NSW 2298",
+   "study": "NCT06756932",
+   "site": "Calvary Mater Newcastle, Waratah, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06756932",
+   "updated": "2026-09-14"
+  },
+  {
+   "key": "NCT06756932|Sunshine Coast University Private Hospital|Birtinya|QLD 4575",
+   "study": "NCT06756932",
+   "site": "Sunshine Coast University Private Hospital, Birtinya, QLD",
+   "state": "QLD",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06756932",
+   "updated": "2026-09-14"
+  },
+  {
+   "key": "NCT06756932|Peter Maccallum Cancer Centre|Melbourne|VIC 3000",
+   "study": "NCT06756932",
+   "site": "Peter Maccallum Cancer Centre, Melbourne, VIC",
+   "state": "VIC",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06756932",
+   "updated": "2026-09-14"
+  },
+  {
+   "key": "NCT06756932|Western Health Sunshine Hospital|St Albans|VIC 3021",
+   "study": "NCT06756932",
+   "site": "Western Health Sunshine Hospital, St Albans, VIC",
+   "state": "VIC",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06756932",
+   "updated": "2026-09-14"
+  },
+  {
+   "key": "NCT06756932|Linear Clinical Research|Nedlands|WA 6009",
+   "study": "NCT06756932",
+   "site": "Linear Clinical Research, Nedlands, WA",
+   "state": "WA",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06756932",
+   "updated": "2026-09-14"
+  },
+  {
+   "key": "NCT07358377|Southern Highlands Private Hospital|Bowral|2567",
+   "study": "NCT07358377",
+   "site": "Southern Highlands Private Hospital, Bowral, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT07358377",
+   "updated": "2026-08-11"
+  },
+  {
+   "key": "NCT07358377|GenesisCare St Leonards|Sydney|2068",
+   "study": "NCT07358377",
+   "site": "GenesisCare St Leonards, Sydney, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT07358377",
+   "updated": "2026-08-11"
+  },
+  {
+   "key": "NCT07358377|GenesisCare Frenchs Forest|Sydney|2086",
+   "study": "NCT07358377",
+   "site": "GenesisCare Frenchs Forest, Sydney, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT07358377",
+   "updated": "2026-08-11"
+  },
+  {
+   "key": "NCT07358377|Lyell McEwin Hospital|Elizabeth Vale|",
+   "study": "NCT07358377",
+   "site": "Lyell McEwin Hospital, Elizabeth Vale, SA",
+   "state": "SA",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT07358377",
+   "updated": "2026-08-11"
+  },
+  {
+   "key": "NCT07358377|Ballarat Base Hospital|Ballarat|",
+   "study": "NCT07358377",
+   "site": "Ballarat Base Hospital, VIC",
+   "state": "VIC",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT07358377",
+   "updated": "2026-08-11"
+  },
+  {
+   "key": "NCT07358377|Frankston Hospital|Frankston|",
+   "study": "NCT07358377",
+   "site": "Frankston Hospital, VIC",
+   "state": "VIC",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT07358377",
+   "updated": "2026-08-11"
+  },
+  {
+   "key": "NCT07062965|Princess Alexandra Hospital|Woolloongabba|4102",
+   "study": "NCT07062965",
+   "site": "Princess Alexandra Hospital, Woolloongabba, QLD",
+   "state": "QLD",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT07062965",
+   "updated": "2026-11-20"
+  },
+  {
+   "key": "NCT07062965|Cancer Research SA Pty Ltd|Adelaide|5000",
+   "study": "NCT07062965",
+   "site": "Cancer Research SA Pty Ltd, Adelaide, SA",
+   "state": "SA",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT07062965",
+   "updated": "2026-11-20"
+  },
+  {
+   "key": "NCT07062965|ICON Cancer Centre - Kurralta Park|Kurralta Park|5037",
+   "study": "NCT07062965",
+   "site": "ICON Cancer Centre - Kurralta Park, SA",
+   "state": "SA",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT07062965",
+   "updated": "2026-11-20"
+  },
+  {
+   "key": "NCT07062965|Peter MacCallum Cancer Centre|Melbourne|3000",
+   "study": "NCT07062965",
+   "site": "Peter MacCallum Cancer Centre, Melbourne, VIC",
+   "state": "VIC",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT07062965",
+   "updated": "2026-11-20"
+  },
+  {
+   "key": "NCT07062965|Western Health-Sunshine & Footscray Hospitals|St Albans|3021",
+   "study": "NCT07062965",
+   "site": "Western Health-Sunshine & Footscray Hospitals, St Albans, VIC",
+   "state": "VIC",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT07062965",
+   "updated": "2026-11-20"
+  },
+  {
+   "key": "NCT05706129|Peter MacCallum Cancer Centre|Melbourne|VIC 3000",
+   "study": "NCT05706129",
+   "site": "Peter MacCallum Cancer Centre, Melbourne, VIC",
+   "state": "VIC",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT05706129",
+   "updated": "2026-08-11"
+  },
+  {
+   "key": "NCT05706129|UNSW Sydney, St Vincent's Hospital Sydney|Sydney|NSW 2010",
+   "study": "NCT05706129",
+   "site": "UNSW Sydney, St Vincent's Hospital Sydney, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT05706129",
+   "updated": "2026-08-11"
+  },
+  {
+   "key": "NCT07660055|Novartis Investigative Site|Darlinghurst|2010",
+   "study": "NCT07660055",
+   "site": "Darlinghurst, NSW",
+   "state": "NSW",
+   "unidentified": true,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT07660055",
+   "updated": "2026-12-21"
+  },
+  {
+   "key": "NCT06910657|Westmead Hospital|Westmead|2145",
+   "study": "NCT06910657",
+   "site": "Westmead Hospital, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06910657",
+   "updated": "2026-08-05"
+  },
+  {
+   "key": "NCT06910657|The Alfred Hospital|Melbourne|3004",
+   "study": "NCT06910657",
+   "site": "The Alfred Hospital, Melbourne, VIC",
+   "state": "VIC",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06910657",
+   "updated": "2026-08-05"
+  },
+  {
+   "key": "NCT05592938|Peter MacCallum Cancer Centre|Melbourne|3000",
+   "study": "NCT05592938",
+   "site": "Peter MacCallum Cancer Centre, Melbourne, VIC",
+   "state": "VIC",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT05592938",
+   "updated": "2026-07-17"
+  },
+  {
+   "key": "NCT05867251|Avenzo Therapeutics Recruiting Site|Macquarie University|",
+   "study": "NCT05867251",
+   "site": "Macquarie University, NSW",
+   "state": "NSW",
+   "unidentified": true,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT05867251",
+   "updated": "2026-09-28"
+  },
+  {
+   "key": "NCT05867251|Avenzo Therapeutics Recruiting Site|Wollongong|",
+   "study": "NCT05867251",
+   "site": "Wollongong, NSW",
+   "state": "NSW",
+   "unidentified": true,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT05867251",
+   "updated": "2026-09-28"
+  },
+  {
+   "key": "NCT07339176|Calvary Mater Hospital|Newcastle|2298",
+   "study": "NCT07339176",
+   "site": "Calvary Mater Hospital, Newcastle, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT07339176",
+   "updated": "2026-10-21"
+  },
+  {
+   "key": "NCT07339176|Westmead Hospital|Westmead|2145",
+   "study": "NCT07339176",
+   "site": "Westmead Hospital, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT07339176",
+   "updated": "2026-10-21"
+  },
+  {
+   "key": "NCT07339176|Peter MacCallum Cancer Centre (PMCC)|Melbourne|3550",
+   "study": "NCT07339176",
+   "site": "Peter MacCallum Cancer Centre (PMCC), Melbourne, VIC",
+   "state": "VIC",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT07339176",
+   "updated": "2026-10-21"
+  },
+  {
+   "key": "NCT05216432|St Vincents Hospital|Sydney|2019",
+   "study": "NCT05216432",
+   "site": "St Vincents Hospital, Sydney, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT05216432",
+   "updated": "2025-09-22"
+  },
+  {
+   "key": "NCT05216432|Peter MacCallum Cancer Center|Melbourne|3000",
+   "study": "NCT05216432",
+   "site": "Peter MacCallum Cancer Center, Melbourne, VIC",
+   "state": "VIC",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT05216432",
+   "updated": "2025-09-22"
+  },
+  {
+   "key": "NCT05216432|The Alfred Hospital|Melbourne|3004",
+   "study": "NCT05216432",
+   "site": "The Alfred Hospital, Melbourne, VIC",
+   "state": "VIC",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT05216432",
+   "updated": "2025-09-22"
+  },
+  {
+   "key": "NCT06400472|Cancer Research SA|Adelaide|5000",
+   "study": "NCT06400472",
+   "site": "Cancer Research SA, Adelaide, SA",
+   "state": "SA",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06400472",
+   "updated": "2026-11-04"
+  },
+  {
+   "key": "NCT06400472|Icon Cancer Centre South Brisbane|QLD|4101",
+   "study": "NCT06400472",
+   "site": "Icon Cancer Centre South Brisbane, QLD, QLD",
+   "state": "QLD",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06400472",
+   "updated": "2026-11-04"
+  },
+  {
+   "key": "NCT06926075|St George Private Hospital|Kogarah|2217",
+   "study": "NCT06926075",
+   "site": "St George Private Hospital, Kogarah, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06926075",
+   "updated": "2026-03-17"
+  },
+  {
+   "key": "NCT06926075|South Western Sydney Local Health District|Liverpool|2170",
+   "study": "NCT06926075",
+   "site": "South Western Sydney Local Health District, Liverpool, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06926075",
+   "updated": "2026-03-17"
+  },
+  {
+   "key": "NCT06926075|Southside Cancer Centre|Miranda|2228",
+   "study": "NCT06926075",
+   "site": "Southside Cancer Centre, Miranda, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06926075",
+   "updated": "2026-03-17"
+  },
+  {
+   "key": "NCT06242470|ICON Cancer Centre Wesley|Auchenflower|4066",
+   "study": "NCT06242470",
+   "site": "ICON Cancer Centre Wesley, Auchenflower, QLD",
+   "state": "QLD",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06242470",
+   "updated": "2026-10-28"
+  },
+  {
+   "key": "NCT06242470|ICON Cancer Centre Kurralta Park|Kurralta Park|5037",
+   "study": "NCT06242470",
+   "site": "ICON Cancer Centre Kurralta Park, SA",
+   "state": "SA",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06242470",
+   "updated": "2026-10-28"
+  },
+  {
+   "key": "NCT06242470|Austin Health- Olivia Newton John Cancer Center|Heidelberg|3084",
+   "study": "NCT06242470",
+   "site": "Austin Health- Olivia Newton John Cancer Center, Heidelberg, VIC",
+   "state": "VIC",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06242470",
+   "updated": "2026-10-28"
+  },
+  {
+   "key": "NCT07173751|St Vincent's Hospital - The Kinghorn Cancer Centre|Darlinghurst|2010",
+   "study": "NCT07173751",
+   "site": "St Vincent's Hospital - The Kinghorn Cancer Centre, Darlinghurst, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT07173751",
+   "updated": "2026-10-30"
+  },
+  {
+   "key": "NCT07173751|GenesisCare St Andrew's Precinct|Adelaide|50000",
+   "study": "NCT07173751",
+   "site": "GenesisCare St Andrew’s · 321 South Terrace, Adelaide, SA",
+   "state": "SA",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://www.genesiscare.com/au/clinical-trials/listings/bnt327-05-rosetta-breast-01",
+   "updated": "2026-10-30"
+  },
+  {
+   "key": "NCT07173751|Peninsula & South Eastern Hematology and Oncology Group|Frankston|3199",
+   "study": "NCT07173751",
+   "site": "Peninsula & South Eastern Hematology and Oncology Group, Frankston, VIC",
+   "state": "VIC",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT07173751",
+   "updated": "2026-10-30"
+  },
+  {
+   "key": "NCT07173751|Peter MacCallum Cancer Centre|Melbourne|3000",
+   "study": "NCT07173751",
+   "site": "Peter MacCallum Cancer Centre, Melbourne, VIC",
+   "state": "VIC",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT07173751",
+   "updated": "2026-10-30"
+  },
+  {
+   "key": "NCT07173751|Monash University - Monash Medical Centre (MMC) - Clayton|Melbourne|3168",
+   "study": "NCT07173751",
+   "site": "Monash University - Monash Medical Centre (MMC) - Clayton, Melbourne, VIC",
+   "state": "VIC",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT07173751",
+   "updated": "2026-10-30"
+  },
+  {
+   "key": "NCT07173751|Westmead Hospital|Westmead|2145",
+   "study": "NCT07173751",
+   "site": "Westmead Hospital, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT07173751",
+   "updated": "2026-10-30"
+  },
+  {
+   "key": "NCT07369505|SOCRU|Adelaide|",
+   "study": "NCT07369505",
+   "site": "SOCRU, Adelaide, SA",
+   "state": "SA",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT07369505",
+   "updated": "2026-01-27"
+  },
+  {
+   "key": "NCT06827236|Cancer Research SA|Adelaide|5000",
+   "study": "NCT06827236",
+   "site": "Cancer Research SA, Adelaide, SA",
+   "state": "SA",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06827236",
+   "updated": "2026-11-10"
+  },
+  {
+   "key": "NCT06827236|Box Hill Hospital|Box Hill|3128",
+   "study": "NCT06827236",
+   "site": "Box Hill Hospital, VIC",
+   "state": "VIC",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06827236",
+   "updated": "2026-11-10"
+  },
+  {
+   "key": "NCT06827236|St Vincent s Hospital Melbourne|Fitzroy|3065",
+   "study": "NCT06827236",
+   "site": "St Vincent s Hospital Melbourne, Fitzroy, VIC",
+   "state": "VIC",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06827236",
+   "updated": "2026-11-10"
+  },
+  {
+   "key": "NCT06827236|Peter MacCallum Cancer Centre|Melbourne|3000",
+   "study": "NCT06827236",
+   "site": "Peter MacCallum Cancer Centre, Melbourne, VIC",
+   "state": "VIC",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06827236",
+   "updated": "2026-11-10"
+  },
+  {
+   "key": "NCT05072314|Nepean Hospital|Kingswood|2747",
+   "study": "NCT05072314",
+   "site": "Nepean Hospital, Kingswood, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT05072314",
+   "updated": "2026-11-12"
+  },
+  {
+   "key": "NCT05072314|Blacktown Mount Druitt Hospital|Mount Druitt|2770",
+   "study": "NCT05072314",
+   "site": "Blacktown Mount Druitt Hospital, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT05072314",
+   "updated": "2026-11-12"
+  },
+  {
+   "key": "NCT05072314|Royal North Shore Hospital|Sydney|2035",
+   "study": "NCT05072314",
+   "site": "Royal North Shore Hospital, Sydney, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT05072314",
+   "updated": "2026-11-12"
+  },
+  {
+   "key": "NCT05072314|St George Hospital|Sydney|2217",
+   "study": "NCT05072314",
+   "site": "St George Hospital, Sydney, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT05072314",
+   "updated": "2026-11-12"
+  },
+  {
+   "key": "NCT05072314|Princess Alexandra Hospital|Woolloongabba|4102",
+   "study": "NCT05072314",
+   "site": "Princess Alexandra Hospital, Woolloongabba, QLD",
+   "state": "QLD",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT05072314",
+   "updated": "2026-11-12"
+  },
+  {
+   "key": "NCT05072314|Flinders Medical Centre|Bedford Park|5042",
+   "study": "NCT05072314",
+   "site": "Flinders Medical Centre, Bedford Park, SA",
+   "state": "SA",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT05072314",
+   "updated": "2026-11-12"
+  },
+  {
+   "key": "NCT05072314|Royal Hobart Hospital|Hobart|7000",
+   "study": "NCT05072314",
+   "site": "Royal Hobart Hospital, TAS",
+   "state": "TAS",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT05072314",
+   "updated": "2026-11-12"
+  },
+  {
+   "key": "NCT05072314|Barwon Health - University Hospital Geelong|Geelong|3220",
+   "study": "NCT05072314",
+   "site": "Barwon Health - University Hospital Geelong, VIC",
+   "state": "VIC",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT05072314",
+   "updated": "2026-11-12"
+  },
+  {
+   "key": "NCT05072314|The Alfred|Melbourne|3004",
+   "study": "NCT05072314",
+   "site": "The Alfred, Melbourne, VIC",
+   "state": "VIC",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT05072314",
+   "updated": "2026-11-12"
+  },
+  {
+   "key": "NCT05072314|St Vincent's Hospital Melbourne|Melbourne|3065",
+   "study": "NCT05072314",
+   "site": "St Vincent's Hospital Melbourne, VIC",
+   "state": "VIC",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT05072314",
+   "updated": "2026-11-12"
+  },
+  {
+   "key": "NCT05072314|Maroondah Hospital - Eastern Health|Ringwood East|3135",
+   "study": "NCT05072314",
+   "site": "Maroondah Hospital - Eastern Health, Ringwood East, VIC",
+   "state": "VIC",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT05072314",
+   "updated": "2026-11-12"
+  },
+  {
+   "key": "NCT05072314|Bentley Health Service|Bentley|6102",
+   "study": "NCT05072314",
+   "site": "Bentley Health Service, WA",
+   "state": "WA",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT05072314",
+   "updated": "2026-11-12"
+  },
+  {
+   "key": "NCT05072314|Royal Perth Hospital|Perth|6000",
+   "study": "NCT05072314",
+   "site": "Royal Perth Hospital, WA",
+   "state": "WA",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT05072314",
+   "updated": "2026-11-12"
+  },
+  {
+   "key": "NCT05072314|St John of God Subiaco|Perth|6008",
+   "study": "NCT05072314",
+   "site": "St John of God Subiaco, Perth, WA",
+   "state": "WA",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT05072314",
+   "updated": "2026-11-12"
+  },
+  {
+   "key": "NCT05184790|Royal North Shore Hospital|Saint Leonards|2065",
+   "study": "NCT05184790",
+   "site": "Royal North Shore Hospital, Saint Leonards, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT05184790",
+   "updated": "2026-05-19"
+  },
+  {
+   "key": "NCT05735080|Peninsula and South Eastern Haematology & Oncology Group|Frankston|3199",
+   "study": "NCT05735080",
+   "site": "Peninsula and South Eastern Haematology & Oncology Group, Frankston, VIC",
+   "state": "VIC",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT05735080",
+   "updated": "2026-04-01"
+  },
+  {
+   "key": "NCT05735080|Peter MacCallum Cancer Center|Parkville|3052",
+   "study": "NCT05735080",
+   "site": "Peter MacCallum Cancer Center, Parkville, VIC",
+   "state": "VIC",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT05735080",
+   "updated": "2026-04-01"
+  },
+  {
+   "key": "NCT05735080|Mater Hospital|South Brisbane|4101",
+   "study": "NCT05735080",
+   "site": "Mater Hospital, South Brisbane, QLD",
+   "state": "QLD",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT05735080",
+   "updated": "2026-04-01"
+  },
+  {
+   "key": "NCT04947189|Kinghorn Cancer Centre|Darlinghurst|2010",
+   "study": "NCT04947189",
+   "site": "Kinghorn Cancer Centre, Darlinghurst, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT04947189",
+   "updated": "2026-11-18"
+  },
+  {
+   "key": "NCT06926920|St. Vincent's Hospital - Kinghorn Cancer Center|Darlinghurst|2010",
+   "study": "NCT06926920",
+   "site": "St. Vincent's Hospital - Kinghorn Cancer Center, Darlinghurst, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06926920",
+   "updated": "2026-01-30"
+  },
+  {
+   "key": "NCT06926920|Sunshine Coast University Private Hospital|Birtinya|4575",
+   "study": "NCT06926920",
+   "site": "Sunshine Coast University Private Hospital, Birtinya, QLD",
+   "state": "QLD",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06926920",
+   "updated": "2026-01-30"
+  },
+  {
+   "key": "NCT06926920|John Flynn Private Hospital|Tugun|4224",
+   "study": "NCT06926920",
+   "site": "John Flynn Private Hospital, Tugun, QLD",
+   "state": "QLD",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06926920",
+   "updated": "2026-01-30"
+  }
+ ]
+}

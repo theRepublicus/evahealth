@@ -12,6 +12,8 @@ assert rows and len({s['id'] for s in rows})==len(rows)
 stamp=data['asOf']
 pretty=date.fromisoformat(stamp).strftime('%d %B %Y')
 root.mkdir()
+subprocess.run(['node','audit-sites.cjs'],check=True)
+for asset in ['verification.js','verification.html','site-audit.json']:shutil.copy(asset,root)
 for f in 'favicon.png favicon.svg apple-touch-icon.png directory.css au.json review.json eva-rooftop.webp fraunces.ttf pdf-tools.js interface.css illustrations.js eva-sunlight.webp report-guide.js team.html finder.html trials.html saved.html recommended.html quiz.html trial.html'.split():shutil.copy(f,root)
 shutil.copytree('hospitals',root/'hospitals')
 e=html.escape
@@ -91,11 +93,11 @@ for s in rows:
  <div class="studyLinks"><a class="cta" href="/trial.html?id={n}">Could I join? →</a><a href="#locations">View locations ↓</a></div>
  <h2>What’s involved</h2><p>{e(s["participation"])}</p>
  <h2>Can I take part closer to home?</h2><p>{travel}</p>
- <h2 id="locations">Australian locations</h2><p class="recordNote">Listed as open on {pretty}. Call before you travel.</p><ul>'''
+ <h2 id="locations">Australian locations</h2><p class="recordNote">Registry snapshot · {pretty}. Check local status in the <a href="/trial.html?id={n}">trial finder</a> before travelling.</p><ul>'''
  for l in sorted(s['locations'],key=lambda l:(l['state'],l['city'])):
   name=e(l['name'])
   if l.get('hospital'):name=f'<a href="{e(l["hospital"])}">{name}</a>'
-  location=name+' · '+e(l['city'])
+  location=('Hospital unconfirmed' if l.get('unnamed') else name)+' · '+e(l['city'])
   body+=f'<li>{location}, <a href="{stateurl(l["state"])}">{l["state"]}</a>'+(' · <a href="'+e(l['source'])+'">Site source</a>' if l.get('source') else '')+'</li>'
  body+=f'''</ul><h2>Ask your cancer doctor</h2><p>{e(s["ask"])}</p><details class="recordDetail"><summary>Official study details · {n}</summary><p>{e(s["title"])}</p><p>Sponsor · {e(s["sponsor"])}</p><a href="{s["registry"]}">See the latest study rules on ClinicalTrials.gov ↗</a><small>{n} · Record updated {s["updated"]}</small></details>'''
  category='treatments' if s['category']=='New treatments' else 'research'
@@ -112,7 +114,7 @@ page('/guide/','How to find a breast cancer clinical trial in Australia | Eva','
 <h2>Can I join if I match?</h2><p>Only the trial team can confirm. They may need your previous treatment dates, test results and other information. Save the study or bring its NCT number to your visit.</p>
 <p><a href="/resources/">Find breast cancer support</a> · <a href="/research/state-of-breast-cancer/">Read about treatment research</a></p><h2>What should I ask?</h2><p><a href="/tools/appointment-questions/">Make a question list</a> or <a href="/tools/travel-costs/">estimate your travel costs</a>.</p><ul><li>Is the nearest hospital still accepting participants?</li><li>Which tests, treatments and visits would be extra?</li><li>What are the possible risks and alternatives?</li><li>Do I need a referral, and who pays for travel?</li></ul><p>Find the study team’s contact details on ClinicalTrials.gov.</p><p><a href="https://www.australianclinicaltrials.gov.au/">Australian Clinical Trials</a> · <a href="https://www.cancer.gov/types/breast/diagnosis/breast-cancer-biomarker-tests">HER2 information from the National Cancer Institute</a></p>''')
 page('/sources/','Where Eva gets trial information and how matching works','Understand the registry source, study categories, limitations of matching and how to check current availability.','Where does Eva get its information?',f'''<p>Eva helps people explore Australian breast cancer research. Only the study team can say if you can join. Ask your doctor for medical advice.</p>
-<h2>What is included?</h2><p>The <a href="/studies/">directory</a> uses a {pretty} snapshot from <a href="https://clinicaltrials.gov/">ClinicalTrials.gov</a>. Eva looks for breast cancer studies at named Australian sites listed as open. We leave out disputed sites. Some trials include several cancer types.</p>
+<h2>What is included?</h2><p>The <a href="/studies/">directory</a> uses a {pretty} snapshot from <a href="https://clinicaltrials.gov/">ClinicalTrials.gov</a>. Eva looks for breast cancer studies at Australian locations listed as recruiting. An unnamed hospital appears by city. The finder shows disputed sites in study details and excludes them from open matches.</p><h2>How does Eva check recruitment?</h2><p>We prioritise recent coordinator confirmations, then hospital, sponsor or CRO, local directory and registry reports. We request a review every 14 days for enrolled sites. Coordinator confirmation expires after 30 days. A registry listing cannot guarantee places. Some trials include several cancer types.</p>
 <p>The finder checks for updates, so it may show newer results. Places can vary by hospital. Call before you travel.</p>
 <p>Eva may miss some trials. You can also search the <a href="https://www.anzctr.org.au/">Australian New Zealand Clinical Trials Registry</a>.</p>
 <h2>How should I read the percentage?</h2><p>A score of 40% means you meet 2 of 5 checks. It can’t tell you your chance of joining or how well treatment might work. Unknown answers leave a check open. A conflicting answer can remove a study from results.</p>

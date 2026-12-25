@@ -12,7 +12,7 @@ function render(){
 picker?.addEventListener('change',()=>{limit=6;render()})
 more.onclick=()=>{const old=limit;limit+=6;render();list.children[old]?.querySelector('h3 a').focus()}
 async function update(rows){
- const notes=await fetchNotes()
+ const [notes]=await Promise.all([fetchNotes(),loadEvidence()])
  const next=guideStudies(rows,topic,notes)
  const focused=list.contains(document.activeElement)?document.activeElement.closest('article')?.dataset.id:null
  const changed=JSON.stringify(next)!==JSON.stringify(current)

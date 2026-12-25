@@ -440,6 +440,30 @@
           "city": "Nedlands",
           "state": "WA",
           "source": "https://bcrc-wa.com.au/open-clinical-trials/"
+        },
+        {
+          "name": "Sydney, NSW",
+          "unnamed": true,
+          "city": "Sydney",
+          "state": "NSW"
+        },
+        {
+          "name": "Waratah, NSW",
+          "unnamed": true,
+          "city": "Waratah",
+          "state": "NSW"
+        },
+        {
+          "name": "South Brisbane, QLD",
+          "unnamed": true,
+          "city": "South Brisbane",
+          "state": "QLD"
+        },
+        {
+          "name": "Adelaide, SA",
+          "unnamed": true,
+          "city": "Adelaide",
+          "state": "SA"
         }
       ],
       "registry": "https://clinicaltrials.gov/study/NCT07085767",
@@ -484,6 +508,40 @@
       ],
       "registry": "https://clinicaltrials.gov/study/NCT06618287",
       "url": "https://evahealth.com.au/studies/nct06618287/"
+    },
+    {
+      "id": "NCT07671092",
+      "name": "New scan for cancer that has spread",
+      "title": "Imaging Study in Metastatic UC, HR+ and HER2- Breast Cancer, TNBC, and NSCLC",
+      "category": "General research",
+      "what": "An imaging study tracking a scanning substance and measuring radiation exposure.",
+      "who": "People with cancer that has spread, including hormone-sensitive HER2-negative or triple-negative breast cancer",
+      "ask": "Would these scans be additional to my usual scans?",
+      "participation": "You would have imaging with a substance called RYZ211/212. Researchers follow where it goes and measure radiation exposure.",
+      "sponsor": "RayzeBio, Inc.",
+      "updated": "2026-10-13",
+      "locations": [
+        {
+          "name": "St Leonards, NSW",
+          "unnamed": true,
+          "city": "St Leonards",
+          "state": "NSW"
+        },
+        {
+          "name": "Nedlands, WA",
+          "unnamed": true,
+          "city": "Nedlands",
+          "state": "WA"
+        },
+        {
+          "name": "Perth, WA",
+          "unnamed": true,
+          "city": "Perth",
+          "state": "WA"
+        }
+      ],
+      "registry": "https://clinicaltrials.gov/study/NCT07671092",
+      "url": "https://evahealth.com.au/studies/nct07671092/"
     },
     {
       "id": "NCT05563220",
@@ -910,6 +968,28 @@
       "url": "https://evahealth.com.au/studies/nct06841354/"
     },
     {
+      "id": "NCT05123482",
+      "name": "New medicine for advanced or returning breast cancer",
+      "title": "A Phase I/IIa Study of AZD8205 Given Alone or Combined, in Participants With Advanced/Metastatic Solid Malignancies",
+      "category": "New treatments",
+      "what": "Researchers test the experimental medicine AZD8205 alone or with other treatments.",
+      "who": "Breast cancer that is locally advanced, has returned or has spread",
+      "ask": "Which AZD8205 combination is available for my cancer type?",
+      "participation": "The study has separate groups for AZD8205 alone and with other medicines. The team uses your cancer type and treatment history to work out which groups may be suitable.",
+      "sponsor": "AstraZeneca",
+      "updated": "2026-12-03",
+      "locations": [
+        {
+          "name": "Melbourne, VIC",
+          "unnamed": true,
+          "city": "Melbourne",
+          "state": "VIC"
+        }
+      ],
+      "registry": "https://clinicaltrials.gov/study/NCT05123482",
+      "url": "https://evahealth.com.au/studies/nct05123482/"
+    },
+    {
       "id": "NCT07413939",
       "name": "Treatment for advanced HER2-positive breast cancer",
       "title": "RO7771950 Versus Tucatinib in Combination With Trastuzumab and Capecitabine in People With Locally Advanced or Metastatic Breast Cancer That is Human Epidermal Growth Factor Receptor 2 (HER2)-Positive",
@@ -985,6 +1065,18 @@
           "city": "Melbourne",
           "state": "VIC",
           "source": "https://www.petermac.org/patients-and-carers/clinical-trials-information-for-patients/looking-for-a-clinical-trial/solid-cancer-clinical-trials/breast-cancer-clinical-trials"
+        },
+        {
+          "name": "Concord, NSW",
+          "unnamed": true,
+          "city": "Concord",
+          "state": "NSW"
+        },
+        {
+          "name": "Darlinghurst, NSW",
+          "unnamed": true,
+          "city": "Darlinghurst",
+          "state": "NSW"
         }
       ],
       "registry": "https://clinicaltrials.gov/study/NCT06380751",
@@ -1025,6 +1117,28 @@
       "url": "https://evahealth.com.au/studies/nct05696626/"
     },
     {
+      "id": "NCT07801508",
+      "name": "New scan for advanced cancer",
+      "title": "A Study of [68Ga]Ga-DWJ155 in Adult Patients With Solid Tumors",
+      "category": "General research",
+      "what": "An imaging study tracking where the scanning substance DWJ155 travels in the body.",
+      "who": "People with advanced cancer, including hormone-sensitive, HER2-negative and triple-negative breast cancer",
+      "ask": "Will the scan affect the timing of my regular treatment?",
+      "participation": "You would receive the scanning substance once. The team uses imaging to see where it travels and checks for side effects.",
+      "sponsor": "Novartis Pharmaceuticals",
+      "updated": "2026-10-13",
+      "locations": [
+        {
+          "name": "Darlinghurst, NSW",
+          "unnamed": true,
+          "city": "Darlinghurst",
+          "state": "NSW"
+        }
+      ],
+      "registry": "https://clinicaltrials.gov/study/NCT07801508",
+      "url": "https://evahealth.com.au/studies/nct07801508/"
+    },
+    {
       "id": "NCT06103864",
       "name": "Treatment for advanced PD-L1-positive triple-negative breast cancer",
       "title": "A Phase III Study of Dato-DXd With or Without Durvalumab Compared With Investigator's Choice of Chemotherapy in Combination With Pembrolizumab in Patients With PD-L1 Positive Locally Recurrent Inoperable or Metastatic Triple-negative Breast Cancer (TROPION-Breast05)",
@@ -1042,6 +1156,18 @@
           "city": "Melbourne",
           "state": "VIC",
           "source": "https://www.petermac.org/patients-and-carers/clinical-trials-information-for-patients/looking-for-a-clinical-trial/solid-cancer-clinical-trials/breast-cancer-clinical-trials"
+        },
+        {
+          "name": "Camperdown, NSW",
+          "unnamed": true,
+          "city": "Camperdown",
+          "state": "NSW"
+        },
+        {
+          "name": "Nedlands, WA",
+          "unnamed": true,
+          "city": "Nedlands",
+          "state": "WA"
         }
       ],
       "registry": "https://clinicaltrials.gov/study/NCT06103864",
@@ -1549,6 +1675,28 @@
       ],
       "registry": "https://clinicaltrials.gov/study/NCT05633654",
       "url": "https://evahealth.com.au/studies/nct05633654/"
+    },
+    {
+      "id": "NCT07115043",
+      "name": "Safety of a new medicine for advanced cancer",
+      "title": "A Study to Investigate Safety of AZD6750 in Adult Participants With Select Advanced or Metastatic Solid Tumors",
+      "category": "New treatments",
+      "what": "A safety study of the experimental medicine AZD6750.",
+      "who": "Several advanced cancers including triple-negative breast cancer after standard care",
+      "ask": "Which previous medicines are required for the breast cancer group?",
+      "participation": "One part gives AZD6750 alone through a vein. Study groups have different requirements for cancer type and earlier treatment.",
+      "sponsor": "AstraZeneca",
+      "updated": "2026-12-07",
+      "locations": [
+        {
+          "name": "East Melbourne, VIC",
+          "unnamed": true,
+          "city": "East Melbourne",
+          "state": "VIC"
+        }
+      ],
+      "registry": "https://clinicaltrials.gov/study/NCT07115043",
+      "url": "https://evahealth.com.au/studies/nct07115043/"
     },
     {
       "id": "NCT06393374",
@@ -2288,6 +2436,28 @@
       "url": "https://evahealth.com.au/studies/nct05706129/"
     },
     {
+      "id": "NCT07660055",
+      "name": "Scan and radiation treatment for advanced cancer",
+      "title": "Study of [177Lu]Lu-DWJ155 and [68Ga]Ga-DWJ155 in Patients With Solid Tumors",
+      "category": "New treatments",
+      "what": "Researchers test two forms of DWJ155, one for scans and one to deliver radiation to tumours.",
+      "who": "Advanced cancers including a group for HER2-positive breast cancer",
+      "ask": "Does my treatment history meet the requirement for the dose-testing group?",
+      "participation": "The team uses one form of DWJ155 for imaging. A second form is being studied as a treatment. Researchers measure radiation exposure and check for side effects.",
+      "sponsor": "Novartis Pharmaceuticals",
+      "updated": "2026-12-21",
+      "locations": [
+        {
+          "name": "Darlinghurst, NSW",
+          "unnamed": true,
+          "city": "Darlinghurst",
+          "state": "NSW"
+        }
+      ],
+      "registry": "https://clinicaltrials.gov/study/NCT07660055",
+      "url": "https://evahealth.com.au/studies/nct07660055/"
+    },
+    {
       "id": "NCT06910657",
       "name": "Virus treatment for advanced cancer",
       "title": "IDOV-Immune for Advanced Solid Tumors",
@@ -2336,6 +2506,34 @@
       ],
       "registry": "https://clinicaltrials.gov/study/NCT05592938",
       "url": "https://evahealth.com.au/studies/nct05592938/"
+    },
+    {
+      "id": "NCT05867251",
+      "name": "New tablet for advanced hormone-sensitive breast cancer",
+      "title": "Study of AVZO-021 in Patients With Advanced Solid Tumors",
+      "category": "New treatments",
+      "what": "Researchers test different doses of an experimental tablet called AVZO-021.",
+      "who": "Advanced hormone-sensitive, HER2-negative breast cancer and some other cancers",
+      "ask": "How will my dose be chosen?",
+      "participation": "In the dose-finding part, participants take AVZO-021 by mouth once a day in 28-day cycles.",
+      "sponsor": "Avenzo Therapeutics, Inc.",
+      "updated": "2026-09-28",
+      "locations": [
+        {
+          "name": "Macquarie University, NSW",
+          "unnamed": true,
+          "city": "Macquarie University",
+          "state": "NSW"
+        },
+        {
+          "name": "Wollongong, NSW",
+          "unnamed": true,
+          "city": "Wollongong",
+          "state": "NSW"
+        }
+      ],
+      "registry": "https://clinicaltrials.gov/study/NCT05867251",
+      "url": "https://evahealth.com.au/studies/nct05867251/"
     },
     {
       "id": "NCT07339176",

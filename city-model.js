@@ -26,6 +26,7 @@ const areas=[
 ].map(([name,state,subs=''],i)=>({name,state,slug:name.toLowerCase().replaceAll(' ','-'),art:i%4,places:[name,...subs.split('|').filter(Boolean)].map(normalise)}))
 function normalise(s){return s.trim().toLowerCase().replaceAll('.','').replace(/\s+/g,' ')}
 function areaFor(l){
+ if(l.review&&(!l.review.available||unnamedSite(l)))return
  let state=l.state,city=l.city
  if(city==='QLD'&&l.zip==='4101'&&/South Brisbane/i.test(l.name))city='South Brisbane'
  if(city==='Newcastle'&&/Calvary Mater Hospital Newcastle/i.test(l.name))state='NSW'

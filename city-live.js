@@ -23,7 +23,7 @@ if(slug){
  byId('expand').onclick=()=>{const i=limit;limit+=6;showResults();byId('cards').children[i]?.querySelector('h3 a').focus()}
 }
 async function fresh(studies){
- const notes=await fetchNotes()
+ const [notes]=await Promise.all([fetchNotes(),loadEvidence()])
  const groups=cityData(studies,notes)
  if(slug){
   const next=groups[slug]

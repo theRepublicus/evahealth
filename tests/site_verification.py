@@ -1,0 +1,53 @@
+"""Run from the repo root after build_finder.py, using Playwright and Chromium."""
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+from threading import Thread
+from shutil import which
+from playwright.sync_api import sync_playwright, expect
+
+class Handler(SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+server = ThreadingHTTPServer(('127.0.0.1', 0), Handler)
+Thread(target=server.serve_forever, daemon=True).start()
+import time,json
+from pathlib import Path
+Thread(target=server.serve_forever,daemon=True).start()
+audit=json.loads(Path('site-audit.json').read_text())
+key=next(r['key'] for r in audit['rows'] if r['conflict'])
+with sync_playwright() as p:
+ browser=p.chromium.launch(executable_path=which('chromium'))
+ for width in [375,1440]:
+  page=browser.new_page(viewport={'width':width,'height':850},reduced_motion='reduce')
+  errors=[]
+  page.on('pageerror',lambda err:errors.append(str(err)))
+  page.route('https://**',lambda r:r.abort())
+  feed=[]
+  page.route('**/reviews',lambda r:r.fulfill(json=feed,headers={'Access-Control-Allow-Origin':'*'}))
+  base=f'http://127.0.0.1:{server.server_port}'
+  page.goto(base+'/trial.html?id=NCT07085767')
+  page.wait_for_selector('#contact')
+  page.wait_for_function('!checking')
+  page.click('#sites summary')
+  expect(page.locator('.siteSelect')).to_have_count(7)
+  expect(page.locator('#sites')).to_contain_text('Conflicting reports')
+  page.locator('.siteSelect').filter(has_text='Sydney').click()
+  expect(page.locator('.siteIdentity')).to_contain_text('Hospital name unconfirmed')
+  assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+  feed.append(dict(key=key,status='paused',source='coordinator',at=int(time.time()*1000)))
+  page.reload()
+  page.wait_for_selector('#contact')
+  page.wait_for_function('!checking')
+  expect(page.locator('#sites')).to_contain_text('Recruitment paused')
+  assert page.evaluate('cardSites(findStudy(focused)).length')==6
+  page.goto(base+'/verification.html')
+  expect(page.locator('article')).to_have_count(len(audit['rows']))
+  page.fill('input','NCT07085767')
+  expect(page.locator('article')).to_have_count(7)
+  page.select_option('#filter','current')
+  expect(page.locator('article')).to_have_count(1)
+  assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+  assert not errors,errors
+  print(width,'OK')
+  page.close()
+ browser.close()

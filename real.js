@@ -69,6 +69,8 @@ function seal(verified){
 function listingBadge(id,onCard=false){
  const study=findStudy(id)
  const yes=onCard?searchSites(study,cardSites(study),book?"":term).some(l=>verifiedSite(study,l)):verifiedSite(study,selected(study))
+ const detail=!onCard&&selected(study).review
+ if(detail?.confirmed||detail&&!detail.available)return '<span class="listing">'+esc(detail.label)+'</span>'
  const label=yes?(onCard?'Kinghorn listing verified':'Verified listing'):'Registry listing'
  const note=yes?'The Kinghorn Cancer Centre has confirmed this listing. Ask its team about current openings.':'Eva hasn’t confirmed whether this site is recruiting. Select Request status on the study page to ask Eva to check.'
  return `<span class="listing ${yes?'confirmed':''}"><button class="statusTick" aria-label="${label}" aria-describedby="tip-${id}" aria-expanded="false" onclick="toggleTip(this)">${seal(yes)}${label}</button>
@@ -302,8 +304,8 @@ function facility(l){
 }
 function compareSites(a,b){return facility(a).localeCompare(facility(b),'en-AU',{sensitivity:'base'})}
 function cardSites(s,maxKm=radius(),code=originCode(),site=siteFilter){
- if(!code&&!locationFilter&&!site&&sortBy!=='site')return s.sites
- const sites=s.sites.filter(l=>book||((!site||facility(l)===site)&&(!locationFilter||l.state===locationFilter)&&siteKm(l,code)<=maxKm))
+ if(!code&&!locationFilter&&!site&&sortBy!=='site')return book?s.sites:s.sites.filter(l=>l.review.available)
+ const sites=s.sites.filter(l=>book||(l.review.available&&(!site||facility(l)===site)&&(!locationFilter||l.state===locationFilter)&&siteKm(l,code)<=maxKm))
  if(!book&&sortBy==='site')return sites.sort(compareSites)
  return code?sites.sort((a,b)=>siteKm(a,code)-siteKm(b,code)):sites
 }
@@ -881,7 +883,11 @@ async function load(){
   requestAnimationFrame(()=>requestAnimationFrame(()=>{clearTimeout(timeout);resolve()}))
  })
  if(ready)performance.mark('eva-cached-results')
- const rows=await refreshRegistry().catch(()=>null)
+ const [rows,feed]=await Promise.all([refreshRegistry().catch(()=>null),loadEvidence()])
+ if(Array.isArray(feed)){
+  siteEvidence=feed
+  if(!rows)for(const study of all)applySiteSources(study)
+ }
  if(modal.open&&modal.querySelector('.answerChoice'))await new Promise(resolve=>modal.addEventListener('close',resolve,{once:true}))
  checking=false;live=false
  if(rows){

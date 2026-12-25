@@ -1,4 +1,4 @@
-const publishedIds=["NCT06966700","NCT04802759","NCT05417516","NCT06757634","NCT07861932","NCT05866458","NCT07545122","NCT07085767","NCT06618287","NCT05563220","NCT06790693","NCT04895709","NCT06982521","NCT03424005","NCT04889924","NCT06445738","NCT06172478","NCT06465069","NCT06841354","NCT07413939","NCT06380751","NCT05696626","NCT06103864","NCT06084481","NCT06435429","NCT06726148","NCT05872295","NCT06120283","NCT07222267","NCT07661641","NCT07623369","NCT07174336","NCT07368998","NCT05633654","NCT06393374","NCT07524855","NCT07608848","NCT06401304","NCT06533332","NCT04585750","NCT06784193","NCT07072728","NCT07527819","NCT07341737","NCT06305962","NCT04606446","NCT07100106","NCT07492641","NCT07060807","NCT06756932","NCT07358377","NCT07062965","NCT05706129","NCT06910657","NCT05592938","NCT07339176","NCT05216432","NCT06400472","NCT06926075","NCT06242470","NCT07173751","NCT07369505","NCT06827236","NCT05072314","NCT05184790","NCT05735080","NCT04947189","NCT06926920"];
+const publishedIds=["NCT06966700","NCT04802759","NCT05417516","NCT06757634","NCT07861932","NCT05866458","NCT07545122","NCT07085767","NCT06618287","NCT07671092","NCT05563220","NCT06790693","NCT04895709","NCT06982521","NCT03424005","NCT04889924","NCT06445738","NCT06172478","NCT06465069","NCT06841354","NCT05123482","NCT07413939","NCT06380751","NCT05696626","NCT07801508","NCT06103864","NCT06084481","NCT06435429","NCT06726148","NCT05872295","NCT06120283","NCT07222267","NCT07661641","NCT07623369","NCT07174336","NCT07368998","NCT05633654","NCT07115043","NCT06393374","NCT07524855","NCT07608848","NCT06401304","NCT06533332","NCT04585750","NCT06784193","NCT07072728","NCT07527819","NCT07341737","NCT06305962","NCT04606446","NCT07100106","NCT07492641","NCT07060807","NCT06756932","NCT07358377","NCT07062965","NCT05706129","NCT07660055","NCT06910657","NCT05592938","NCT05867251","NCT07339176","NCT05216432","NCT06400472","NCT06926075","NCT06242470","NCT07173751","NCT07369505","NCT06827236","NCT05072314","NCT05184790","NCT05735080","NCT04947189","NCT06926920"];
 const fetchNotes=()=>retrieve('./../../study-notes.json?v=b53bdba591bb92ad')
 const apiURL='https://clinicaltrials.gov/api/v2/studies?query.cond=Breast%20Cancer&query.locn=Australia&filter.overallStatus=RECRUITING&pageSize=100&countTotal=true&fields=NCTId,BriefTitle,Condition,OverallStatus,LastUpdatePostDate,LocationFacility,LocationCity,LocationState,LocationZip,LocationCountry,LocationStatus,StudyType,Phase,DesignPrimaryPurpose,MinimumAge,MaximumAge,Sex,EligibilityCriteria,BriefSummary,LeadSponsorName,StartDate,StartDateType'
 const regions={'New South Wales':'NSW',Queensland:'QLD',Victoria:'VIC',Tasmania:'TAS','South Australia':'SA','Western Australia':'WA','Australian Capital Territory':'ACT','Northern Territory':'NT'}
@@ -112,18 +112,47 @@ const localSites={
  "NCT07085767|Clinical Trial Site|Nedlands|6009": {
   "label": "Breast Cancer Research Centre – WA",
   "url": "https://bcrc-wa.com.au/open-clinical-trials/",
-  "photo": 32
+  "photo": 32, "source":"hospital","status":"open","at":Date.UTC(2026,11,25)
  }
+}
+const reviewAPI='https://eva-visit-counts.khalaresearch.chatgpt.site'
+let siteEvidence=[]
+async function loadEvidence(){
+ try{
+  const res=await fetch(reviewAPI+'/reviews',{credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',signal:AbortSignal.timeout(5000)})
+  const feed=res.ok?await res.json():null
+  if(Array.isArray(feed)){siteEvidence=feed;return feed}
+ }catch{}
+ return null
+}
+const reviewLabels={open:'Accepting enquiries',waitlist:'Waitlist only',paused:'Recruitment paused',closed:'Closed to recruitment',removed:'No longer participating'}
+const authority=['coordinator','hospital','sponsor','directory','registry']
+function resolveSite(l,now=Date.now()){
+ const rows=siteEvidence.filter(r=>r.key===l.key&&authority.includes(r.source)&&Object.hasOwn(reviewLabels,r.status)&&r.at<=now&&now-r.at<30*86400000)
+ if(l.local?.status)rows.push(l.local)
+ const latest=authority.map(source=>rows.filter(r=>r.source===source).sort((a,b)=>b.at-a.at)[0]).filter(Boolean)
+ const best=latest[0]
+ const unresolved=l.local?.conflict||latest.some(r=>r.status!=='open')
+ if(best?.source==='coordinator'&&!latest.some(r=>r.at>best.at&&r.status!==best.status))
+  return {label:reviewLabels[best.status],note:'Coordinator confirmed · '+new Date(best.at).toLocaleDateString('en-AU'),available:best.status==='open',confirmed:true,at:best.at}
+ if(unresolved)return {label:'Conflicting reports',note:'The registry lists this location as recruiting. Ask Eva to check before travelling.',available:false}
+ if(best&&best.source!=='registry'&&now-best.at<30*86400000)
+  return {label:({hospital:'Hospital',sponsor:'Sponsor or CRO',directory:'Local directory'})[best.source]+' lists as open',note:'Source checked · '+new Date(best.at).toLocaleDateString('en-AU'),available:true}
+ return {label:'Listed as recruiting',note:unnamedSite(l)?'Hospital name unconfirmed':'Registry listing · Places unconfirmed',available:true}
 }
 function applySiteSources(s){
  for(const l of s.sites){
-  l.local=localSites[[s.id,l.name,l.city,l.zip].join('|')]
+  l.key=[s.id,l.name,l.city,l.zip].join('|')
+  l.local=localSites[l.key]
+  l.review=resolveSite(l)
  }
- s.disputed=s.sites.filter(l=>l.local?.conflict)
- s.sites=s.sites.filter(l=>!l.local?.conflict&&!unnamedSite(l))
+ // Keep every registry row addressable. The search excludes unavailable sites.
+ s.sites.sort((a,b)=>Number(b.review.available)-Number(a.review.available)||Number(unnamedSite(a))-Number(unnamedSite(b)))
 }
 function siteSource(l){
- return l.local?`<a href="${esc(l.local.url)}" target="_blank" rel="noopener noreferrer">Site source ↗</a>`:''
+ const r=l.review
+ return '<div style="font-weight:600;color:'+(r.confirmed&&r.available?'#11634c':r.available?'#46384a':'#885200')+'">'+esc(r.label)+'</div><div>'+esc(r.note)+'</div>'+
+ (l.local?'<a href="'+esc(l.local.url)+'" target="_blank" rel="noopener noreferrer">Site source ↗</a>':'')
 }
 function unnamedSite(l){
  return !l.local&&(!l.name.trim()||/^(?:research facility|research site|study site|clinical trial site|.+ (?:investigative|recruiting|trial) site)$/i.test(l.name.trim()))
@@ -135,7 +164,7 @@ function siteLabel(l){
 
 const limIds=new Set(['NCT07173751','NCT04947189','NCT06926920','NCT06784193'])
 function verifiedSite(s,l){
- return limIds.has(s.id)&&/Kinghorn/i.test(l.name)
+ return l.review?.available!==false&&limIds.has(s.id)&&/Kinghorn/i.test(l.name)
 }
 
 function studyIllustration(index,research=false){
@@ -161,6 +190,7 @@ function guideStudies(rows,topic,notes){
  const output=[]
  for(const s of rows){
   applySiteSources(s)
+  s.sites=s.sites.filter(l=>l.review.available)
   if(!s.sites.length)continue
   const v=notes[s.id],known=v&&s.updated&&[v.date,v.previousDate].includes(s.updated)
   const who=known?v.who:s.title,rule=known?v.rule:''
@@ -249,6 +279,7 @@ const areas=[
 ].map(([name,state,subs=''],i)=>({name,state,slug:name.toLowerCase().replaceAll(' ','-'),art:i%4,places:[name,...subs.split('|').filter(Boolean)].map(normalise)}))
 function normalise(s){return s.trim().toLowerCase().replaceAll('.','').replace(/\s+/g,' ')}
 function areaFor(l){
+ if(l.review&&(!l.review.available||unnamedSite(l)))return
  let state=l.state,city=l.city
  if(city==='QLD'&&l.zip==='4101'&&/South Brisbane/i.test(l.name))city='South Brisbane'
  if(city==='Newcastle'&&/Calvary Mater Hospital Newcastle/i.test(l.name))state='NSW'
@@ -385,7 +416,7 @@ async function updateHospital(){
   if(data.length>5000)throw Error()
  }while(token)
  if(!expected||expected!==data.length)throw Error()
- const notes=await fetchNotes()
+ const [notes]=await Promise.all([fetchNotes(),loadEvidence()])
  const rows=cityData(normalize(data),notes)[slug].filter(s=>s.sites.some(l=>l.name===facility))
  const list=document.getElementById('list')
  const markup=hospitalCards(rows,facility,contactData(data))

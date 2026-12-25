@@ -116,11 +116,11 @@ function refreshHome(){
  if(homeCode){
   const treatment=candidates.filter(s=>s.type===choices[0])
   homeEl('ranges').querySelectorAll('small').forEach((node,i)=>{
-   const n=treatment.filter(s=>s.sites.some(l=>siteKm(l,homeCode)<=distances[i])).length
+   const n=treatment.filter(s=>s.sites.some(l=>l.review.available&&siteKm(l,homeCode)<=distances[i])).length
    node.textContent=ready?n+' treatment '+(n===1?'trial':'trials'):''
   })
  }
- const visible=candidates.filter(s=>s.sites.some(l=>siteKm(l)<=radius()))
+ const visible=candidates.filter(s=>s.sites.some(l=>l.review.available&&siteKm(l)<=radius()))
  const rows=choices.map(c=>visible.filter(s=>s.type===c))
  ;['tx','rs'].forEach((id,i)=>{
   homeEl(id).textContent=choices[i]+(ready?' ('+rows[i].length+')':'')
@@ -133,7 +133,7 @@ function refreshHome(){
  const focus=homeRoot.activeElement?.dataset.trial
  cards.replaceChildren()
  for(const [position,s] of active.slice().sort((a,b)=>originCode()?Math.min(...a.sites.map(l=>siteKm(l)))-Math.min(...b.sites.map(l=>siteKm(l))):verifiedFirst(a,b)).slice(0,3).entries()){
-  const nearby=s.sites.filter(l=>siteKm(l)<=radius()).sort((a,b)=>siteKm(a)-siteKm(b))
+  const nearby=s.sites.filter(l=>l.review.available&&siteKm(l)<=radius()).sort((a,b)=>siteKm(a)-siteKm(b))
   const sites=[...new Map(nearby.map(l=>[siteText(l),l])).values()]
   const box=document.createElement('article')
   box.innerHTML=studyIllustration([1,0,3][position],!!homeType)
@@ -169,7 +169,7 @@ function refreshHome(){
 function setupTour(){
  const root=homeRoot, el=id=>root.getElementById(id), area=el('how')
  if(area.dataset.ready)return
- const nearby=all.filter(s=>s.type===choices[0]&&s.sites.some(l=>siteKm(l,'2000')<=25)&&tests(s).some(t=>t[0]===0&&t[3](44)))
+ const nearby=all.filter(s=>s.type===choices[0]&&s.sites.some(l=>l.review.available&&siteKm(l,'2000')<=25)&&tests(s).some(t=>t[0]===0&&t[3](44)))
  const study=nearby.find(s=>s.id==='NCT07173751')||nearby[0]
  if(!study){area.hidden=true;return}
  area.hidden=false

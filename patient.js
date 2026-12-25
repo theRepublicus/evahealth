@@ -99,7 +99,7 @@ function evidence(s){
  return met.join(', ')+(met.length===1?' fits':' fit')+' · '+(missing.length?'Confirm '+missing.map(readable).join(', '):'Other criteria need review')
 }
 function ordered(s){
- return [...s.sites].sort((a,b)=>Number(b.state===locationFilter)-Number(a.state===locationFilter)||(originCode()?siteKm(a)-siteKm(b):0))
+ return [...s.sites].sort((a,b)=>Number(b.review.available)-Number(a.review.available)||Number(b.state===locationFilter)-Number(a.state===locationFilter)||(originCode()?siteKm(a)-siteKm(b):0))
 }
 function selected(s){
  const visible=mode==='list'&&visibleSite(s)
@@ -178,18 +178,47 @@ const localSites={
  "NCT07085767|Clinical Trial Site|Nedlands|6009": {
   "label": "Breast Cancer Research Centre – WA",
   "url": "https://bcrc-wa.com.au/open-clinical-trials/",
-  "photo": 32
+  "photo": 32, "source":"hospital","status":"open","at":Date.UTC(2026,11,25)
  }
+}
+const reviewAPI='https://eva-visit-counts.khalaresearch.chatgpt.site'
+let siteEvidence=[]
+async function loadEvidence(){
+ try{
+  const res=await fetch(reviewAPI+'/reviews',{credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',signal:AbortSignal.timeout(5000)})
+  const feed=res.ok?await res.json():null
+  if(Array.isArray(feed)){siteEvidence=feed;return feed}
+ }catch{}
+ return null
+}
+const reviewLabels={open:'Accepting enquiries',waitlist:'Waitlist only',paused:'Recruitment paused',closed:'Closed to recruitment',removed:'No longer participating'}
+const authority=['coordinator','hospital','sponsor','directory','registry']
+function resolveSite(l,now=Date.now()){
+ const rows=siteEvidence.filter(r=>r.key===l.key&&authority.includes(r.source)&&Object.hasOwn(reviewLabels,r.status)&&r.at<=now&&now-r.at<30*86400000)
+ if(l.local?.status)rows.push(l.local)
+ const latest=authority.map(source=>rows.filter(r=>r.source===source).sort((a,b)=>b.at-a.at)[0]).filter(Boolean)
+ const best=latest[0]
+ const unresolved=l.local?.conflict||latest.some(r=>r.status!=='open')
+ if(best?.source==='coordinator'&&!latest.some(r=>r.at>best.at&&r.status!==best.status))
+  return {label:reviewLabels[best.status],note:'Coordinator confirmed · '+new Date(best.at).toLocaleDateString('en-AU'),available:best.status==='open',confirmed:true,at:best.at}
+ if(unresolved)return {label:'Conflicting reports',note:'The registry lists this location as recruiting. Ask Eva to check before travelling.',available:false}
+ if(best&&best.source!=='registry'&&now-best.at<30*86400000)
+  return {label:({hospital:'Hospital',sponsor:'Sponsor or CRO',directory:'Local directory'})[best.source]+' lists as open',note:'Source checked · '+new Date(best.at).toLocaleDateString('en-AU'),available:true}
+ return {label:'Listed as recruiting',note:unnamedSite(l)?'Hospital name unconfirmed':'Registry listing · Places unconfirmed',available:true}
 }
 function applySiteSources(s){
  for(const l of s.sites){
-  l.local=localSites[[s.id,l.name,l.city,l.zip].join('|')]
+  l.key=[s.id,l.name,l.city,l.zip].join('|')
+  l.local=localSites[l.key]
+  l.review=resolveSite(l)
  }
- s.disputed=s.sites.filter(l=>l.local?.conflict)
- s.sites=s.sites.filter(l=>!l.local?.conflict&&!unnamedSite(l))
+ // Keep every registry row addressable. The search excludes unavailable sites.
+ s.sites.sort((a,b)=>Number(b.review.available)-Number(a.review.available)||Number(unnamedSite(a))-Number(unnamedSite(b)))
 }
 function siteSource(l){
- return l.local?`<a href="${esc(l.local.url)}" target="_blank" rel="noopener noreferrer">Site source ↗</a>`:''
+ const r=l.review
+ return '<div style="font-weight:600;color:'+(r.confirmed&&r.available?'#11634c':r.available?'#46384a':'#885200')+'">'+esc(r.label)+'</div><div>'+esc(r.note)+'</div>'+
+ (l.local?'<a href="'+esc(l.local.url)+'" target="_blank" rel="noopener noreferrer">Site source ↗</a>':'')
 }
 function unnamedSite(l){
  return !l.local&&(!l.name.trim()||/^(?:research facility|research site|study site|clinical trial site|.+ (?:investigative|recruiting|trial) site)$/i.test(l.name.trim()))
@@ -250,7 +279,7 @@ function isFixed(s){
  return chosen.has(s.id)&&fixedSites.get(s.id)===selected(s)
 }
 function rotateOptions(s){
- const nearby=cardSites(s).filter(l=>!limOnly||book||verifiedSite(s,l))
+ const nearby=mode==="detail"?ordered(s):cardSites(s).filter(l=>!limOnly||book||verifiedSite(s,l))
  return nearby.includes(selected(s))?nearby:ordered(s)
 }
 function refreshSite(s){
@@ -297,7 +326,7 @@ function studyHeading(s,heading){
  return `<div class="studyHeading">${studyIllustration(s.art||0,s.type==='General research')}${heading}</div>`
 }
 function verifiedSite(s,l){
- return limIds.has(s.id)&&/Kinghorn/i.test(l.name)
+ return l.review?.available!==false&&limIds.has(s.id)&&/Kinghorn/i.test(l.name)
 }
 function verifiedFirst(a,b){
  return Number(cardSites(b).some(l=>verifiedSite(b,l)))-Number(cardSites(a).some(l=>verifiedSite(a,l)))
@@ -351,7 +380,7 @@ function studyRow(s){
  <div class="rowMain"><h3 class="trialTitle"><button class="openTitle" aria-label="View study · ${esc(s.name)}" onclick="openTrial('${s.id}')"></button>${medicalText(s.name,true)}</h3>
  ${locationStrip(s)}
  <div class="rowMeta">${visitBadge(s)}${listingBadge(s.id,true)}<details class="rowSummary"><summary>Study summary</summary>
- ${cardBrief(s)}<small>${live?'Listed as recruiting':'Snapshot'} · ${s.id}</small></details></div></div>
+ ${cardBrief(s)}<small>${live?'Registry listing':'Snapshot'} · ${s.id}</small></details></div></div>
  <div class="rowActions"><button class="primary" onclick="openTrial('${s.id}')">View study →</button>${saveAction(s)}</div>
  </article>`
 }
@@ -365,7 +394,7 @@ function card(s){
  ${compact?actions+savedTracker(s)+savedVisits(s):''}
  ${(book?section==='saved':listLayout)?`<details class="listBrief"><summary>Study summary</summary>${cardBrief(s)}</details>`:cardBrief(s)}
  ${compact?'':actions}
- <div class="sources">${visitBadge(s)}${listingBadge(s.id,true)}<span>${live?'Listed as recruiting':'Snapshot'} · ${s.id}</span></div>
+ <div class="sources">${visitBadge(s)}${listingBadge(s.id,true)}<span>${live?'Registry listing':'Snapshot'} · ${s.id}</span></div>
  </div></article>`
 }
 
@@ -374,13 +403,12 @@ function sitePanel(s){
  return `<div class="locationHead"><h2>Study site</h2>
  ${nearby.length>1?`<div class="siteArrows"><button aria-label="Previous site" onclick="moveStudySite(-1)">‹</button><span>${index+1} / ${nearby.length}</span><button aria-label="Next site" onclick="moveStudySite(1)">›</button></div>`:''}</div>
  <div aria-live="polite" aria-atomic="true"><div class="siteIdentity">${hospitalImage(l)}<div><b>${esc(siteLabel(l))}</b><div>${unnamedSite(l)?'':esc([l.city,l.state].filter(Boolean).join(', '))} ${distanceBadge(l)}</div>${siteSource(l)}</div></div></div>
- <div class="openingNote">${verifiedSite(s,l)?'Ask the team if this site has places available.':'Eva can check if this site has places and email you back.'}</div>
+ <div class="openingNote">${verifiedSite(s,l)?'Ask the team if this site has places available.':'Ask Eva to check local availability.'}</div>
  <div class="applyDock"><button class="primary" id="contact" onclick="enquiry('${s.id}')">${verifiedSite(s,l)?'Contact study team':'Request status'} →</button>
  <small id="contactHint"></small></div>
  ${sites.length>1?`<details id="sites"><summary>All Australian sites (${sites.length})</summary>
  ${nearby.length<sites.length?'<p>Includes sites outside your filters.</p>':''}
- ${sites.map(x=>`<button class="siteSelect" aria-pressed="${x===l}" onclick="chooseSite('${s.id}',${s.sites.indexOf(x)})">${hospitalImage(x)}<span>${x===l?'✓ ':''}${esc(siteText(x))}</span></button>`).join('')}</details>`:''}
- ${s.disputed.map(x=>`<div class="siteConflict">${hospitalImage(x)}<div><b>${esc(siteLabel(x))}, ${esc(x.city)}</b><br>Cancer Council Victoria lists this site as closed. ClinicalTrials.gov lists it as recruiting. Check with the team before travelling. ${siteSource(x)}</div></div>`).join('')}
+ ${sites.map(x=>`<button class="siteSelect" style="background:${x===l?'#f7e9ef':'#f6f5f8'};color:#392132" aria-pressed="${x===l}" onclick="chooseSite('${s.id}',${s.sites.indexOf(x)})">${hospitalImage(x)}<span>${x===l?'Selected · ':''}${esc(siteText(x))}<small style="display:block;font-weight:400">${esc(x.review.label)}${unnamedSite(x)?' · Hospital name unconfirmed':''}</small></span></button>`).join('')}</details>`:''}
  <div class="sources" id="siteStatus">${listingBadge(s.id)}<span>${s.id}</span></div>`
 }
 // Local handoff only. Never include patient answers or treat drafts as verified.
@@ -408,7 +436,7 @@ function requestStatus(s,place){
  popup(`<div class="enquiry"><div class="kicker">Study ${study}</div>
  <h2>Request status</h2>
  <strong>${esc(place)}</strong>
- <p>Eva will ask this site if the study is open and email you when we hear back.</p>
+ <p>Eva will check this location and email you if we get an update.</p>
  <form id="statusRequest" method="post">
  <label for="statusEmail"><strong>Your email address</strong></label>
  <input id="statusEmail" type="email" autocomplete="email" inputmode="email" autocapitalize="none" maxlength="254" required style="width:100%;box-sizing:border-box;margin:8px 0;padding:14px;border:1px solid #997989;border-radius:14px;font:inherit;font-size:16px">
@@ -721,7 +749,7 @@ function openTrial(id){
  <details><summary>${studyIcon("file")} Original study overview</summary><h3>${esc(s.title)}</h3><p>Lead sponsor · ${esc(s.sponsor)}</p><div class="bodyCopy">${medicalText(s.summary??"Loading overview…")}</div></details>
  <details><summary>${studyIcon("layers")} Full study rules from ClinicalTrials.gov</summary><p>Sex listed · ${esc(s.sex)}</p><div class="bodyCopy">${medicalText(s.criteria??"Loading criteria…")}</div>${official(id)}</details>
  <details class="coordinatorTools"><summary>For study coordinators</summary>
- <p id="reviewSiteName">${esc(siteLabel(selected(s)))}</p><button class="help" onclick="siteReview('${id}')">Prepare a site update →</button></details></section>
+ <p id="reviewSiteName">${esc(siteLabel(selected(s)))}</p><button class="help" onclick="siteReview('${id}')">Prepare a site update →</button> <a href="/verification.html">Review recruitment status →</a></details></section>
  </div></section>`
  if(s.criteria===undefined){
   const [overview,criteria]=main.querySelectorAll('.registry details .bodyCopy')

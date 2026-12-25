@@ -3,6 +3,7 @@ function guideStudies(rows,topic,notes){
  const output=[]
  for(const s of rows){
   applySiteSources(s)
+  s.sites=s.sites.filter(l=>l.review.available)
   if(!s.sites.length)continue
   const v=notes[s.id],known=v&&s.updated&&[v.date,v.previousDate].includes(s.updated)
   const who=known?v.who:s.title,rule=known?v.rule:''
