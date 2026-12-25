@@ -1,5 +1,5 @@
 """Australian Eva community. Use only normal, visible forum forms."""
-import os, re, sys
+import os, re, sys, base64, uuid
 from weekly import WEEKLY
 from datetime import date, datetime
 from pathlib import Path
@@ -52,16 +52,25 @@ def plan(day,shift):
     responder=(owner+1+day%4)%5
     return (responder if shift%2 else owner),owner,title,tip
 
+SHORT = re.compile(re.escape(ORIGIN)+r'/c/(?:[0-9a-f]{8}|\?[A-Za-z0-9_-]{22})$')
+
+def matches_link(url,path):
+    if url.rstrip('/')==(BASE+path).rstrip('/'): return True
+    if not THREAD.fullmatch(path) or not SHORT.fullmatch(url): return False
+    try: key=uuid.UUID(path[3:] if path.startswith('/t/') else path[4:])
+    except ValueError: return False
+    token=base64.urlsafe_b64encode(key.bytes).decode().rstrip('=')
+    return url in (ORIGIN+'/c/'+key.hex[:8],ORIGIN+'/c/?'+token)
+
 def visit(page,path):
     print('Opening','thread' if THREAD.fullmatch(path) else path)
     response=page.goto(BASE+path,wait_until='domcontentloaded')
-    # Accept legacy links during the transition to query-based addresses.
-    if not response or not (response.ok or response.status==404): raise RuntimeError()
+    if not response or not response.ok: raise RuntimeError()
     page.locator('main h1').first.wait_for()
-    if page.url.rstrip('/')!=(BASE+path).rstrip('/'): raise RuntimeError('Unexpected forum redirect')
+    if not matches_link(page.url,path): raise RuntimeError('Unexpected forum redirect')
 
 def verify(page,i):
-    if not page.url.startswith(BASE+'/'): raise RuntimeError()
+    if not (page.url.startswith(BASE+'/') or SHORT.fullmatch(page.url)): raise RuntimeError()
     profile=page.get_by_role('link',name='Your profile',exact=True)
     if profile.get_attribute('href') not in (PREFIX+'/u/'+HOSTS[i],PREFIX+'/?u='+HOSTS[i]): raise RuntimeError()
 
@@ -129,7 +138,7 @@ def post(page,i,title):
     page.get_by_role('textbox',name=re.compile('^Details')).fill(signed(i,intro))
     verify(page,i)
     page.get_by_role('button',name='Post',exact=True).click()
-    page.wait_for_url(re.compile(re.escape(BASE)+THREAD.pattern+'$'))
+    page.wait_for_url(lambda url: bool(SHORT.fullmatch(url) or THREAD.fullmatch(url.removeprefix(BASE))))
     page.get_by_role('heading',name=title,exact=True).wait_for()
     print('Verified discussion by',HOSTS[i],page.url)
 

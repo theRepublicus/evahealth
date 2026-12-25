@@ -8,7 +8,7 @@ async function send(p, d) {
     r = await fetch(API + B + '/api/' + p, d ? { method: 'POST', headers: h, body: JSON.stringify(d) } : { headers: h, priority: 'high' }); j = await r.json();
     const s = API && r.headers.get('x-eva-session'); if (s) saved.set(s === 'none' ? '' : s);
   } catch { throw Error("We couldn't connect. Check your internet and try again."); }
-  if (!r.ok) throw Error(j.error); return j;
+  if (!r.ok) throw Object.assign(Error(j.error), {status:r.status}); return j;
 }
 // Only reuse in-flight reads on the first route and for the original session.
 const pending = new Map();
@@ -20,7 +20,24 @@ function startRead(path) {
 // The forum lives under evahealth.com.au/community. Inside this file, addresses leave that part out.
 const B = '/community';
 const publicURL = path => B + path.replace(/^\/([tu])\//, '/?$1=');
+const known = [/*threadIds*/];
+function shortPath(id) {
+  if (known.includes(id)) return '/c/' + id.slice(0,8);
+  if (!/^[0-9a-f-]{36}$/.test(id)) return '/community/?t=' + encodeURIComponent(id);
+  const bytes = id.replaceAll('-','').match(/../g).map(h => String.fromCharCode(parseInt(h,16)));
+  return '/c/?' + btoa(bytes.join('')).slice(0,22).replaceAll('+','-').replaceAll('/','_');
+}
 function here() {
+  if (location.pathname.startsWith('/c/')) {
+    const key = location.pathname.slice(3).replace(/\.html$/, '');
+    const token = location.search.slice(1).split('&')[0];
+    if (!key && /^[\w-]{22}$/.test(token)) {
+      const hex = Array.from(atob(token.replaceAll('-','+').replaceAll('_','/')+'=='), c => c.charCodeAt(0).toString(16).padStart(2,'0')).join('');
+      return '/t/' + hex.replace(/(.{8})(.{4})(.{4})(.{4})(.{12})/,'$1-$2-$3-$4-$5');
+    }
+    const id = known.find(k => k.slice(0,8) === key);
+    return id ? '/t/' + id : '/missing';
+  }
   const path = location.pathname.slice(B.length).replace(/\.html$/, '') || '/';
   if (path === '/') {
     const params = new URLSearchParams(location.search);
@@ -28,7 +45,7 @@ function here() {
   }
   return path;
 }
-if (location.pathname.startsWith('/community/')) {
+if (location.pathname.startsWith('/community/') || location.pathname.startsWith('/c/')) {
 if (!API || saved.get()) startRead('me');
 // Accept legacy redirect URLs.
 { const to = new URLSearchParams(location.search).get('go'); if (to?.[0] === '/') history.replaceState(0, '', publicURL(to) + location.hash); }

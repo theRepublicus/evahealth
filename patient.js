@@ -736,6 +736,7 @@ function openTrial(id){
   }).catch(()=>{overview.textContent=criteria.textContent='Open the registry record for the full text.'})
  }
  updateCheck(s);scrollTo(0,0)
+ evaCount('t')
  const heading=main.querySelector("h1");heading.tabIndex=-1;heading.focus({preventScroll:true})
 }
 function updateContact(s){

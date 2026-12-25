@@ -225,9 +225,14 @@ cssfile.write_text(cssfile.read_text().split(marker)[0].rstrip()+'\n'+marker+'\n
 import base64,hashlib
 def digest(source):
  return "'sha256-"+base64.b64encode(hashlib.sha256(source.encode()).digest()).decode()+"'"
+thread_ids=Path('forum-legacy-threads.txt').read_text().split()
+assert all(re.fullmatch(r'[a-f0-9-]{36}',key) for key in thread_ids)
+assert len(set(key[:8] for key in thread_ids))==len(thread_ids)
+def compact_js(source):
+ return subprocess.run(['node','node_modules/terser/bin/terser','--compress','--mangle'],input=source,text=True,capture_output=True,check=True).stdout
 def bundle(fallback=False):
- boot=(forum/'theme.js').read_text()+(forum/'boot.js').read_text()
- app=(forum/'safety.js').read_text()+'\n'+(forum/'app.js').read_text()
+ boot=(forum/'theme.js').read_text()+(forum/'boot.js').read_text().replace('/*threadIds*/',json.dumps(thread_ids)[1:-1])
+ app=Path('forum-counts.js').read_text()+'\n'+(forum/'safety.js').read_text()+'\n'+(forum/'app.js').read_text()
  app=re.sub(r'(?m)^[ \t]*//[^\n]*\n','',app)
  boot=re.sub(r'(?m)^[ \t]*//[^\n]*\n','',boot)
  css=re.sub(r'/\*.*?\*/','',cssfile.read_text(),flags=re.S)
@@ -238,6 +243,7 @@ def bundle(fallback=False):
   error='<main id="missing"><h1>We can’t find that page</h1><p>It may have moved.</p><a href="/">Go to Eva</a> · <a href="/community/">Community forum</a></main>'
   page=page.replace('<body>','<body>'+error+'<template>').replace('<!--APP-->','</template><!--APP-->')
   css+='\n#missing{max-width:38rem;margin:20vh auto;padding:24px}'
+ app=compact_js(app)
  assert '</script' not in (boot+app).lower() and '</style' not in css.lower()
  page=page.replace("script-src 'self'",'script-src '+digest(boot)+' '+digest(app)).replace("style-src 'self'",'style-src '+digest(css))
  return page.replace('<!--BOOT-->','<script>'+boot+'</script>').replace('<!--CSS-->','<style>'+css+'</style>').replace('<!--APP-->','<script>'+app+'</script>')
@@ -246,7 +252,11 @@ shell.write_text(bundle())
 # the same shell and load live data. New links use /community/?t=<id>.
 routes='conversations spaces new saved inbox edit search signin join guidelines comfort privacy review decisions help words questions mine'.split()
 routes+=['s/'+key for key in 'new trials treatment spread after carers daily'.split()]
-routes+=['t/'+key for key in Path('forum-legacy-threads.txt').read_text().split() if re.fullmatch('[a-f0-9-]{36}',key)]
+routes+=['t/'+key for key in thread_ids]
+(root/'c').mkdir(exist_ok=True)
+for key in thread_ids:
+ shutil.copyfile(shell,root/'c'/(key[:8]+'.html'))
+shutil.copyfile(shell,root/'c/index.html')
 for route in routes:
  target=forum/(route+'.html')
  target.parent.mkdir(exist_ok=True)
