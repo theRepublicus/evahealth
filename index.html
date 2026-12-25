@@ -1254,7 +1254,11 @@ body.home header nav button[hidden],body #evaFooter button[hidden]{display:none!
 body .trial .copy .locationStrip{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0;min-height:44px;margin:0 0 10px}
 body .trial .copy .local.siteSlide{min-width:0;align-items:center;gap:8px;line-height:1.35;font-size:.9375rem}
 body .trial .copy .local.siteSlide .hospitalThumb{margin:0;width:34px;border-radius:8px}
-.locationStrip .siteLine{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+/* A suburb that cannot fit in full wraps outside the visible line. */
+.locationStrip .siteLine{display:flex;flex-wrap:wrap;white-space:nowrap;min-width:0;height:1.4em;line-height:1.4;overflow:clip}
+.locationStrip .siteLine>span{white-space:pre}
+.locationStrip .siteLine strong{max-width:100%;overflow-x:auto;scrollbar-width:none}
+.locationStrip .siteLine strong::-webkit-scrollbar{display:none}
 .locationStrip .distance{flex:none;white-space:nowrap}
 .locationStrip .nextLocation{display:grid;place-items:center;width:44px;height:44px;color:var(--accent);border-radius:50%}
 .locationStrip .nextLocation:hover{background:#faf0ec}
@@ -1794,7 +1798,7 @@ form:focus-within{box-shadow:0 0 0 4px #a51f5022,0 12px 28px #6e214619}
  </div>
 </footer>
 
-<dialog></dialog><div id="toast" role="status"></div><script data-app="./finder-app.js?v=e8d142012de43da8">// Paint the homepage before loading matching, postcode data and the trial snapshot.
+<dialog></dialog><div id="toast" role="status"></div><script data-app="./finder-app.js?v=6c3468ea39a7140c">// Paint the homepage before loading matching, postcode data and the trial snapshot.
 (()=>{
  const src=document.currentScript.dataset.app
  const home=/\/(index\.html)?$/.test(location.pathname)&&!location.hash

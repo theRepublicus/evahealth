@@ -306,6 +306,11 @@ function visibleSite(s){
  const row=document.querySelector(`[data-rotation="${s.id}"] .siteSlide.active`)
  return row&&s.sites[Number(row.dataset.site)]
 }
+function cardSiteName(l){
+ return siteLabel(l)
+  .replace(/^(?:St Vincent's Hospital - )?The Kinghorn Cancer Centre$/i,'Kinghorn Cancer Centre')
+  .replace(/^Barwon Health – University Hospital Geelong$/i,'University Hospital Geelong')
+}
 function locationStrip(s){
  const sites=searchSites(s,cardSites(s),book?"":term).filter(l=>book||!limOnly||verifiedSite(s,l))
  const first=!book&&(sortBy==='near'||sortBy==='site')?sites[0]:sites.find(l=>l===chosen.get(s.id))||sites.find(l=>verifiedSite(s,l))||sites[0]
@@ -320,7 +325,7 @@ function locationStrip(s){
   ;[rest[i],rest[j]]=[rest[j],rest[i]]
  }
  const slides=[first,...rest].map((l,i)=>`<div class="local siteSlide${i?'':' active'}" data-site="${s.sites.indexOf(l)}">
- ${hospitalImage(l,i>0)}<span class="siteLine" title="${esc(siteLabel(l))}${unnamedSite(l)||!l.city?'':' · '+esc(l.city)}"><strong>${esc(siteLabel(l))}</strong>${unnamedSite(l)||!l.city?'':' · '+esc(l.city)}</span>${distanceBadge(l)}</div>`).join('')
+ ${hospitalImage(l,i>0)}<span class="siteLine" title="${esc(siteLabel(l))}${unnamedSite(l)||!l.city?'':' · '+esc(l.city)}"><strong>${esc(cardSiteName(l))}</strong>${unnamedSite(l)||!l.city?'':'<span> · '+esc(l.city)+'</span>'}</span>${distanceBadge(l)}</div>`).join('')
  return `<div class="locationStrip" data-rotation="${s.id}"><div class="siteStack">${slides}</div>
  ${rest.length?`<button class="nextLocation" type="button" aria-label="Show next trial location" onclick="advanceSite(this.closest('.locationStrip'))">${icon('next',18)}</button>`:''}</div>`
 }
