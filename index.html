@@ -1372,6 +1372,21 @@ body .trial .sources:has(.visitBadge){flex-wrap:wrap}
 @media(min-width:851px){
  body .savedRows .trial .copy{grid-template-areas:"title steps" "location steps" "visits steps" "summary fit" "source buttons"}
 }
+
+body .trial .fit.comparison{background:transparent;padding:0;display:block}
+.comparison .fitBody{display:grid;gap:8px;width:100%;overflow-wrap:anywhere}
+.fitGroup{padding:10px 13px;border-radius:13px;font-size:14px;line-height:1.45}
+.fitGroup.positive{color:#105742;background:#e6f6ee}
+.fitGroup.pending{color:#704311;background:#fff4df}
+.fitGroup.conflict{color:#8a2439;background:#ffe9ed}
+.comparison .fitGroup ul{list-style:none;padding:0;margin:0}
+.fitGroup summary,.conflictList summary{cursor:pointer;font-weight:600;padding:7px 0}
+.comparison small,.openingNote{color:#664c5c;font-size:13px;line-height:1.45}
+.openingNote{margin:12px 0}
+.conflictList{margin:18px 0;padding:12px 18px;background:#fff2f3;border-radius:18px}
+.conflictList button.help{display:block;text-align:left;white-space:normal;line-height:1.5;padding:12px 0}
+#siteReview label{display:block;margin:12px 0;font-weight:600}
+#siteReview :is(input,select,textarea){display:block;width:100%;font:inherit;font-size:16px;padding:10px;border:1px solid #bfaab4;border-radius:10px;margin-top:4px;background:white;color:#401c38}
 </style><style>/* The same two links head every Eva page and the community forum. Keep the forum's copy in step. */
 body header nav.siteNav{display:flex;flex:none;width:auto;min-width:0;justify-content:flex-end;flex-wrap:nowrap;align-items:center;gap:8px!important;margin:0;padding:0;background:none;border:0}
 body header nav.siteNav>a{display:inline-flex!important;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:0;border-radius:28px;background:none;color:#381c34;font:600 16px/1.2 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;letter-spacing:0;text-decoration:none;white-space:nowrap}
@@ -1746,7 +1761,7 @@ form:focus-within{box-shadow:0 0 0 4px #a51f5022,0 12px 28px #6e214619}
  </div>
 </footer>
 
-<dialog></dialog><div id="toast" role="status"></div><script data-app="./finder-app.js?v=ed4e407232768be2">// Paint the homepage before loading matching, postcode data and the trial snapshot.
+<dialog></dialog><div id="toast" role="status"></div><script data-app="./finder-app.js?v=104e1d73d25c6975">// Paint the homepage before loading matching, postcode data and the trial snapshot.
 (()=>{
  const src=document.currentScript.dataset.app
  const home=/\/(index\.html)?$/.test(location.pathname)&&!location.hash

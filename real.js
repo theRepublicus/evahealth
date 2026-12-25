@@ -68,8 +68,8 @@ function seal(verified){
 }
 function listingBadge(id,onCard=false){
  const study=findStudy(id)
- const yes=onCard?cardSites(study).some(l=>verifiedSite(study,l)):verifiedSite(study,selected(study))
- const label=yes?'Verified listing':'Registry listing'
+ const yes=onCard?searchSites(study,cardSites(study),book?"":term).some(l=>verifiedSite(study,l)):verifiedSite(study,selected(study))
+ const label=yes?(onCard?'Kinghorn listing verified':'Verified listing'):'Registry listing'
  const note=yes?'The Kinghorn Cancer Centre has confirmed this listing. Ask its team about current openings.':'This hospital’s participation needs confirmation. Contact the study team to check whether this site is recruiting.'
  return `<span class="listing ${yes?'confirmed':''}"><button class="statusTick" aria-label="${label}" aria-describedby="tip-${id}" aria-expanded="false" onclick="toggleTip(this)">${seal(yes)}${label}</button>
  <span popover="manual" class="tickTip" id="tip-${id}"><strong>${label}</strong>${note}${yes?'':'<a href="https://clinicaltrials.gov/study/'+id+'" target="_blank" rel="noreferrer">View registry listing</a>'}</span></span>`
@@ -214,6 +214,17 @@ function searchSites(s,sites,query){
  const words=searchKey(query).split(' ').filter(word=>!s.search.includes(word))
  return words.length?sites.filter(l=>words.every(word=>l.searchKey.includes(word))):sites
 }
+function conflictingStudies(){
+ if(book||!ready)return []
+ return all.filter(s=>s.type===choices[category]&&bad(s)&&(!accessOnly||accessFor(s))&&searchSites(s,cardSites(s),term).some(l=>!limOnly||verifiedSite(s,l)))
+}
+function conflictList(){
+ const studies=conflictingStudies()
+ if(!studies.length)return ''
+ return `<details class="conflictList"><summary>Possible conflicts (${studies.length})</summary>
+ <p>These studies are outside your results based on your answers. Review the requirements with your care team.</p>
+ ${studies.map(s=>`<button class="help" onclick="openTrial('${s.id}')"><b>${esc(s.name)} →</b><br>Study requires · ${checkResults(s).failed.map(r=>esc(r[1]+' · '+r[2])).join(' / ')}</button>`).join('')}</details>`
+}
 function pool(maxKm=radius(),a=answers,code=originCode(),only=limOnly,query=term,remote=accessOnly){
  return all.filter(s=>book?saved.has(s.id):(!remote||accessFor(s))&&!bad(s,a)&&searchSites(s,cardSites(s,maxKm,code),query).some(l=>!only||verifiedSite(s,l)))
 }
@@ -337,7 +348,7 @@ function filtered(){
   }
   if(sortBy==='match'){
    const result=checkResults(s)
-   scores.set(s,result.rows.length>1&&result.matches.length?Math.round(100*result.matches.length/result.rows.length):-1)
+   scores.set(s,result.matches.length)
   }
  }
  return rows.sort((a,b)=>{
@@ -394,7 +405,7 @@ function showList(initial=false){
  <div class="summaryRow"><span id="resultTotal" tabindex="-1" role="status"></span><button class="nearButton" id="near" onclick="editInline(originCode()?5:4)"></button>
  <button id="activeScope" onclick="filterPanel()"></button><div class="viewTools"><label class="sortControl">Sort by
  <select id="resultSort" onchange="changeSort(this.value)">
- <option value="verified">Verified first</option><option value="match">Highest % matched</option><option value="near">Closest hospital</option>
+ <option value="verified">Verified first</option><option value="match">Most checks matched</option><option value="near">Closest hospital</option>
  </select></label><button id="viewSwitch" onclick="toggleLayout()"></button></div></div>`}
  <div id="hits"></div>
  <div class="registryStatus" ${book?'hidden':''}><span id="source" role="status"></span><button onclick="about()">Data &amp; privacy</button></div></section>`
@@ -571,6 +582,7 @@ function draw(inProgress=false){
  ${rows.length||editingAnswer!==null?nextFilter(rows,inProgress===true):''}
  ${rows.length?`<h2 class="sr">Study results</h2><div class="${listLayout?'studyList':'cards'}">${rows.slice(0,limit).map(card).join('')}</div>`:ready?'':checking?'Loading studies…':'Unable to load studies.'}
  ${rows.length>limit?`<button class="pill more" onclick="showMore()">Show ${Math.min(9,rows.length-limit)} more · ${rows.length-limit} left ↓</button>`:ready?moreOptions(rows,p):''}
+ ${conflictList()}
 `
 }
 function heart(id){return icon('heart',20,saved.has(id)?'#f48ca4':'none')}

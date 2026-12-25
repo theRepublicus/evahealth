@@ -325,3 +325,18 @@ body .trial .sources:has(.visitBadge){flex-wrap:wrap}
 @media(min-width:851px){
  body .savedRows .trial .copy{grid-template-areas:"title steps" "location steps" "visits steps" "summary fit" "source buttons"}
 }
+
+body .trial .fit.comparison{background:transparent;padding:0;display:block}
+.comparison .fitBody{display:grid;gap:8px;width:100%;overflow-wrap:anywhere}
+.fitGroup{padding:10px 13px;border-radius:13px;font-size:14px;line-height:1.45}
+.fitGroup.positive{color:#105742;background:#e6f6ee}
+.fitGroup.pending{color:#704311;background:#fff4df}
+.fitGroup.conflict{color:#8a2439;background:#ffe9ed}
+.comparison .fitGroup ul{list-style:none;padding:0;margin:0}
+.fitGroup summary,.conflictList summary{cursor:pointer;font-weight:600;padding:7px 0}
+.comparison small,.openingNote{color:#664c5c;font-size:13px;line-height:1.45}
+.openingNote{margin:12px 0}
+.conflictList{margin:18px 0;padding:12px 18px;background:#fff2f3;border-radius:18px}
+.conflictList button.help{display:block;text-align:left;white-space:normal;line-height:1.5;padding:12px 0}
+#siteReview label{display:block;margin:12px 0;font-weight:600}
+#siteReview :is(input,select,textarea){display:block;width:100%;font:inherit;font-size:16px;padding:10px;border:1px solid #bfaab4;border-radius:10px;margin-top:4px;background:white;color:#401c38}
