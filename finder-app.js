@@ -1057,7 +1057,6 @@ function visibleSite(s){
  const row=document.querySelector(`[data-rotation="${s.id}"] .siteSlide.active`)
  return row&&s.sites[Number(row.dataset.site)]
 }
-const pausedSites=new Set()
 function locationStrip(s){
  const sites=searchSites(s,cardSites(s),book?"":term).filter(l=>book||!limOnly||verifiedSite(s,l))
  const first=!book&&(sortBy==='near'||sortBy==='site')?sites[0]:sites.find(l=>l===chosen.get(s.id))||sites.find(l=>verifiedSite(s,l))||sites[0]
@@ -1072,11 +1071,9 @@ function locationStrip(s){
   ;[rest[i],rest[j]]=[rest[j],rest[i]]
  }
  const slides=[first,...rest].map((l,i)=>`<div class="local siteSlide${i?'':' active'}" data-site="${s.sites.indexOf(l)}">
- ${hospitalImage(l,i>0)}<div><strong>${esc(siteLabel(l))}</strong>${unnamedSite(l)?'':'<br>'+esc(l.city)} ${distanceBadge(l)}</div></div>`).join('')
+ ${hospitalImage(l,i>0)}<span class="siteLine" title="${esc(siteLabel(l))}${unnamedSite(l)||!l.city?'':' · '+esc(l.city)}"><strong>${esc(siteLabel(l))}</strong>${unnamedSite(l)||!l.city?'':' · '+esc(l.city)}</span>${distanceBadge(l)}</div>`).join('')
  return `<div class="locationStrip" data-rotation="${s.id}"><div class="siteStack">${slides}</div>
- ${rest.length?`<div class="siteNav">
- <button type="button" aria-label="Show next trial location" onclick="advanceSite(this.closest('.locationStrip'))"><span>1</span> of ${sites.length} sites ${icon('next',13)}</button>
- ${motionPreference.matches||book||sortBy==='near'?'':`<button class="pauseSites" type="button" onclick="pauseSites(this)" aria-label="${pausedSites.has(s.id)?'Resume':'Pause'} location rotation">${pausedSites.has(s.id)?'▶':'Ⅱ'}</button>`}</div>`:''}</div>`
+ ${rest.length?`<button class="nextLocation" type="button" aria-label="Show next trial location" onclick="advanceSite(this.closest('.locationStrip'))">${icon('next',18)}</button>`:''}</div>`
 }
 function advanceSite(strip){
  const slides=strip.querySelectorAll('.siteSlide')
@@ -1086,19 +1083,11 @@ function advanceSite(strip){
  const photo=next.querySelector('img[data-src]')
  if(photo){photo.src=photo.dataset.src;delete photo.dataset.src}
  next.classList.add('active')
- strip.querySelector('.siteNav span').textContent=Array.from(slides).indexOf(next)+1
-}
-function pauseSites(btn){
- const id=btn.closest('.locationStrip').dataset.rotation
- if(pausedSites.has(id))pausedSites.delete(id)
- else pausedSites.add(id)
- btn.textContent=pausedSites.has(id)?'▶':'Ⅱ'
- btn.setAttribute('aria-label',(pausedSites.has(id)?'Resume':'Pause')+' location rotation')
 }
 setInterval(()=>{
  if(document.hidden||modal.open||motionPreference.matches||mode!=='list'||book||sortBy==='near'||sortBy==='site')return
- document.querySelectorAll('.locationStrip:has(.siteNav)').forEach(strip=>{
-  if(pausedSites.has(strip.dataset.rotation)||strip.closest('.trial').matches(':hover,:has(:focus-visible)')||strip.querySelector('.siteSlide:focus-within'))return
+ document.querySelectorAll('.locationStrip:has(.nextLocation)').forEach(strip=>{
+  if(strip.closest('.trial').matches(':hover,:has(:focus-visible)')||strip.querySelector('.siteSlide:focus-within'))return
   const rect=strip.getBoundingClientRect()
   if(rect.bottom>0&&rect.top<innerHeight)advanceSite(strip)
  })
