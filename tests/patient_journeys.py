@@ -69,6 +69,19 @@ with sync_playwright() as w:
             expect(p.locator('.reviewPlan')).to_be_hidden()
         p.go_back()
         expect(p.locator('eva-explorer .entry').nth(3)).to_have_attribute('aria-pressed','true')
+        artwork=set()
+        for route in ['trials','saved','profile']:
+            p.goto(base+'/'+route+'.html')
+            p.wait_for_selector('.results h1')
+            for category in range(2 if route=='trials' else 1):
+                if category:
+                    p.click('#switchCategory')
+                art=p.locator('.results .vistaArt').first
+                expect(art.locator('svg')).to_be_visible()
+                assert art.bounding_box()['height']==(58 if width<=950 else 72)
+                assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
+                artwork.add(art.inner_html())
+        assert len(artwork)==4
         assert not errors,errors
         print(width,'passed')
         p.close()

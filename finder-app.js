@@ -2856,8 +2856,8 @@ function showList(initial=false){
  editingAnswer=null
  mode='list';token++;focused='';updateSaved()
  main.innerHTML=`<section class="wide results">
- ${book?'<div class="myTrialsHeading vista"><h1>'+(section==='profile'?'Profile':'Saved trials')+'</h1><span class="vistaArt" aria-hidden="true">'+studyIllustration(1)+'</span></div>':`
- <div class="categoryHeading vista"><h1></h1><span class="vistaArt" aria-hidden="true"></span><button id="switchCategory" onclick="switchCat(1-category)"></button></div>
+ ${book?'<div class="myTrialsHeading vista"><h1>'+(section==='profile'?'Profile':'Saved trials')+'</h1><span class="vistaArt" aria-hidden="true">'+studyIllustration(section==='profile'?3:1)+'</span></div>':`
+ <div class="categoryHeading"><div class="sectionBanner"><h1></h1><span class="vistaArt" aria-hidden="true"></span></div><button id="switchCategory" onclick="switchCat(1-category)"></button></div>
  <div class="searchRow"><label>${icon('search',19)}<input id="query" type="search" enterkeyhint="search" aria-label="Search by treatment, hospital, suburb or trial ID" placeholder="Search trials" value="${esc(term)}" oninput="searchTrials(this.value)" onkeydown="if(event.key==='Enter'&&!event.isComposing){event.preventDefault();revealResults()}"></label>
  <button class="primary" id="refine" onclick="filterPanel()">${icon('filter',18)} <span>Add filters</span></button></div>
  <div class="summaryRow filterActions"><button class="nearButton" id="near" onclick="editInline(originCode()?5:4)"></button>

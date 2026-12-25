@@ -28,3 +28,11 @@ Run tests/patient_journeys.py from the repository root with Chromium and Playwri
 The initial forum sample had 21 visits, 15 with a conversation opened, six with a study opened and four with both. These are same-tab counts from the forum, not unique patients or an ordered funnel. They cannot establish a sitewide improvement.
 
 The first pass reduced scrolling and made feedback visible. The second pass addressed losing context between the tools directory and appointment preparation. For the next comparison, measure unassisted success finding a site, saving a trial and reviewing questions, plus accidental activations and time to completion. Compare equivalent device groups. Check that optional questions remain discoverable. Treat forum activity as a separate indicator. No patient answers or search strings were added to telemetry.
+
+## Follow-up · 26 December 2026
+
+Checked 18 production routes at 320, 390 and 1440 CSS pixels. All 54 checks returned a page without horizontal document overflow. The check covered rendered content and excluded external services, posting, account updates and enquiries.
+
+The category and Profile headers still occupied more space than Saved trials. The revised design shares a 58 px mobile and 72 px desktop minimum across four English headings, with a separate touch target for switching categories on narrow screens. Translations and zoomed text can expand the heading. Long study titles retain their own flexible layout.
+
+The original first-result measurements above describe the first release. The follow-up also checks all four illustrations and dimensions in patient_journeys.py. Direct patient observation remains outstanding.
