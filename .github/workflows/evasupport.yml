@@ -1,0 +1,24 @@
+name: EvaSupport replies
+on:
+  push:
+    branches: [main]
+    paths: ['.github/evasupport/replies.json']
+permissions:
+  contents: read
+concurrency:
+  group: evasupport-replies
+  cancel-in-progress: false
+jobs:
+  respond:
+    if: github.repository == 'theRepublicus/evahealth' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/evasupport
+      - name: Check thread state and publish with EvaSupport
+        env:
+          SUPPORT_KEY: ${{ secrets.EVA_EVASUPPORT }}
+        run: python .github/evasupport/respond.py
