@@ -2,6 +2,17 @@
 
 Help people find a relevant study, understand its requirements and check whether a particular hospital is accepting enquiries. Keep search free and ranking independent of sponsorship.
 
+## Growth priority · Chinese-speaking patients and families
+
+[Workstream #5](https://github.com/theRepublicus/evahealth/issues/5) starts in Sydney and Melbourne. Support both people looking for a trial and relatives preparing for an appointment.
+
+1. **First release** — [Simplified Chinese](https://evahealth.com.au/zh/) and [Traditional Chinese](https://evahealth.com.au/zh-hant/), state filters, bilingual appointment questions, interpreter requests and local support links. Rebuild from the same study records as the English directory.
+2. **Usability and review** — test with Mandarin and Cantonese speakers, including carers. Verify that users can locate a study, distinguish a listed site from an available place and print their questions. Have bilingual clinicians review the quiz, terminology and initial study summaries before publishing translations. Recheck translations when a registry record changes.
+3. **Distribution** — prepare Chinese search pages, WeChat and Xiaohongshu educational posts, and a bilingual clinic handout. Seek feedback from CanCare, CanRevive and CCCIS before wider promotion. No affiliation implied.
+4. **Expansion** — pathology explanations, verified clinician languages, shareable bilingual summaries and moderated community support.
+
+Review aggregate search impressions, referring domains, study opens and print use weekly. Keep queries, diagnoses and identifiable information out of analytics.
+
 ## First four weeks
 
 ### [Week 1 · Reconcile Australian trial locations and recruitment status](https://github.com/theRepublicus/evahealth/issues/1)
