@@ -66,10 +66,12 @@ let limOnly=!!opened.verified
 function seal(verified){
  return `<svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.8" stroke="currentColor" stroke-width="1.5" fill="${verified?'currentColor':'none'}"/><path d="m5.9 10.1 2.7 2.7 5.6-5.6" fill="none" stroke="${verified?'white':'currentColor'}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>`
 }
-function listingBadge(id,onCard=false){
+function listingBadge(id,displayedSite=null){
  const study=findStudy(id)
- const yes=onCard?searchSites(study,cardSites(study),book?"":term).some(l=>verifiedSite(study,l)):verifiedSite(study,selected(study))
- const detail=!onCard&&selected(study).review
+ const site=displayedSite||selected(study)
+ const onCard=!!displayedSite
+ const yes=verifiedSite(study,site)
+ const detail=site.review
  if(detail?.confirmed||detail&&!detail.available)return '<span class="listing">'+esc(detail.label)+'</span>'
  const label=yes?(onCard?'Kinghorn listing verified':'Verified listing'):'Registry listing'
  const note=yes?'The Kinghorn Cancer Centre has confirmed this listing. Ask its team about current openings.':'Eva hasn’t confirmed whether this site is recruiting. Select Request status on the study page to ask Eva to check.'
@@ -109,7 +111,7 @@ function toggleTip(btn){
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('.listing'))dismissTips()})
 function previewBadge(e){
  const badge=e.target.closest('.listing')
- if(!badge||badge.contains(e.relatedTarget))return
+ if(!badge?.querySelector('.statusTick')||badge.contains(e.relatedTarget))return
  dismissTips()
  badge.classList.remove('dismissed')
  revealTip(badge.querySelector('button'))
@@ -119,7 +121,7 @@ document.addEventListener('pointerover',e=>{if(e.pointerType==='mouse')previewBa
 document.addEventListener('pointerout',e=>{
  const badge=e.target.closest('.listing')
  if(!badge||badge.contains(e.relatedTarget)||badge.matches(':focus-within')||badge.querySelector('[aria-expanded=true]'))return
- badge.querySelector('.tickTip').hidePopover?.()
+ badge.querySelector('.tickTip')?.hidePopover?.()
 })
 for(const event of ['scroll','resize'])window.addEventListener(event,()=>{
  document.querySelectorAll('.tickTip[popover]').forEach(tip=>{
@@ -623,7 +625,7 @@ function draw(inProgress=false){
  ${!checking&&!live&&ready?`<div class="cacheNote">As of ${date(stamp)} · Confirm openings. <button class="help" onclick="load()">Refresh</button></div>`:''}
  ${answerPills()}
  ${rows.length||editingAnswer!==null?nextFilter(rows,inProgress===true):''}
- ${rows.length?`<h2 class="sr">Study results</h2><div class="${listLayout?'studyList':'cards'}">${rows.slice(0,limit).map(card).join('')}</div>`:ready?'':checking?'Loading studies…':'Unable to load studies.'}
+ ${rows.length?`<h2 class="sr">Study results</h2><div class="${listLayout?'studyList':'cards'}">${renderCards(rows.slice(0,limit))}</div>`:ready?'':checking?'Loading studies…':'Unable to load studies.'}
  ${rows.length>limit?`<button class="pill more" onclick="showMore()">Show ${Math.min(9,rows.length-limit)} more · ${rows.length-limit} left ↓</button>`:ready?moreOptions(rows,p):''}
  ${conflictList()}
 `

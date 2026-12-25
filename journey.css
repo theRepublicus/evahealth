@@ -377,3 +377,7 @@ body .navigator .visitPanel summary::after{content:'+';float:right}
 body .navigator .visitPanel details[open]>summary::after{content:'−'}
 body .navigator .visitPanel>a{border-top:1px solid var(--edge);padding-bottom:4px}
 @media(max-width:380px){body .navigator #studySites .locationHead h2{font-size:21px}#studySites .siteArrows{gap:4px}}
+
+/* A changed badge must not move the next card during rotation. */
+body .trial .copy .sources>.listing+span{flex-basis:100%}
+body .trial .copy .sources>.listing{min-height:34px;align-items:center}
