@@ -5,7 +5,7 @@ function mountEvaBrowse(host,forum=false){
  el.id='evaBrowse'
  const links=group=>group.map(([href,title])=>'<a href="'+href+'"'+(location.pathname===href?' aria-current="page"':'')+'>'+title+'</a>').join('')
  const menus=small=>groups.map((items,i)=>'<details class="'+(small?'evInner':'evDesktop')+'"><summary>'+['Tools','Research'][i]+'</summary><div class="'+(small?'evGroup':'evPanel')+'">'+links([['/explore/#'+(i?'research':'tools'),i?'Explore research charts':'Preview all tools'],...items])+'</div></details>').join('')
- el.innerHTML=menus(false)+'<details class="evMobile"><summary>Menu</summary><div class="evPanel">'+menus(true)+(forum?'<a href="/">Trial finder</a>':'<a href="/community/">Community forum</a>')+'</div></details>'
+ el.innerHTML=menus(false)+'<details class="evMobile"><summary>'+(host.matches('.resourceMenu')?'Tools and research':'Menu')+'</summary><div class="evPanel">'+menus(true)+(forum?'<a href="/">Trial finder</a>':'<a href="/community/">Community forum</a>')+'</div></details>'
  if(forum)host.querySelector('#find').after(el)
  else host.prepend(el)
 }
@@ -22,5 +22,5 @@ function mountEvaBrowse(host,forum=false){
   e.preventDefault()
  })
  matchMedia('(max-width:960px)').addEventListener('change',()=>dismiss(null))
- mountEvaBrowse(document.querySelector('header nav.siteNav,header .verifyNav'))
+ mountEvaBrowse(document.querySelector('.resourceMenu')||document.querySelector('header nav.siteNav,header .verifyNav'))
 })()

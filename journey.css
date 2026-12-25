@@ -435,3 +435,72 @@ body .watchPanel p{font-size:15px;margin:5px 0;color:var(--muted)}
 body .watchPanel button,body #saveSearch{font-size:15px;font-weight:600;background:transparent;color:var(--accent);border:none;min-height:44px;padding:6px 14px 6px 0}
 body .watchPanel .changeLink{display:block;width:100%;text-align:left;line-height:1.5;padding:12px;border-radius:12px;margin:10px 0;background:#f8f3ef;color:var(--ink);overflow-wrap:anywhere}
 body #saveSearch:disabled{opacity:.6}
+
+/* Finder navigation and the secondary resource directory. */
+.resourceMenu{display:flex;justify-content:center;margin:16px auto}
+.resourceMenu #evaBrowse .evDesktop .evPanel{top:auto;bottom:100%}
+@media(max-width:780px){
+ body>header:has(.finderNav){padding:0 4%;gap:4px}
+ body>header:has(.finderNav) .brand{display:none}
+ body>header:has(.finderNav) .logo{font-size:32px;gap:4px}
+ body>header:has(.finderNav) .logo svg{width:28px;height:28px}
+ body>header nav.siteNav.finderNav{gap:2px!important}
+ body>header nav.siteNav.finderNav>a{font-size:14px;padding:0 8px}
+ body>header nav.siteNav.finderNav>a.quizCta{padding:0 13px}
+}
+@media(max-width:390px){
+ body>header nav.siteNav.finderNav>a{font-size:13px;padding:0 5px}
+ body>header nav.siteNav.finderNav>a.quizCta{padding:0 10px}
+}
+@media(max-width:350px){
+ body>header:has(.finderNav) .logo svg{display:none}
+ body>header nav.siteNav.finderNav>a{padding:0 4px}
+}
+/* Keep the listing status attached to the title when the hospital changes. */
+.trial .titleBlock{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;min-width:0;flex:1}
+.trial .titleBlock h3{min-width:0;flex:1 1 235px}
+.trial .titleBlock .listing{display:inline-flex;align-items:center;font-size:13px;line-height:1.3;color:var(--muted);max-width:100%}
+.trial .titleBlock .statusTick{min-height:30px;padding:4px 8px;font-size:13px}
+.trial .cardExtras{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+body .cards .trial .copy .studyHeading{margin:0 0 4px}
+body .cards .trial .copy .locationStrip{margin:0;min-height:36px}
+body .cards .trial .copy .cardBrief{display:block;margin:4px 0 12px}
+body .trial .cardBrief>div:only-child{font-size:1rem;color:var(--ink);line-height:1.45}
+@media(min-width:781px){
+ body .cards>.trial,body .cards>.trial>.copy{grid-row:span 5}
+ body .cards>.trial>.copy .cardBrief{grid-row:3}
+ body .cards>.trial>.copy .cardExtras{grid-row:4}
+ body .cards>.trial>.copy .cardBottom{grid-row:5;margin:0}
+}
+@media(max-width:780px){
+ body .cards>.trial,body .cards>.trial>.copy{grid-row:auto}
+ body .cards .trial .copy .cardBottom{margin:0}
+ body .cards .trial .copy .studyHeading .land{width:54px;height:42px}
+ body .cards .trial .copy .studyHeading{gap:10px}
+}
+/* Keep edits and saved searches above the controls for displaying results. */
+body .results .filterActions{padding:0;gap:0 12px}
+.filterActions #saveSearch{margin-left:auto;order:3;padding:0}
+.filterActions #activeScope{text-align:left;overflow-wrap:anywhere}
+body .results .answerReview{margin:0 0 4px;padding:10px 12px 12px;background:#f9f1ee;border-radius:16px}
+body .results .answerHead{min-height:0}
+body .results .answerHead .help{min-height:32px}
+body .results .answerReview .answerPill{background:white}
+body .results .resultBar{border-top:1px solid var(--edge);padding:8px 0;gap:8px;justify-content:space-between}
+body .results .resultBar .viewTools{width:auto;gap:12px;flex-wrap:nowrap}
+body .results #resultTotal{font-size:16px;font-weight:700}
+@media(max-width:600px){
+ body .resultBar .sortControl>span,body .resultBar #viewSwitch{font-size:0;gap:0}
+ body .resultBar #viewSwitch{width:36px;display:flex;justify-content:center}
+ body .resultBar #viewSwitch svg{width:21px;height:21px}
+ body .resultBar .sortControl select{width:clamp(128px,40vw,184px);font-size:14px;padding-left:8px}
+ body .results .resultBar .viewTools{gap:4px}
+ body .results .answerReview{padding:8px}
+ body .results .answerReview .answerPills{display:flex;flex-wrap:wrap;gap:6px}
+ body .results .answerPill{flex:1 1 45%}
+ body .results .answerPill .changeAnswer b{font-size:14px;overflow-wrap:anywhere}
+}
+
+#appliedFilters .filterNext{margin:6px 0 12px}
+#appliedFilters #resumeQuestions{margin:0 0 4px}
+body .results #hits>.cards,body .results #hits>.studyList{margin-top:4px}

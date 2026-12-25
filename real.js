@@ -73,11 +73,10 @@ function listingBadge(id,displayedSite=null){
  if(isANZ(id))return '<span class="listing">ANZCTR · Site unconfirmed</span>'
  const study=findStudy(id)
  const site=displayedSite||selected(study)
- const onCard=!!displayedSite
  const yes=verifiedSite(study,site)
  const detail=site.review
  if(detail?.confirmed||detail&&!detail.available)return '<span class="listing">'+esc(detail.label)+'</span>'
- const label=yes?(onCard?'Kinghorn listing verified':'Verified listing'):'Registry listing'
+ const label=yes?'Verified listing':'Registry listing'
  const note=yes?'The Kinghorn Cancer Centre has confirmed this listing. Ask its team about current openings.':'Eva hasn’t confirmed whether this site is recruiting. Select Request status on the study page to ask Eva to check.'
  return `<span class="listing ${yes?'confirmed':''}"><button class="statusTick" aria-label="${label}" aria-describedby="tip-${id}" aria-expanded="false" onclick="toggleTip(this)">${seal(yes)}${label}</button>
  <span popover="manual" class="tickTip" id="tip-${id}"><strong>${label}</strong>${note}${yes?'':'<a href="https://clinicaltrials.gov/study/'+id+'" target="_blank" rel="noreferrer">View registry listing</a>'}</span></span>`
@@ -518,8 +517,10 @@ function showList(initial=false){
  <div class="categoryHeading vista"><h1></h1><span class="vistaArt" aria-hidden="true"></span><button id="switchCategory" onclick="switchCat(1-category)"></button></div>
  <div class="searchRow"><label>${icon('search',19)}<input id="query" type="search" aria-label="Search by treatment, hospital, suburb or trial ID" placeholder="Search trials" value="${esc(term)}" oninput="searchTrials(this.value)"></label>
  <button class="primary" id="refine" onclick="filterPanel()">${icon('filter',18)} <span>Add filters</span></button></div>
- <div class="summaryRow"><span id="resultTotal" tabindex="-1" role="status"></span><button class="nearButton" id="near" onclick="editInline(originCode()?5:4)"></button>
- <button id="saveSearch" onclick="saveSearch()" disabled>Save search</button><button id="activeScope" onclick="filterPanel()"></button><div class="viewTools"><label class="sortControl">Sort by
+ <div class="summaryRow filterActions"><button class="nearButton" id="near" onclick="editInline(originCode()?5:4)"></button>
+ <button id="saveSearch" onclick="saveSearch()" disabled>Save search</button><button id="activeScope" onclick="filterPanel()"></button></div>
+ <div id="appliedFilters"></div>
+ <div class="summaryRow resultBar"><span id="resultTotal" tabindex="-1" role="status"></span><div class="viewTools"><label class="sortControl"><span>Sort by</span>
  <select id="resultSort" onchange="changeSort(this.value)">
  <option value="verified">Verified first</option><option value="match">Most checks matched</option><option value="near">Closest hospital</option><option value="site">Site A–Z</option>
  </select></label><button id="viewSwitch" onclick="toggleLayout()"></button></div></div>`}
@@ -555,10 +556,11 @@ function answerPills(){
   return `<span class="answerPill"><button type="button" class="changeAnswer" data-edit="${i}" aria-label="Change ${label}" aria-pressed="${editingAnswer===i}" onclick="editInline(${i})"><span>${esc(field)}</span><b>${esc(value)}</b></button><button type="button" class="removeAnswer" data-remove="${i}" aria-label="Remove ${label}" onclick="removeInline(${i})">×</button></span>`
  }
  const extra=active.slice(4),more=extra.length+unsure.length
+ const expandLabel=extra.length?'Show '+more+' more':'Unsure ('+more+')'
  if(!active.length)answersExpanded=true
  return `<section class="answerReview" aria-label="Your answers">
- <div class="answerHead"><strong>Your answers (${ids.length})</strong>
- ${more?`<button class="help" aria-controls="extraAnswers" aria-expanded="${answersExpanded}" onclick="answersExpanded=!answersExpanded;this.setAttribute('aria-expanded',answersExpanded);$('#extraAnswers').hidden=!answersExpanded;this.textContent=answersExpanded?'Show less':'Show ${more} more'">${answersExpanded?'Show less':'Show '+more+' more'}</button>`:''}</div>
+ <div class="answerHead"><strong>${active.length?'Your filters':'Your answers'}</strong>
+ ${more?`<button class="help" aria-controls="extraAnswers" aria-expanded="${answersExpanded}" onclick="answersExpanded=!answersExpanded;this.setAttribute('aria-expanded',answersExpanded);$('#extraAnswers').hidden=!answersExpanded;this.textContent=answersExpanded?'Show less':'${expandLabel}'">${answersExpanded?'Show less':expandLabel}</button>`:''}</div>
  ${active.length?`<div class="answerPills">${active.slice(0,4).map(pill).join('')}</div>`:''}
  ${more?`<div id="extraAnswers" ${answersExpanded?'':'hidden'}>
  ${extra.length?`<div class="answerPills">${extra.map(pill).join('')}</div>`:''}
@@ -695,10 +697,8 @@ function draw(inProgress=false){
  const count=$('#studyCount')
  if(count)count.textContent=countText()
  updateHint()
+ $('#appliedFilters').innerHTML=answerPills()+(rows.length||editingAnswer!==null?nextFilter(rows,inProgress===true):'')
  $('#hits').innerHTML=`<div class="sr" role="status">${countText()}</div>
- ${!checking&&!live&&ready?`<div class="cacheNote">ClinicalTrials.gov snapshot ${date(stamp)} · Confirm openings. <button class="help" onclick="load()">Refresh</button></div>`:''}
- ${answerPills()}
- ${rows.length||editingAnswer!==null?nextFilter(rows,inProgress===true):''}
  ${rows.length?`<h2 class="sr">Study results</h2><div class="${listLayout?'studyList':'cards'}">${renderCards(rows.slice(0,limit))}</div>`:ready?'':checking?'Loading studies…':'Unable to load studies.'}
  ${rows.length>limit?`<button class="pill more" onclick="showMore()">Show ${Math.min(9,rows.length-limit)} more · ${rows.length-limit} left ↓</button>`:ready?moreOptions(rows,p):''}
  ${conflictList()}
@@ -993,7 +993,7 @@ async function load(){
  }
  }
  statusText=live?'ClinicalTrials.gov checked '+new Date().toLocaleDateString('en-AU'):ready?'ClinicalTrials.gov snapshot · '+date(stamp):'Registry unavailable'
- if(mode==='list'&&$('#hits .filterNext .finishQuestions'))return
+ if(mode==='list'&&$('#appliedFilters .filterNext .finishQuestions'))return
  if(mode==='detail'&&!all.some(s=>s.id===focused)){back();popup('<h2>Study no longer in this search</h2>')}
  else if(mode==='list'||mode==='home')draw();else if(focused){const y=scrollY;openTrial(focused);scrollTo(0,y)}
  if(!ready&&$('#hits'))$('#hits').innerHTML='<p>Couldn’t load studies. <button class="help" onclick="load()">Retry</button> or <a href="https://clinicaltrials.gov/search?cond=Breast%20Cancer&country=AU">search the registry</a>.</p>'

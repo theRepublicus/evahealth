@@ -403,9 +403,9 @@ function advanceSite(strip){
  if(photo){photo.src=photo.dataset.src;delete photo.dataset.src}
  next.classList.add('active')
  const study=findStudy(strip.dataset.rotation)
- const badge=strip.closest('.trial').querySelector('.sources .listing')
+ const badge=strip.closest('.trial').querySelector('.titleBlock .listing')
  const site=study.sites[Number(next.dataset.site)]
- const distance=badge.parentElement.querySelector('.distance')
+ const distance=strip.closest('.trial').querySelector('.distance')
  if(distance)distance.outerHTML=distanceBadge(site)
  badge.outerHTML=listingBadge(study.id,site)
 }
@@ -417,12 +417,15 @@ setInterval(()=>{
   if(rect.bottom>0&&rect.top<innerHeight)advanceSite(strip)
  })
 },5500)
+function listingTitle(s,first){
+ return `<div class="titleBlock"><h3 class="trialTitle"><button class="openTitle" aria-label="View study · ${esc(s.name)}" onclick="openTrial('${s.id}')"></button>${medicalText(s.name,true)}</h3>${first||isANZ(s.id)?listingBadge(s.id,first):''}</div>`
+}
 function studyRow(s,sites,first,index){
  return `<article class="trial scanRow" data-study="${s.id}">
- <div class="rowMain"><h3 class="trialTitle"><button class="openTitle" aria-label="View study · ${esc(s.name)}" onclick="openTrial('${s.id}')"></button>${medicalText(s.name,true)}</h3>
+ <div class="rowMain">${listingTitle(s,first)}
  ${locationStrip(s,sites,first,index)}
- <div class="rowMeta">${visitBadge(s)}${first?listingBadge(s.id,first):''}<details class="rowSummary"><summary>Study summary</summary>
- ${cardBrief(s)}<small>${isANZ(s.id)?'ANZCTR':live?'Registry listing':'Snapshot'} · ${s.id}</small></details></div></div>
+ <div class="rowMeta">${visitBadge(s)}<details class="rowSummary"><summary>Study summary</summary>
+ ${cardBrief(s)}</details></div></div>
  <div class="rowActions"><button class="primary" onclick="openTrial('${s.id}')">View study →</button>${saveAction(s)}</div>
  </article>`
 }
@@ -432,13 +435,12 @@ function card(s,sites,first,index){
  const actions=`<div class="cardBottom"><button class="primary" onclick="openTrial('${s.id}')">View study →</button>${saveAction(s)}</div>`
  return `<article class="trial" data-study="${s.id}"><div class="copy">
  ${compact?'<div class="savedInfo">':''}
- ${studyHeading(s,`<h3 class="trialTitle"><button class="openTitle" aria-label="View study · ${esc(s.name)}" onclick="openTrial('${s.id}')"></button>${medicalText(s.name,true)}</h3>`)}
+ ${studyHeading(s,listingTitle(s,first))}
  ${locationStrip(s,sites,first,index)}
- ${compact?`<div class="sources">${first?listingBadge(s.id,first):''}${visitBadge(s)}<span>${s.id}${first?' '+distanceBadge(first):''}</span></div>
- ${actions}<div class="savedDetails"><details class="listBrief"><summary>Study summary</summary>${cardBrief(s)}</details>${savedVisits(s)}</div></div>${savedTracker(s)}`:`
- ${cardBrief(s)}
+ ${compact?'':cardBrief(s)}
+ ${visitBadge(s)||first&&originCode()?`<div class="cardExtras">${visitBadge(s)}${first?distanceBadge(first):''}</div>`:''}
  ${actions}
- <div class="sources">${visitBadge(s)}${first?listingBadge(s.id,first):''}<span>${isANZ(s.id)?'ANZCTR':live?'Registry listing':'Snapshot'} · ${s.id}${first?' '+distanceBadge(first):''}</span></div>`}
+ ${compact?`<div class="savedDetails"><details class="listBrief"><summary>Study summary</summary>${cardBrief(s)}</details>${savedVisits(s)}</div></div>${savedTracker(s)}`:''}
  </div></article>`
 }
 
@@ -562,7 +564,7 @@ function cardBrief(s,detail=false){
  return `<div class="cardBrief">
  <div><b>What it is</b> · ${medicalText(plan,!detail)}</div>
  ${detail?`<div><b>Who it’s for</b> · ${medicalText(audience(s))}</div>`:''}
- <div>${esc(recruitmentTiming(s,true))}</div>
+
  </div>`
 }
 function patientOverview(s){
