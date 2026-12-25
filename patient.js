@@ -363,7 +363,8 @@ function renderCards(rows){
   const sites=searchSites(s,cardSites(s),book?'':term).filter(l=>namedLocation(l)&&(book||!limOnly||verifiedSite(s,l)))
   const sorted=!book&&(sortBy==='near'||sortBy==='site')
   const preferred=sites.find(l=>l===chosen.get(s.id))
-  const first=sorted?sites[0]:preferred||(sites.length===1||originCode()?sites[0]:null)
+  if(originCode()&&sortBy!=='site')sites.sort((a,b)=>siteKm(a)-siteKm(b))
+  const first=sorted||originCode()?sites[0]:preferred||(sites.length===1?sites[0]:null)
   if(first)reserve(first)
   return {s,sites,first}
  })
@@ -410,7 +411,7 @@ function advanceSite(strip){
  badge.outerHTML=listingBadge(study.id,site)
 }
 setInterval(()=>{
- if(document.hidden||modal.open||motionPreference.matches||mode!=='list'||book||sortBy==='near'||sortBy==='site')return
+ if(document.hidden||modal.open||motionPreference.matches||mode!=='list'||book||originCode()||sortBy==='near'||sortBy==='site')return
  document.querySelectorAll('.locationStrip:has(.nextLocation)').forEach(strip=>{
   if(strip.closest('.trial').matches(':hover,:has(:focus-visible)')||strip.querySelector('.siteSlide:focus-within'))return
   const rect=strip.getBoundingClientRect()
@@ -420,12 +421,64 @@ setInterval(()=>{
 function listingTitle(s,first){
  return `<div class="titleBlock"><h3 class="trialTitle"><button class="openTitle" aria-label="View study · ${esc(s.name)}" onclick="openTrial('${s.id}')"></button>${medicalText(s.name,true)}</h3>${first||isANZ(s.id)?listingBadge(s.id,first,true):''}</div>`
 }
+// Keep comparison choices on this page only. Pin the hospital shown when selected.
+const comparePicks=new Map()
+function matchLine(s){
+ const {matches,failed}=checkResults(s)
+ if(failed.length||!matches.length)return ''
+ const labels=matches.slice().sort(([a],[b])=>Number(a===0)-Number(b===0)).map(([i,label])=>esc((i===1?'Stage':label)+' · '+answerName(i)))
+ return `<div class="matchLine"><strong>✓ Matches your answers</strong><div>${labels.slice(0,2).join(' / ')}${labels.length>2?' +'+(labels.length-2)+' more':''}</div></div>`
+}
+function compareControl(s){
+ const on=comparePicks.has(s.id)
+ return `<button type="button" class="pickStudy" data-pick="${s.id}" aria-pressed="${on}" aria-label="Compare ${esc(s.name)}" onclick="pickStudy(this)">${on?'✓ Added':'+ Compare'}</button>`
+}
+function involvement(s){
+ const info=facts(s)
+ const plan=s.takeaways?.participation
+ return `<details class="involvement"><summary>What’s involved</summary>
+ ${plan?`<p>${esc(plan)}</p>`:''}
+ ${info.slice(2,4).map(([k,v])=>`<p><b>${k}</b> · ${esc(v)}</p>`).join('')}</details>`
+}
+function syncCompare(){
+ const n=comparePicks.size
+ const bar=$('#compareBar')
+ if(bar){
+  bar.hidden=!n
+  bar.querySelector('span').textContent=n+' of 3 selected'
+  bar.querySelector('.openCompare').textContent=n===1?'View selection':'Compare studies'
+ }
+ for(const el of document.querySelectorAll('[data-pick]')){
+  const on=comparePicks.has(el.dataset.pick)
+  el.setAttribute('aria-pressed',on)
+  el.textContent=on?'✓ Added':'+ Compare'
+ }
+}
+function pickStudy(el){
+ const id=el.dataset.pick,s=findStudy(id)
+ if(comparePicks.has(id))comparePicks.delete(id)
+ else{
+  if(comparePicks.size===3)return toast('Select up to 3 studies. Remove one to add another.')
+  const slide=el.closest('.trial').querySelector('.siteSlide.active')
+  comparePicks.set(id,slide?s.sites[Number(slide.dataset.site)].key:null)
+ }
+ syncCompare()
+}
+async function openCompare(){
+ try{
+  if(!window.showComparison)await new Promise((resolve,reject)=>{
+   const js=document.createElement('script')
+   js.src='./compare.js?v=1';js.onload=resolve;js.onerror=reject;document.head.append(js)
+  })
+  window.showComparison()
+ }catch{toast('Unable to open comparison. Please try again.')}
+}
 function studyRow(s,sites,first,index){
  return `<article class="trial scanRow" data-study="${s.id}">
  <div class="rowMain">${listingTitle(s,first)}
  ${locationStrip(s,sites,first,index)}
- <div class="rowMeta">${visitBadge(s)}<details class="rowSummary"><summary>Study summary</summary>
- ${cardBrief(s)}</details></div></div>
+ ${matchLine(s)}<div class="rowMeta">${compareControl(s)}${visitBadge(s)}<details class="rowSummary"><summary>Study summary</summary>
+ ${cardBrief(s)}${involvement(s)}</details></div></div>
  <div class="rowActions"><button class="primary" onclick="openTrial('${s.id}')">View study →</button>${saveAction(s)}</div>
  </article>`
 }
@@ -436,9 +489,10 @@ function card(s,sites,first,index){
  return `<article class="trial" data-study="${s.id}"><div class="copy">
  ${compact?'<div class="savedInfo">':''}
  ${studyHeading(s,listingTitle(s,first))}
- ${locationStrip(s,sites,first,index)}
- ${compact?'':cardBrief(s)}
- ${visitBadge(s)||first&&originCode()?`<div class="cardExtras">${visitBadge(s)}${first?distanceBadge(first):''}</div>`:''}
+ <div class="cardPlace">${locationStrip(s,sites,first,index)}${first&&originCode()?distanceBadge(first):''}</div>
+ <div class="cardBody">${compact?'':cardBrief(s)}${matchLine(s)}</div>
+ <div class="cardExtras">${visitBadge(s)}
+ <div class="compareTools">${involvement(s)}${compareControl(s)}</div></div>
  ${actions}
  ${compact?`<div class="savedDetails"><details class="listBrief"><summary>Study summary</summary>${cardBrief(s)}</details>${savedVisits(s)}</div></div>${savedTracker(s)}`:''}
  </div></article>`
@@ -925,7 +979,7 @@ function clearBrowserData(){
  if(!confirm('Remove saved searches, trials, progress and answers from this browser?'))return
  try{for(const key of [watchKey,profileKey,savedKey,'eva.trialAccount.v1',progressKey])localStorage.removeItem(key)}
  catch{toast('Clear site data in your browser to finish.');return}
- trialProgress={};remember=false;saved.clear();answers={};chosen.clear();fixedSites.clear();lastInline=null;shortlist()
+ trialProgress={};remember=false;saved.clear();comparePicks.clear();answers={};chosen.clear();fixedSites.clear();lastInline=null;shortlist()
 }
 addEventListener('storage',e=>{
  if(![savedKey,progressKey,null].includes(e.key))return
