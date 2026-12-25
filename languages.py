@@ -3,26 +3,25 @@ LANGS={'en':('/', 'English','Language'),'es':('/es/','Español','Idioma'),'zh-Ha
 def picker(lang):
     links=''.join(f'<a href="{url}" lang="{code}" hreflang="{code}"'+(' aria-current="page"' if code==lang else '')+f'>{name}</a>' for code,(url,name,_) in LANGS.items())
     label=LANGS[lang][2]
-    return f'''<details class="evaLang"><summary aria-label="{label}" title="{label}"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.4" ry="10"/><path d="M2 12h20"/></svg><span>{label}</span></summary><div>{links}</div></details>'''
+    return f'''<details class="evaLang"><summary aria-label="{label}" title="{label}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.4" ry="10"/><path d="M2 12h20"/></svg><span hidden>{label}</span></summary><div>{links}</div></details>'''
 style="""
 header details.evaLang{position:relative;flex:none;padding:0;margin:0;background:none;color:#381c34;border:0;font:600 16px system-ui;letter-spacing:normal}
 body>header:has(.evaLang[open]){z-index:1050}
-header .evaLang summary{display:flex;align-items:center;justify-content:center;gap:7px;min-width:40px;min-height:44px;padding:0 10px;cursor:pointer;list-style:none;color:inherit;background:none;font:inherit}
+header .evaLang summary{display:flex;align-items:center;justify-content:center;min-width:40px;min-height:44px;padding:0;cursor:pointer;list-style:none;color:inherit;background:none;font:inherit}
 header .evaLang summary::-webkit-details-marker{display:none}
-header .evaLang summary:after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:-3px 2px 0}
-header .evaLang[open] summary:after{transform:rotate(225deg);margin-top:3px}
+header .evaLang summary:after,header .evaLang summary span{display:none}
+header .evaLang summary svg{width:18px;height:18px}
 header .evaLang div{position:absolute;right:0;top:100%;background:white;padding:6px;width:192px;border:1px solid #eadfe2;border-radius:16px;box-shadow:0 10px 32px #381c3420;z-index:1051}
 body header .evaLang div a{display:flex!important;align-items:center;justify-content:space-between;min-height:45px;padding:6px 12px;color:#381c34;font:500 16px system-ui;border:0;border-radius:10px;text-decoration:none}
 body header .evaLang div a:is(:hover,:focus-visible,[aria-current]){background:#fff0ed;color:#901945}
 header .evaLang [aria-current]:after{content:"✓"}
 header .evaLang :focus-visible{outline:2px solid #98234d;outline-offset:1px}
-@media(max-width:940px){.finderNav .evaLang summary span{display:none}.finderNav .evaLang summary{padding:0 2px;gap:4px}}
-@media(max-width:390px){.finderNav .evaLang summary:after{display:none}.finderNav .evaLang summary{min-width:34px}}
+@media(max-width:390px){.finderNav .evaLang summary{min-width:34px}}
 """
 style+="""
 body header .logo, body header .evaLogo,body footer .logo,body footer .evaLogo {font-family:Georgia,serif!important;font-weight:700!important;letter-spacing:-.035em!important}
 header .evaLang div{box-sizing:border-box}
-@media(max-width:630px){header .evaLang summary span,header .evaLang summary:after{display:none}header .evaLang summary{padding:0 2px;min-width:32px}html[lang=es] .finderNav>a{font-size:13px;padding-inline:5px}html[lang=es] .finderNav{gap:3px}html[lang=es] header .logo svg{display:none}}
+@media(max-width:630px){header .evaLang summary{min-width:32px}html[lang=es] .finderNav>a{font-size:13px;padding-inline:5px}html[lang=es] .finderNav{gap:3px}html[lang=es] header .logo svg{display:none}}
 @media(max-width:360px){html[lang=es] .finderNav>a{font-size:12px}}
 html:not([lang^=en]) :is(.trialTitle,.cardBrief,.trial,.patientOverview,.finderNav,.option){overflow-wrap:anywhere}
 """

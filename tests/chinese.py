@@ -16,7 +16,15 @@ with sync_playwright() as p:
   page.on('pageerror',lambda e:errors.append(str(e)))
   page.set_default_timeout(4000)
   def choose(lang):
-   page.locator('.evaLang summary').click()
+   toggle=page.locator('.evaLang summary')
+   expect(toggle).to_be_visible()
+   expect(toggle.locator('span')).to_be_hidden()
+   assert toggle.locator('svg').bounding_box()['width']==18
+   assert toggle.bounding_box()['height']>=44
+   assert toggle.evaluate("el=>getComputedStyle(el,'::after').display==='none'")
+   assert toggle.get_attribute('aria-label') in ['Language','Idioma','语言','語言']
+   toggle.click()
+   expect(page.locator('.evaLang a:visible')).to_have_count(4)
    page.locator(f'.evaLang [lang="{lang}"]').click()
    expect(page.locator('html')).to_have_attribute('lang','en-AU' if lang=='en' else lang)
   for path,lang,title in [('zh','zh-Hans','查找身边的'),('zh-hant','zh-Hant','查找身邊的'),('es','es','Ensayos de')]:
