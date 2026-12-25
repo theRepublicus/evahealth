@@ -124,16 +124,11 @@ body .summaryRow #near{margin:0;display:flex;align-items:center;gap:5px;padding:
 #activeScope{font-weight:600;color:var(--accent)}
 .results .registryStatus{margin-top:22px;justify-content:center}
 .filterPanel{display:grid;gap:6px}
-.filterPanel label,.filterPanel .edit{font-size:16px;font-weight:550;line-height:1.4;padding:11px 0;margin:0;min-height:46px;text-align:left}
-.filterPanel .edit,.filterPanel label:has(select){display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--edge)}
-.filterPanel .edit span{margin:0;font-size:15px;color:var(--accent)}
+.filterPanel label{font-size:16px;font-weight:550;line-height:1.4;padding:11px 0;margin:0;min-height:46px;text-align:left}
 .filterPanel select{font:inherit;font-size:15px;padding:10px;max-width:100%;border:1px solid #d5d5df;border-radius:10px;background:white;color:var(--ink)}
 .filterPanel small{color:var(--muted);padding-bottom:8px}
-body .filterPanel #limOnly{display:block;padding:0;min-height:0;width:21px;height:21px;margin:0;appearance:auto;accent-color:#53449b}
 .filterPanel button{min-height:44px}
-.filterPanel button.edit{border-top:0}
 .filterPanel #reset{position:static;display:block;justify-self:center;margin:0}
-.filterPanel #limOnly:focus-visible{outline:2px solid var(--accent)}
 body .filterPanel .primary{margin:10px 0 0;justify-content:center}
 body .local{color:#454654}
 body .local svg{color:#646678}

@@ -382,16 +382,11 @@ body .summaryRow #near{margin:0;display:flex;align-items:center;gap:5px;padding:
 #activeScope{font-weight:600;color:var(--accent)}
 .results .registryStatus{margin-top:22px;justify-content:center}
 .filterPanel{display:grid;gap:6px}
-.filterPanel label,.filterPanel .edit{font-size:16px;font-weight:550;line-height:1.4;padding:11px 0;margin:0;min-height:46px;text-align:left}
-.filterPanel .edit,.filterPanel label:has(select){display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--edge)}
-.filterPanel .edit span{margin:0;font-size:15px;color:var(--accent)}
+.filterPanel label{font-size:16px;font-weight:550;line-height:1.4;padding:11px 0;margin:0;min-height:46px;text-align:left}
 .filterPanel select{font:inherit;font-size:15px;padding:10px;max-width:100%;border:1px solid #d5d5df;border-radius:10px;background:white;color:var(--ink)}
 .filterPanel small{color:var(--muted);padding-bottom:8px}
-body .filterPanel #limOnly{display:block;padding:0;min-height:0;width:21px;height:21px;margin:0;appearance:auto;accent-color:#53449b}
 .filterPanel button{min-height:44px}
-.filterPanel button.edit{border-top:0}
 .filterPanel #reset{position:static;display:block;justify-self:center;margin:0}
-.filterPanel #limOnly:focus-visible{outline:2px solid var(--accent)}
 body .filterPanel .primary{margin:10px 0 0;justify-content:center}
 body .local{color:#454654}
 body .local svg{color:#646678}
@@ -1381,21 +1376,8 @@ body .trial .sources:has(.visitBadge){flex-wrap:wrap}
 /* Finder filters */
 body .filterPanel{gap:0;grid-template-columns:minmax(0,1fr)}
 body .filterPanel .kicker{margin:20px 0 4px;color:var(--accent);font-size:12px}
-body .filterPanel .edit,body #siteChoices .edit{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:46px;text-align:left}
-body #pickSite span{text-align:right;max-width:55%;overflow-wrap:anywhere}
-body .filterPanel #region{min-width:0;flex:1}
-.travelPair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-body .travelPair .edit{display:grid;gap:2px;background:var(--surface);border-radius:12px;padding:10px 12px;border:0;margin-top:8px;font-size:14px}
-body .filterPanel label:has(input){display:flex;align-items:center;gap:10px;padding:7px 0;cursor:pointer}
-body .filterPanel input[type=checkbox]{appearance:auto;width:21px;height:21px;min-height:0;flex:none;padding:0;margin:0;accent-color:var(--accent)}
-body .filterPanel small,body .filterPanel .otherType{margin:0 0 3px 31px;padding:0;text-align:left;font-size:14px;line-height:1.4}
 body .filterPanel #reset{color:var(--muted);font-size:14px;margin-top:8px}
 .filterAction{position:sticky;bottom:0;background:var(--paper);padding:0 0 4px;z-index:1}
-body .filterAction .primary,body #siteQuery{width:100%}
-body #siteQuery{font-size:16px;padding:12px;border:1px solid var(--edge);border-radius:12px;position:sticky;top:0;background:white}
-body #siteChoices .edit{padding:12px 0;font-size:16px;border-bottom:1px solid var(--edge)}
-body #siteChoices span{white-space:nowrap;font-size:14px;color:var(--muted)}
-body #siteChoices [aria-pressed=true]{color:var(--accent);font-weight:700}
 .filterAction::after{content:"";position:absolute;top:100%;left:0;right:0;height:32px;background:var(--paper);pointer-events:none}
 body dialog:has(.filterPanel){scroll-padding-bottom:76px}
 
@@ -1424,6 +1406,22 @@ body .navigator .visitPanel summary::after{content:'+';float:right}
 body .navigator .visitPanel details[open]>summary::after{content:'−'}
 body .navigator .visitPanel>a{border-top:1px solid var(--edge);padding-bottom:4px}
 @media(max-width:380px){body .navigator #studySites .locationHead h2{font-size:21px}#studySites .siteArrows{gap:4px}}
+
+body .filterPanel{font-size:15px;font-weight:550}
+body .filterPanel label,body .filterPanel [id$=Label]{display:block;min-height:0;padding:10px 0 5px;font-size:15px}
+.filterPanel .drop{position:relative;list-style:none;min-width:0}
+.filterPanel summary::-webkit-details-marker{display:none}
+.filterPanel .drop::after{content:"";position:absolute;right:17px;top:50%;width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+body .filterPanel select,body .filterPanel summary,body .filterPanel input{display:block;box-sizing:border-box;width:100%;min-width:0;min-height:46px;background:white;color:var(--ink);border:1px solid #d5d5df;border-radius:10px;font:inherit;font-size:16px;line-height:1.4;padding:10px 38px 10px 12px;cursor:pointer;overflow-wrap:anywhere}
+body .filterPanel .drop select{appearance:none;text-overflow:ellipsis}
+body .filterPanel select:disabled{color:var(--muted);background:var(--surface);opacity:1;cursor:default}
+body .filterPanel details{min-width:0;margin:0;padding:0;border:0}
+body .filterPanel details select,body .filterPanel input{padding:6px;margin-top:5px}
+body .filterPanel details select{height:180px}
+.filterPanel details option{white-space:normal;padding:9px 6px}
+body .filterPanel small{display:block;font-size:14px;line-height:1.4;font-weight:400;margin:5px 0 0;padding:0}
+body .filterPanel :is(select,input,summary):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+body .filterAction .primary{width:100%}
 </style><style>/* The same two links head every Eva page and the community forum. Keep the forum's copy in step. */
 body header nav.siteNav{display:flex;flex:none;width:auto;min-width:0;justify-content:flex-end;flex-wrap:nowrap;align-items:center;gap:8px!important;margin:0;padding:0;background:none;border:0}
 body header nav.siteNav>a{display:inline-flex!important;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:0;border-radius:28px;background:none;color:#381c34;font:600 16px/1.2 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;letter-spacing:0;text-decoration:none;white-space:nowrap}
@@ -1798,7 +1796,7 @@ form:focus-within{box-shadow:0 0 0 4px #a51f5022,0 12px 28px #6e214619}
  </div>
 </footer>
 
-<dialog></dialog><div id="toast" role="status"></div><script data-app="./finder-app.js?v=aaf29c1a735adc2e">// Paint the homepage before loading matching, postcode data and the trial snapshot.
+<dialog></dialog><div id="toast" role="status"></div><script data-app="./finder-app.js?v=f89457f33c7d61c7">// Paint the homepage before loading matching, postcode data and the trial snapshot.
 (()=>{
  const src=document.currentScript.dataset.app
  const home=/\/(index\.html)?$/.test(location.pathname)&&!location.hash

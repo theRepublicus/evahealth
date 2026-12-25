@@ -28,10 +28,10 @@ with sync_playwright() as p:
         expect(page.locator('.trial')).to_have_count(1)
         expect(page.locator('.trial .visitBadge')).to_have_text('Some visits by telehealth')
         page.locator('#refine').click()
-        expect(page.locator('#accessOnly')).to_be_checked()
-        page.locator('#accessOnly').uncheck()
+        expect(page.locator('#accessOnly')).to_have_value('only')
+        page.locator('#accessOnly').select_option('')
         assert page.locator('.trial').count()>1
-        page.locator('#accessOnly').check()
+        page.locator('#accessOnly').select_option('only')
         page.locator('dialog .primary').click()
         page.locator('.trial .primary').click()
         page.locator('.visitPanel summary').first.click()
