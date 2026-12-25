@@ -1,0 +1,30 @@
+# Eva patient journey audit · 25 December 2026
+
+## Scope
+
+Chromium layout checks covered 17 routes at 320, 390 and 1440 CSS pixels, including the homepage, listings, study detail, guided search, saved and recommended routes, tools, screening, care, travel, support, sources, both Chinese homepages and the community shell. These checks covered rendered layouts, including redirects. They did not exercise patient accounts or live community posting.
+
+## Release checks
+
+Nine of ten checks passed. This checklist measures task readiness. It does not estimate patient satisfaction or statistical confidence.
+
+| Check | Result |
+| --- | --- |
+| Layout | No document overflow in 51 route and width checks |
+| Results visibility | First trial starts within 560 px at four test widths. At 390 px it moved from 627 to 465 px, at 1440 px from 662 to 508 px |
+| Optional questions | Patients can show and hide the questions, with focus following the action |
+| Search | Enter focuses the result. Returning from a study restores the query and title focus |
+| Study navigation | Direct mobile jumps reach requirements and site information, with contact visible after the site jump |
+| Saved studies | Save and undo reflect state on cards even without a rotating hospital |
+| Guided search | Extra explanation opens on demand |
+| Tool directory | Tools open first. Back restores the selected tool |
+| Appointment preparation | Selecting a question enables print and provides a mobile review shortcut. Removing the last question hides the shortcut |
+| Independent patient task completion | Pending observation with patients, including assistive technology users |
+
+Run tests/patient_journeys.py from the repository root with Chromium and Playwright. The interaction checks use widths 320, 390, 768 and 1440. No enquiry is submitted.
+
+## Engagement learning
+
+The initial forum sample had 21 visits, 15 with a conversation opened, six with a study opened and four with both. These are same-tab counts from the forum, not unique patients or an ordered funnel. They cannot establish a sitewide improvement.
+
+The first pass reduced scrolling and made feedback visible. The second pass addressed losing context between the tools directory and appointment preparation. For the next comparison, measure unassisted success finding a site, saving a trial and reviewing questions, plus accidental activations and time to completion. Compare equivalent device groups. Check that optional questions remain discoverable. Treat forum activity as a separate indicator. No patient answers or search strings were added to telemetry.

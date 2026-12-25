@@ -98,6 +98,13 @@ body main .reader .answer{font-size:1.125rem;line-height:1.5;margin:12px 0}
 .plan button:disabled{opacity:.55;cursor:default}
 @media(max-width:760px){.planner{grid-template-columns:1fr;gap:14px}.planner .plan{position:static}.planner label{font-size:16px}}
 @media print{body{background:white}header,footer,main>p,main>h2,#questionsPlan .inputs,.plan button,#count{display:none!important}.planner{display:block}.planner .plan{position:static}main{padding:0}.planner>*{padding:10px;border:0}.plan li{break-inside:avoid}}
+
+.planner .reviewPlan{display:none}
+@media screen and (max-width:760px){
+ #questionsPlan .reviewPlan:not([hidden]){position:sticky;bottom:max(12px,env(safe-area-inset-bottom));display:flex;justify-content:center;align-items:center;width:100%;min-height:46px;margin-top:12px;border:0;border-radius:28px;background:#982451;color:white;font:inherit;font-weight:600;box-shadow:0 0 0 5px white;cursor:pointer}
+ #questionsPlan label{scroll-margin-bottom:84px}
+ #questionsPlan .plan{scroll-margin-top:88px}
+}
 </style>
 <p>勾選想問的問題，打印或保存，方便下次就診時使用。</p>
 <div class="planner" id="questionsPlan">
@@ -121,5 +128,5 @@ body main .reader .answer{font-size:1.125rem;line-height:1.5;margin:12px 0}
 <noscript>請啓用 JavaScript 以生成或打印清單。</noscript>
 <p>Eva 不保存這份清單。離開前請保存 PDF。</p>
 <p><a href="/zh-hant/tools/travel-costs/">估算交通費用 →</a></p>
-<script src="/zh-hant/tools/planner.js?v=eec22d183db4" defer></script>
+<script src="/zh-hant/tools/planner.js?v=244acf145f0d" defer></script>
 </main><footer><a href="/">查找附近試驗</a><a href="/sources/">資料來源與匹配方法</a><a href="/studies/">研究目錄</a><a href="/guide/">患者指南</a><nav class="siteLinks" aria-label="More from Eva"><a href="/community/">社區論壇</a><a href="/trials.html">所有試驗</a><a href="/saved.html">我的試驗</a><a href="/cities/">按城市查看試驗</a><a href="/zh-hant/tools/appointment-questions/">問醫生的問題</a><a href="/zh-hant/tools/travel-costs/">估算交通費用</a><a href="/zh-hant/tools/pathology-report/">讀懂病理報告</a><a href="/resources/">尋找支持</a><a href="/research/state-of-breast-cancer/">治療研究報告</a><a href="/#how">How Eva works</a><a href="/#questions">常見問題</a></nav></footer></body></html>

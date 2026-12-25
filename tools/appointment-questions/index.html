@@ -98,6 +98,13 @@ body main .reader .answer{font-size:1.125rem;line-height:1.5;margin:12px 0}
 .plan button:disabled{opacity:.55;cursor:default}
 @media(max-width:760px){.planner{grid-template-columns:1fr;gap:14px}.planner .plan{position:static}.planner label{font-size:16px}}
 @media print{body{background:white}header,footer,main>p,main>h2,#questionsPlan .inputs,.plan button,#count{display:none!important}.planner{display:block}.planner .plan{position:static}main{padding:0}.planner>*{padding:10px;border:0}.plan li{break-inside:avoid}}
+
+.planner .reviewPlan{display:none}
+@media screen and (max-width:760px){
+ #questionsPlan .reviewPlan:not([hidden]){position:sticky;bottom:max(12px,env(safe-area-inset-bottom));display:flex;justify-content:center;align-items:center;width:100%;min-height:46px;margin-top:12px;border:0;border-radius:28px;background:#982451;color:white;font:inherit;font-weight:600;box-shadow:0 0 0 5px white;cursor:pointer}
+ #questionsPlan label{scroll-margin-bottom:84px}
+ #questionsPlan .plan{scroll-margin-top:88px}
+}
 </style>
 <p>Choose questions to print or save for your next visit.</p>
 <div class="planner" id="questionsPlan">
@@ -121,5 +128,5 @@ body main .reader .answer{font-size:1.125rem;line-height:1.5;margin:12px 0}
 <noscript>Enable JavaScript to create a list or print this page with all the questions.</noscript>
 <p>Eva won’t keep your list. Save a PDF before you leave.</p>
 <p><a href="/tools/travel-costs/">Estimate travel costs →</a></p>
-<script src="../../planner.js?v=eec22d183db4" defer></script>
+<script src="../../planner.js?v=244acf145f0d" defer></script>
 <nav aria-label="Chinese tools"><a lang="zh-Hans" href="/zh/tools/appointment-questions/">简体中文</a><a lang="zh-Hant" href="/zh-hant/tools/appointment-questions/">繁體中文</a></nav></main><footer><a href="/">Find nearby trials</a><a href="/sources/">Sources and matching</a><a href="/studies/">Study directory</a><a href="/guide/">Patient guide</a><nav class="siteLinks" aria-label="More from Eva"><a href="/community/">Community forum</a><a href="/trials.html">All trials</a><a href="/saved.html">My trials</a><a href="/cities/">Trials by city</a><a href="/tools/appointment-questions/">Questions for my doctor</a><a href="/tools/travel-costs/">Estimate travel costs</a><a href="/tools/pathology-report/">Read my pathology report</a><a href="/resources/">Find support</a><a href="/research/state-of-breast-cancer/">Treatment research report</a><a href="/#how">How Eva works</a><a href="/#questions">Common questions</a></nav></footer></body></html>

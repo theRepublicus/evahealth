@@ -788,6 +788,11 @@ async function fullRecord(s){
  s.criteria=record.criteria;s.summary=record.summary
  return s
 }
+function jumpToStudyPart(id){
+ const panel=document.getElementById(id)
+ panel.focus({preventScroll:true})
+ panel.scrollIntoView({block:'start'})
+}
 function openTrial(id){
  document.body.classList.remove('home');homeRoot=null
  $('#toast').textContent=''
@@ -805,11 +810,15 @@ function openTrial(id){
  main.innerHTML=`<section class="wide navigator">
  <div class="navline"><button class="help" onclick="history.back()">← ${book?'My trials':history.state?.fromHome?'Home':'Results'}</button>${saveAction(s,true)}</div>
  <div class="studyTitle vista"><h1>${medicalText(s.name)}</h1><span class="vistaArt" aria-hidden="true">${studyIllustration(s.art||0,s.type==='General research')}</span></div>
+ <div class="studyJumps">
+ <button onclick="jumpToStudyPart('check')">${icon('check',17)}<span>Study check</span></button>
+ <button onclick="jumpToStudyPart('studySites')">${icon('pin',17)}<span>Study site</span></button>
+ </div>
  <div class="layout">
  <div class="intro">
  ${patientOverview(s)}</div>
  <section class="sheet" id="check" tabindex="-1" aria-live="polite"></section>
- <aside class="station"><div class="sheet" id="studySites">${sitePanel(s)}</div>
+ <aside class="station"><div class="sheet" id="studySites" tabindex="-1">${sitePanel(s)}</div>
  ${visitPanel(s)}<button class="help" onclick="copyTrialLink('${id}')">Copy link</button></aside>
  </div></section>`
  updateCheck(s);scrollTo(0,0)
@@ -1001,7 +1010,7 @@ function dashboard(){
  const rows=all.filter(s=>saved.has(s.id)).sort(verifiedFirst)
  $('#hits').innerHTML=`
  ${savedTools(rows)}
- ${rows.length?`<h2 class="sr">Saved studies</h2><div class="savedRows">${renderCards(rows.slice(0,limit))}</div>${rows.length>limit?'<button class="pill more" onclick="limit+=9;draw()">Show more studies</button>':''}`:saved.size?'':'<div class="sheet">Choose Save on a study to find it here on this browser. <button class="help" onclick="browse()">Find trials →</button></div>'}
+ ${rows.length?`<h2 class="sr">Saved studies</h2><div class="savedRows">${renderCards(rows.slice(0,limit))}</div>${rows.length>limit?'<button class="pill more" onclick="limit+=9;draw()">Show more studies</button>':''}`:saved.size?'':`<div class="sheet startSaved">${icon('heart',30)}<p>Choose Save on a study to find it here on this browser.</p><button class="primary" onclick="browse()"><span>Find trials</span> →</button></div>`}
  ${[...saved].filter(id=>!findStudy(id)).map(id=>`<section class="sheet pastTrial"><strong>${esc(reviews[id]?.title||id)}</strong><p>${official(id,id)} · Outside current results. Check availability with the team.</p><button class="help" onclick="toggle('${id}')">Remove</button></section>`).join('')}
  ${watchPanel()}`
 }

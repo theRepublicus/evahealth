@@ -42,7 +42,11 @@ class Explorer extends HTMLElement{
  connectedCallback(){
  if(this.shadowRoot)return
  const r=this.attachShadow({mode:'open'}),single=this.hasAttribute('single')
- let current=single?Number(this.getAttribute('single')):location.hash==='#tools'?0:6
+ const directory=location.pathname.endsWith('/explore/')
+ const defaultGroup=()=>location.hash==='#research'?1:0
+ const previous=history.state?.evaTool
+ const restore=directory&&Number.isInteger(previous)&&previous>=0&&previous<12&&Math.floor(previous/6)===defaultGroup()
+ let current=single?Number(this.getAttribute('single')):restore?previous:defaultGroup()*6
  const narrow=matchMedia('(max-width:800px)')
  r.innerHTML='<style>'+css+'</style><div class="frame">'+(single?'':'<div class="head"><h2>Explore Eva</h2><div class="switch"><button>Tools</button><button>Research</button></div></div><div class="board"><div class="list"></div></div>')+'</div>'
  const panel=document.createElement('div')
@@ -118,16 +122,16 @@ class Explorer extends HTMLElement{
  const btn=document.createElement('button')
  btn.className='entry';btn.setAttribute('aria-pressed',i===selected)
  btn.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+icons[i]+'"/></svg><span>'+titles[i]+'<small>'+hints[i]+'</small></span><span class="arrow" aria-hidden="true">›</span>'
- btn.onclick=()=>{list.querySelectorAll('.entry').forEach(b=>b.setAttribute('aria-pressed',b===btn));draw(i);place();if(narrow.matches)btn.scrollIntoView({block:'start'})}
+ btn.onclick=()=>{if(directory)history.replaceState({...history.state,evaTool:i},'');list.querySelectorAll('.entry').forEach(b=>b.setAttribute('aria-pressed',b===btn));draw(i);place();if(narrow.matches)btn.scrollIntoView({block:'start'})}
  btn.style.scrollMarginTop='84px';btn.setAttribute('aria-controls','preview');list.append(btn)
  }
  draw(selected);place()
  }
  tabs.forEach((b,i)=>b.onclick=()=>switchGroup(i))
  switchGroup(Math.floor(current/6),current)
- if(location.pathname==='/explore/'){
-   window.addEventListener('hashchange',()=>switchGroup(location.hash==='#tools'?0:1))
-   tabs.forEach((b,i)=>b.addEventListener('click',()=>history.replaceState(null,'',i?'#research':'#tools')))
+ if(directory){
+   window.addEventListener('hashchange',()=>switchGroup(defaultGroup()))
+   tabs.forEach((b,i)=>b.addEventListener('click',()=>history.replaceState({...history.state,evaTool:i*6},'',i?'#research':'#tools')))
  }
  this.onResize=place;narrow.addEventListener('change',place)
  if(this.nextElementSibling?.classList.contains('resourceGroups'))this.nextElementSibling.style.display='none'

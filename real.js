@@ -521,7 +521,7 @@ function showList(initial=false){
  main.innerHTML=`<section class="wide results">
  ${book?'<div class="myTrialsHeading vista"><h1>'+(section==='profile'?'Profile':'Saved trials')+'</h1><span class="vistaArt" aria-hidden="true">'+studyIllustration(1)+'</span></div>':`
  <div class="categoryHeading vista"><h1></h1><span class="vistaArt" aria-hidden="true"></span><button id="switchCategory" onclick="switchCat(1-category)"></button></div>
- <div class="searchRow"><label>${icon('search',19)}<input id="query" type="search" aria-label="Search by treatment, hospital, suburb or trial ID" placeholder="Search trials" value="${esc(term)}" oninput="searchTrials(this.value)"></label>
+ <div class="searchRow"><label>${icon('search',19)}<input id="query" type="search" enterkeyhint="search" aria-label="Search by treatment, hospital, suburb or trial ID" placeholder="Search trials" value="${esc(term)}" oninput="searchTrials(this.value)" onkeydown="if(event.key==='Enter'&&!event.isComposing){event.preventDefault();revealResults()}"></label>
  <button class="primary" id="refine" onclick="filterPanel()">${icon('filter',18)} <span>Add filters</span></button></div>
  <div class="summaryRow filterActions"><button class="nearButton" id="near" onclick="editInline(originCode()?5:4)"></button>
  <button id="saveSearch" onclick="saveSearch()" disabled>Save search</button><button id="activeScope" onclick="filterPanel()"></button></div>
@@ -534,7 +534,7 @@ function showList(initial=false){
  <div class="registryStatus" ${book?'hidden':''}><a href="/anzctr/">All ANZCTR records</a><span id="source" role="status"></span><button onclick="about()">Data &amp; privacy</button></div></section>`
  if(!initial){draw();scrollTo(0,0);const h=main.querySelector('h1');h.tabIndex=-1;h.focus({preventScroll:true})}
 }
-let lastInline=null,editingAnswer=null,questionsHidden=false
+let lastInline=null,editingAnswer=null,questionsHidden=true
 function pillIndices(){
  return [4,5,...Object.keys(answers).map(Number).filter(i=>i!==4&&i!==5)]
   .filter(i=>i in answers&&quiz[i]&&(i!==4||originCode())&&(i!==5||originCode()&&answers[i]>=0))
@@ -603,7 +603,7 @@ function nextFilter(rows,inProgress=false){
  const undo=lastInline&&lastInline.category===category&&answers[lastInline.i]===lastInline.value?
   '<button class="undoFilter" aria-label="Undo last answer" onclick="undoInline()">Undo</button>':''
  if(next===undefined)return undo?`<div class="filterNext filterDone" tabindex="-1">${rows.length?'Results updated.':'Try changing a filter.'} ${undo}</div>`:''
- if(!editing&&questionsHidden)return '<button id="resumeQuestions" class="help" onclick="toggleQuestions()">Narrow results with questions</button>'
+ if(!editing&&questionsHidden)return '<button id="resumeQuestions" class="help" aria-expanded="false" onclick="toggleQuestions()"><span>Narrow results with questions</span><span aria-hidden=true>›</span></button>'
  const [question,options]=quiz[next]
  const choice=(label,v)=>{
   const n=next===5?matching(distances[v]??Infinity).length:previewCount(next,v)
@@ -737,7 +737,7 @@ function toggle(id,undo=false){
  if(mode!=='list')refreshSave()
  else if(book)draw()
  else{
-  const btn=document.querySelector('[data-rotation="'+id+'"]')?.closest('.trial').querySelector('.saveAction')
+  const btn=document.querySelector('[data-study="'+id+'"] .saveAction')
   if(btn){btn.setAttribute('aria-pressed',String(saved.has(id)));btn.innerHTML=heart(id)+(saved.has(id)?' Saved':' Save')}
  }
  if(!stored)return
@@ -843,7 +843,7 @@ function refine(id='',i=null,fromCard=false,changes={}){
  const choice=(label,value)=>`<button class="option answerChoice" onclick="pick(${value})"><span>${esc(label)}</span>${t?'':`<span class="answerTotal" data-question="${i}" data-answer="${value}"></span>`}${icon(answers[i]===value?'check':'next')}</button>`
  popup(`${header}<h2 ${t?'aria-describedby="answeredLabel"':''}>${medicalText(q)}</h2>
  ${!t&&i===0?'<p class="introNote">Skip anything you’re unsure about.</p>':''}
- ${item?studyGuide(i,item):questionGuide(i)}
+ ${item?studyGuide(i,item):`<details class="quizGuide"><summary>Help with this question</summary>${questionGuide(i)}</details>`}
  ${i===0?`<form class="short row ageForm"><input id="ageAnswer" type="number" step="1" min="0" max="120" inputmode="numeric" required placeholder="Age in years" aria-label="Age in years" value="${answers[0]>=0?answers[0]:''}"><button class="primary">${fromCard&&!remaining.length?'Show results':'Continue'} ${t?'':'<span class="answerTotal" id="ageCount" aria-live="polite"></span>'} →</button></form>`:opts.map(choice).join('')}
  ${choice('I’m not sure',-1)}
  <p class="feedback">${fromCard?'Your answer updates all studies.':t?'Only the study team can say if you can join.':'<span id="studyCount">'+countText()+'</span>'}</p>
@@ -911,7 +911,13 @@ function review(id=''){
  <button class="pill" id="forget">Clear answers for all studies</button></div>`)
  $('#forget').onclick=()=>{if(!confirm('Clear all your answers? Saved trials will stay.'))return;lastInline=null;answers={};chosen.clear();persist();modal.close();if(id)openTrial(id);else showList()}
 }
-function back(){showList();scrollTo(0,scrollAt)}
+function back(){
+ const id=mode==='detail'?focused:null
+ showList()
+ scrollTo(0,scrollAt)
+ // Restore the keyboard position as well as the viewport.
+ if(id)document.querySelector('[data-study="'+id+'"] .openTitle')?.focus({preventScroll:true})
+}
 async function contacts(id,message=''){
  const site=selected(findStudy(id)),info=$('#info');info.textContent='Checking the official record…'
  try{
