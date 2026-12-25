@@ -1,6 +1,6 @@
 const publishedIds=["NCT06966700","NCT04802759","NCT05417516","NCT06757634","NCT07861932","NCT05866458","NCT07545122","NCT07085767","NCT06618287","NCT07671092","NCT05563220","NCT06790693","NCT04895709","NCT06982521","NCT03424005","NCT04889924","NCT06445738","NCT06172478","NCT06465069","NCT06841354","NCT05123482","NCT07413939","NCT06380751","NCT05696626","NCT07801508","NCT06103864","NCT06084481","NCT06435429","NCT06726148","NCT05872295","NCT06120283","NCT07222267","NCT07661641","NCT07623369","NCT07174336","NCT07368998","NCT05633654","NCT07115043","NCT06393374","NCT07524855","NCT07608848","NCT06401304","NCT06533332","NCT04585750","NCT06784193","NCT07072728","NCT07527819","NCT07341737","NCT06305962","NCT04606446","NCT07100106","NCT07492641","NCT07060807","NCT06756932","NCT07358377","NCT07062965","NCT05706129","NCT07660055","NCT06910657","NCT05592938","NCT05867251","NCT07339176","NCT05216432","NCT06400472","NCT06926075","NCT06242470","NCT07173751","NCT07369505","NCT06827236","NCT05072314","NCT05184790","NCT05735080","NCT04947189","NCT06926920"];
 const fetchNotes=()=>retrieve('./../../study-notes.json?v=b53bdba591bb92ad')
-const apiURL='https://clinicaltrials.gov/api/v2/studies?query.cond=Breast%20Cancer&query.locn=Australia&filter.overallStatus=RECRUITING&pageSize=100&countTotal=true&fields=NCTId,BriefTitle,Condition,OverallStatus,LastUpdatePostDate,LocationFacility,LocationCity,LocationState,LocationZip,LocationCountry,LocationStatus,StudyType,Phase,DesignPrimaryPurpose,MinimumAge,MaximumAge,Sex,EligibilityCriteria,BriefSummary,LeadSponsorName,StartDate,StartDateType'
+const apiURL='https://clinicaltrials.gov/api/v2/studies?query.cond=Breast%20Cancer&query.locn=Australia&filter.overallStatus=RECRUITING&pageSize=100&countTotal=true&fields=NCTId,SecondaryId,BriefTitle,Condition,OverallStatus,LastUpdatePostDate,LocationFacility,LocationCity,LocationState,LocationZip,LocationCountry,LocationStatus,StudyType,Phase,DesignPrimaryPurpose,MinimumAge,MaximumAge,Sex,EligibilityCriteria,BriefSummary,LeadSponsorName,StartDate,StartDateType'
 const regions={'New South Wales':'NSW',Queensland:'QLD',Victoria:'VIC',Tasmania:'TAS','South Australia':'SA','Western Australia':'WA','Australian Capital Territory':'ACT','Northern Territory':'NT'}
 function region(l){
  if(regions[l.state])return regions[l.state]
@@ -19,7 +19,7 @@ function study(s){
  const {nctId:id,briefTitle:title}=s.identificationModule
  if(!/^NCT\d{8}$/.test(id)||!title)return
  const d=s.designModule||{},e=s.eligibilityModule||{},years=x=>/^\d+ Years?$/i.test(x)?parseInt(x):null
- return {id,title,start:s.statusModule.startDateStruct,updated:s.statusModule.lastUpdatePostDateStruct?.date||'',conditions,summary:s.descriptionModule?.briefSummary||'',criteria:e.eligibilityCriteria||'',age:[years(e.minimumAge),years(e.maximumAge)],sex:e.sex,sponsor:s.sponsorCollaboratorsModule?.leadSponsor?.name||'',phase:(d.phases||[]).filter(x=>x!=='NA').map(x=>x.replace('EARLY_PHASE','Early phase ').replace('PHASE','Phase ')).join(' / ')||(d.studyType==='OBSERVATIONAL'?'Observational':'Interventional'),type:d.designInfo?.primaryPurpose==='TREATMENT'?'New treatments':'General research',sites:sites.map(l=>({name:l.facility||'Study site',city:l.city||'',zip:l.zip||'',state:region(l)}))}
+ return {id,title,aliases:(s.identificationModule.secondaryIdInfos||[]).flatMap(a=>(a.id||'').toUpperCase().match(/ACTRN[0-9]{14}/g)||[]),start:s.statusModule.startDateStruct,updated:s.statusModule.lastUpdatePostDateStruct?.date||'',conditions,summary:s.descriptionModule?.briefSummary||'',criteria:e.eligibilityCriteria||'',age:[years(e.minimumAge),years(e.maximumAge)],sex:e.sex,sponsor:s.sponsorCollaboratorsModule?.leadSponsor?.name||'',phase:(d.phases||[]).filter(x=>x!=='NA').map(x=>x.replace('EARLY_PHASE','Early phase ').replace('PHASE','Phase ')).join(' / ')||(d.studyType==='OBSERVATIONAL'?'Observational':'Interventional'),type:d.designInfo?.primaryPurpose==='TREATMENT'?'New treatments':'General research',sites:sites.map(l=>({name:l.facility||'Study site',city:l.city||'',zip:l.zip||'',state:region(l)}))}
 }
 function normalize(data){
  const rows=data.map(d=>study(d.protocolSection)).filter(Boolean)
@@ -142,9 +142,9 @@ function resolveSite(l,now=Date.now()){
 }
 function applySiteSources(s){
  for(const l of s.sites){
-  l.key=[s.id,l.name,l.city,l.zip].join('|')
+  l.key=[s.id,l.name,l.city,l.zip].join('|')+(s.id.startsWith('ACTRN')?'|'+l.state:'')
   l.local=localSites[l.key]
-  l.review=resolveSite(l)
+  l.review=s.id.startsWith('ACTRN')?{available:true,label:'ANZCTR location',note:'This location has not confirmed places.'}:resolveSite(l)
  }
  // Keep every registry row addressable. The search excludes unavailable sites.
  s.sites.sort((a,b)=>Number(b.review.available)-Number(a.review.available)||Number(unnamedSite(a))-Number(unnamedSite(b)))
@@ -164,7 +164,7 @@ function siteLabel(l){
 
 const limIds=new Set(['NCT07173751','NCT04947189','NCT06926920','NCT06784193'])
 function verifiedSite(s,l){
- return l.review?.available!==false&&limIds.has(s.id)&&/Kinghorn/i.test(l.name)
+ return l.review?.available!==false&&(l.review?.confirmed||limIds.has(s.id)&&/Kinghorn/i.test(l.name))
 }
 
 function studyIllustration(index,research=false){

@@ -26,7 +26,8 @@ function hospitalCards(rows,facility,contacts){
   const site=s.sites.find(l=>l.name===facility)
   const {local,phone,email,phoneExt}=contacts[s.id+site.key]||{}
   const info=[phoneLink(phone,phoneExt),email&&/^[^\s?]+@[^\s?]+$/.test(email)?'<a href="mailto:'+safe(email)+'">'+safe(email)+'</a>':''].filter(Boolean)
-  const block='<div class="contact">'+(info.length?'<strong>'+(local?'Local study team':'Main study team')+'</strong>'+info.join('<br>'):'<a href="https://clinicaltrials.gov/study/'+s.id+'#contacts-and-locations">Find study contacts ↗</a>')+'</div>'
+  const route=local?'Quote '+safe(s.id)+' when asking about openings.':'Ask for the coordinator at '+safe(facility)+' and quote '+safe(s.id)+'.'
+  const block='<div class="contact">'+(info.length?'<strong>'+(local?'Local study team':'Main study team')+'</strong>'+info.join('<br>')+'<p class="route">'+route+'</p>':'<a href="/trial.html?id='+s.id+'">Check contact options</a>')+'</div>'
   return cityCard(s,i,facility).replace(/<p class="site">.*?<\/p>/s,()=>block)
  }).join('')||'<p>No trials are listed as open here right now. <a href="../../cities/">Try another location →</a></p>'
 }

@@ -8,3 +8,15 @@
 .contact strong{display:block;margin-bottom:5px}
 .copy .open{margin-top:0}
 @media(max-width:760px){.hero .wrap{grid-template-columns:100%;gap:28px}.scene{aspect-ratio:2/1;border-radius:24px}.scene svg+img{width:27%;inset:23% 36.5%}}
+#studies{scroll-margin-top:76px}
+.contact .route{margin:8px 0 0;font-size:15px;line-height:1.45;color:#584653}
+@media(max-width:760px){
+ main .hero .scene,main #list .cover{display:none}
+ main .hero .wrap{padding-block:20px;gap:0}
+ main .hero h1{font-size:clamp(27px,7.8vw,36px);margin:12px 0}
+ main .hero p{margin:12px 0}
+ main .hero .actions{margin-top:14px}
+ main #studies{padding-top:22px}
+ main #studies .note{margin:8px 0 16px}
+ main #list .copy{padding:18px}
+}
