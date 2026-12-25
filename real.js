@@ -223,7 +223,7 @@ function conflictList(){
  if(!studies.length)return ''
  return `<details class="conflictList"><summary>Possible conflicts (${studies.length})</summary>
  <p>These studies are outside your results based on your answers. Review the requirements with your care team.</p>
- ${studies.map(s=>`<button class="help" onclick="openTrial('${s.id}')"><b>${esc(s.name)} →</b><br>Study requires · ${checkResults(s).failed.map(r=>esc(r[1]+' · '+r[2])).join(' / ')}</button>`).join('')}</details>`
+ ${studies.map(s=>`<button class="help" onclick="openTrial('${s.id}')"><b>${esc(s.name)} →</b></button>`).join('')}</details>`
 }
 function pool(maxKm=radius(),a=answers,code=originCode(),only=limOnly,query=term,remote=accessOnly){
  return all.filter(s=>book?saved.has(s.id):(!remote||accessFor(s))&&!bad(s,a)&&searchSites(s,cardSites(s,maxKm,code),query).some(l=>!only||verifiedSite(s,l)))

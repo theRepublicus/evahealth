@@ -1043,30 +1043,6 @@ function saveAction(s,detail=false){
  const on=saved.has(s.id)
  return `<button ${detail?'id="heart"':''} class="pill saveAction" aria-pressed="${on}" onclick="toggle('${s.id}')">${heart(s.id)}${on?' Saved':' Save'}</button>`
 }
-// Compare only reviewed requirements. A topic hit is not a clinical match.
-function relevance(s){
- const {rows,matches,failed,conditional}=checkResults(s)
- const pending=rows.filter(r=>!matches.includes(r)&&!failed.includes(r))
- const next=rows.find(([i])=>!(i in answers))
- const related=flags(s)
- const group=(kind,title,items)=>{
-  if(!items.length)return ''
-  const lines=[...items].sort((a,b)=>Number(a[0]===0)-Number(b[0]===0)).map(([i,label,req])=>
-   `<li>${esc(label)} · ${esc(req)}</li>`)
-  return `<section class="fitGroup ${kind}"><strong>${title}</strong><ul>${lines.slice(0,2).join('')}</ul>
-  ${lines.length>2?`<details><summary>Show ${lines.length-2} more</summary><ul>${lines.slice(2).join('')}</ul></details>`:''}</section>`
- }
- const start=next&&!failed.length
- const action=start?`refine('${s.id}',null,true)`:`review('${s.id}')`
- const unsure=conditional.length||pending.some(([i])=>answers[i]===-1)
- return `<div class="fit comparison"><div class="fitBody">
- ${group('conflict','Possible conflict',failed)}
- ${group('positive','✓ Matches your answers',matches)}
- ${group('pending',unsure||matches.length||failed.length?'Still to confirm':'Key requirements',pending)}
- ${related.length?`<small>Related topic · ${esc(related.join(', '))}</small>`:''}
- ${rows.length?`<button class="cardCheck" type="button" onclick="${action}"><span>${start?'Next check · '+esc(sharedFields[next[0]]||next[1]):'Review answers'}</span><span aria-hidden="true">→</span></button>`:'Ask the team who can join.'}
- <small>Only the study team can confirm eligibility and places.</small></div></div>`
-}
 function studyHeading(s,heading){
  return `<div class="studyHeading">${studyIllustration(s.art||0,s.type==='General research')}${heading}</div>`
 }
@@ -1132,7 +1108,6 @@ function studyRow(s){
  ${locationStrip(s)}
  <div class="rowMeta">${visitBadge(s)}${listingBadge(s.id,true)}<details class="rowSummary"><summary>Study summary</summary>
  ${cardBrief(s)}<small>${live?'Listed as recruiting':'Snapshot'} · ${s.id}</small></details></div></div>
- <div class="rowMatch">${relevance(s)}</div>
  <div class="rowActions"><button class="primary" onclick="openTrial('${s.id}')">View study →</button>${saveAction(s)}</div>
  </article>`
 }
@@ -1145,7 +1120,6 @@ function card(s){
  ${locationStrip(s)}
  ${compact?actions+savedTracker(s)+savedVisits(s):''}
  ${(book?section==='saved':listLayout)?`<details class="listBrief"><summary>Study summary</summary>${cardBrief(s)}</details>`:cardBrief(s)}
- ${relevance(s)}
  ${compact?'':actions}
  <div class="sources">${visitBadge(s)}${listingBadge(s.id,true)}<span>${live?'Listed as recruiting':'Snapshot'} · ${s.id}</span></div>
  </div></article>`
@@ -1223,19 +1197,19 @@ function recruitmentTiming(s,compact=false){
 }
 const briefIcon='<svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.5 4c1.2 5.9 2.4 7.1 8 8.5-5.6 1.2-6.8 2.5-8 8.5-1.3-6-2.4-7.3-8.5-8.5C7.1 11.1 8.2 9.9 9.5 4ZM18 0c.6 3.4 1.5 4.2 5 5-3.5.7-4.4 1.6-5 5-.7-3.4-1.5-4.3-5-5 3.5-.8 4.3-1.6 5-5ZM19 15c.6 2.7 1.3 3.4 4 4-2.7.6-3.4 1.3-4 4-.6-2.7-1.3-3.4-4-4 2.7-.6 3.4-1.3 4-4Z"/></svg>'
 const briefTitle='Eva Summary'
-function cardBrief(s){
+function cardBrief(s,detail=false){
  const summary=s.takeaways?.what||s.shortPlan
  // Use the reviewed short description on dense cards. Keep full detail in the study.
  const plan=summary?.length>110&&s.shortPlan?.length<summary.length?s.shortPlan:summary
  return `<div class="cardBrief">
  <div><b>What it is</b> · ${medicalText(plan)}</div>
- <div><b>Who it’s for</b> · ${medicalText(audience(s))}</div>
+ ${detail?`<div><b>Who it’s for</b> · ${medicalText(audience(s))}</div>`:''}
  <div>${esc(recruitmentTiming(s,true))}</div>
  </div>`
 }
 function takeaways(s){
  const t=s.takeaways
- if(!t?.what)return '<h2>Study summary</h2>'+cardBrief(s)
+ if(!t?.what)return '<h2>Study summary</h2>'+cardBrief(s,true)
  return `<details class="evaBrief" open>
  <summary>${briefIcon}
  <span><b>${briefTitle}</b></span><span class="fold"></span></summary>
@@ -1454,7 +1428,6 @@ function openTrial(id){
  ${visitPanel(s)}<section class="sheet trialSteps">${stepGraphic(id)}</section></aside>
  <section class="sheet registry"><h2>Study details</h2>
  <div class="sources">${official(id,id)} · ${live?'Recruiting':'Snapshot only'} · ${esc(s.phase)} · Updated ${date(s.updated)}</div>
- <section id="eligibilitySummary"></section>
  <details><summary>${studyIcon("file")} Original study overview</summary><h3>${esc(s.title)}</h3><p>Lead sponsor · ${esc(s.sponsor)}</p><div class="bodyCopy">${medicalText(s.summary??"Loading overview…")}</div></details>
  <details><summary>${studyIcon("layers")} Full study rules from ClinicalTrials.gov</summary><p>Sex listed · ${esc(s.sex)}</p><div class="bodyCopy">${medicalText(s.criteria??"Loading criteria…")}</div>${official(id)}</details></section>
  </div></section>`
@@ -1485,33 +1458,23 @@ function showCriteria(s,{rows,matches,failed,conditional}){
   const state=conflict?'Possible conflict':met?'Matches':conditional.includes(row)||answers[i]===-1?'Ask the team':'Unanswered'
   const value=i in answers?esc(answerName(i)):'No answer yet'
   return `<li><div><strong>${esc(label)}</strong><span class="criteriaState ${conflict?'warn':met?'ok':''}">${state}</span></div>
-   <span>Study · ${esc(requirement)}</span><span>You · ${value}</span></li>`
+   <span>Study · ${esc(requirement)}</span>${i in answers?`<span>You · ${value}</span>`:''}</li>`
  }).join('')
- panel.innerHTML=`<h3>${studyIcon('list')} Who can join</h3>
+ panel.innerHTML=`
  ${rows.length?`<ul>${items}</ul><button type="button" class="help" onclick="review('${s.id}')">Review or add answers →</button>`:'<p>No criteria are available for automatic comparison.</p>'}
  ${s.conditionalAge?'<p>Your team will also check previous treatment, disease progression, organ function and the requirements for each study group.</p>':''}
  <p>The study team checks the full rules before you can join.</p>`
 }
 function updateCheck(s){
  const result=checkResults(s)
- showCriteria(s,result)
- const {rows,scored,failed,matches,conditional}=result
+ const {rows,failed,matches}=result
  const missing=rows.filter(([i])=>!(i in answers))
- const unsure=rows.filter(([i])=>answers[i]===-1).concat(conditional)
- const labels=sharedFields
- const clear=rows.length>0&&scored.length===rows.length&&!failed.length
- const title=failed.length?`Possible conflict · ${labels[failed[0][0]]}`:clear?`You meet ${rows.length===1?'the checked requirement':rows.length===2?'both checked requirements':'all '+rows.length+' checked requirements'}`:scored.length?`${scored.length} of ${rows.length} listed requirements met so far`:unsure.length?'The team needs to check':'Could I join?'
- const colour=failed.length?'outside':clear?'fits':'pending'
- const summary=[...failed,...matches,...unsure].map(([i,,req,ok])=>{
- const needsApproval=conditional.some(row=>row[0]===i)
- const known=answers[i]!==-1&&!needsApproval,good=known&&ok(answers[i])
- return `<li class="${!known?'pending':good?'fits':'outside'}"><span class="mark" aria-hidden="true">${!known?'?':good?'✓':'✕'}</span><div><strong>${labels[i]} · ${!known?'Ask the team':good?'Meets requirement':'Possible conflict'}</strong><small>${needsApproval?'Ages 12–17 require Safety Review Committee approval.':known?'You · '+esc(answerName(i)):'You chose “I’m not sure”'}<br>Study requires · ${medicalText(req)}</small></div></li>`
- }).join('')
  updateContact(s)
- $('#check').innerHTML=`${matches.length&&!failed.length?'<h2>How do my answers fit?</h2>'+scorePanel(result,s.id):`<h2 class="${colour}">${failed.length||clear?`<span class="mark" aria-hidden="true">${clear?'✓':'✕'}</span>`:''}${title}</h2>`}
- ${summary?`<ul class="matches">${summary}</ul>`:`<p>${rows.length?"Choose “I’m not sure” to keep this study in your results.":"Ask the team which requirements apply to you."}</p>`}
- ${missing.length&&!failed.length?`<button class="checkNext" onclick="refine('${s.id}')">${scored.length||unsure.length?'Continue check':'Start check'} <span>${missing.length} ${missing.length===1?'question':'questions'} →</span></button>`:''}
- <div class="checkFoot">${failed.length?'Shown under possible conflicts. ':''}${!missing.length||failed.length?'Only the study team can confirm you can join. ':''}${summary?`<button class="help" onclick="review('${s.id}')">Review answers</button>`:''}</div>`
+ $('#check').innerHTML=`<h2>Key requirements</h2>
+ ${failed.length?'<p class="outside">Possible conflict · Review your answers with the study team.</p>':matches.length?scorePanel(result):''}
+ ${missing.length&&!failed.length?`<button class="checkNext" onclick="refine('${s.id}')">${missing.length===rows.length?'Start check':'Continue check'} <span>${missing.length} ${missing.length===1?'question':'questions'} →</span></button>`:''}
+ <section id="eligibilitySummary"></section>`
+ showCriteria(s,result)
 }
 function revealResults(previous=[]){
  const cards=Array.from(document.querySelectorAll('#hits [data-study]'))
@@ -2281,7 +2244,7 @@ function conflictList(){
  if(!studies.length)return ''
  return `<details class="conflictList"><summary>Possible conflicts (${studies.length})</summary>
  <p>These studies are outside your results based on your answers. Review the requirements with your care team.</p>
- ${studies.map(s=>`<button class="help" onclick="openTrial('${s.id}')"><b>${esc(s.name)} →</b><br>Study requires · ${checkResults(s).failed.map(r=>esc(r[1]+' · '+r[2])).join(' / ')}</button>`).join('')}</details>`
+ ${studies.map(s=>`<button class="help" onclick="openTrial('${s.id}')"><b>${esc(s.name)} →</b></button>`).join('')}</details>`
 }
 function pool(maxKm=radius(),a=answers,code=originCode(),only=limOnly,query=term,remote=accessOnly){
  return all.filter(s=>book?saved.has(s.id):(!remote||accessFor(s))&&!bad(s,a)&&searchSites(s,cardSites(s,maxKm,code),query).some(l=>!only||verifiedSite(s,l)))
