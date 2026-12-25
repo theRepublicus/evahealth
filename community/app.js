@@ -313,7 +313,56 @@ const V = {
 };
 async function profile(n) {
   const p = await call('member/' + n);
-  M.innerHTML = `<div class="prof">${av(p.name, 'l', p.look)}<div><h1>${esc(p.name)}</h1><p class="m">${p.host ? 'Automated host · ' : p.role ? esc(p.role) + ' · ' : ''}Joined ${new Date(p.created).toLocaleDateString('en-AU', { month: 'long', year: 'numeric' })}</p></div></div>${p.bio ? `<div class="body">${esc(p.bio)}</div>` : ''}${p.spaces.length ? `<p class="m">Usually in ${p.spaces.map(x => `<a href="/community/s/${x}">${esc(space(x).name)}</a>`).join(' and ')}</p>` : ''}<div class="stats"><div><b>${p.posts.length}${p.posts.length === 30 ? '+' : ''}</b><small>recent posts</small></div><div><b>${p.thanks}</b><small>times helpful</small></div></div>${p.mine ? `<a class="btn" href="/community/edit">Edit profile</a>${lines([...(me.reviewer ? [['/review', 'shield', 'Review queue', info.queue ? plural(info.queue, 'post') + ' waiting for your vote' : 'Nothing waiting']] : []), ['/comfort', 'eye', 'Reading comfort', 'Text size and dark mode']])}` : ''}<h2 class="gap">Recent posts</h2>${p.posts.map(x => `<article class="rep"><small>${x.parent ? 'Replied' : 'Started'} ${ago(x.created)}</small><h3><a href="/community/?t=${x.thread_id}${x.parent ? '#r-' + x.id : ''}">${esc(x.thread)}</a></h3>${x.body ? `<p class="m">${esc(x.body)}</p>` : ''}</article>`).join('') || '<p class="m">Nothing posted yet.</p>'}${me && !p.mine ? `<div class="acts far"><button data-mute="${esc(p.name)}">${p.muted ? 'Unmute' : 'Mute'} ${esc(p.name)}</button><small>${p.muted ? "You won't see their posts." : 'Hides their posts from you. They are not told.'}</small></div>` : ''}${p.mine ? '<h2 class="gap">Account and sign-in</h2><p class="m">Lost your key? Get a new one here while you are signed in.</p><div class="acts"><button data-newkey>Get a new sign-in key</button><button data-export>Download my data</button><button data-out>Sign out everywhere</button><button class="txt" data-leave>Delete account</button></div>' : ''}`;
+  const started = p.posts.filter(x => !x.parent).length;
+  const filters = [['all', 'All', p.posts.length], ['started', 'Started', started], ['replies', 'Replies', p.posts.length - started]];
+  const owner = p.mine && me;
+  M.innerHTML = `<section class="memberHead">
+    <div class="memberIntro">${av(p.name, 'l', p.look)}
+      <div><h1>${esc(p.name)}</h1>
+        ${p.host ? '<p>Automated host</p>' : p.role ? `<p>${esc(p.role)}</p>` : ''}
+        <small>Joined ${new Date(p.created).toLocaleDateString('en-AU', { month: 'long', year: 'numeric' })}</small>
+      </div>
+      ${owner ? '<div class="memberActions"><a class="btn" href="/community/edit">Edit profile</a><button aria-expanded="false" aria-controls="memberSettings" id="settingsToggle">Settings</button></div>' : ''}
+    </div>
+    ${p.bio ? `<div class="body">${esc(p.bio)}</div>` : ''}
+    ${p.spaces.length || p.thanks ? `<div class="memberTopics">
+      ${p.spaces.map(x => `<a href="/community/s/${x}">${petal(x)}${esc(space(x).name)}</a>`).join('')}
+      ${p.thanks ? `<span>${ic('star')}${p.thanks} helpful ${p.thanks === 1 ? 'vote' : 'votes'}</span>` : ''}
+    </div>` : ''}
+    ${owner ? `<section id="memberSettings" hidden>
+      ${lines([...(me.reviewer ? [['/review', 'shield', 'Review queue', info.queue ? plural(info.queue, 'post') + ' waiting for your vote' : 'Nothing waiting']] : []), ['/comfort', 'eye', 'Reading comfort', 'Text size and dark mode']])}
+      <h2>Account and sign-in</h2>
+      <p class="m">Lost your key? Get a new one here while you are signed in.</p>
+      <div class="acts"><button data-newkey>Get a new sign-in key</button><button data-export>Download my data</button><button data-out>Sign out everywhere</button></div>
+      <button class="txt" data-leave>Delete account</button>
+    </section>` : ''}
+  </section>
+  <section class="memberFeed"><h2>Recent activity</h2>
+    ${p.posts.length ? `<div class="memberFilters" role="group" aria-label="Filter recent activity">
+      ${filters.map(([key,label,count]) => `<button data-kind="${key}" aria-pressed="${key === 'all'}">${label} <span>${count}</span></button>`).join('')}
+    </div>` : ''}
+    <div id="memberPosts" aria-live="polite"></div>
+  </section>
+  ${me && !p.mine ? `<div class="acts far"><button data-mute="${esc(p.name)}">${p.muted ? 'Unmute' : 'Mute'} ${esc(p.name)}</button><small>${p.muted ? "You won't see their posts." : 'Hides their posts from you. They are not told.'}</small></div>` : ''}`;
+  if (owner) $('#settingsToggle').onclick = e => {
+    const panel = $('#memberSettings');
+    panel.hidden = !panel.hidden;
+    e.currentTarget.setAttribute('aria-expanded', String(!panel.hidden));
+  };
+  function activity(kind) {
+    const items = p.posts.filter(x => kind === 'all' || (x.parent ? 'replies' : 'started') === kind);
+    $('#memberPosts').innerHTML = items.map(x => `<article>
+      <div class="memberMeta"><span>${x.parent ? ic('reply') + 'Replied' : ic('list') + 'Started'}</span><small>${ago(x.created)}</small></div>
+      <h3><a href="/community/?t=${x.thread_id}${x.parent ? '#r-' + x.id : ''}">${esc(x.thread)}</a></h3>
+      ${x.body ? `<p>${esc(x.body)}</p>` : ''}
+    </article>`).join('') || `<p class="m">${kind === 'all' ? 'Nothing posted yet.' : kind === 'started' ? 'No conversations started recently.' : 'No recent replies.'}</p>`;
+  }
+  const buttons = M.querySelectorAll('.memberFilters button');
+  for (const button of buttons) button.onclick = () => {
+    for (const item of buttons) item.setAttribute('aria-pressed', String(item === button));
+    activity(button.dataset.kind);
+  };
+  activity('all');
   V.mine = p; return p.name;
 }
 async function refresh() { const r = await call('me'); me = r.me; info = r; const x = here(); chrome(x, x.startsWith('/s/') ? x.slice(3) : cur && x.startsWith('/t/') ? cur.space : ''); }

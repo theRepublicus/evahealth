@@ -264,6 +264,51 @@ button,.btn,.tile,.chip,.row h3 a,#side a{transition:background-color .12s,color
  .row{grid-template-columns:4rem minmax(0,1fr);column-gap:10px}
  .row .activity time{font-size:.8125rem}
 }
+.memberHead{background:var(--soft);border:1px solid var(--line);border-radius:var(--r);padding:22px 24px}
+.memberIntro,.memberActions,.memberTopics,.memberTopics a,.memberTopics span,.memberFilters,.memberMeta,.memberMeta span{display:flex;align-items:center;gap:8px}
+.memberIntro{gap:18px;flex-wrap:wrap}
+.memberIntro>div:first-of-type{min-width:0;flex:1 1 12rem;overflow-wrap:anywhere}
+.memberIntro h1{font-size:clamp(1.7rem,3vw,2.35rem);margin:0 0 4px}
+.memberIntro p{margin:0}
+.memberActions{margin-left:auto;flex-wrap:wrap}
+.memberActions .btn{background:var(--berry);border-color:transparent;color:white}
+.memberActions .btn:hover{background:var(--plum)}
+.memberTopics{flex-wrap:wrap;margin-top:16px}
+.memberTopics a,.memberTopics span{color:var(--ink);font-size:.9rem;font-weight:500;text-decoration:none}
+.memberTopics a{background:var(--card);border:1px solid var(--line);border-radius:24px;min-height:40px;padding:6px 12px}
+.memberTopics a:hover{border-color:var(--link)}
+.memberTopics span{margin-left:auto}
+.memberTopics svg{width:18px;height:18px;color:var(--link)}
+#memberSettings h2{font-size:1.3rem;margin:20px 0 6px}
+#memberSettings .acts{margin-top:12px}
+.memberFeed{margin-top:28px}
+.memberFeed h2{margin:0}
+.memberFilters{gap:20px;border-bottom:1px solid var(--line);margin-top:8px;flex-wrap:wrap}
+.memberFilters button{border:none;border-radius:0;border-bottom:3px solid transparent;background:none;padding:0 2px;color:var(--mut);gap:6px}
+.memberFilters button[aria-pressed=true]{color:var(--link);border-color:currentColor}
+.memberFilters span{font-size:.84rem}
+#memberPosts article{position:relative;padding:18px 0;border-bottom:1px solid var(--line)}
+.memberMeta{justify-content:space-between;margin-bottom:5px;font-size:.9rem}
+.memberMeta span{font-weight:600;color:var(--link)}
+.memberMeta .i{width:17px;height:17px}
+#memberPosts h3{font-size:1.125rem;line-height:1.35;margin:0}
+#memberPosts h3 a{color:var(--ink);text-decoration:none}
+#memberPosts h3 a:after{content:"";position:absolute;inset:0}
+#memberPosts article:hover a{color:var(--link)}
+#memberPosts p{margin:5px 0 0;color:var(--mut);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media(max-width:600px){
+ .memberHead{padding:16px}
+ .memberIntro{gap:12px}
+ .memberIntro .av.l{width:56px;height:56px}
+ .memberIntro>div:first-of-type{flex-basis:55%}
+ .memberActions{width:100%}
+ .memberActions>*{flex:auto;padding-inline:10px}
+ .memberTopics{margin-top:12px}
+ .memberTopics span{margin-left:0}
+ .memberFilters{justify-content:space-between;gap:4px}
+ .memberFilters button{font-size:.9rem;gap:4px}
+ .memberFeed{margin-top:22px}
+}
 /* Generated homepage footer */
 body #evaFooter{display:block;width:100%;max-width:none;padding:0;background:#381c34;color:#fffaf5;text-align:left;margin:0;font:400 16px/1.5 var(--sys),Arial,sans-serif}
 #evaFooter .closing{display:none;background:linear-gradient(112deg,#fff1e8 15%,#ffe0de 100%);color:#381c34;text-align:center;padding:clamp(46px,5vw,80px) 5%}
