@@ -131,10 +131,19 @@ button,.btn,.tile,.chip,.row h3 a,#side a{transition:background-color .12s,color
 /* Category directory */
 .directory .shell{display:block;max-width:1160px}
 .directory #side,.directory #rail{display:none}
-.boardTop,.boardActions,.boardLinks{display:flex;align-items:center;flex-wrap:wrap;gap:16px}
-.boardTop{justify-content:space-between;margin-bottom:24px}
-.boardTop h1{font-size:clamp(1.85rem,3vw,2.5rem);margin:0}
-.boardActions a:not(.btn),.boardLinks a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-underline-offset:4px}
+.boardTop{position:relative;isolation:isolate;background:#351c32;color:#fff9f3;border-radius:24px;overflow:hidden;padding:30px 4%;margin-bottom:24px}
+.boardIntro{max-width:56%}
+.boardTop h1{font-size:clamp(2.5rem,4.2vw,3.5rem);line-height:1.02;letter-spacing:-.045em;margin:0;color:inherit}
+.boardTop em{display:block;color:#ffb3bf;font-family:Georgia,serif}
+.boardTop p{margin:14px 0 20px;max-width:48ch;color:#f4dfe6;font-size:1.0625rem;line-height:1.45;text-wrap:pretty}
+.boardScene{position:absolute;width:46%;bottom:0;right:0;z-index:-1;pointer-events:none}
+.boardActions,.boardLinks{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.boardActions .btn{background:transparent;color:#fff9f3;border-color:#bf9cad}
+.boardActions .btn:first-child{background:#ffbac5;border-color:#ffbac5;color:#351c32}
+.boardActions .btn span{font-size:1.25em}
+.boardActions .btn:hover{background:#fff1e8;color:#351c32;border-color:#fff1e8}
+.boardActions .btn:focus-visible{outline:3px solid #ffbd63;outline-offset:3px}
+.boardLinks a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-underline-offset:4px}
 .boards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
 .boards section{margin:0;border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden}
 .boards h2{font-size:1.375rem;margin:0;line-height:1.2}
@@ -151,11 +160,25 @@ button,.btn,.tile,.chip,.row h3 a,#side a{transition:background-color .12s,color
 .boardLinks{margin-top:16px}
 @media(max-width:900px){
  .boards{grid-template-columns:1fr;gap:14px}
- .boardTop{gap:10px;margin-bottom:16px}
+ .boardTop{padding:24px;margin-bottom:16px}
  .boards h2{font-size:1.25rem}
  .boards a{padding-inline:14px;gap:8px}
- .boardActions{gap:10px;font-size:.9375rem;justify-content:space-between;width:100%}
+ .boardActions{gap:8px}
  .boardActions .btn{font-size:.9375rem;padding-inline:12px}
+}
+@media(max-width:760px){
+ .boardTop{padding:22px 20px 0}
+ .boardIntro{max-width:none}
+ .boardTop h1{font-size:clamp(2rem,7.8vw,2.5rem)}
+ .boardTop p{font-size:1rem;margin:12px 0 16px;max-width:40ch}
+ .boardScene{display:block;position:relative;width:188px;margin:0 -20px 0 auto}
+ .boardActions .btn{font-size:.875rem;padding-inline:10px;gap:5px}
+}
+@media(min-width:540px) and (max-width:760px){
+ .boardScene{position:absolute;width:35%;margin:0}
+ .boardTop{padding-bottom:22px}
+ .boardTop p{max-width:63%}
+ .boardActions{max-width:66%}
 }
 @media(max-width:385px){
  .boardActions .btn .i{display:none}

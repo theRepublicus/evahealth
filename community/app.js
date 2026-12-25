@@ -57,9 +57,31 @@ function categoryRows(space, posts) {
 async function home() {
   const visit = seq;
   const spaces = info.spaces;
-  M.innerHTML = `<div class="boardTop"><h1>Breast cancer forums</h1>
-    <div class="boardActions"><a href="/community/conversations">All conversations</a>
-    <a class="btn go" href="/community/new">${ic('plus')}Start a conversation</a></div></div>
+  M.innerHTML = `<header class="boardTop">
+    <div class="boardIntro">
+      <h1>Welcome to the <em>Eva community</em></h1>
+      <p>A place to talk about breast cancer, share experiences or just read at your own pace.</p>
+      <div class="boardActions">
+        <a class="btn" href="/community/conversations">Browse posts <span aria-hidden="true">→</span></a>
+        <a class="btn" href="/community/new">${ic('plus')}Ask a question</a>
+      </div>
+    </div>
+    <svg class="boardScene" viewBox="0 0 510 300" aria-hidden="true">
+      <path fill="#fff3e9" d="M69 123q19-30 36 0 31-60 66 0zM378 67q32-56 60 0 20-31 39 0z"/>
+      <circle cx="303" cy="161" r="105" fill="#ffbd63"/>
+      <g stroke="#803d37" stroke-width="4" stroke-linecap="round" fill="none">
+        <path d="M252 148q9 13 18 0m49 0q9 13 18 0m-58 24q15 16 30 0"/>
+      </g>
+      <g fill="#f69062"><ellipse cx="246" cy="169" rx="14" ry="7"/><ellipse cx="342" cy="169" rx="14" ry="7"/></g>
+      <path fill="#ed99a4" d="M30 300Q132 116 325 234Q445 147 510 181V300Z"/>
+      <path fill="#cf5576" d="M0 300Q136 202 304 246Q426 202 510 207V300Z"/>
+      <path fill="#ffda9e" d="M82 300Q132 250 320 237Q222 258 179 300Z"/>
+      <path fill="#93244d" d="M159 300Q364 165 510 235V300Z"/>
+      <g transform="translate(399 249) scale(.82)">${flower(8,'#ffddca','#ffac4f')}</g>
+      <g transform="translate(453 268) scale(.56)">${flower(8,'#ffb9b1','#ffdc87')}</g>
+      <g transform="translate(359 277) scale(.48)">${flower(8,'#ffd9bf','#ffac4f')}</g>
+    </svg>
+  </header>
     <div class="boards">${spaces.map(s => `<section>
       <h2><a href="/community/s/${s.id}">${petal(s.id)}<span>${esc(s.name)}</span>
       <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a></h2>
