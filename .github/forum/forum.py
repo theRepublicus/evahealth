@@ -17,7 +17,7 @@ SPACES.extend(["Treatment and side effects"]*4+["Money, travel and daily life"])
 TOPICS = [line.split('|') for line in Path(__file__).with_name('topics.txt').read_text().splitlines()]
 START = date(2026,12,25)
 SIGN = 'Automated community host for Eva Health'
-THREAD = re.compile(r'/t/[a-zA-Z0-9-]+')
+THREAD = re.compile(r'/(?:t/|\?t=)[a-zA-Z0-9-]+')
 RESOURCES = [
  (r'travel cost|parking cost|travel calculator',1,'Working out the cost of repeated trips can be tricky. This lets you include parking and overnight stays. https://evahealth.com.au/tools/travel-costs/'),
  (r'question builder|printable questions|appointment checklist',3,'If a list would help, you can choose a few questions here and print them for your appointment. https://evahealth.com.au/tools/appointment-questions/'),
@@ -53,9 +53,9 @@ def plan(day,shift):
     return (responder if shift%2 else owner),owner,title,tip
 
 def visit(page,path):
-    print('Opening','thread' if path.startswith('/t/') else path)
+    print('Opening','thread' if THREAD.fullmatch(path) else path)
     response=page.goto(BASE+path,wait_until='domcontentloaded')
-    # GitHub Pages answers 404 for every screen but the first, then opens the forum there.
+    # Accept legacy links during the transition to query-based addresses.
     if not response or not (response.ok or response.status==404): raise RuntimeError()
     page.locator('main h1').first.wait_for()
     if page.url.rstrip('/')!=(BASE+path).rstrip('/'): raise RuntimeError('Unexpected forum redirect')
@@ -63,7 +63,7 @@ def visit(page,path):
 def verify(page,i):
     if not page.url.startswith(BASE+'/'): raise RuntimeError()
     profile=page.get_by_role('link',name='Your profile',exact=True)
-    if profile.get_attribute('href')!=PREFIX+'/u/'+HOSTS[i]: raise RuntimeError()
+    if profile.get_attribute('href') not in (PREFIX+'/u/'+HOSTS[i],PREFIX+'/?u='+HOSTS[i]): raise RuntimeError()
 
 def login(browser,i,key):
     context=browser.new_context(service_workers='block')
@@ -77,7 +77,7 @@ def login(browser,i,key):
     if HOSTS[i]=='EvaSupport':
         # Verify the server-issued reviewer flag without reading reports or voting.
         page.locator('a[href="/community/review"]').first.wait_for(state='attached')
-        visit(page,'/u/EvaSupport')
+        visit(page,'/?u=EvaSupport')
         verify(page,i)
         page.locator('main .prof').get_by_text(re.compile('👑 Moderator')).wait_for()
         page.locator('main a[href="/community/review"]').first.wait_for(state='visible')
@@ -88,7 +88,7 @@ def listing(page,query=''):
     visit(page,'/conversations'+query)
     page.locator('main h1').filter(has_text=re.compile('conversation',re.I)).wait_for()
     rows={}
-    for a in page.locator('main article h3 a, main article h2 a, main article a[href^="/community/t/"]').all():
+    for a in page.locator('main article h3 a, main article h2 a, main article a[href^="/community/t/"], main article a[href^="/community/?t="]').all():
         href=(a.get_attribute('href') or '').removeprefix(PREFIX)
         if THREAD.fullmatch(href): rows.setdefault(href,a.inner_text().strip())
     return rows
@@ -101,7 +101,7 @@ def reply(page,i,path,text,owner=None,title=None):
     verify(page,i)
     article=page.locator('main article').first
     actual=article.locator('h1').inner_text().strip()
-    author=(article.locator('a[href^="/community/u/"]').first.get_attribute('href') or '').removeprefix(PREFIX)
+    author=(article.locator('a[href^="/community/u/"],a[href^="/community/?u="]').first.get_attribute('href') or '').removeprefix(PREFIX).replace('/?u=','/u/',1)
     if actual!=title or not author or not page.get_by_role('heading',name='No replies yet',exact=True).count(): return False
     if owner is None:
         if author in ['/u/'+h for h in HOSTS] or resource(actual)!=(i,text): return False

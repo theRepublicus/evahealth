@@ -241,6 +241,15 @@ def bundle(fallback=False):
  page=page.replace("script-src 'self'",'script-src '+digest(boot)+' '+digest(app)).replace("style-src 'self'",'style-src '+digest(css))
  return page.replace('<!--BOOT-->','<script>'+boot+'</script>').replace('<!--CSS-->','<style>'+css+'</style>').replace('<!--APP-->','<script>'+app+'</script>')
 shell.write_text(bundle())
+# Pages resolves extensionless URLs to matching HTML files. All copies use
+# the same shell and load live data. New links use /community/?t=<id>.
+routes='conversations spaces new saved inbox edit search signin join guidelines comfort privacy review decisions help words questions mine'.split()
+routes+=['s/'+key for key in 'new trials treatment spread after carers daily'.split()]
+routes+=['t/'+key for key in Path('forum-legacy-threads.txt').read_text().split() if re.fullmatch('[a-f0-9-]{36}',key)]
+for route in routes:
+ target=forum/(route+'.html')
+ target.parent.mkdir(exist_ok=True)
+ shutil.copyfile(shell,target)
 (root/'404.html').write_text(bundle(True))
 
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{base+p}</loc></url>\n' for p in sorted(pages))+'</urlset>')
