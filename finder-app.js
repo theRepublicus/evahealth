@@ -2850,14 +2850,24 @@ function filterPanel(){
   menu.onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();menu.open=false;summary.focus()}}
  }
 }
+function sectionBanner(){
+ const profile=section==='profile'
+ const title=book?(profile?'Profile':'Saved trials'):choices[category]
+ const art=book?studyIllustration(profile?3:1):categoryArt()
+ return `<div class="sectionHeading">
+  <div class="sectionBanner vista ${book?'myTrialsHeading':'categoryHeading'}"><h1>${title}</h1><span class="vistaArt" aria-hidden="true">${art}</span></div>
+  ${book?'':'<button id="switchCategory" onclick="switchCat(1-category)"></button>'}
+ </div>`
+}
+function categoryArt(){return studyIllustration(category?2:0,category===1)}
 function showList(initial=false){
  document.body.classList.remove('home');homeRoot=null
  $('#toast').textContent=''
  editingAnswer=null
  mode='list';token++;focused='';updateSaved()
  main.innerHTML=`<section class="wide results">
- ${book?'<div class="myTrialsHeading vista"><h1>'+(section==='profile'?'Profile':'Saved trials')+'</h1><span class="vistaArt" aria-hidden="true">'+studyIllustration(section==='profile'?3:1)+'</span></div>':`
- <div class="categoryHeading"><div class="sectionBanner"><h1></h1><span class="vistaArt" aria-hidden="true"></span></div><button id="switchCategory" onclick="switchCat(1-category)"></button></div>
+ ${sectionBanner()}
+ ${book?'':`
  <div class="searchRow"><label>${icon('search',19)}<input id="query" type="search" enterkeyhint="search" aria-label="Search by treatment, hospital, suburb or trial ID" placeholder="Search trials" value="${esc(term)}" oninput="searchTrials(this.value)" onkeydown="if(event.key==='Enter'&&!event.isComposing){event.preventDefault();revealResults()}"></label>
  <button class="primary" id="refine" onclick="filterPanel()">${icon('filter',18)} <span>Add filters</span></button></div>
  <div class="summaryRow filterActions"><button class="nearButton" id="near" onclick="editInline(originCode()?5:4)"></button>
@@ -3019,7 +3029,7 @@ function draw(inProgress=false){
  const title=$('.categoryHeading h1')
  if(title.textContent!==choices[category]){
   title.textContent=choices[category]
-  $('.categoryHeading .vistaArt').innerHTML=studyIllustration(category?2:0,category===1)
+  $('.categoryHeading .vistaArt').innerHTML=categoryArt()
  }
  const other=choices[1-category]
  $('#switchCategory').textContent='See '+other.toLowerCase()+(ready?' ('+p.filter(s=>s.type===other).length+')':'')
