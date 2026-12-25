@@ -228,7 +228,8 @@ def bundle(fallback=False):
  boot=(forum/'theme.js').read_text()+(forum/'boot.js').read_text()
  app=(forum/'safety.js').read_text()+'\n'+(forum/'app.js').read_text()
  app=re.sub(r'(?m)^[ \t]*//[^\n]*\n','',app)
- css=cssfile.read_text()
+ boot=re.sub(r'(?m)^[ \t]*//[^\n]*\n','',boot)
+ css=re.sub(r'/\*.*?\*/','',cssfile.read_text(),flags=re.S)
  page=markup
  if fallback:
   # Only run the forum on community URLs. Keep a plain error for other paths.

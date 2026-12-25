@@ -20,14 +20,13 @@ function startRead(path) {
 // The forum lives under evahealth.com.au/community. Inside this file, addresses leave that part out.
 const B = '/community', here = () => location.pathname.slice(B.length) || '/';
 if (location.pathname.startsWith('/community/')) {
-startRead('me');
+if (!API || saved.get()) startRead('me');
 // Accept legacy redirect URLs.
 { const to = new URLSearchParams(location.search).get('go'); if (to?.[0] === '/') history.replaceState(0, '', B + to + location.hash); }
 const initialThread = here().match(/^\/t\/([a-z0-9-]+)\/?$/i);
 if (initialThread) startRead('thread/' + initialThread[1]);
 if (here() === '/') {
   startRead('feed');
-  startRead('feed?sort=unanswered');
   if (API && saved.get()) startRead('notices');
 }
 }

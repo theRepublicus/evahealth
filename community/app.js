@@ -50,13 +50,15 @@ const lines = l => `<div class="lines">${l.map(([u, i, t, n]) => `<a href="${B}$
 const hero = c => `<div>${art()}<div class="in">${c}</div></div>`;
 async function home() {
   const visit = seq;
+  $('#hero').innerHTML = me ? '' : hero(`<h1>You don’t have to work it out alone</h1><p>A place for people in Australia affected by breast cancer to ask, share and support each other.</p><div class="acts"><a class="btn go" href="/community/join">Join the community</a><a class="btn txt" href="/community/signin">Sign in</a></div>`);
+  const where = `<section><h2>Where are you right now?</h2><div class="tiles">${info.spaces.map(s => `<a href="/community/s/${s.id}">${petal(s.id)}<b>${esc(s.name)}</b><small>${esc(s.about)}</small></a>`).join('')}<a href="/community/conversations">${ic('grid')}<b>Everything</b><small>All conversations, newest first</small></a></div></section>`;
+  if (!me) M.innerHTML = where + '<div class="sk" role="status" aria-label="Loading conversations"></div>';
   const waiting = call('feed?sort=unanswered').catch(() => null);
   const [d, n] = await Promise.all([call('feed'), me ? call('notices').catch(() => null) : null]);
   const fresh = n ? n.items.filter(x => x.fresh).slice(0, 3) : [], total = fresh.reduce((n, x) => n + x.fresh, 0), shown = [...d.items.filter(p => p.fresh), ...d.items.filter(p => !p.fresh)].slice(0, 7), hi = d.items.filter(p => p.newbie && !p.mine && !shown.includes(p)).slice(0, 3);
-  $('#hero').innerHTML = me ? '' : hero(`<h1>You don’t have to work it out alone</h1><p>A place for people in Australia affected by breast cancer to ask, share and support each other.</p><div class="acts"><a class="btn go" href="/community/join">Join the community</a><a class="btn txt" href="/community/signin">Sign in</a></div>`);
   const latest = `<section><div class="hd"><h2>Latest conversations</h2><a class="btn txt" href="/community/conversations">See all</a></div><div id="list">${shown.map(p => row(p)).join('') || empty('Start the first conversation', 'Ask something, or share what today was like.', '<a class="btn go" href="/community/new">Write a post</a>')}</div></section>`;
-  const where = `<section><h2>Where are you right now?</h2><div class="tiles">${info.spaces.map(s => `<a href="/community/s/${s.id}">${petal(s.id)}<b>${esc(s.name)}</b><small>${esc(s.about)}</small></a>`).join('')}<a href="/community/conversations">${ic('grid')}<b>Everything</b><small>All conversations, newest first</small></a></div></section>`;
-  M.innerHTML = (me ? `<div class="ban">${art()}<h1>Hello, ${esc(me.name)}</h1><p>${fresh.length ? `<a href="/community/inbox">${plural(total, 'new reply')} in ${plural(fresh.length, 'conversation')}</a>` : 'It’s good to see you.'}</p></div><a class="btn prompt" href="/community/new">${av(me.name, '', me.look)}What's on your mind?</a>${latest}${where}` : where + latest);
+  if (me) M.innerHTML = `<div class="ban">${art()}<h1>Hello, ${esc(me.name)}</h1><p>${fresh.length ? `<a href="/community/inbox">${plural(total, 'new reply')} in ${plural(fresh.length, 'conversation')}</a>` : 'It’s good to see you.'}</p></div><a class="btn prompt" href="/community/new">${av(me.name, '', me.look)}What's on your mind?</a>${latest}${where}`;
+  else M.querySelector('.sk').outerHTML = latest;
   waiting.then(un => {
     if (un && visit === seq) $('#rail').insertAdjacentHTML('afterbegin', helpful('Waiting for a reply', un.items.filter(x => !shown.some(y => y.id === x.id)).slice(0, 3)));
   });
@@ -209,7 +211,22 @@ document.addEventListener('click', async e => {
 document.addEventListener('keydown', e => { const m = e.key === 'Escape' && $('.more[open]'); if (m) { m.open = false; m.firstElementChild.focus(); } });
 addEventListener('popstate', () => { if (here() + location.search !== last) route('back'); });
 // Phone lines, word meanings and the rules must still show when our own service is down.
-refresh().then(() => { if (!seq) return route(true); }).finally(() => pending.clear()).catch(e => { chrome(here(), ''); const x = here().slice(1); if (['guidelines', 'privacy'].includes(x)) V[x](); else M.innerHTML = empty('Sorry', esc(e.message), '<button class="go" data-retry>Try again</button>', 'h1'); });
+// The public landing page and thread only need space labels. Never assume
+// a signed-in identity. All other routes use the live account metadata.
+async function openForum() {
+  const guest = API && !saved.get() && (here() === '/' || /^\/t\//.test(here()));
+  if (guest) {
+    info.spaces = [["new", "Newly diagnosed", "First weeks, first questions"], ["trials", "Clinical trials", "Finding, joining and asking about studies"], ["treatment", "Treatment and side effects", "Chemo, surgery, radiation, hormones"], ["spread", "Cancer that has spread", "Living with metastatic breast cancer"], ["after", "Life after treatment", "Work, body, fear of it coming back"], ["carers", "Family and carers", "For the people alongside"], ["daily", "Money, travel and daily life", "The practical side"]].map(([id,name,about]) => ({id,name,about}));
+    info.roles = ['', 'Living with breast cancer', 'Finished treatment', 'Family or carer', 'Waiting for results'];
+  } else {
+    await refresh();
+  }
+  if (!seq) await route(true);
+  if (guest && seq === 1) {
+    send('me').then(data => { if (seq === 1 && !data.me) info = data; }).catch(() => {});
+  }
+}
+openForum().finally(() => pending.clear()).catch(e => { chrome(here(), ''); const x = here().slice(1); if (['guidelines', 'privacy'].includes(x)) V[x](); else M.innerHTML = empty('Sorry', esc(e.message), '<button class="go" data-retry>Try again</button>', 'h1'); });
 
 // Says what is missing beside the field, in our own words, instead of the browser's bubble.
 const NEED = { space: 'Choose a space so the right people see this.', title: 'Give it a title of at least 10 characters.', body: 'Write a few words first.', name: 'Choose a username of 3 to 24 letters, numbers, hyphens or underscores.', agree: 'Please tick the box to join.', key: 'Enter your sign-in key.', q: 'Write a question first.' };
