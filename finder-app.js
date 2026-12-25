@@ -1731,7 +1731,7 @@ function brief(ids){
  button.disabled=true;note.textContent='Preparing your PDF…'
  const labels=[...modal.querySelectorAll('[name=answer]:checked')].map(x=>(sharedFields[x.value]||quiz[+x.value][0])+' · '+answerName(+x.value))
  try{
- if(!window.downloadReal)await new Promise((resolve,reject)=>{const el=document.createElement('script');el.src='./pdf-tools.js?v=anzctr1';el.onload=resolve;el.onerror=reject;document.body.append(el)})
+ if(!window.downloadReal)await new Promise((resolve,reject)=>{const el=document.createElement('script');el.src='./pdf-tools.js?v=e87d3927';el.onload=resolve;el.onerror=reject;document.body.append(el)})
  await Promise.all(picked.map(fullRecord))
  await downloadReal(picked,labels,sites)
  note.textContent='PDF ready. Check your downloads.'
