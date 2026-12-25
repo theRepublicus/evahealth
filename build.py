@@ -308,6 +308,8 @@ for route in routes:
 
 from chinese import publish_chinese
 publish_chinese(write,pages,base,rows,all_states,stamp)
+from trial_links import publish_trial_links
+publish_trial_links(root,rows)
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{base+p}</loc></url>\n' for p in sorted(pages))+'</urlset>')
 write('robots.txt','User-agent: *\nAllow: /\n\nSitemap: '+base+'/sitemap.xml\n')
 write('llms.txt',f'''# Eva Health
