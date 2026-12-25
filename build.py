@@ -197,6 +197,8 @@ terms=Path('patient.js').read_text().split('const patientTerms=')[1].split('let 
 helpjs=dropdown()+'(()=>{const patientTerms='+terms+Path('word-help.js').read_text()+'\nenableWordHelp(document.querySelector("main"))})()'
 (root/'public-words.js').write_text(helpjs)
 wordversion=hashlib.sha256(helpjs.encode()).hexdigest()[:12]
+from patient_answers import publish as publish_answers
+publish_answers(page,write,root,rows,stamp,pretty,all_states,base)
 for pagefile in root.glob('**/index.html'):
  if pagefile in (root/'index.html',root/'hospitals/index.html'):continue
  content=pagefile.read_text().replace('</head>',f'<script defer src="/public-words.js?v={wordversion}"></script></head>',1)
@@ -321,6 +323,7 @@ Count each study once per state. Do not sum state totals across Australia. Local
 - [Simplified Chinese]({base}/zh/) and [Traditional Chinese]({base}/zh-hant/) include translated briefs. Check each review label and compare with English.
 
 ## Public resources
+- [Patient questions]({base}/questions/) · [Trial footprint]({base}/research/trial-footprint/) · [Study-level CSV]({base}/research/trial-footprint/studies.csv)
 - [Australian support directory]({base}/resources/) · [Structured sources]({base}/resources/resources.json)
 - [State of breast cancer treatment in Australia]({base}/research/state-of-breast-cancer/) · [Markdown]({base}/research/state-of-breast-cancer/report.md) · [JSON with section sources]({base}/research/state-of-breast-cancer/report.json)
 - Use the dated source links for each claim. Check trial availability with the registry. Study results alone do not establish Australian approval, funding or individual suitability.

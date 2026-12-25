@@ -17,6 +17,7 @@ Count each study once per state. Do not sum state totals across Australia. Local
 - [Simplified Chinese](https://evahealth.com.au/zh/) and [Traditional Chinese](https://evahealth.com.au/zh-hant/) include translated briefs. Check each review label and compare with English.
 
 ## Public resources
+- [Patient questions](https://evahealth.com.au/questions/) · [Trial footprint](https://evahealth.com.au/research/trial-footprint/) · [Study-level CSV](https://evahealth.com.au/research/trial-footprint/studies.csv)
 - [Australian support directory](https://evahealth.com.au/resources/) · [Structured sources](https://evahealth.com.au/resources/resources.json)
 - [State of breast cancer treatment in Australia](https://evahealth.com.au/research/state-of-breast-cancer/) · [Markdown](https://evahealth.com.au/research/state-of-breast-cancer/report.md) · [JSON with section sources](https://evahealth.com.au/research/state-of-breast-cancer/report.json)
 - Use the dated source links for each claim. Check trial availability with the registry. Study results alone do not establish Australian approval, funding or individual suitability.

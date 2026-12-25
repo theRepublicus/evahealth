@@ -1,6 +1,8 @@
 function mountEvaBrowse(host,forum=false){
  if(!host||host.querySelector('#evaBrowse'))return
  const groups=EVA_LINKS
+ groups[0].push(["/questions/","Patient questions"])
+ groups[1].unshift(["/research/trial-footprint/","Australian trial footprint"])
  const el=document.createElement('div')
  el.id='evaBrowse'
  const links=group=>group.map(([href,title])=>'<a href="'+href+'"'+(location.pathname===href?' aria-current="page"':'')+'>'+title+'</a>').join('')
