@@ -263,8 +263,8 @@ def bundle(fallback=False):
  page=markup
  if fallback:
   # Only run the forum on community URLs. Keep a plain error for other paths.
-  app="if(location.pathname.startsWith('/community/')){document.body.replaceChildren(document.querySelector('template').content);(()=>{\n"+app+"\n})()}else{document.title='Page not found | Eva'}"
-  error='<main id="missing"><h1>We can’t find that page</h1><p>It may have moved.</p><a href="/">Go to Eva</a> · <a href="/community/">Community forum</a></main>'
+  app="if(location.pathname.startsWith('/community/')){document.body.replaceChildren(document.querySelector('template').content);(()=>{\n"+app+"\n})()}else{document.title='Page not found | Eva';"+dropdown(True)+"}"
+  error='<main id="missing"><header><span class="verifyNav"></span></header><h1>We can’t find that page</h1><p>It may have moved.</p><a href="/">Go to Eva</a> · <a href="/community/">Community forum</a></main>'
   page=page.replace('<body>','<body>'+error+'<template>').replace('<!--APP-->','</template><!--APP-->')
   css+='\n#missing{max-width:38rem;margin:20vh auto;padding:24px}'
  app=compact_js(app)
