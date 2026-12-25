@@ -1499,10 +1499,17 @@ body #saveSearch:disabled{opacity:.6}
  body>header nav.siteNav.finderNav>a{padding:0 4px}
 }
 /* Keep the listing status attached to the title when the hospital changes. */
-.trial .titleBlock{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;min-width:0;flex:1}
-.trial .titleBlock h3{min-width:0;flex:1 1 235px}
-.trial .titleBlock .listing{display:inline-flex;align-items:center;font-size:13px;line-height:1.3;color:var(--muted);max-width:100%}
-.trial .titleBlock .statusTick{min-height:30px;padding:4px 8px;font-size:13px}
+.trial .titleBlock{display:flex;align-items:flex-start;gap:6px;min-width:0;flex:1}
+.trial .titleBlock h3{min-width:0;flex:0 1 auto;overflow-wrap:anywhere}
+.trial .titleBlock .listing{flex:none;margin:-6px -6px -6px 0}
+.trial .titleBlock .statusTick{width:36px;height:36px;padding:0;background:transparent;color:#64606a;border-radius:50%}
+.trial .titleBlock .confirmed .statusTick{color:#086742}
+.trial .titleBlock .statusTick:is(:hover,:focus-visible){background:#f4efed}
+.trial .titleBlock .statusTick:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+@media(pointer:coarse){
+ .trial .titleBlock .listing{margin:-10px -10px -10px 0}
+ .trial .titleBlock .statusTick{width:44px;height:44px}
+}
 .trial .cardExtras{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
 body .cards .trial .copy .studyHeading{margin:0 0 4px}
 body .cards .trial .copy .locationStrip{margin:0;min-height:36px}
@@ -1989,7 +1996,7 @@ form:focus-within{box-shadow:0 0 0 4px #a51f5022,0 12px 28px #6e214619}
  matchMedia('(max-width:960px)').addEventListener('change',()=>dismiss(null))
  mountEvaBrowse(document.querySelector('.resourceMenu')||document.querySelector('header nav.siteNav,header .verifyNav'))
 })()
-})();</script><script defer src="/explore.js"></script><script data-app="./finder-app.js?v=b75df81703d14794">// Paint the homepage before loading matching, postcode data and the trial snapshot.
+})();</script><script defer src="/explore.js"></script><script data-app="./finder-app.js?v=b020ae0494190119">// Paint the homepage before loading matching, postcode data and the trial snapshot.
 (()=>{
  const src=document.currentScript.dataset.app
  const home=/\/(index\.html)?$/.test(location.pathname)&&!location.hash

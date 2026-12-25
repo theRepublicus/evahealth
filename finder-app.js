@@ -1172,7 +1172,7 @@ setInterval(()=>{
  })
 },5500)
 function listingTitle(s,first){
- return `<div class="titleBlock"><h3 class="trialTitle"><button class="openTitle" aria-label="View study · ${esc(s.name)}" onclick="openTrial('${s.id}')"></button>${medicalText(s.name,true)}</h3>${first||isANZ(s.id)?listingBadge(s.id,first):''}</div>`
+ return `<div class="titleBlock"><h3 class="trialTitle"><button class="openTitle" aria-label="View study · ${esc(s.name)}" onclick="openTrial('${s.id}')"></button>${medicalText(s.name,true)}</h3>${first||isANZ(s.id)?listingBadge(s.id,first,true):''}</div>`
 }
 function studyRow(s,sites,first,index){
  return `<article class="trial scanRow" data-study="${s.id}">
@@ -2330,17 +2330,20 @@ let limOnly=!!opened.verified
 function seal(verified){
  return `<svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.8" stroke="currentColor" stroke-width="1.5" fill="${verified?'currentColor':'none'}"/><path d="m5.9 10.1 2.7 2.7 5.6-5.6" fill="none" stroke="${verified?'white':'currentColor'}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>`
 }
-function listingBadge(id,displayedSite=null){
- if(isANZ(id))return '<span class="listing">ANZCTR · Site unconfirmed</span>'
+function listingBadge(id,displayedSite=null,onCard=!!displayedSite){
+ const anz=isANZ(id)
+ if(anz&&!onCard)return '<span class="listing">ANZCTR · Site unconfirmed</span>'
  const study=findStudy(id)
- const site=displayedSite||selected(study)
- const yes=verifiedSite(study,site)
- const detail=site.review
- if(detail?.confirmed||detail&&!detail.available)return '<span class="listing">'+esc(detail.label)+'</span>'
- const label=yes?'Verified listing':'Registry listing'
- const note=yes?'The Kinghorn Cancer Centre has confirmed this listing. Ask its team about current openings.':'Eva hasn’t confirmed whether this site is recruiting. Select Request status on the study page to ask Eva to check.'
- return `<span class="listing ${yes?'confirmed':''}"><button class="statusTick" aria-label="${label}" aria-describedby="tip-${id}" aria-expanded="false" onclick="toggleTip(this)">${seal(yes)}${label}</button>
- <span popover="manual" class="tickTip" id="tip-${id}"><strong>${label}</strong>${note}${yes?'':'<a href="https://clinicaltrials.gov/study/'+id+'" target="_blank" rel="noreferrer">View registry listing</a>'}</span></span>`
+ const site=displayedSite||(!anz&&selected(study))
+ const detail=site?.review
+ const yes=!anz&&verifiedSite(study,site)
+ const status=detail?.confirmed||detail&&!detail.available
+ if(status&&!onCard)return '<span class="listing">'+esc(detail.label)+'</span>'
+ const label=anz?'ANZCTR · Site unconfirmed':status?detail.label:yes?'Verified listing':'Registry listing'
+ const note=anz?'ANZCTR lists this study. The site has not confirmed available places.':status?detail.note:yes?'The Kinghorn Cancer Centre has confirmed this listing. Ask its team about current openings.':'Eva hasn’t confirmed whether this site is recruiting. Select Request status on the study page to ask Eva to check.'
+ const link=anz||status||yes?'':'<a href="https://clinicaltrials.gov/study/'+id+'" target="_blank" rel="noreferrer">View registry listing</a>'
+ return `<span class="listing ${yes?'confirmed':''}"><button class="statusTick" aria-label="${esc(label)}" aria-describedby="tip-${id}" aria-expanded="false" onclick="toggleTip(this)">${seal(yes)}${onCard?'':esc(label)}</button>
+ <span popover="manual" class="tickTip" id="tip-${id}"><strong>${esc(label)}</strong>${esc(note)}${link}</span></span>`
 }
 function positionTip(tip){
  const rect=tip.previousElementSibling.getBoundingClientRect()

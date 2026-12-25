@@ -418,7 +418,7 @@ setInterval(()=>{
  })
 },5500)
 function listingTitle(s,first){
- return `<div class="titleBlock"><h3 class="trialTitle"><button class="openTitle" aria-label="View study · ${esc(s.name)}" onclick="openTrial('${s.id}')"></button>${medicalText(s.name,true)}</h3>${first||isANZ(s.id)?listingBadge(s.id,first):''}</div>`
+ return `<div class="titleBlock"><h3 class="trialTitle"><button class="openTitle" aria-label="View study · ${esc(s.name)}" onclick="openTrial('${s.id}')"></button>${medicalText(s.name,true)}</h3>${first||isANZ(s.id)?listingBadge(s.id,first,true):''}</div>`
 }
 function studyRow(s,sites,first,index){
  return `<article class="trial scanRow" data-study="${s.id}">
