@@ -1,6 +1,6 @@
 // English A4 handout for the treating clinician. Generate entirely in the browser.
 async function appointmentPDF(studies,sites,shared,includeChecks){
- const {PDFDocument,StandardFonts,rgb}=PDFLib
+ const {PDFDocument,StandardFonts,rgb,degrees}=PDFLib
  const doc=await PDFDocument.create()
  doc.setTitle('Breast cancer trials | Oncology appointment')
  const normal=await doc.embedFont(StandardFonts.Helvetica),bold=await doc.embedFont(StandardFonts.HelveticaBold)
@@ -77,10 +77,21 @@ async function appointmentPDF(studies,sites,shared,includeChecks){
  let size=11
  while(size>=9&&layout(size,false)>704)size-=.25
  if(size<9)throw Error('page-full')
- rect(25,22,32,3,berry)
- text('eva',25,30,22,bold,berry)
- text('ONCOLOGY APPOINTMENT',79,39,9,bold,dim)
- text(new Date().toLocaleDateString('en-AU',{day:'numeric',month:'long',year:'numeric'}),460,39,10,normal,dim)
+ // Match the Eva flower in favicon.svg. Draw at print resolution without network requests.
+ const wordmark=await doc.embedFont(StandardFonts.TimesRomanBold)
+ function logo(x,centre,height){
+  const unit=height/44, cx=x+height/2, cy=H-centre
+  for(let i=0;i<8;i++){
+   const angle=i*Math.PI/4
+   p.drawEllipse({x:cx-11*unit*Math.sin(angle),y:cy+11*unit*Math.cos(angle),
+    xScale:6.1*unit,yScale:11*unit,rotate:degrees(i*45),color:rgb(241/255,91/255,114/255)})
+  }
+  p.drawCircle({x:cx,y:cy,size:5*unit,color:rgb(1,191/255,100/255)})
+  p.drawText('eva',{x:x+height*1.18,y:cy-height*.26,size:height*1.13,font:wordmark,color:ink})
+ }
+ logo(25,36,25)
+ text('ONCOLOGY APPOINTMENT',109,31,9,bold,dim)
+ text(new Date().toLocaleDateString('en-AU',{day:'numeric',month:'long',year:'numeric'}),460,31,10,normal,dim)
  text('Breast cancer trials to discuss',25,59,22,bold)
  rect(25,96,545,25,ink)
  for(const [label,x] of [['Study and site',33],['Key eligibility criteria',198],[includeChecks?'Answer check':'Review',460]])text(label,x,103,10,bold,rgb(1,1,1))
@@ -97,7 +108,9 @@ async function appointmentPDF(studies,sites,shared,includeChecks){
  rect(25,773,545,42,rgb(1,.92,.94))
  rect(25,773,4,42,berry)
  const footer='Compared on evahealth.com.au, a free comparison app for breast cancer clinical trials.'
- text(footer,(W-bold.widthOfTextAtSize(footer,10.8))/2,788,10.8,bold,berry)
+ logo(40,794,19)
+ const footerSize=Math.min(10.8,445/bold.widthOfTextAtSize(footer,1))
+ text(footer,109,788,footerSize,bold,berry)
  const a=document.createElement('a')
  a.href=URL.createObjectURL(new Blob([await doc.save()],{type:'application/pdf'}))
  a.download='Eva-appointment.pdf';a.click()

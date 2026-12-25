@@ -58,6 +58,7 @@ with sync_playwright() as play,tempfile.TemporaryDirectory() as tmp:
    if not which('pdftotext'):return ''
    text=subprocess.check_output(['pdftotext','-layout',str(path),'-']).decode()
    assert text.count('\f')==1 and 'Compared on evahealth.com.au, a free comparison app for breast cancer clinical trials.' in text
+   assert sum('eva' in line.split() for line in text.splitlines()) == 2
    return text
   text=pdf('four')
   if text:
