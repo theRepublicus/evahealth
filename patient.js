@@ -89,7 +89,7 @@ const schedule={
 function facts(s){
  const timing=s.current&&schedule[s.id]||[]
  const data=s.current&&detailsById[s.id]||[]
- return [['Who it’s for',audience(s)],['Study plan',s.takeaways?.participation||s.blurb+(data[1]&&s.id!=='NCT05417516'?' '+data[1]:'')],['Visits',timing[0]||'Ask how often you would attend and which visits can happen closer to home.'],['Duration',timing[1]||data[2]||'Ask about the study length and follow-up schedule.'],['Costs','Ask about out-of-pocket costs and travel reimbursement.'],['Current treatment','Ask your cancer doctor whether your treatment would need to change.']]
+ return [['Who it’s for',audience(s)],['Study plan',s.takeaways?.participation||s.blurb+(data[1]&&s.id!=='NCT05417516'?' '+data[1]:'')],['Visits',timing[0]||'Ask how often you would need to attend.'],['Duration',timing[1]||data[2]||'Ask about the study length and follow-up schedule.'],['Costs','Ask about out-of-pocket costs and travel reimbursement.'],['Current treatment','Ask your cancer doctor whether your treatment would need to change.']]
 }
 function readable(x){return x==='HER2'?x:x==='Disease extent'?'stage':x.toLowerCase()}
 function evidence(s){
@@ -525,7 +525,7 @@ function enquiry(id){
  const result=checkResults(s)
  const topics=result.rows.filter(r=>!result.matches.includes(r)).map(r=>r[1])
  const ask=topics.length?'Could you confirm the requirements for '+topics.join(', ')+'? ':''
- const message=`Hello, I’m interested in study ${id} at ${place}. Is the breast cancer group open here? ${ask}${s.takeaways?.ask||'Could you tell me how often I would need to visit?'} ${localQuestion(s)} How can I apply and do I need a referral?`
+ const message=`Hello, I’m interested in study ${id} at ${place}. Is the breast cancer group open here? ${ask}${s.takeaways?.ask||'Could you tell me how often I would need to visit?'}${accessFor(s)?" "+localQuestion(s):""} How can I apply and do I need a referral?`
  popup(`<div class="enquiry"><div class="kicker">Study ${id}</div><h2>Contact the study team</h2>
  <strong>${esc(place)}</strong>
  <p>Ask if this hospital has places open. Contacting the team doesn’t sign you up.</p>

@@ -1,7 +1,7 @@
 <!doctype html><html lang="en-AU"><head><meta charset="utf-8"><link rel="icon" sizes="32x32" href="./favicon.png"><link rel="icon" type="image/svg+xml" sizes="any" href="./favicon.svg"><link rel="apple-touch-icon" href="./apple-touch-icon.png"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Saved trials · Eva</title>
 
 
-<link rel="preload" as="script" fetchpriority="high" href="./finder-app.js?v=9969176c1b6b2a4f"><style>
+<link rel="preload" as="script" fetchpriority="high" href="./finder-app.js?v=7d363acf0c501a12"><style>
 
 
 *{box-sizing:border-box}body{margin:0;background:#fffbf6;color:#381933;font:16px/1.5 DM,Arial,sans-serif;--berry:#a33458;--pink:#eb5870;--line:#eadbd7}button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0;font-weight:550}button,a{transition:.18s}button:hover,a{color:var(--berry)}button:focus-visible,a:focus-visible{outline:3px solid #9350a0;outline-offset:4px}svg{flex:none;vertical-align:middle}header,nav,.row,.logo,.pill,.option,.inline,.match,footer{display:flex;align-items:center}header,footer,.row{justify-content:space-between}header{height:96px;border-bottom:1px solid var(--line);padding:0 6%;font-size:15px}nav{gap:34px}.logo{font:550 52px/.9 Fraunces;letter-spacing:-4px;gap:7px;padding-bottom:9px}.logo svg{margin-top:11px}.brand{margin-left:25px;border-left:1px solid #ddcfcd;padding:4px 0 4px 24px;font-weight:550}.pill,.primary{border-radius:100px;padding:12px 21px;gap:9px;border:1px solid #d7c5c7}.pill:hover,.option:hover{border-color:var(--pink);background:#fff2f2}.inline{gap:8px}main,footer{width:min(86%,1170px);margin:auto}main{min-height:calc(100svh - 181px);display:grid;align-items:center;padding:52px 0 64px;gap:6%;grid-template-columns:48% 46%}h1,h2,h3{font:450 clamp(40px,3.85vw,56px)/1.09 Fraunces;letter-spacing:-.045em;margin:26px 0 16px;text-wrap:balance}h2{font-size:34px}h3{font-size:26px}em{font-style:normal;color:#be3f5e}.meter{display:flex;gap:6px;width:172px}.meter i{background:#f2dedc;height:6px;flex:1;border-radius:8px}.meter .on{background:var(--pink)}.step{font-size:14px;gap:16px;color:#883953;font-weight:650}.help{font-size:15px;color:#704f60;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#cdb6bb}.options{display:grid;gap:12px;margin:30px 0 22px}.option{border-radius:18px;border:1px solid #e6d6d6;background:#fff;padding:13px 22px 13px 16px;gap:17px;text-align:left;font-size:18px;min-height:73px;box-shadow:0 3px 0 #56273906}.option:hover{transform:translateY(-2px)}.option>svg:last-child{margin-left:auto}.icon{display:grid;place-items:center;width:45px;height:45px;border-radius:50%;flex:none}.option.selected{border-color:var(--berry);background:#ffe9ee}.art{position:relative;margin-top:-28px}.art>svg{width:100%;display:block}.match{position:relative;background:white;margin:-15% auto 0;width:83%;border-radius:23px;padding:22px 23px;gap:16px;box-shadow:0 10px 36px #68283d17,0 2px 6px #68283d08;text-align:left;font-size:20px;line-height:1.4;font-weight:650}.match small{display:block;font-size:14px;font-weight:450;color:#775e6d;margin-top:3px}.arrow,.primary{background:#431d3c;color:white}.arrow{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:50%;margin-left:auto}.match:hover .arrow,.primary:hover{background:var(--berry);color:white}.match:hover{transform:translateY(-3px)}.match .icon{background:#ffedf0;color:#bc395a;width:52px;height:52px}.muted,footer{font-size:14px;color:#735e6b}footer{border-top:1px solid var(--line);min-height:85px;gap:14px}footer button{text-decoration:underline;text-underline-offset:3px}.sub{gap:18px}.sub:empty{display:none}.sub button{font-size:15px}.sub .right{margin-left:auto;color:var(--berry)}.notice,.why{background:#fbecee;padding:14px 18px;border-radius:15px;margin:16px 0;font-size:15px}.wide{grid-column:1/-1;width:min(800px,100%);margin:auto}article,dialog{background:white;border:1px solid var(--line);border-radius:24px;padding:26px;margin:18px 0}article h3{margin:10px 0}article .row,.wide>.row{gap:12px;flex-wrap:wrap}p{margin:12px 0 18px}.primary{border:0;display:inline-flex;align-items:center}dialog{margin:auto;max-width:min(94%,550px);max-height:90svh;color:inherit;padding:32px}dialog::backdrop{background:#32102666}dialog h2{margin-top:12px}.close{float:right}.edit{padding:16px 0;border-bottom:1px solid var(--line);width:100%;text-align:left}.edit span{display:block;color:var(--berry)}.edit svg{float:right}.status{color:#246852;font-weight:600;font-size:14px}.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.mobile{display:none}h1:focus{outline:none}
@@ -1712,7 +1712,19 @@ form:focus-within{box-shadow:0 0 0 4px #a51f5022,0 12px 28px #6e214619}
 .routes strong{display:block}
 #teletrials a{color:#905;text-decoration:underline}
 @media(max-width:750px){#teletrials .wrap{grid-template-columns:1fr;gap:24px}#teletrials .routes{padding:4px 16px}.routes div{gap:12px}}
+ .resourceNav{display:flex;justify-content:flex-start;gap:24px;margin-top:8px;flex-wrap:wrap}
+@media(max-width:750px),(max-aspect-ratio:1/1){.resourceNav{justify-content:center}}
+.resourceNav button{font:inherit;font-size:15px;font-weight:600;color:#642440;min-height:46px;padding:0 4px;background:none;border:0;cursor:pointer}
+.resourceNav button:hover,.resourceGroups a:hover{text-decoration:underline}
+.resourceGroups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;padding:40px 0}
+.resourceGroups section{padding:clamp(18px,3vw,36px);border-radius:24px;background:#fff0e5;scroll-margin-top:96px}
+.resourceGroups section+section{background:#f8ebf1}
+.resourceGroups h2{font-size:clamp(28px,3vw,38px);line-height:1.15;margin:0 0 18px}
+.resourceGroups a{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid #54213422;padding:14px 0;min-height:48px;font-size:17px;line-height:1.35;color:#391c32;font-weight:550}
+.resourceGroups a:after{content:"→";color:#922449}
+@media(max-width:750px){.resourceGroups{grid-template-columns:1fr;gap:16px;padding:24px 0}.resourceGroups a{font-size:16px}}
 </style>
+
 <div class=hero><svg class="art" viewBox="0 0 760 540" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
 <defs>
 <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#ffdfdc"/><stop offset=".58" stop-color="#ffcd97"/><stop offset="1" stop-color="#ffa281"/></linearGradient>
@@ -1745,6 +1757,7 @@ form:focus-within{box-shadow:0 0 0 4px #a51f5022,0 12px 28px #6e214619}
 <p>Find studies at Australian hospitals. No account needed.</p>
 <div id=start><form id=search novalidate><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="10" r="3"/><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/></svg><input id=postcode aria-describedby="error" required inputmode=numeric maxlength=4 autocomplete=postal-code aria-label="Australian postcode" placeholder="Your postcode"><button class=cta>Find trials <span aria-hidden=true>→</span></button></form><div id=error role=alert></div><button class=browse id=any>Browse across Australia</button><span class=note>Your postcode stays on this device.</span></div>
 <div id=travel hidden><h2 tabindex="-1" id=ask>How far can you travel?</h2><div class=radii id=ranges></div><button class=link id=change>Change postcode</button></div>
+<div class="resourceNav" role="navigation" aria-label="Explore Eva"><button onclick="jumpHome('userTools')">Tools for users ↓</button><button onclick="jumpHome('researchHub')">Research ↓</button></div>
 </div></div>
 <button id=explore><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></span>Explore studies</button>
 </div>
@@ -1759,6 +1772,25 @@ form:focus-within{box-shadow:0 0 0 4px #a51f5022,0 12px 28px #6e214619}
  </div>
 </section>
 <section class=wrap id=results><div class=flex><h2 tabindex="-1" id=heading>Explore studies</h2><div class=toggle><button id=tx aria-pressed=true>New treatments</button><button id=rs aria-pressed=false>General research</button></div></div><p class=sub id=scope aria-live="polite"></p><p class=sub><a href="/anzctr/">ANZCTR</a> and ClinicalTrials.gov · <a href="/sources/">Our sources</a></p><div class=grid id=cards></div><button class="pill more" id=more></button></section>
+<!--DIRECTORY--><div class="wrap resourceGroups">
+<section id="userTools" tabindex="-1" aria-labelledby="toolsLabel">
+<h2 id="toolsLabel">Tools for users</h2>
+<a href="/tools/breast-screening/">Find free breast screening</a>
+<a href="/tools/pathology-report/">Understand a pathology report</a>
+<a href="/tools/care-finder/">Find a breast cancer care team</a>
+<a href="/tools/appointment-questions/">Prepare questions for your doctor</a>
+<a href="/tools/travel-costs/">Estimate trial travel costs</a>
+<a href="/resources/">Find breast cancer support</a>
+</section>
+<section id="researchHub" tabindex="-1" aria-labelledby="researchLabel">
+<h2 id="researchLabel">Research</h2>
+<a href="/tools/breast-cancer-statistics/">Compare breast cancer rates by age</a>
+<a href="/tools/trial-access/">Explore trial access by state</a>
+<a href="/research/state-of-breast-cancer/">See where treatment is heading</a>
+<a href="/treatments/">Explore new treatment trials</a>
+<a href="/research/">Browse other breast cancer studies</a>
+<a href="/anzctr/">Search Australian trial registrations</a>
+</section></div><!--DIRECTORY-->
 <section id="how" tabindex="-1" aria-labelledby="tourHeading">
  <div class="pin">
   <div class="wrap tourLayout">
@@ -1809,15 +1841,6 @@ form:focus-within{box-shadow:0 0 0 4px #a51f5022,0 12px 28px #6e214619}
 <div><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="m16 10 6-4v12l-6-4z"/></svg><span><strong>By phone or video</strong>You may be able to have follow-ups from home.</span></div>
 <div><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span><strong>At the main hospital</strong>Screening or treatment may still mean a trip.</span></div>
 </div></div></section>
-<section class="wrap"><h2 class="readingTitle">Patient resources</h2><div class="reading">
-<a href="/resources/">Find breast cancer support →</a>
-<a href="/research/state-of-breast-cancer/">Where treatment is heading →</a>
-<a href="/tools/travel-costs/">Estimate trial travel costs →</a>
-<a href="/tools/care-finder/">Find your breast cancer care team →</a>
-<a href="/tools/breast-screening/">Find free breast screening →</a>
-<a href="/tools/breast-cancer-statistics/">Compare breast cancer rates by age →</a>
-<a href="/tools/trial-access/">Explore trial access by state →</a>
-<a href="/tools/appointment-questions/">Prepare questions for your cancer doctor →</a></div></section>
 <section class="wrap" id="guides"><h2>Breast cancer trial guides</h2><div class="reading"><a href="./guides/triple-negative/">Triple-negative breast cancer →</a><a href="./guides/her2/">HER2-positive and HER2-negative →</a><a href="./guides/metastatic/">Breast cancer that has spread →</a><a href="./guides/after-surgery/">After breast cancer surgery →</a><a href="./guides/travel/">Finding trials near home →</a><a href="./guides/referrals/">Asking for a referral →</a></div></section><section class="wrap" id="cities"><h2>Trials by city</h2><div class="reading"><a href="./cities/sydney/">Sydney →</a><a href="./cities/melbourne/">Melbourne →</a><a href="./cities/brisbane/">Brisbane →</a><a href="./cities/perth/">Perth →</a><a href="./cities/adelaide/">Adelaide →</a><a href="./cities/hobart/">Hobart →</a><a href="./cities/canberra/">Canberra →</a><a href="./cities/darwin/">Darwin →</a><a href="./cities/">All Australian cities →</a></div></section>
 <section class=wrap id=questions tabindex="-1" aria-labelledby="faqHeading">
 <div class="faqTitle"><h2 id="faqHeading">Common questions</h2><div id="faqArt" aria-hidden="true"></div></div>
@@ -1848,7 +1871,7 @@ form:focus-within{box-shadow:0 0 0 4px #a51f5022,0 12px 28px #6e214619}
  </div>
 </footer>
 
-<dialog></dialog><div id="toast" role="status"></div><script data-app="./finder-app.js?v=9969176c1b6b2a4f">// Paint the homepage before loading matching, postcode data and the trial snapshot.
+<dialog></dialog><div id="toast" role="status"></div><script data-app="./finder-app.js?v=7d363acf0c501a12">// Paint the homepage before loading matching, postcode data and the trial snapshot.
 (()=>{
  const src=document.currentScript.dataset.app
  const home=/\/(index\.html)?$/.test(location.pathname)&&!location.hash

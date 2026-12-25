@@ -683,7 +683,6 @@ for(const event of ['scroll','resize'])window.addEventListener(event,()=>{
 // Only reviewed, version-matched studies qualify. A regional site is not evidence of a teletrial.
 // Satellite records require a named primary site and active satellite, with source and postcode.
 let accessOnly=false
-const travelQuestion='Could I have some visits by phone or video? Could my local hospital join as a satellite site for this trial?'
 function accessFor(s){
  const record=window.evaAccess[s.id]
  return record && record.updated===s.updated && record.source && (record.remote||record.local||record.satellites?.length)?record:null
@@ -697,24 +696,27 @@ function visitBadge(s){
 }
 function visitNotes(s){
  const a=accessFor(s)
- if(!a)return 'Eva hasn’t confirmed remote visits or a local partner hospital for this trial.'
+ if(!a)return ''
  return [['By telehealth',a.remote],['At a local hospital',a.local],['At the clinic',a.onsite]].filter(x=>x[1]).map(([label,text])=>label+' · '+text).join('\n')
 }
 function visitSummary(s){
  const a=accessFor(s)
- return a?visitBadge(s)+'<ul>'+visitNotes(s).split('\n').map(line=>'<li>'+esc(line)+'</li>').join('')+'</ul><a href="'+esc(a.source)+'" target="_blank" rel="noopener">View study record →</a>':'<p>'+visitNotes(s)+'</p>'
+ return a?visitBadge(s)+'<ul>'+visitNotes(s).split('\n').map(line=>'<li>'+esc(line)+'</li>').join('')+'</ul><a href="'+esc(a.source)+'" target="_blank" rel="noopener">View study record →</a>':''
 }
 function localQuestion(s){
- return accessFor(s)?.remote?'Which visits need a trip to the clinic? Could my local hospital join as a satellite site?':travelQuestion
+ const a=accessFor(s)
+ if(!a)return ''
+ return a.satellites?.length?'Which visits can I have at the satellite site?':a.local?'Which visits can I have locally?':'Which visits can I have by telehealth?'
 }
 function savedVisits(s){
- return '<details class="listBrief closer"><summary>Taking part closer to home</summary>'+visitSummary(s)+'<p>'+localQuestion(s)+'</p></details>'
+ if(!accessFor(s))return ''
+ return '<details class="listBrief closer"><summary>'+visitLabel(accessFor(s))+'</summary>'+visitSummary(s)+'<p>'+localQuestion(s)+'</p></details>'
 }
 function visitPanel(s){
- return `<section class="sheet visitPanel"><h2>Travel and local visits</h2>
+ return `<section class="sheet visitPanel"><h2>${accessFor(s)?"Travel and local visits":"Study locations"}</h2>
  ${visitSummary(s)}
  <details ontoggle="if(this.open&&!this.querySelector('select'))drawVisitMap(this,'${s.id}')"><summary>View site map</summary></details>
- <details><summary>What to ask my doctor</summary><p>${localQuestion(s)}</p></details>
+ ${accessFor(s)?'<details><summary>What to ask my doctor</summary><p>'+localQuestion(s)+'</p></details>':''}
  <a href="/tools/travel-costs/">Estimate travel costs →</a></section>`
 }
 // Public domain Natural Earth coastline, 1:110m. Positions are approximate, rendered locally.
@@ -841,7 +843,7 @@ const schedule={
 function facts(s){
  const timing=s.current&&schedule[s.id]||[]
  const data=s.current&&detailsById[s.id]||[]
- return [['Who it’s for',audience(s)],['Study plan',s.takeaways?.participation||s.blurb+(data[1]&&s.id!=='NCT05417516'?' '+data[1]:'')],['Visits',timing[0]||'Ask how often you would attend and which visits can happen closer to home.'],['Duration',timing[1]||data[2]||'Ask about the study length and follow-up schedule.'],['Costs','Ask about out-of-pocket costs and travel reimbursement.'],['Current treatment','Ask your cancer doctor whether your treatment would need to change.']]
+ return [['Who it’s for',audience(s)],['Study plan',s.takeaways?.participation||s.blurb+(data[1]&&s.id!=='NCT05417516'?' '+data[1]:'')],['Visits',timing[0]||'Ask how often you would need to attend.'],['Duration',timing[1]||data[2]||'Ask about the study length and follow-up schedule.'],['Costs','Ask about out-of-pocket costs and travel reimbursement.'],['Current treatment','Ask your cancer doctor whether your treatment would need to change.']]
 }
 function readable(x){return x==='HER2'?x:x==='Disease extent'?'stage':x.toLowerCase()}
 function evidence(s){
@@ -1277,7 +1279,7 @@ function enquiry(id){
  const result=checkResults(s)
  const topics=result.rows.filter(r=>!result.matches.includes(r)).map(r=>r[1])
  const ask=topics.length?'Could you confirm the requirements for '+topics.join(', ')+'? ':''
- const message=`Hello, I’m interested in study ${id} at ${place}. Is the breast cancer group open here? ${ask}${s.takeaways?.ask||'Could you tell me how often I would need to visit?'} ${localQuestion(s)} How can I apply and do I need a referral?`
+ const message=`Hello, I’m interested in study ${id} at ${place}. Is the breast cancer group open here? ${ask}${s.takeaways?.ask||'Could you tell me how often I would need to visit?'}${accessFor(s)?" "+localQuestion(s):""} How can I apply and do I need a referral?`
  popup(`<div class="enquiry"><div class="kicker">Study ${id}</div><h2>Contact the study team</h2>
  <strong>${esc(place)}</strong>
  <p>Ask if this hospital has places open. Contacting the team doesn’t sign you up.</p>

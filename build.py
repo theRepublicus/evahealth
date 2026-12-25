@@ -86,8 +86,8 @@ access=json.loads(Path('access.json').read_text())
 for s in rows:
  n=s['id']
  record=access.get(n,{})
- travel='Eva hasn’t confirmed remote visits or a local partner hospital. Could your local hospital join this trial as a satellite site?'
- if record.get('updated')==s['updated']:
+ travel=''
+ if record.get('updated')==s['updated'] and record.get('source') and any(record.get(k) for k in ('remote','local','satellites')):
   travel=' '.join(e(record.get(k,'')) for k in ('remote','local','onsite'))+f' <a href="{e(record["source"])}">Study record</a>'
   for satellite in record['satellites']:
    travel+=f' <a href="{e(satellite["source"])}">{e(satellite["name"])} · Satellite of {e(satellite["primary"])}</a>'
@@ -96,7 +96,7 @@ for s in rows:
  body=f'''<div class="studyLabel">{s["category"]}</div><p class="studyIntro">{e(s["what"])}</p><aside class="audience"><h2>Who it’s for</h2><p>{e(s["who"].rstrip("."))}.</p><small>The study team makes the final decision.</small></aside>
  <div class="studyLinks"><a class="cta" href="/trial.html?id={n}">Could I join? →</a><a href="#locations">View locations ↓</a></div>
  <h2>What’s involved</h2><p>{e(s["participation"])}</p>
- <h2>Can I take part closer to home?</h2><p>{travel}</p>
+ {('<h2>Visit options</h2><p>'+travel+'</p>') if travel else ''}
  <h2 id="locations">Australian locations</h2><p class="recordNote">Registry snapshot · {pretty}. Check local status in the <a href="/trial.html?id={n}">trial finder</a> before travelling.</p><ul>'''
  for l in sorted(s['locations'],key=lambda l:(l['state'],l['city'])):
   name=e(l['name'])
@@ -149,6 +149,8 @@ home=re.sub('<meta name="robots"[^>]*><title>.*?</title>',lambda _:metadata,home
 home=home.replace('<footer>','<footer><a href="/studies/">Study directory</a><a href="/cities/">Cities</a><a href="/guide/">Patient guide</a><a href="/sources/">Sources</a>')
 intro='<main><h1>Find breast cancer trials near you</h1><p>Explore Australian hospitals, check study requirements and save studies for your cancer doctor.</p><a href="/studies/">Browse all studies</a><p>Eva combines ANZCTR and ClinicalTrials.gov records with Australian hospital listings, local directories and study team updates where available. <a href="/sources/">How Eva checks trial information</a></p></main>'
 home=re.sub('<main>.*?</main>',intro,home,count=1,flags=re.S)
+directory=Path('landing.html').read_text().split('<!--DIRECTORY-->')[1]
+home=home.replace('</main>',directory+'</main>',1)
 write('index.html',home)
 write('studies.json',json.dumps(data,ensure_ascii=False,indent=2))
 subprocess.run(['node','build_guides.cjs','--production'],check=True)

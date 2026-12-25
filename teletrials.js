@@ -1,7 +1,6 @@
 // Only reviewed, version-matched studies qualify. A regional site is not evidence of a teletrial.
 // Satellite records require a named primary site and active satellite, with source and postcode.
 let accessOnly=false
-const travelQuestion='Could I have some visits by phone or video? Could my local hospital join as a satellite site for this trial?'
 function accessFor(s){
  const record=window.evaAccess[s.id]
  return record && record.updated===s.updated && record.source && (record.remote||record.local||record.satellites?.length)?record:null
@@ -15,24 +14,27 @@ function visitBadge(s){
 }
 function visitNotes(s){
  const a=accessFor(s)
- if(!a)return 'Eva hasn’t confirmed remote visits or a local partner hospital for this trial.'
+ if(!a)return ''
  return [['By telehealth',a.remote],['At a local hospital',a.local],['At the clinic',a.onsite]].filter(x=>x[1]).map(([label,text])=>label+' · '+text).join('\n')
 }
 function visitSummary(s){
  const a=accessFor(s)
- return a?visitBadge(s)+'<ul>'+visitNotes(s).split('\n').map(line=>'<li>'+esc(line)+'</li>').join('')+'</ul><a href="'+esc(a.source)+'" target="_blank" rel="noopener">View study record →</a>':'<p>'+visitNotes(s)+'</p>'
+ return a?visitBadge(s)+'<ul>'+visitNotes(s).split('\n').map(line=>'<li>'+esc(line)+'</li>').join('')+'</ul><a href="'+esc(a.source)+'" target="_blank" rel="noopener">View study record →</a>':''
 }
 function localQuestion(s){
- return accessFor(s)?.remote?'Which visits need a trip to the clinic? Could my local hospital join as a satellite site?':travelQuestion
+ const a=accessFor(s)
+ if(!a)return ''
+ return a.satellites?.length?'Which visits can I have at the satellite site?':a.local?'Which visits can I have locally?':'Which visits can I have by telehealth?'
 }
 function savedVisits(s){
- return '<details class="listBrief closer"><summary>Taking part closer to home</summary>'+visitSummary(s)+'<p>'+localQuestion(s)+'</p></details>'
+ if(!accessFor(s))return ''
+ return '<details class="listBrief closer"><summary>'+visitLabel(accessFor(s))+'</summary>'+visitSummary(s)+'<p>'+localQuestion(s)+'</p></details>'
 }
 function visitPanel(s){
- return `<section class="sheet visitPanel"><h2>Travel and local visits</h2>
+ return `<section class="sheet visitPanel"><h2>${accessFor(s)?"Travel and local visits":"Study locations"}</h2>
  ${visitSummary(s)}
  <details ontoggle="if(this.open&&!this.querySelector('select'))drawVisitMap(this,'${s.id}')"><summary>View site map</summary></details>
- <details><summary>What to ask my doctor</summary><p>${localQuestion(s)}</p></details>
+ ${accessFor(s)?'<details><summary>What to ask my doctor</summary><p>'+localQuestion(s)+'</p></details>':''}
  <a href="/tools/travel-costs/">Estimate travel costs →</a></section>`
 }
 // Public domain Natural Earth coastline, 1:110m. Positions are approximate, rendered locally.

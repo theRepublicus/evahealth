@@ -44,7 +44,8 @@ with sync_playwright() as p:
         page.evaluate('if(!saved.has(focused)) toggle(focused)')
         page.locator('#saved').click()
         page.locator('.closer summary').click()
-        assert page.locator('.closer').bounding_box()['y']+page.locator('.closer').bounding_box()['height']<=page.locator('.listBrief:not(.closer)').bounding_box()['y']+1
+        expect(page.locator('.closer summary')).to_contain_text('telehealth')
+        assert page.evaluate("savedVisits(findStudy('NCT04947189')) === ''")
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
         page.evaluate('brief([...saved])')
         with page.expect_download() as dl:
@@ -52,6 +53,7 @@ with sync_playwright() as p:
         dl.value.save_as('/tmp/visit.pdf')
         page.keyboard.press('Escape')
         page.evaluate('openTrial("NCT07173751")')
-        expect(page.locator('.visitPanel')).to_contain_text('hasn’t confirmed')
+        expect(page.locator('.visitPanel')).not_to_contain_text('satellite')
+        expect(page.locator('.visitPanel')).to_contain_text('View site map')
         assert not errors, errors
         print(width,'passed')
