@@ -197,6 +197,7 @@ footer=re.sub(r'onclick="([^"]+)"',lambda m:'href="'+links[m[1]]+'"',footer)
 footer=footer.replace('class="footSaved"', 'class="footSaved" hidden')
 footer=footer.replace('="./' ,'="/').replace('<button','<a').replace('</button>','</a>')
 shell=forum/'index.html'
+footer=footer.replace('<img ', '<img loading="lazy" decoding="async" ')
 markup=re.sub(footer_pattern,lambda _:footer,Path('forum.template.html').read_text(),flags=re.S)
 
 # Extract the footer rules and retain their original responsive breakpoints.

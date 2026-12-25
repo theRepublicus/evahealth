@@ -49,6 +49,9 @@ const empty = (h, p, b = '', t = 'h2') => `<div class="empty">${petal('trials')}
 const row = (p, sp) => `<article class="row">${av(p.name, '', p.look)}<div>${sp === p.space && !p.fresh ? '' : `<div class="meta tag">${sp === p.space ? '' : `<a href="/community/s/${p.space}">${petal(p.space)}${esc(space(p.space).name)}</a>`}${p.fresh ? `<span class="nw">${p.fresh} new</span>` : ''}</div>`}<h3><a href="/community/?t=${p.id}${p.hit ? '#r-' + p.hit : ''}">${esc(p.title)}</a></h3>${p.body ? `<p>${p.hit ? '<b>In a reply:</b> ' : ''}${esc(p.body)}</p>` : ''}<div class="meta">${name(p.name)}${p.host ? auto : ''}${p.role ? `<span class="dk">${esc(p.role)}</span>` : ''}<span class="dk">${p.replies && p.people[0] ? `${p.people[0].name === p.name ? 'Author' : esc(p.people[0].name)} replied` : 'Posted'} ${ago(p.active)}</span><span class="ph">${p.replies ? plural(p.replies, 'reply') + ' · ' : ''}${brief(p.active)}</span>${p.replies || p.mine ? '' : `<a class="first ph" href="/community/?t=${p.id}#reply">Be the first to reply</a>`}</div></div><div class="cnt">${p.replies ? `<b>${p.replies}</b> ${p.replies === 1 ? 'reply' : 'replies'}<div class="stack">${p.people.filter(n => n.name !== p.name).slice(0, 3).map(n => av(n.name, 's', n.look)).join('')}</div>` : p.mine ? 'No replies yet' : `<a class="first" href="/community/?t=${p.id}#reply">Be the first to reply</a>`}</div></article>`;
 const lines = l => `<div class="lines">${l.map(([u, i, t, n]) => `<a href="${publicURL(u)}">${ic(i)}<span><b>${t}</b>${n ? `<small>${n}</small>` : ''}</span></a>`).join('')}</div>`;
 const hero = c => `<div>${art()}<div class="in">${c}</div></div>`;
+function afterPaint(visit, task) {
+  requestAnimationFrame(() => setTimeout(() => { if (visit === seq) task(); }, 0));
+}
 async function home() {
   const visit = seq;
   $('#hero').innerHTML = me ? '' : hero(`<h1>You don’t have to work it out alone</h1><p>A place for people in Australia affected by breast cancer to ask, share and support each other.</p><div class="acts"><a class="btn go" href="/community/join">Join the community</a><a class="btn txt" href="/community/signin">Sign in</a></div>`);
@@ -59,9 +62,9 @@ async function home() {
   const latest = `<section><div class="hd"><h2>Latest conversations</h2><a class="btn txt" href="/community/conversations">See all</a></div><div id="list">${shown.map(p => row(p)).join('') || empty('Start the first conversation', 'Ask something, or share what today was like.', '<a class="btn go" href="/community/new">Write a post</a>')}</div></section>`;
   if (me) M.innerHTML = `<div class="ban">${art()}<h1>Hello, ${esc(me.name)}</h1><p>${fresh.length ? `<a href="/community/inbox">${plural(total, 'new reply')} in ${plural(fresh.length, 'conversation')}</a>` : 'It’s good to see you.'}</p></div><a class="btn prompt" href="/community/new">${av(me.name, '', me.look)}What's on your mind?</a>${latest}${where}`;
   else M.querySelector('.sk').outerHTML = latest;
-  call('feed?sort=unanswered').catch(() => null).then(un => {
+  afterPaint(visit, () => call('feed?sort=unanswered').catch(() => null).then(un => {
     if (un && visit === seq) $('#rail').insertAdjacentHTML('afterbegin', helpful('Waiting for a reply', un.items.filter(x => !shown.some(y => y.id === x.id)).slice(0, 3)));
-  });
+  }));
   $('#rail').innerHTML = (hi.length ? `<section><h2>Say hello</h2><p>These members joined in the last two weeks.</p><ul>${hi.map(p => `<li><a href="/community/?t=${p.id}">${esc(p.title)}</a><br><small>${esc(p.name)}</small></li>`).join('')}</ul></section>` : '') + howCard();
   return '';
 }
@@ -223,7 +226,7 @@ async function openForum() {
   }
   if (!seq) await route(true);
   if (guest && seq === 1) {
-    send('me').then(data => { if (seq === 1 && !data.me) info = data; }).catch(() => {});
+    afterPaint(seq, () => send('me').then(data => { if (seq === 1 && !data.me) info = data; }).catch(() => {}));
   }
 }
 openForum().finally(() => pending.clear()).catch(e => { chrome(here(), ''); const x = here().slice(1); if (['guidelines', 'privacy'].includes(x)) V[x](); else M.innerHTML = empty('Sorry', esc(e.message), '<button class="go" data-retry>Try again</button>', 'h1'); });

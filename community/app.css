@@ -97,6 +97,10 @@ button,.btn,.tile,.chip,.row h3 a,#side a{transition:background-color .12s,color
 .shell:has(#main .sk){min-height:calc(100svh - 82px)}
 @media(max-width:760px){html body #evaFooter{padding-bottom:calc(144px + env(safe-area-inset-bottom))}}
 @media print{html body #evaFooter{display:none}}
+@media screen{
+ #evaFooter{content-visibility:auto;contain-intrinsic-height:auto 800px}
+ #list .row:nth-child(n+3){content-visibility:auto;contain-intrinsic-height:auto 175px}
+}
 /* Generated homepage footer */
 body #evaFooter{display:block;width:100%;max-width:none;padding:0;background:#381c34;color:#fffaf5;text-align:left;margin:0;font:400 16px/1.5 var(--sys),Arial,sans-serif}
 #evaFooter .closing{display:none;background:linear-gradient(112deg,#fff1e8 15%,#ffe0de 100%);color:#381c34;text-align:center;padding:clamp(46px,5vw,80px) 5%}
