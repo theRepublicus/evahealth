@@ -113,10 +113,17 @@ page('/guide/','How to find a breast cancer clinical trial in Australia | Eva','
 <h2>What if I don’t know my HER2 status?</h2><p>Choose “I’m not sure” to keep your results. Look for HER2 in the lab report from your biopsy or surgery. Ask your care team to explain the final result if the report says 2+ or equivocal.</p>
 <h2>Can I join if I match?</h2><p>Only the trial team can confirm. They may need your previous treatment dates, test results and other information. Save the study or bring its NCT number to your visit.</p>
 <p><a href="/resources/">Find breast cancer support</a> · <a href="/research/state-of-breast-cancer/">Read about treatment research</a></p><h2>What should I ask?</h2><p><a href="/tools/appointment-questions/">Make a question list</a> or <a href="/tools/travel-costs/">estimate your travel costs</a>.</p><ul><li>Is the nearest hospital still accepting participants?</li><li>Which tests, treatments and visits would be extra?</li><li>What are the possible risks and alternatives?</li><li>Do I need a referral, and who pays for travel?</li></ul><p>Find the study team’s contact details on ClinicalTrials.gov.</p><p><a href="https://www.australianclinicaltrials.gov.au/">Australian Clinical Trials</a> · <a href="https://www.cancer.gov/types/breast/diagnosis/breast-cancer-biomarker-tests">HER2 information from the National Cancer Institute</a></p>''')
-page('/sources/','Where Eva gets trial information and how matching works','Understand the registry source, study categories, limitations of matching and how to check current availability.','Where does Eva get its information?',f'''<p>Eva helps people explore Australian breast cancer research. Only the study team can say if you can join. Ask your doctor for medical advice.</p>
-<h2>What is included?</h2><p>The <a href="/studies/">directory</a> uses a {pretty} snapshot from <a href="https://clinicaltrials.gov/">ClinicalTrials.gov</a>. Eva looks for breast cancer studies at Australian locations listed as recruiting. An unnamed hospital appears by city. The finder shows disputed sites in study details and excludes them from open matches.</p><h2>How does Eva check recruitment?</h2><p>We prioritise recent coordinator confirmations, then hospital, sponsor or CRO, local directory and registry reports. We request a review every 14 days for enrolled sites. Coordinator confirmation expires after 30 days. A registry listing cannot guarantee places. Some trials include several cancer types.</p>
-<p>The finder checks for updates, so it may show newer results. Places can vary by hospital. Call before you travel.</p>
-<p>Eva may miss some trials. You can also search the <a href="https://www.anzctr.org.au/">Australian New Zealand Clinical Trials Registry</a>.</p>
+page('/sources/','How Eva checks breast cancer trials and hospital availability','Eva combines ClinicalTrials.gov study records with Australian hospital listings, local trial directories and study team updates where available.','Where does Eva get its information?',f'''<p>Eva uses several sources to help you find a breast cancer trial and check where it runs.</p>
+<h2>Where do the study records come from?</h2>
+<p>Eva searches <a href="https://clinicaltrials.gov/">ClinicalTrials.gov</a> for breast cancer studies with an Australian location listed as recruiting. We use the registry for study IDs, treatments and eligibility criteria. Some studies include several cancer types.</p>
+<h2>How does Eva check individual hospitals?</h2>
+<p>Where available, we compare the registry with Australian hospital and treatment centre listings, local trial directories and updates from study teams. These sources help identify unnamed sites and flag changes in recruitment.</p>
+<p>Examples include <a href="https://www.petermac.org/">Peter MacCallum Cancer Centre</a>, <a href="https://www.genesiscare.com/au/clinical-trials/listings/rapid-2">GenesisCare</a>, <a href="https://bcrc-wa.com.au/open-clinical-trials/">Breast Cancer Research Centre – WA</a> and <a href="https://trials.cancervic.org.au/details/vctl_nct06726148">Cancer Council Victoria’s trial directory</a>.</p>
+<p>We give priority to recent coordinator confirmations, followed by hospital, sponsor or contract research organisation, local directory and registry reports. We request reviews every 14 days for enrolled sites. Coordinator confirmations expire after 30 days. The finder excludes unresolved reports from open matches.</p>
+<h2>What does the date mean?</h2>
+<p>The <a href="/studies/">study directory</a> uses registry records saved on {pretty}. The finder checks for newer records when it loads. Hospitals update their information separately. A registry date cannot tell you whether a hospital has places today. Contact the study team before travelling.</p>
+<h2>Does Eva include every Australian study?</h2>
+<p>No. Studies registered only with the <a href="https://www.anzctr.org.au/">Australian New Zealand Clinical Trials Registry (ANZCTR)</a> may be missing. You can search ANZCTR separately.</p>
 <h2>How should I read the percentage?</h2><p>A score of 40% means you meet 2 of 5 checks. It can’t tell you your chance of joining or how well treatment might work. Unknown answers leave a check open. A conflicting answer can remove a study from results.</p>
 <h2>What is saved?</h2><p>Saved studies stay in this browser. Remembering answers is optional. Other people using this browser may see saved information.</p>
 <p><a href="/studies.json">Download the public study directory (JSON)</a></p>''')
@@ -130,10 +137,10 @@ for slug,title,description in [
  body=Path(slug+'.inc').read_text()
  page('/tools/'+slug+'/',title+' | Eva',description,title,body)
 home=Path('index.html').read_text()
-metadata='<meta name="google-site-verification" content="GxI8U2J7UZjBO3RSmOK1_ZuJ-TR4UqdBWFrZwX8Vsv8" />'+head('/','Breast cancer clinical trials near you in Australia | Eva','Search Australian breast cancer trials by postcode. Find hospitals, check study requirements and save trials to discuss with your cancer doctor.',{'@type':'WebSite','name':'Eva','alternateName':'Eva Health'})
+metadata='<meta name="google-site-verification" content="GxI8U2J7UZjBO3RSmOK1_ZuJ-TR4UqdBWFrZwX8Vsv8" />'+head('/','Breast cancer clinical trials near you in Australia | Eva','Find breast cancer trials by postcode. Eva combines ClinicalTrials.gov records with Australian hospital listings and study team updates where available.',{'@type':'WebSite','name':'Eva','alternateName':'Eva Health'})
 home=re.sub('<meta name="robots"[^>]*><title>.*?</title>',lambda _:metadata,home,count=1)
 home=home.replace('<footer>','<footer><a href="/studies/">Study directory</a><a href="/cities/">Cities</a><a href="/guide/">Patient guide</a><a href="/sources/">Sources</a>')
-intro='<main><h1>Find breast cancer trials near you</h1><p>Explore Australian hospitals, check study requirements and save studies for your cancer doctor.</p><a href="/studies/">Browse all studies</a></main>'
+intro='<main><h1>Find breast cancer trials near you</h1><p>Explore Australian hospitals, check study requirements and save studies for your cancer doctor.</p><a href="/studies/">Browse all studies</a><p>Eva combines ClinicalTrials.gov records with Australian hospital listings, local directories and study team updates where available. <a href="/sources/">How Eva checks trial information</a></p></main>'
 home=re.sub('<main>.*?</main>',intro,home,count=1,flags=re.S)
 write('index.html',home)
 write('studies.json',json.dumps(data,ensure_ascii=False,indent=2))
@@ -268,7 +275,12 @@ for route in routes:
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{base+p}</loc></url>\n' for p in sorted(pages))+'</urlset>')
 write('robots.txt','User-agent: *\nAllow: /\n\nSitemap: '+base+'/sitemap.xml\n')
 write('llms.txt',f'''# Eva Health
-> Australian breast cancer study directory. Snapshot from ClinicalTrials.gov on {stamp}. Check individual registry records and local availability before describing a study as open. Only study teams confirm eligibility.
+> Australian breast cancer study directory. Eva combines ClinicalTrials.gov study records with Australian hospital listings, local trial directories and study team updates where available.
+
+## Trial sources and dates
+- [How Eva checks sources]({base}/sources/). ClinicalTrials.gov supplies the study records. Studies registered only on ANZCTR may be absent.
+- Site names and recruitment checks can draw on Peter MacCallum Cancer Centre, GenesisCare, Breast Cancer Research Centre – WA, Cancer Council Victoria and coordinator or sponsor updates. Coverage varies by hospital.
+- The public directory uses a registry snapshot dated {stamp}. The finder checks for newer records on load. This date does not confirm local recruitment or imply a fixed refresh schedule. Only study teams can confirm places and eligibility.
 
 ## Public resources
 - [Australian support directory]({base}/resources/) · [Structured sources]({base}/resources/resources.json)

@@ -54,7 +54,7 @@ function toast(s){clearTimeout(timer);$('#toast').textContent=s;timer=setTimeout
 function popup(html){modal.innerHTML='<button aria-label="Close" class="close" onclick="modal.close()">'+icon('close')+'</button>'+html;if(!modal.open)modal.showModal();modal.scrollTop=0;const heading=modal.querySelector('h2');if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true})}}
 function about(){popup(`<h2>Data &amp; privacy</h2>
  <p>Saved trials, progress and any answers you choose to remember stay in this browser. Anyone using it can see them. Avoid saving on shared devices.</p>
- <p>Eva checks <a href="https://clinicaltrials.gov/" target="_blank" rel="noreferrer">ClinicalTrials.gov</a> for breast cancer studies with an Australian site listed as recruiting. Your answers aren’t sent with these requests.</p>
+ <p>Eva checks <a href="https://clinicaltrials.gov/" target="_blank" rel="noreferrer">ClinicalTrials.gov</a> for breast cancer studies with an Australian site listed as recruiting. Where available, we also check hospital listings, Australian trial directories and study team updates. Your answers aren’t sent with these requests. <a href="/sources/">How Eva checks sources</a>.</p>
  <p>Eva checks selected requirements only. Ask the team if the breast cancer group is open at your hospital.</p>
  <details><summary>How studies are listed</summary>
  <p>New treatments covers trials of therapies or combinations. General research includes scans, support, dose changes and studies awaiting review. Verified listings have been confirmed with the site. So far these are all at The Kinghorn Cancer Centre. Ask the study team about current openings.</p>
@@ -908,7 +908,7 @@ async function load(){
  }else{chosen.delete(id);fixedSites.delete(id)}
  }
  }
- statusText=live?'ClinicalTrials.gov · Last updated '+new Date().toLocaleDateString('en-AU'):ready?'Saved data from '+date(stamp):'Registry unavailable'
+ statusText=live?'Registry checked '+new Date().toLocaleDateString('en-AU'):ready?'Registry snapshot · '+date(stamp):'Registry unavailable'
  if(mode==='list'&&$('#hits .filterNext .finishQuestions'))return
  if(mode==='detail'&&!all.some(s=>s.id===focused)){back();popup('<h2>Study no longer in this search</h2>')}
  else if(mode==='list'||mode==='home')draw();else if(focused){const y=scrollY;openTrial(focused);scrollTo(0,y)}
