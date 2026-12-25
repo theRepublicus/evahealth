@@ -34,7 +34,7 @@ const REASON = { danger: 'Someone may be in danger', private: 'Shows private det
 
 function chrome(path, sp) {
   document.body.classList.toggle('in', !!me);
-  $('#top').innerHTML = `<div><a class="logo" href="${path === '/' ? '/' : '/community/'}" aria-label="${path === '/' ? 'Eva home' : 'Community conversations'}"><svg width="35" height="35" viewBox="-22 -22 44 44" aria-hidden="true">${flower(8, '#f15b72', '#ffbf64')}</svg>eva</a><form id="find" role="search">${ic('search')}<input name="q" type="search" aria-label="Search the community" placeholder="Search" maxlength="80" value="${esc(here() === '/search' ? draft.get('search').q || '' : '')}"></form>${me ? `${path === '/' || path === '/spaces' || path === '/conversations' || sp || path === '/new' ? '' : `<a class="btn wide" href="/community/new">${ic('plus')}Post</a>`}<a class="btn ib dot wide" href="/community/inbox" aria-label="Inbox${info.unread ? ', ' + info.unread + ' with new replies' : ''}">${ic('bell')}${info.unread ? `<b>${info.unread}</b>` : ''}</a><a class="wide" href="/community/?u=${encodeURIComponent(me.name)}" aria-label="Your profile">${av(me.name, '', me.look)}</a>` : `<a class="btn txt" href="/community/signin">Sign in</a>`}</div>`;
+  $('#top').innerHTML = `<div><a class="logo" href="${path === '/' ? '/' : '/community/'}" aria-label="${path === '/' ? 'Eva home' : 'Community conversations'}"><svg width="35" height="35" viewBox="-22 -22 44 44" aria-hidden="true">${flower(8, '#f15b72', '#ffbf64')}</svg>eva</a><form id="find" role="search">${ic('search')}<input name="q" type="search" aria-label="Search the community" placeholder="Search" maxlength="80" value="${esc(here() === '/search' ? draft.get('search').q || '' : '')}"></form>${me ? `<a class="btn wide" href="/community/new${path.startsWith('/s/') && sp ? '?space=' + sp : ''}"${path === '/new' ? ' aria-current="page"' : ''}>${ic('plus')}Post</a><a class="btn ib dot wide" href="/community/inbox" aria-label="Inbox${info.unread ? ', ' + info.unread + ' with new replies' : ''}">${ic('bell')}${info.unread ? `<b>${info.unread}</b>` : ''}</a><a class="wide" href="/community/?u=${encodeURIComponent(me.name)}" aria-label="Your profile">${av(me.name, '', me.look)}</a>` : `<a class="btn txt" href="/community/signin">Sign in</a>`}</div>`;
   mountEvaBrowse($("#top"),true)
   const phonePath = /^\/(conversations|search)$/.test(path) ? '/' : /^\/(review|edit|comfort)$/.test(path) && me ? '/u/' + encodeURIComponent(me.name) : path, cu = c => c ? ' aria-current="page"' : '';
   $('#side').innerHTML = `<a href="/community/"${cu(path === '/')}>${ic('home')}All categories</a><a href="/community/conversations"${cu(path === '/conversations')}>${ic('list')}All conversations</a>${me?.reviewer ? `<a href="/community/review"${cu(path === '/review')}>${ic('shield')}Review queue<span class="n">${info.queue || ''}</span></a>` : ''}<h2>Categories</h2>${info.spaces.map(s => `<a href="/community/s/${s.id}"${cu(sp === s.id)}>${petal(s.id)}${esc(s.name.replace('Money, travel and', 'Money and'))}<span class="n">${s.count > 4 ? s.count : ''}</span></a>`).join('')}`;
@@ -325,7 +325,13 @@ let st; document.addEventListener('input', e => {
 });
 document.addEventListener('click', async e => {
   for (const x of document.querySelectorAll('.more[open]')) if (!x.contains(e.target)) x.open = false;
-  const a = e.target.closest('a'); if (a && a.origin === location.origin && (a.pathname + '/').startsWith(B + '/') && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.button) { if (a.getAttribute('href')[0] === '#') return; e.preventDefault(); return go((a.pathname.slice(B.length) || '/') + a.search + a.hash); }
+  const a = e.target.closest('a'); if (a && a.origin === location.origin && (a.pathname + '/').startsWith(B + '/') && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.button) { if (a.getAttribute('href')[0] === '#') return; e.preventDefault();
+    if (a.pathname === B + '/new' && here() === '/new' && $('#np')) {
+      const title = $('#nt');
+      (title.value.trim() ? $('#np textarea') : title).focus();
+      return;
+    }
+    return go((a.pathname.slice(B.length) || '/') + a.search + a.hash); }
   const b = e.target.closest('button'); if (!b) return; if (b.closest('.more')) { b.closest('.more').open = false; b.closest('.more').firstElementChild.focus(); } if (b.getAttribute('aria-disabled') === 'true') return; const d = b.dataset, need = () => { if (me) return 1; const w = d.quote && cur?.replies.find(x => x.id === d.quote); joinFor = w ? `Join to reply to ${w.name}` : (d.quote || 'write' in d) ? 'Join to reply' : d.react ? 'Join to support this post' : ''; go('/join'); return 0; };
   const at = seq, gone = m => at !== seq && (m && toast(m), true);
   try {

@@ -236,7 +236,12 @@ footer=footer.replace('class="footSaved"', 'class="footSaved" hidden')
 footer=footer.replace('="./' ,'="/').replace('<button','<a').replace('</button>','</a>')
 shell=forum/'index.html'
 footer=footer.replace('<img ', '<img loading="lazy" decoding="async" ')
-markup=re.sub(footer_pattern,lambda _:footer,Path('forum.template.html').read_text(),flags=re.S)
+template=Path('forum.template.html').read_text()
+support=re.search(footer_pattern,template,re.S)[0].split('>',1)[1].removesuffix('</footer>')
+footer=footer.replace('<a href="/community/privacy">Data &amp; privacy</a>', '')
+footer=footer.replace('style="display:flex;flex-wrap:wrap;gap:6px 14px"', 'class="stateLinks"')
+footer=footer.replace('<div class="footLinks">',support.strip()+'<div class="footLinks">')
+markup=re.sub(footer_pattern,lambda _:footer,template,flags=re.S)
 
 # Extract the footer rules and retain their original responsive breakpoints.
 rules=[]
