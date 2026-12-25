@@ -31,7 +31,18 @@ async function send(p, d) {
   if (!r.ok) throw Error(j.error); return j;
 }
 // A page someone has already left must never draw over the one they are on now, so its answers are dropped.
-const call = async (p, d) => { const n = seq, r = await send(p, d); return (!d && !/^(me$|name\?|export$)/.test(p) || p === 'search') && n !== seq ? new Promise(() => {}) : r; };
+// Only reuse in-flight reads on the first route and for the original session.
+const pending = new Map();
+function startRead(path) {
+  const request = send(path);
+  request.catch(() => {}); // The route handles errors, even if the request finishes before /me.
+  pending.set(path, { session: saved.get(), request });
+}
+const call = async (p, d) => {
+  const n = seq, early = !d && n === 1 && pending.get(p);
+  pending.delete(p);
+  const r = await (early && early.session === saved.get() ? early.request : send(p, d));
+  return (!d && !/^(me$|name\?|export$)/.test(p) || p === 'search') && n !== seq ? new Promise(() => {}) : r; };
 let tt; const toast = s => { $('#toast').textContent = s; $('#toast').classList.add('on'); clearTimeout(tt); tt = setTimeout(() => $('#toast').classList.remove('on'), 4500); };
 const busy = (b, on) => b.setAttribute('aria-disabled', on);
 // The forum lives under evahealth.com.au/community. Inside this file, addresses leave that part out.
@@ -217,7 +228,14 @@ addEventListener('popstate', () => { if (here() + location.search !== last) rout
 // Phone lines, word meanings and the rules must still show when our own service is down.
 // evahealth.com.au sends deep links here as ?go=/t/…, because it only holds one page for the forum.
 { const to = new URLSearchParams(location.search).get('go'); if (to?.[0] === '/') history.replaceState(0, '', B + to + location.hash); }
-refresh().then(() => route(true)).catch(e => { chrome(here(), ''); const x = here().slice(1); if (['guidelines', 'privacy'].includes(x)) V[x](); else M.innerHTML = empty('Sorry', esc(e.message), '<button class="go" data-retry>Try again</button>', 'h1'); });
+const initialThread = here().match(/^\/t\/([a-z0-9-]+)\/?$/i);
+if (initialThread) startRead('thread/' + initialThread[1]);
+if (here() === '/') {
+  startRead('feed');
+  startRead('feed?sort=unanswered');
+  if (API && saved.get()) startRead('notices');
+}
+refresh().then(() => { if (!seq) return route(true); }).finally(() => pending.clear()).catch(e => { chrome(here(), ''); const x = here().slice(1); if (['guidelines', 'privacy'].includes(x)) V[x](); else M.innerHTML = empty('Sorry', esc(e.message), '<button class="go" data-retry>Try again</button>', 'h1'); });
 
 // Says what is missing beside the field, in our own words, instead of the browser's bubble.
 const NEED = { space: 'Choose a space so the right people see this.', title: 'Give it a title of at least 10 characters.', body: 'Write a few words first.', name: 'Choose a username of 3 to 24 letters, numbers, hyphens or underscores.', agree: 'Please tick the box to join.', key: 'Enter your sign-in key.', q: 'Write a question first.' };
@@ -228,3 +246,14 @@ document.addEventListener('invalid', e => {
 }, true);
 for (const k of ['input', 'change']) document.addEventListener(k, e => { const t = e.target; if (t.getAttribute?.('aria-invalid') && t.validity.valid) { t.removeAttribute('aria-invalid'); document.getElementById('fe-' + t.name)?.remove(); } });
 document.addEventListener('click', e => { const a = e.target.closest?.('[data-carry]'); if (a && me) draft.set('new', { ...draft.get('new'), title: a.dataset.carry }); }, true);
+
+// Match the homepage shortcut without loading the registry or the trial finder.
+try {
+  const ids = JSON.parse(localStorage.getItem('eva.registry.bookmarks.1') || '[]');
+  if (ids.some(id => /^NCT\d{8}$/.test(id))) {
+    $('#evaFooter .closing h2').textContent = 'Pick up where you left off';
+    $('#evaFooter .closing p').textContent = 'Your saved trials are on this browser.';
+    $('#evaFooter .myTrialsLink').hidden = false;
+    $('#evaFooter .closing .quizLink:not(.myTrialsLink)').hidden = true;
+  }
+} catch { /* Storage is optional. */ }

@@ -186,6 +186,39 @@ for pagefile in root.glob('**/index.html'):
  pagefile.write_text(content)
 # The forum's pages have their own header. 404.html passes links to conversations on to them.
 shutil.copytree('community',root/'community')
+# Reuse the finder footer without its inline handlers or the trial database.
+forum=root/'community'
+footer_pattern=r'<footer id="evaFooter">.*?</footer>'
+footer=re.search(footer_pattern,Path('finder.template.html').read_text(),re.S)[0]
+links={'homePage()':'/','browse()':'/trials.html','shortlist()':'/saved.html',
+       'startQuiz()':'/quiz.html','about()':'/community/privacy',
+       "homeSection('how')":'/#how',"homeSection('questions')":'/#questions'}
+footer=re.sub(r'onclick="([^"]+)"',lambda m:'href="'+links[m[1]]+'"',footer)
+footer=footer.replace('class="footSaved"', 'class="footSaved" hidden')
+footer=footer.replace('="./' ,'="/').replace('<button','<a').replace('</button>','</a>')
+shell=forum/'index.html'
+shell.write_text(re.sub(footer_pattern,lambda _:footer,shell.read_text(),flags=re.S))
+
+# Extract the footer rules and retain their original responsive breakpoints.
+rules=[]
+media=''
+for line in Path('journey.css').read_text().splitlines():
+ line=line.strip()
+ if line.startswith('@media') and not line.endswith('}'): media=line
+ if line=='}': media=''
+ if '#evaFooter' not in line or '.navigator' in line: continue
+ if line.startswith('@media'):
+  rules.append(line)
+  continue
+ selectors,style=line.split('{',1)
+ selectors=','.join(s for s in selectors.replace(':is(a,button)','a').split(',') if '#evaFooter' in s)
+ rule=selectors+'{'+style
+ rule=rule.replace('body.home #evaFooter','body #evaFooter').replace('.closing button','.closing a')
+ rules.append(media+rule+'}' if media else rule)
+cssfile=forum/'app.css'
+marker='/* Generated homepage footer */'
+cssfile.write_text(cssfile.read_text().split(marker)[0].rstrip()+'\n'+marker+'\n'+
+                   '\n'.join(rules).replace('EvaSerif','Fraunces').replace('var(--system)','var(--sys)')+'\n')
 shutil.copy('404.html',root)
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{base+p}</loc></url>\n' for p in sorted(pages))+'</urlset>')
 write('robots.txt','User-agent: *\nAllow: /\n\nSitemap: '+base+'/sitemap.xml\n')
