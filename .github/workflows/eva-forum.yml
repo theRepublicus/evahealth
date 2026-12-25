@@ -26,7 +26,7 @@ jobs:
           client = http.build_opener(Direct)
           url='https://eva-community.jack-3ac.workers.dev/community/api/'
           origin='https://evahealth.com.au'
-          headers={'Origin':origin, 'Referer':origin+'/community/', 'Content-Type':'application/json'}
+          headers={'User-Agent':'EvaHealth-Forum-Administration/1.0 (+https://evahealth.com.au/community/)','Origin':origin, 'Referer':origin+'/community/', 'Content-Type':'application/json'}
           def api(path, data=None):
               request=http.Request(url+path,None if data is None else json.dumps(data).encode(),headers)
               with client.open(request,timeout=12) as r:
