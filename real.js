@@ -307,7 +307,7 @@ function facility(l){
 function compareSites(a,b){return facility(a).localeCompare(facility(b),'en-AU',{sensitivity:'base'})}
 function cardSites(s,maxKm=radius(),code=originCode(),site=siteFilter){
  if(!code&&!locationFilter&&!site&&sortBy!=='site')return book?s.sites:s.sites.filter(l=>l.review.available)
- const sites=s.sites.filter(l=>book||(l.review.available&&(!site||facility(l)===site)&&(!locationFilter||l.state===locationFilter)&&siteKm(l,code)<=maxKm))
+ const sites=s.sites.filter(l=>book||(namedLocation(l)&&(!site||facility(l)===site)&&(!locationFilter||l.state===locationFilter)&&siteKm(l,code)<=maxKm))
  if(!book&&sortBy==='site')return sites.sort(compareSites)
  return code?sites.sort((a,b)=>siteKm(a,code)-siteKm(b,code)):sites
 }
@@ -353,7 +353,7 @@ function filtered(){
  const firstSites=new Map(),distances=new Map(),scores=new Map()
  for(const s of rows){
   if(originCode()||sortBy==='site'){
-   const site=searchSites(s,cardSites(s),term).find(l=>!limOnly||verifiedSite(s,l))
+   const site=searchSites(s,cardSites(s),term).find(l=>namedLocation(l)&&(!limOnly||verifiedSite(s,l)))
    firstSites.set(s,site)
    distances.set(s,site?siteKm(site):Infinity)
   }
@@ -364,7 +364,11 @@ function filtered(){
  }
  return rows.sort((a,b)=>{
   const distance=originCode()?distances.get(a)-distances.get(b):0
-  if(sortBy==='site'&&!book)return compareSites(firstSites.get(a),firstSites.get(b))||verifiedFirst(a,b)
+  if(sortBy==='site'&&!book){
+   const left=firstSites.get(a),right=firstSites.get(b)
+   if(!left||!right)return Number(!!right)-Number(!!left)
+   return compareSites(left,right)||verifiedFirst(a,b)
+  }
   if(sortBy==='near'&&distance)return distance
   if(sortBy==='match'&&scores.get(a)!==scores.get(b))return scores.get(b)-scores.get(a)
   return verifiedFirst(a,b)||distance||0
@@ -387,7 +391,7 @@ function pickSite(){
  for(const s of all){
   if(s.type!==choices[category]||bad(s)||(accessOnly&&!accessFor(s)))continue
   const sites=searchSites(s,cardSites(s,radius(),originCode(),''),term)
-  for(const name of new Set(sites.filter(l=>!limOnly||verifiedSite(s,l)).map(facility))){
+  for(const name of new Set(sites.filter(l=>namedLocation(l)&&(!limOnly||verifiedSite(s,l))).map(facility))){
    counts.set(name,(counts.get(name)||0)+1)
   }
  }

@@ -1254,11 +1254,23 @@ body.home header nav button[hidden],body #evaFooter button[hidden]{display:none!
 body .trial .copy .locationStrip{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0;min-height:44px;margin:0 0 10px}
 body .trial .copy .local.siteSlide{min-width:0;align-items:center;gap:8px;line-height:1.35;font-size:.9375rem}
 body .trial .copy .local.siteSlide .hospitalThumb{margin:0;width:34px;border-radius:8px}
-/* A suburb that cannot fit in full wraps outside the visible line. */
-.locationStrip .siteLine{display:flex;flex-wrap:wrap;white-space:nowrap;min-width:0;height:1.4em;line-height:1.4;overflow:clip}
-.locationStrip .siteLine>span{white-space:pre}
-.locationStrip .siteLine strong{max-width:100%;overflow-x:auto;scrollbar-width:none}
-.locationStrip .siteLine strong::-webkit-scrollbar{display:none}
+/* Give the city and state their full width. Only the hospital name shrinks. */
+.trial .siteLine{display:flex;align-items:baseline;flex:1;min-width:0;white-space:nowrap;line-height:1.4}
+.trial .siteLine strong{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.trial .sitePlace{flex:none;color:var(--ink);font-weight:500}
+.trial .sitePlace::before{content:'·';margin:0 .36em;color:var(--muted)}
+.trial .siteStack,.trial .rowSite{container-type:inline-size}
+body .scanRow .rowSite .siteSlide.active,body .scanRow .rowSite p{display:block;min-width:0}
+body .scanRow .rowSite .siteLine{display:flex;width:100%}
+body .scanRow .rowSite details:not([open]){margin-left:0}
+@container (max-width:265px){
+ body .trial .copy .local.siteSlide .hospitalThumb{display:none}
+ .trial .siteLine{font-size:.875rem}
+}
+@container (max-width:245px){
+ .trial .siteLine{font-size:.8125rem}
+ .trial .sitePlace::before{margin:0 .22em}
+}
 .locationStrip .distance{flex:none;white-space:nowrap}
 .locationStrip .nextLocation{display:grid;place-items:center;width:44px;height:44px;color:var(--accent);border-radius:50%}
 .locationStrip .nextLocation:hover{background:#faf0ec}
@@ -1803,7 +1815,7 @@ form:focus-within{box-shadow:0 0 0 4px #a51f5022,0 12px 28px #6e214619}
  </div>
 </footer>
 
-<dialog></dialog><div id="toast" role="status"></div><script data-app="./finder-app.js?v=4531576da03f9acb">// Paint the homepage before loading matching, postcode data and the trial snapshot.
+<dialog></dialog><div id="toast" role="status"></div><script data-app="./finder-app.js?v=ba8dc08e5095d101">// Paint the homepage before loading matching, postcode data and the trial snapshot.
 (()=>{
  const src=document.currentScript.dataset.app
  const home=/\/(index\.html)?$/.test(location.pathname)&&!location.hash

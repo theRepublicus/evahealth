@@ -340,13 +340,26 @@ function cardSiteName(l){
   .replace(/^(?:St Vincent's Hospital - )?The Kinghorn Cancer Centre$/i,'Kinghorn Cancer Centre')
   .replace(/^Barwon Health – University Hospital Geelong$/i,'University Hospital Geelong')
 }
+function cardCity(l){
+ const city=l.city?.trim()
+ // This registry entry repeats the state in the city field.
+ if(city==='QLD'&&l.zip==='4101'&&siteLabel(l)==='Icon Cancer Centre South Brisbane')return 'South Brisbane'
+ return city!==l.state?city:''
+}
+function namedLocation(l){
+ return !unnamedSite(l)&&l.review.available&&cardCity(l)&&l.state
+}
+function hospitalLine(l){
+ const place=cardCity(l)+', '+l.state
+ return `<span class="siteLine" title="${esc(siteLabel(l)+' · '+place)}"><strong>${esc(cardSiteName(l))}</strong><span class="sitePlace">${esc(place)}</span></span>`
+}
 // Reserve single-site and explicitly selected hospitals before distributing the others.
 function renderCards(rows){
  const used=new Map()
  const count=l=>used.get(cardSiteName(l).toLowerCase())||0
  const reserve=l=>used.set(cardSiteName(l).toLowerCase(),count(l)+1)
  const cards=rows.map(s=>{
-  const sites=searchSites(s,cardSites(s),book?'':term).filter(l=>book||!limOnly||verifiedSite(s,l))
+  const sites=searchSites(s,cardSites(s),book?'':term).filter(l=>namedLocation(l)&&(book||!limOnly||verifiedSite(s,l)))
   const sorted=!book&&(sortBy==='near'||sortBy==='site')
   const preferred=sites.find(l=>l===chosen.get(s.id))
   const first=sorted?sites[0]:preferred||(sites.length===1||originCode()?sites[0]:null)
@@ -354,18 +367,17 @@ function renderCards(rows){
   return {s,sites,first}
  })
  return cards.map(({s,sites,first},index)=>{
-  if(!first){
-   const named=sites.filter(l=>!unnamedSite(l))
-   const options=named.length?named:sites
-   first=options.slice().sort((a,b)=>count(a)-count(b)||Number(verifiedSite(s,b))-Number(verifiedSite(s,a))||cardSiteName(a).length-cardSiteName(b).length)[0]
+  if(!first&&sites.length){
+   first=sites.slice().sort((a,b)=>count(a)-count(b)||Number(verifiedSite(s,b))-Number(verifiedSite(s,a))||cardSiteName(a).length-cardSiteName(b).length)[0]
    reserve(first)
   }
   return card(s,sites,first,index)
  }).join('')
 }
 function locationStrip(s,sites,first,index){
+ if(!first)return ''
  if(listLayout&&!book){
-  const label=l=>esc(siteLabel(l))+(unnamedSite(l)?'':' · '+esc([l.city,l.state].filter(Boolean).join(', ')))+' '+distanceBadge(l)
+  const label=l=>hospitalLine(l)+distanceBadge(l)
   return `<div class="rowSite" data-rotation="${s.id}"><span class="siteSlide active" data-site="${s.sites.indexOf(first)}">${label(first)}</span>
   ${sites.length>1?`<details><summary>+${sites.length-1} more</summary>${sites.filter(l=>l!==first).map(l=>`<p>${label(l)}</p>`).join('')}</details>`:''}</div>`
  }
@@ -376,7 +388,7 @@ function locationStrip(s,sites,first,index){
   rest.push(...rest.splice(0,offset))
  }
  const slides=[first,...rest].map((l,i)=>`<div class="local siteSlide${i?'':' active'}" data-site="${s.sites.indexOf(l)}">
- ${hospitalImage(l,i>0)}<span class="siteLine" title="${esc(siteLabel(l))}${unnamedSite(l)||!l.city?'':' · '+esc(l.city)}"><strong>${esc(cardSiteName(l))}</strong>${unnamedSite(l)||!l.city?'':'<span> · '+esc(l.city)+'</span>'}</span>${distanceBadge(l)}</div>`).join('')
+ ${hospitalImage(l,i>0)}${hospitalLine(l)}</div>`).join('')
  return `<div class="locationStrip" data-rotation="${s.id}"><div class="siteStack">${slides}</div>
  ${rest.length?`<button class="nextLocation" type="button" aria-label="Show next trial location" onclick="advanceSite(this.closest('.locationStrip'))">${icon('next',18)}</button>`:''}</div>`
 }
@@ -390,7 +402,10 @@ function advanceSite(strip){
  next.classList.add('active')
  const study=findStudy(strip.dataset.rotation)
  const badge=strip.closest('.trial').querySelector('.sources .listing')
- badge.outerHTML=listingBadge(study.id,study.sites[Number(next.dataset.site)])
+ const site=study.sites[Number(next.dataset.site)]
+ const distance=badge.parentElement.querySelector('.distance')
+ if(distance)distance.outerHTML=distanceBadge(site)
+ badge.outerHTML=listingBadge(study.id,site)
 }
 setInterval(()=>{
  if(document.hidden||modal.open||motionPreference.matches||mode!=='list'||book||sortBy==='near'||sortBy==='site')return
@@ -404,7 +419,7 @@ function studyRow(s,sites,first,index){
  return `<article class="trial scanRow" data-study="${s.id}">
  <div class="rowMain"><h3 class="trialTitle"><button class="openTitle" aria-label="View study · ${esc(s.name)}" onclick="openTrial('${s.id}')"></button>${medicalText(s.name,true)}</h3>
  ${locationStrip(s,sites,first,index)}
- <div class="rowMeta">${visitBadge(s)}${listingBadge(s.id,first)}<details class="rowSummary"><summary>Study summary</summary>
+ <div class="rowMeta">${visitBadge(s)}${first?listingBadge(s.id,first):''}<details class="rowSummary"><summary>Study summary</summary>
  ${cardBrief(s)}<small>${live?'Registry listing':'Snapshot'} · ${s.id}</small></details></div></div>
  <div class="rowActions"><button class="primary" onclick="openTrial('${s.id}')">View study →</button>${saveAction(s)}</div>
  </article>`
@@ -419,7 +434,7 @@ function card(s,sites,first,index){
  ${compact?actions+savedTracker(s)+savedVisits(s):''}
  ${(book?section==='saved':listLayout)?`<details class="listBrief"><summary>Study summary</summary>${cardBrief(s)}</details>`:cardBrief(s)}
  ${compact?'':actions}
- <div class="sources">${visitBadge(s)}${listingBadge(s.id,first)}<span>${live?'Registry listing':'Snapshot'} · ${s.id}</span></div>
+ <div class="sources">${visitBadge(s)}${first?listingBadge(s.id,first):''}<span>${live?'Registry listing':'Snapshot'} · ${s.id}${first?' '+distanceBadge(first):''}</span></div>
  </div></article>`
 }
 
