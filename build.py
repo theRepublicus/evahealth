@@ -38,6 +38,7 @@ def head(path,title,desc,schema):
 def page(path,title,desc,h,body,schema={}):
  write(path+'index.html',f'''<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><link rel="icon" sizes="32x32" href="/favicon.png"><link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer">{head(path,title,desc,schema)}<link rel="stylesheet" href="/directory.css"></head><body><header><a href="/"><span>✿</span> eva</a><a href="/studies/">All studies</a><a href="/guide/">Patient guide</a></header><main><h1>{e(h)}</h1>{body}</main><footer><a href="/">Find nearby trials</a><a href="/sources/">Sources and matching</a><a href="/studies/">Study directory</a></footer></body></html>''')
 states={'NSW':'New South Wales','VIC':'Victoria','QLD':'Queensland','WA':'Western Australia','SA':'South Australia','TAS':'Tasmania','ACT':'Australian Capital Territory','NT':'Northern Territory'}
+all_states=states
 states={k:v for k,v in states.items() if any(l['state']==k for s in rows for l in s['locations'])}
 def stateurl(k):return '/studies/'+k.lower()+'/'
 nav='<nav>'+''.join(f'<a href="{stateurl(k)}">{v}</a>' for k,v in states.items())+'</nav>'
@@ -159,6 +160,8 @@ for city in list((root/'cities').rglob('index.html'))+list((root/'hospitals').gl
   pages['/'+city.parent.relative_to(root).as_posix()+'/']=html.split('<title>')[1].split('</title>')[0]
 from resource_pages import build_resources
 build_resources(page,write,root,base)
+from australian_tools import publish
+publish(page,write,all_states,rows,stamp)
 # Reuse the patient app's flower on every public entry page.
 flower=re.search(r'class="logo"[^>]*>(<svg.*?</svg>)',home)[1]
 mast=f'''<header class="evaNav"><a class="evaLogo" href="/" aria-label="Eva trial finder">{flower}eva</a>
