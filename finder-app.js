@@ -1131,8 +1131,8 @@ function sitePanel(s){
  return `<div class="locationHead"><h2>Study site</h2>
  ${nearby.length>1?`<div class="siteArrows"><button aria-label="Previous site" onclick="moveStudySite(-1)">‹</button><span>${index+1} / ${nearby.length}</span><button aria-label="Next site" onclick="moveStudySite(1)">›</button></div>`:''}</div>
  <div aria-live="polite" aria-atomic="true"><div class="siteIdentity">${hospitalImage(l)}<div><b>${esc(siteLabel(l))}</b><div>${unnamedSite(l)?'':esc([l.city,l.state].filter(Boolean).join(', '))} ${distanceBadge(l)}</div>${siteSource(l)}</div></div></div>
- <div class="openingNote">Ask the team if this site has places available.</div>
- <div class="applyDock"><button class="primary" id="contact" onclick="enquiry('${s.id}')">Contact study team →</button>
+ <div class="openingNote">${verifiedSite(s,l)?'Ask the team if this site has places available.':'Eva can check if this site has places and email you back.'}</div>
+ <div class="applyDock"><button class="primary" id="contact" onclick="enquiry('${s.id}')">${verifiedSite(s,l)?'Contact study team':'Request status'} →</button>
  <small id="contactHint"></small></div>
  ${sites.length>1?`<details id="sites"><summary>All Australian sites (${sites.length})</summary>
  ${nearby.length<sites.length?'<p>Includes sites outside your filters.</p>':''}
@@ -1160,11 +1160,40 @@ function siteReview(id){
   catch{status.textContent='Select and copy this update.';const box=document.createElement('textarea');box.value=draft;status.append(box);box.select()}
  }
 }
+const statusInbox='jack@pylon.partners'
+function requestStatus(s,place){
+ const id=s.id
+ const locationName=place.replace(/[\r\n]+/g,' ')
+ const subject='Eva | Status request | '+id
+ const body=[
+  'Hello Eva,',
+  '',
+  'Please check whether this site is accepting people for the breast cancer study.',
+  'Study: '+id,
+  'Site: '+locationName,
+  'Registry: '+url(id),
+  '',
+  'Please email me when you hear back. Please keep my email address private.'
+ ].join('\r\n')
+ const mail='mailto:'+statusInbox+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body)
+ popup(`<div class="enquiry"><div class="kicker">Study ${id}</div>
+ <h2>Request status</h2>
+ <strong>${esc(locationName)}</strong>
+ <p>Eva will ask this site if the study is still open. We’ll email you when we hear back.</p>
+ <p>Press <strong>Send</strong> in your email app to submit your request. We’ll receive your email address and the study and site details. Your eligibility answers aren’t included.</p>
+ <a id="sendStatus" class="primary" href="${esc(mail)}">Open email app →</a>
+ <details><summary>No email app?</summary>
+ <p>Send this request to <strong>${esc(statusInbox)}</strong></p>
+ <p>${esc(subject)}</p><p>${esc(body).replaceAll('\r\n','<br>')}</p>
+ </details>
+ <a class="official" href="${url(id)}#contacts-and-locations" target="_blank" rel="noreferrer">View registry contacts ↗</a></div>`)
+}
 function enquiry(id){
  const s=findStudy(id)
  if(!s)return
  const site=selected(s)
  const place=unnamedSite(site)?siteLabel(site):[siteLabel(site),siteLabel(site).includes(site.city)?'':site.city,site.state].filter(Boolean).join(', ')
+ if(!verifiedSite(s,site))return requestStatus(s,place)
  const result=checkResults(s)
  const topics=result.rows.filter(r=>!result.matches.includes(r)).map(r=>r[1])
  const ask=topics.length?'Could you confirm the requirements for '+topics.join(', ')+'? ':''
@@ -1444,10 +1473,13 @@ function openTrial(id){
 function updateContact(s){
  const failed=bad(s)
  const contact=$('#contact')
- contact.setAttribute('aria-label','Contact study team at '+siteLabel(selected(s)))
- contact.textContent="Contact study team →"
+ const site=selected(s)
+ const direct=verifiedSite(s,site)
+ const label=direct?'Contact study team':'Request status'
+ contact.setAttribute('aria-label',label+' at '+siteLabel(site))
+ contact.textContent=label+' →'
  contact.onclick=()=>enquiry(s.id)
- $("#contactHint").textContent=failed?"Ask about the requirement above.":""
+ $("#contactHint").textContent=direct&&failed?"Ask about the requirement above.":""
 }
 function showCriteria(s,{rows,matches,failed,conditional}){
  const panel=$('#eligibilitySummary')
@@ -2091,7 +2123,7 @@ function listingBadge(id,onCard=false){
  const study=findStudy(id)
  const yes=onCard?searchSites(study,cardSites(study),book?"":term).some(l=>verifiedSite(study,l)):verifiedSite(study,selected(study))
  const label=yes?(onCard?'Kinghorn listing verified':'Verified listing'):'Registry listing'
- const note=yes?'The Kinghorn Cancer Centre has confirmed this listing. Ask its team about current openings.':'This hospital’s participation needs confirmation. Contact the study team to check whether this site is recruiting.'
+ const note=yes?'The Kinghorn Cancer Centre has confirmed this listing. Ask its team about current openings.':'Eva hasn’t confirmed whether this site is recruiting. Select Request status on the study page to ask Eva to check.'
  return `<span class="listing ${yes?'confirmed':''}"><button class="statusTick" aria-label="${label}" aria-describedby="tip-${id}" aria-expanded="false" onclick="toggleTip(this)">${seal(yes)}${label}</button>
  <span popover="manual" class="tickTip" id="tip-${id}"><strong>${label}</strong>${note}${yes?'':'<a href="https://clinicaltrials.gov/study/'+id+'" target="_blank" rel="noreferrer">View registry listing</a>'}</span></span>`
 }

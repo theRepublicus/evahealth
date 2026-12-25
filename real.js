@@ -70,7 +70,7 @@ function listingBadge(id,onCard=false){
  const study=findStudy(id)
  const yes=onCard?searchSites(study,cardSites(study),book?"":term).some(l=>verifiedSite(study,l)):verifiedSite(study,selected(study))
  const label=yes?(onCard?'Kinghorn listing verified':'Verified listing'):'Registry listing'
- const note=yes?'The Kinghorn Cancer Centre has confirmed this listing. Ask its team about current openings.':'This hospital’s participation needs confirmation. Contact the study team to check whether this site is recruiting.'
+ const note=yes?'The Kinghorn Cancer Centre has confirmed this listing. Ask its team about current openings.':'Eva hasn’t confirmed whether this site is recruiting. Select Request status on the study page to ask Eva to check.'
  return `<span class="listing ${yes?'confirmed':''}"><button class="statusTick" aria-label="${label}" aria-describedby="tip-${id}" aria-expanded="false" onclick="toggleTip(this)">${seal(yes)}${label}</button>
  <span popover="manual" class="tickTip" id="tip-${id}"><strong>${label}</strong>${note}${yes?'':'<a href="https://clinicaltrials.gov/study/'+id+'" target="_blank" rel="noreferrer">View registry listing</a>'}</span></span>`
 }
