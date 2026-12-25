@@ -1177,8 +1177,6 @@ setInterval(()=>{
 function listingTitle(s,first){
  return `<div class="titleBlock"><h3 class="trialTitle"><button class="openTitle" aria-label="View study · ${esc(s.name)}" onclick="openTrial('${s.id}')"></button>${medicalText(s.name,true)}</h3>${first||isANZ(s.id)?listingBadge(s.id,first,true):''}</div>`
 }
-// Keep comparison choices on this page only. Pin the hospital shown when selected.
-const comparePicks=new Map()
 function matchLine(s){
  const {matches,failed}=checkResults(s)
  if(failed.length||!matches.length)return ''
@@ -1189,10 +1187,6 @@ function matchLine(s){
  const extra=matches.length>2?` +${matches.length-2} <span>more</span>`:''
  return `<div class="matchLine"><strong>✓ Matches your answers</strong><div>${labels.join(' / ')}${extra}</div></div>`
 }
-function compareControl(s){
- const on=comparePicks.has(s.id)
- return `<button type="button" class="pickStudy" data-pick="${s.id}" aria-pressed="${on}" aria-label="Compare ${esc(s.name)}" onclick="pickStudy(this)">${on?'✓ Added':'+ Compare'}</button>`
-}
 function involvement(s){
  const info=facts(s)
  const plan=s.takeaways?.participation
@@ -1200,44 +1194,11 @@ function involvement(s){
  ${plan?`<p>${esc(plan)}</p>`:''}
  ${info.slice(2,4).map(([k,v])=>`<p><b>${k}</b> · ${esc(v)}</p>`).join('')}</details>`
 }
-function syncCompare(){
- const n=comparePicks.size
- const bar=$('#compareBar')
- if(bar){
-  bar.hidden=!n
-  bar.querySelector('span').textContent=n+' of 3 selected'
-  bar.querySelector('.openCompare').textContent=n===1?'View selection':'Compare studies'
- }
- for(const el of document.querySelectorAll('[data-pick]')){
-  const on=comparePicks.has(el.dataset.pick)
-  el.setAttribute('aria-pressed',on)
-  el.textContent=on?'✓ Added':'+ Compare'
- }
-}
-function pickStudy(el){
- const id=el.dataset.pick,s=findStudy(id)
- if(comparePicks.has(id))comparePicks.delete(id)
- else{
-  if(comparePicks.size===3)return toast('Select up to 3 studies. Remove one to add another.')
-  const slide=el.closest('.trial').querySelector('.siteSlide.active')
-  comparePicks.set(id,slide?s.sites[Number(slide.dataset.site)].key:null)
- }
- syncCompare()
-}
-async function openCompare(){
- try{
-  if(!window.showComparison)await new Promise((resolve,reject)=>{
-   const js=document.createElement('script')
-   js.src='./compare.js?v=1';js.onload=resolve;js.onerror=reject;document.head.append(js)
-  })
-  window.showComparison()
- }catch{toast('Unable to open comparison. Please try again.')}
-}
 function studyRow(s,sites,first,index){
  return `<article class="trial scanRow" data-study="${s.id}">
  <div class="rowMain">${listingTitle(s,first)}
  ${locationStrip(s,sites,first,index)}
- ${matchLine(s)}<div class="rowMeta">${compareControl(s)}${visitBadge(s)}<details class="rowSummary"><summary>Study summary</summary>
+ ${matchLine(s)}<div class="rowMeta">${visitBadge(s)}<details class="rowSummary"><summary>Study summary</summary>
  ${cardBrief(s)}${involvement(s)}</details></div></div>
  <div class="rowActions"><button class="primary" onclick="openTrial('${s.id}')">View study →</button>${saveAction(s)}</div>
  </article>`
@@ -1252,7 +1213,7 @@ function card(s,sites,first,index){
  <div class="cardPlace">${locationStrip(s,sites,first,index)}${first&&originCode()?distanceBadge(first):''}</div>
  <div class="cardBody">${compact?'':cardBrief(s)}${matchLine(s)}</div>
  <div class="cardExtras">${visitBadge(s)}
- <div class="compareTools">${involvement(s)}${compareControl(s)}</div></div>
+ ${involvement(s)}</div>
  ${actions}
  ${compact?`<div class="savedDetails"><details class="listBrief"><summary>Study summary</summary>${cardBrief(s)}</details>${savedVisits(s)}</div></div>${savedTracker(s)}`:''}
  </div></article>`
@@ -1739,7 +1700,7 @@ function clearBrowserData(){
  if(!confirm('Remove saved searches, trials, progress and answers from this browser?'))return
  try{for(const key of [watchKey,profileKey,savedKey,'eva.trialAccount.v1',progressKey])localStorage.removeItem(key)}
  catch{toast('Clear site data in your browser to finish.');return}
- trialProgress={};remember=false;saved.clear();comparePicks.clear();answers={};chosen.clear();fixedSites.clear();lastInline=null;shortlist()
+ trialProgress={};remember=false;saved.clear();answers={};chosen.clear();fixedSites.clear();lastInline=null;shortlist()
 }
 addEventListener('storage',e=>{
  if(![savedKey,progressKey,null].includes(e.key))return
@@ -2847,9 +2808,7 @@ function showList(initial=false){
  <option value="verified">Verified first</option><option value="match">Most checks matched</option><option value="near">Closest hospital</option><option value="site">Site A–Z</option>
  </select></label><button id="viewSwitch" onclick="toggleLayout()"></button></div></div>`}
  <div id="hits"></div>
- <div id="compareBar" hidden><span role="status"></span><button class="openCompare" onclick="openCompare()">Compare studies</button><button onclick="comparePicks.clear();syncCompare()">Clear</button></div>
  <div class="registryStatus" ${book?'hidden':''}><a href="/anzctr/">All ANZCTR records</a><span id="source" role="status"></span><button onclick="about()">Data &amp; privacy</button></div></section>`
- syncCompare()
  if(!initial){draw();scrollTo(0,0);const h=main.querySelector('h1');h.tabIndex=-1;h.focus({preventScroll:true})}
 }
 let lastInline=null,editingAnswer=null,questionsHidden=false

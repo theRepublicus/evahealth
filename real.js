@@ -532,9 +532,7 @@ function showList(initial=false){
  <option value="verified">Verified first</option><option value="match">Most checks matched</option><option value="near">Closest hospital</option><option value="site">Site A–Z</option>
  </select></label><button id="viewSwitch" onclick="toggleLayout()"></button></div></div>`}
  <div id="hits"></div>
- <div id="compareBar" hidden><span role="status"></span><button class="openCompare" onclick="openCompare()">Compare studies</button><button onclick="comparePicks.clear();syncCompare()">Clear</button></div>
  <div class="registryStatus" ${book?'hidden':''}><a href="/anzctr/">All ANZCTR records</a><span id="source" role="status"></span><button onclick="about()">Data &amp; privacy</button></div></section>`
- syncCompare()
  if(!initial){draw();scrollTo(0,0);const h=main.querySelector('h1');h.tabIndex=-1;h.focus({preventScroll:true})}
 }
 let lastInline=null,editingAnswer=null,questionsHidden=false

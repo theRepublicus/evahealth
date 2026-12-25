@@ -37,3 +37,7 @@ Use topic links without publishing names, excerpts or implied endorsements. Avoi
 This was a product walkthrough with public guest checks and automated browser tests. No patient interviews or patient outcome measurements were conducted. The tests in tests/support_home.py cover keyboard focus, topic links, page width and the appointment planner at 320, 390, 768 and 1440 pixels. Tests in tests/explorer.py exercise the separate tool and research panels.
 
 Next, invite patients and carers to try three tasks without prompting them where to go. Ask them to find a relevant conversation without joining, find private support and prepare one appointment question. Observe first clicks, time to reach support, unexpected sign-in requests and whether they understand what is public. Ask what felt reassuring or isolating. Avoid collecting diagnoses or post content in analytics.
+
+## Study results decision · 25 December 2026
+
+Keep the patient actions focused on **View study** and **Save**. Do not build a study comparison feature, selection bar, side-by-side view or comparison export. Keep individual study summaries and saved studies available. Run the regression in `tests/compare.py` when changing study cards or list views.

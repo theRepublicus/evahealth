@@ -10,8 +10,12 @@ class Handler(SimpleHTTPRequestHandler):
 
 server = ThreadingHTTPServer(('127.0.0.1', 0), Handler)
 Thread(target=server.serve_forever, daemon=True).start()
-import subprocess,tempfile
+
 from pathlib import Path
+# Study comparison is intentionally retired. Preserve matches and individual study actions.
+assert not Path('compare.js').exists()
+bundle=Path('finder-app.js').read_text()
+assert all(term not in bundle for term in ['comparePicks','compare.js','openCompare','compareBar','pickStudy','showComparison'])
 with sync_playwright() as p:
  browser=p.chromium.launch(executable_path=which('chromium'))
  for width in [375,1440]:
@@ -31,37 +35,16 @@ with sync_playwright() as p:
     const s=findStudy(el.dataset.study),first=visibleSite(s)
     return !first||siteKm(first)===Math.min(...cardSites(s).filter(namedLocation).map(l=>siteKm(l)))
   })""")
-  buttons=page.locator('.pickStudy')
-  for i in range(4):buttons.nth(i).click()
-  expect(page.locator('#compareBar span')).to_have_text('3 of 3 selected')
-  page.locator('.openCompare').click()
-  expect(page.locator('.compareSheet th')).to_have_count(3)
-  assert page.evaluate("document.documentElement.scrollWidth<=innerWidth && modal.scrollWidth<=modal.clientWidth+1")
-  page.locator('.removePick').first.click()
-  expect(page.locator('.compareSheet th')).to_have_count(2)
-  page.keyboard.press('Escape')
-  page.click('#viewSwitch')
-  expect(page.locator('.pickStudy[aria-pressed=true]')).to_have_count(2)
-  page.locator('.pickStudy').first.click()
-  page.locator('.openCompare').click()
-  def report():
-   ids=page.locator('.compareSheet small').all_text_contents()
-   with page.expect_download(timeout=9000) as dl:
-    page.locator('#comparePDF').click()
-   with tempfile.TemporaryDirectory() as d:
-    pdf=Path(d)/'report.pdf'
-    dl.value.save_as(pdf)
-    if which('pdftotext'):
-     text=subprocess.check_output(['pdftotext',str(pdf),'-']).decode()
-     assert text.count('\f')==1 and all(i in text for i in ids) and '47 years' not in text,text
-  report()
-  page.evaluate("""()=>{comparePicks.clear();const length=s=>(s.takeaways?.participation||s.shortPlan).length+audience(s).length+s.name.length
-   for(const s of all.slice().sort((a,b)=>length(b)-length(a)).slice(0,3))comparePicks.set(s.id,s.sites[0].key)
-   showComparison()}""")
-  report()
-  page.keyboard.press('Escape')
-  page.locator('#compareBar button').last.click()
-  expect(page.locator('#compareBar')).to_be_hidden()
+  for view in ['.cards','.studyList','.cards']:
+   expect(page.locator(view+' .trial').first).to_be_visible()
+   expect(page.locator('.pickStudy,#compareBar,.compareSheet,[data-pick],.openCompare')).to_have_count(0)
+   expect(page.locator('#hits')).not_to_contain_text('+ Compare')
+   expect(page.locator(view+' .trial .saveAction').first).to_be_visible()
+   expect(page.locator(view+' .trial .primary').first).to_be_visible()
+   assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+   page.click('#viewSwitch')
+  page.locator('.studyList .trial .primary').first.click()
+  expect(page.locator('.patientOverview')).to_be_visible()
   assert not errors,errors
   print(width,'OK')
   page.close()
