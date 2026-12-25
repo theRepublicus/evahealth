@@ -129,7 +129,27 @@ button,.btn,.tile,.chip,.row h3 a,#side a{transition:background-color .12s,color
  .feedActions .btn{padding:0 8px;font-size:.875rem}
 }
 /* Category directory */
-.directory .shell{display:block;max-width:1160px}
+.directory .shell{display:block;max-width:1160px;padding-bottom:4px}
+.directory .forumHelp{width:88%;max-width:1160px;margin-inline:auto;padding-inline:0}
+.directory .forumHelp summary{padding:12px 0;min-height:44px}
+@media(max-width:760px){.directory .forumHelp{width:90%}}
+.unreadDot{display:inline-block;vertical-align:.08em;width:.56em;height:.56em;margin-right:.48em;border-radius:50%;background:#d22340}
+.dark .unreadDot{background:#ff7487}
+@media(forced-colors:active){.unreadDot{background:LinkText;forced-color-adjust:none}}
+.privacyPage{max-width:68ch;margin-inline:auto;line-height:1.6}
+.privacyPage h1{margin-bottom:4px}
+.privacyPage p{margin:12px 0}
+.privacyPage .m{margin-top:0}
+.privacyPage nav{margin:24px 0 0;padding:20px;background:var(--peach);border-radius:18px}
+.privacyPage h2{font-size:1.55rem;line-height:1.22}
+.privacyPage nav h2{margin-bottom:10px}
+.privacyPage nav a{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 0;min-height:44px;border-top:1px solid var(--line);font-weight:600;text-decoration:none}
+.privacyPage nav a:hover{text-decoration:underline}
+.privacyPage section{padding-top:28px;border-bottom:1px solid var(--line)}
+.privacyPage h2:target{color:var(--link)}
+.privacyPage .faqBack{display:inline-flex;align-items:center;min-height:44px;font-size:.9375rem}
+.privacyPage button{padding-block:10px}
+
 .directory #side,.directory #rail{display:none}
 .boardTop{position:relative;isolation:isolate;background:#351c32;color:#fff9f3;border-radius:24px;overflow:hidden;padding:30px 4%;margin-bottom:24px}
 .boardIntro{max-width:56%}

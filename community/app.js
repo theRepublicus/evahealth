@@ -42,7 +42,42 @@ function chrome(path, sp) {
 const howCard = () => '<section class="how"><h2>Look out for each other</h2><p>If a post worries you, report it. Three reports hide a post until we check it.</p></section>';
 const helpful = (t, l) => l.length ? `<section><h2>${t}</h2><ul>${l.map(x => `<li><a href="/community/?t=${x.id}">${esc(x.title)}</a><br><small>${x.replies ? plural(x.replies, 'reply') : 'No replies yet'}</small></li>`).join('')}</ul></section>` : '';
 const empty = (h, p, b = '', t = 'h2') => `<div class="empty">${petal('trials')}<${t}>${h}</${t}><p>${p}</p>${b}</div>`;
-const row = (p, sp) => `<article class="row">${av(p.name, '', p.look)}<div>${sp === p.space && !p.fresh ? '' : `<div class="meta tag">${sp === p.space ? '' : `<a href="/community/s/${p.space}">${petal(p.space)}${esc(space(p.space).name)}</a>`}${p.fresh ? `<span class="nw">${p.fresh} new</span>` : ''}</div>`}<h3><a href="/community/?t=${p.id}${p.hit ? '#r-' + p.hit : ''}">${esc(p.title)}</a></h3>${p.body ? `<p>${p.hit ? '<b>In a reply:</b> ' : ''}${esc(p.body)}</p>` : ''}<div class="meta">${name(p.name)}${p.host ? auto : ''}${p.role ? `<span class="dk">${esc(p.role)}</span>` : ''}<span class="dk">${p.replies && p.people[0] ? `${p.people[0].name === p.name ? 'Author' : esc(p.people[0].name)} replied` : 'Posted'} ${ago(p.active)}</span><span class="ph">${p.replies ? plural(p.replies, 'reply') + ' · ' : ''}${brief(p.active)}</span>${p.replies || p.mine ? '' : `<a class="first ph" href="/community/?t=${p.id}#reply">Be the first to reply</a>`}</div></div><div class="cnt">${p.replies ? `<b>${p.replies}</b> ${p.replies === 1 ? 'reply' : 'replies'}<div class="stack">${p.people.filter(n => n.name !== p.name).slice(0, 3).map(n => av(n.name, 's', n.look)).join('')}</div>` : p.mine ? 'No replies yet' : `<a class="first" href="/community/?t=${p.id}#reply">Be the first to reply</a>`}</div></article>`;
+// Only retain timestamps. Separate guest and signed-in reads, and clear on sign-out.
+const readKey = () => 'eva.forum.read.' + (me ? 'member' : 'guest');
+const recentSince = () => Date.now() - 7 * 86400000;
+const sessionReads = new Map();
+function readTimes() {
+  const key = readKey();
+  if (!sessionReads.has(key)) {
+    let data;
+    try { data = JSON.parse(localStorage.getItem(key)); } catch {}
+    sessionReads.set(key, data && typeof data === 'object' && !Array.isArray(data) ? data : {});
+  }
+  return sessionReads.get(key);
+}
+function clearReads() {
+  for (const key of ['eva.forum.read.member','eva.forum.read.guest']) {
+    sessionReads.delete(key);
+    try { localStorage.removeItem(key); } catch {}
+  }
+}
+function markRead(p) {
+  const reads = readTimes();
+  const activity = Math.max(p.created, ...p.replies.map(r => r.created));
+  reads[p.created] = Math.max(reads[p.created] || 0, activity);
+  const cutoff = recentSince();
+  for (const key in reads) if (reads[key] < cutoff) delete reads[key];
+  try { localStorage.setItem(readKey(), JSON.stringify(reads)); } catch {}
+}
+function unread(p) {
+  const active = p.active || p.created;
+  if (active < recentSince() || (p.mine && !p.replies) || active <= (readTimes()[p.created] || 0)) return '';
+  return '<span class="unreadDot" title="Unread discussion or reply"><span class="vh">Unread activity. </span></span>';
+}
+addEventListener('storage', e => {
+  if (e.key === readKey() || e.key === null) sessionReads.delete(readKey());
+});
+const row = (p, sp) => `<article class="row">${av(p.name, '', p.look)}<div>${sp === p.space && !p.fresh ? '' : `<div class="meta tag">${sp === p.space ? '' : `<a href="/community/s/${p.space}">${petal(p.space)}${esc(space(p.space).name)}</a>`}${p.fresh ? `<span class="nw">${p.fresh} new</span>` : ''}</div>`}<h3><a href="/community/?t=${p.id}${p.hit ? '#r-' + p.hit : ''}">${unread(p)}${esc(p.title)}</a></h3>${p.body ? `<p>${p.hit ? '<b>In a reply:</b> ' : ''}${esc(p.body)}</p>` : ''}<div class="meta">${name(p.name)}${p.host ? auto : ''}${p.role ? `<span class="dk">${esc(p.role)}</span>` : ''}<span class="dk">${p.replies && p.people[0] ? `${p.people[0].name === p.name ? 'Author' : esc(p.people[0].name)} replied` : 'Posted'} ${ago(p.active)}</span><span class="ph">${p.replies ? plural(p.replies, 'reply') + ' · ' : ''}${brief(p.active)}</span>${p.replies || p.mine ? '' : `<a class="first ph" href="/community/?t=${p.id}#reply">Be the first to reply</a>`}</div></div><div class="cnt">${p.replies ? `<b>${p.replies}</b> ${p.replies === 1 ? 'reply' : 'replies'}<div class="stack">${p.people.filter(n => n.name !== p.name).slice(0, 3).map(n => av(n.name, 's', n.look)).join('')}</div>` : p.mine ? 'No replies yet' : `<a class="first" href="/community/?t=${p.id}#reply">Be the first to reply</a>`}</div></article>`;
 const lines = l => `<div class="lines">${l.map(([u, i, t, n]) => `<a href="${publicURL(u)}">${ic(i)}<span><b>${t}</b>${n ? `<small>${n}</small>` : ''}</span></a>`).join('')}</div>`;
 function afterPaint(visit, task) {
   requestAnimationFrame(() => setTimeout(() => { if (visit === seq) task(); }, 0));
@@ -50,7 +85,7 @@ function afterPaint(visit, task) {
 function categoryRows(space, posts) {
   if (!posts.length) return `<a class="boardEmpty" href="/community/new?space=${space.id}">Start the first conversation</a>`;
   return posts.map(p => `<a class="boardPost" href="/community/?t=${esc(p.id)}">
-    <span>${esc(p.title)}${p.fresh ? ` <span class="nw">${p.fresh} new</span>` : ''}</span>
+    <span>${unread(p)}${esc(p.title)}${p.fresh ? ` <span class="nw">${p.fresh} new</span>` : ''}</span>
     <small>${plural(p.replies, 'reply')}</small></a>`).join('');
 }
 async function home() {
@@ -167,7 +202,7 @@ async function thread(id) {
   const selected = hits.length === 1 ? replyHash(hits[0].id) : hash;
   history.replaceState(history.state, '', shortPath(p.id) + selected);
   if (hash && !hits.length && hash !== '#reply') toast('This reply is unavailable.');
-  if (!p.gone) evaCount('c');
+  if (!p.gone) { markRead(p); evaCount('c'); }
   return p.title;
 }
 const save = (n, t) => { const u = URL.createObjectURL(new Blob([t])), l = document.createElement('a'); l.href = u; l.download = n; l.click(); setTimeout(() => URL.revokeObjectURL(u), 1e4); };
@@ -175,7 +210,7 @@ const focusPost = id => { const el = document.getElementById('r-' + id) || M; el
 let back = '', pend = null, joinFor = '';
 const finish = async () => { if (pend) await call('react', pend).catch(() => {}); pend = null; };
 const showKey = (h, r) => { const b = back; back = ''; $('#rail').innerHTML = ''; M.innerHTML = `<h1>${h}</h1><p>Save this sign-in key. It's how you get back in on another device, and we can't recover it for you. While you're signed in, you can get a new one from your profile.</p><form id="kf"><label>Username<input name="username" autocomplete="username" readonly value="${esc(r.name)}"></label><label>Sign-in key<input class="key" id="key" name="password" autocomplete="new-password" readonly value="${esc(r.key)}"></label></form><div class="acts"><button data-dl="${esc(r.name)}">Download key</button><button data-copy>Copy key</button></div><br><label class="ck"><input type="checkbox" id="kept"><span>I've saved my key somewhere safe</span></label><div class="acts" id="next" hidden>${b ? `<a class="btn go" href="${esc(publicURL(b))}">${b.endsWith('#reply') ? 'Write your reply' : 'Back to where you were'}</a>` : '<a class="btn go" href="/community/new?title=Hello%2C%20I%E2%80%99m%20new%20here">Say hello</a><a class="btn" href="/community/edit">Choose your flower</a><a class="btn txt" href="/community/">Just read</a>'}</div>`; $('#kept').onchange = e => { $('#next').hidden = !e.target.checked; }; M.focus(); scrollTo(0, 0); };
-const forget = () => { try { localStorage.removeItem('eva-questions'); Object.keys(sessionStorage).filter(k => k.startsWith('d:')).forEach(k => sessionStorage.removeItem(k)); } catch {} };
+const forget = () => { clearReads(); try { localStorage.removeItem('eva-questions'); Object.keys(sessionStorage).filter(k => k.startsWith('d:')).forEach(k => sessionStorage.removeItem(k)); } catch {} };
 const quote = id => { const r = cur.replies.find(x => x.id === id), form = $('#reply'), under = r && document.getElementById('r-' + id); if (!form) return; if (under) under.append(form); else if ($('#reps').contains(form)) $('#reps').after(form); $('#rl').textContent = r ? 'Reply to ' + r.name : 'Add a reply'; $('#qt').innerHTML = r ? `<div class="qt" data-q="${id}"><button type="button" class="txt" data-unquote="${id}">Cancel</button></div>` : ''; };
 const roleSel = v => `<label>Which fits you best? <small>Optional. Shown beside your posts.</small><select name="role">${info.roles.map(r => `<option value="${esc(r)}"${r === v ? ' selected' : ''}>${esc(r || 'Prefer not to say')}</option>`).join('')}</select></label>`;
 const PROFILE = (look, dr = draft.get('profile'), v = dr.look === undefined ? look : +dr.look) => `<h1>Edit profile</h1><form data-f="profile"><fieldset class="looks"><legend>Choose your flower</legend>${PAL.map((_, i) => `<label><input type="radio" name="look" value="${i}"${v === i ? ' checked' : ''} aria-label="Flower ${i + 1}">${av(me.name, '', i)}</label>`).join('')}</fieldset>${roleSel(dr.role ?? me.role)}<label>About you <small>Optional. Anyone can read this.</small><textarea name="bio" maxlength="300">${esc(draft.get('profile').bio ?? me.bio)}</textarea></label><p class="err" role="alert"></p><div class="acts"><button class="go">Save</button><a class="btn" href="/community/?u=${encodeURIComponent(me.name)}">Cancel</a></div></form>`;
@@ -188,7 +223,46 @@ const V = {
   async inbox() { if (!me) return V.join(); const [{ items: l, held, at }, un] = await Promise.all([call('notices'), call('feed?sort=unanswered')]); $('#rail').innerHTML = helpful('Waiting for a reply', un.items.slice(0, 4)); M.innerHTML = `<h1>Inbox</h1><p class="m">Posts you started, replied to or follow.</p>${l.some(n => n.fresh) ? `<button data-read="${at}">Mark all as read</button>` : ''}${held.map(h => `<div class="note"><b>${h.state === 'review' ? 'Your post is hidden while we check it' : 'Your post was removed'}</b><br>"${esc(h.words)}"<br><small>Reported for: ${esc(why(h.reasons))}. </small>${h.state === 'removed' && !h.appealed ? `<br><br><button data-appeal="${h.id}">Ask for another review</button>` : h.state === 'removed' ? '<br><small>This decision is final.</small>' : ''}<br><button data-del="${h.id}">Delete it</button></div>`).join('')}<h2 class="vh">Conversations</h2>${l.map(n => `<article class="row">${n.last ? av(n.last, '', n.look) : petal('trials', 'av')}<div><h3><a href="/community/?t=${n.id}">${esc(n.title)}</a></h3>${n.words ? `<p>${esc(n.words)}</p>` : ''}<div class="meta">${n.fresh ? `<span class="chip hl">${n.fresh} new</span>` : ''}<span>${n.last ? `${esc(n.last)} replied` : 'No replies yet'}</span><span>${ago(n.active)}</span>${n.mine ? '<span>You started this</span>' : ''}</div></div></article>`).join('') || empty('Nothing here yet', 'When you post, reply or follow, the conversation appears here.', '<a class="btn go" href="/community/">Browse conversations</a>')}`; return 'Inbox'; },
   guidelines: () => swap('/'),
   edit() { if (!me) return V.join(); $('#rail').innerHTML = ''; const mineLook = me.look >= 0 ? me.look : lookOf(me.name); M.innerHTML = PROFILE(mineLook); return 'Edit profile'; },
-  privacy() { M.innerHTML = `<h1>Your privacy here</h1><p class="note">A lawyer has not checked this page yet.</p>${[['What we keep', 'Your username, your role and profile if you add them, your posts, and what you react to, follow, save, report or mute. Your sign-in key is stored in scrambled form, so we can never read it.'], ['What we never ask for', 'Your email, your real name, your phone number or your date of birth.'], ['Who can read your posts', 'Anyone. Posts can reveal health information, and people may copy them. We ask search engines not to list this site.'], ['What stays on your device', 'Your sign-in, so you stay signed in, plus your text size and colours. Drafts last until you close the tab. Signing out clears your sign-in and drafts.'], ['Visit counts','We count forum visits, conversations opened and trial details viewed once per tab visit. Only daily totals are saved. We exclude posts, links, names and health answers. Your tab remembers which actions to count for 30 minutes.'], ['Who runs things', 'Three reports hide a post until we check it. We can also remove a post or close an account when the law or safety requires it.'], ['Leaving', 'Delete any post at any time, or your whole account from your profile. Backup copies may last up to 30 days. We keep a scrambled copy of your old username so nobody else can use it.']].map(([h, t]) => `<h2 class="gap">${h}</h2><p>${t}</p>`).join('')}`; return 'Privacy'; },
+  privacy() {
+    const account = me ? `<a href="/community/?u=${encodeURIComponent(me.name)}">Open your profile</a>` : '<a href="/community/signin">Sign in to manage your profile</a>';
+    const sections = [
+      ['public', 'Who can see what I post?', `<p>Anyone with a link can read discussions, replies and public profiles without signing in. Your username appears alongside your posts. Your profile can show your recent contributions, when you joined, and any role or bio you add.</p>
+      <p>Choose a username you don’t use elsewhere. Leave out full names, dates of birth, hospital numbers and contact details. Even a combination of a small town, a clinic and an appointment date can identify someone.</p>
+      <p>We ask search engines not to index the forum. That cannot prevent screenshots, copies or links shared outside Eva.</p>`],
+      ['account', 'What information does Eva collect?', `<p>You can read without an account. To join, choose a username. We don’t ask for your legal name, email address, phone number or date of birth. Your profile details are optional.</p>
+      <p>Eva stores your account, posts and replies, plus your reactions, follows, reports and muted accounts. These help us display conversations, update your inbox and moderate the forum. Following a discussion lets Eva track which replies are new for you.</p>
+      <p>Health information you choose to share in a post is public. Don’t paste reports, prescriptions or someone else’s medical history into a discussion.</p>`],
+      ['moderation', 'Who reviews posts and reports?', `<p>EvaSupport is the forum moderator account. We use automated tools to read public discussions and publish some EvaSupport replies. Posts are public even before a moderator sees them.</p>
+      <p>Reviewers can see reported posts and the reasons given. The author can see the reason in their inbox, but not who reported them. Three reports can hide a post pending review. A report about private details can prompt earlier removal.</p>
+      <p>We may remove posts or close accounts for safety or legal reasons. The forum isn’t monitored continuously. For an emergency in Australia, call <a href="tel:000">000</a>.</p>`],
+      ['report', 'How do I report exposed personal details?', `<p>Open the post or reply, select the three dots, then choose <strong>Report</strong>. Select the option for private details. You can report exposed personal details without signing in.</p>
+      <p>If it’s your own post, use <strong>Edit</strong> or <strong>Delete</strong> in the same menu. Avoid repeating the details in a reply or quoting the post.</p>`],
+      ['device', 'What stays on my device?', `<p>This browser remembers your sign-in session, text size and colour settings. Drafts are stored in the current tab. Signing out clears your sign-in and forum drafts. On a shared device, sign out before leaving.</p>
+      <p>A red dot marks recent activity you haven’t opened in this browser. The forum stores time stamps for discussions you open, without copying titles or messages into the read list. Dots cover the last seven days. Older entries are cleared the next time you open a discussion.</p>
+      <button type="button" id="clearReads">Clear forum read markers</button><p id="readsStatus" role="status"></p>
+      <p>Keep your sign-in key private. Eva stores a hashed version for verification. If you’re still signed in, you can get a new key from your profile. Without your key or an active session, we can’t recover your account.</p>`],
+      ['counts', 'How are visits counted?', `<p>Eva counts forum visits, discussion opens and moves to the trial finder or a study page. We use these totals to understand which parts of Eva people use. Your tab remembers which actions it counted until 30 minutes of inactivity.</p>
+      <p>The counter sends an event code without your post, username, study ID, page link or health answers. It skips counting when your browser sends Global Privacy Control or Do Not Track. Like other web requests, the connection can expose technical details such as your IP address to the service provider.</p>`],
+      ['providers', 'Which services handle my information?', `<p>GitHub Pages serves the website. Cloudflare runs the community service that handles accounts and discussions. Eva uses GitHub Actions to publish moderator replies and an OpenAI-hosted service for visit counts. Automated moderation can process public posts using OpenAI services.</p>
+      <p>These services may process data outside Australia. We haven’t confirmed every processing location. See the privacy notices for <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a>, <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a> and <a href="https://openai.com/policies/privacy-policy/">OpenAI</a>.</p>`],
+      ['control', 'How do I access, correct or delete my data?', `<p>${account}. Choose <strong>Download my data</strong> to save a copy of your forum data as a JSON file. Store the file somewhere private. Choose <strong>Edit profile</strong> to change your role or bio.</p>
+      <p>Use the three dots on your own contribution to edit or delete it. Deleting a discussion you started removes your text and your own replies there. Other people’s replies can remain.</p>
+      <p>To leave, open your profile and choose <strong>Delete account</strong>. This permanently removes your account, posts and replies from the forum. Download your data first if you want a copy.</p>`],
+      ['retention', 'How long is information kept?', `<p>Posts can stay public until you delete them, close your account or a moderator removes them. Backup copies may remain for up to 30 days. Eva keeps a hash of retired usernames to prevent reuse.</p>
+      <p>Removing something from Eva can’t remove copies other people have already made or shared.</p>`],
+      ['concerns', 'Where can I raise a privacy concern?', `<p>For exposed personal information, <a href="#report">report the post directly</a>. Don’t publish a complaint containing your health or contact details on the forum.</p>
+      <p>The Office of the Australian Information Commissioner explains <a href="https://www.oaic.gov.au/privacy/privacy-complaints">how to make a privacy complaint</a> and when it may be able to help.</p>`]
+    ];
+    M.innerHTML = `<article class="privacyPage"><div class="crumb"><a href="/community/">Community forum</a></div>
+      <h1>Forum privacy</h1><p class="m">Updated 25 December 2026</p>
+      <p><strong>This is a public forum.</strong> Anyone can read your posts. Use a nickname and share only what you’re comfortable making public.</p>
+      <nav id="faq" aria-label="Privacy questions" tabindex="-1"><h2>Frequently asked questions</h2>
+      ${sections.map(([id, q]) => `<a href="#${id}">${q}<span aria-hidden="true">↓</span></a>`).join('')}</nav>
+      ${sections.map(([id, q, body]) => `<section><h2 id="${id}" tabindex="-1">${q}</h2>${body}<a class="faqBack" href="#faq">Back to questions ↑</a></section>`).join('')}
+    </article>`;
+    $('#clearReads').onclick = () => { clearReads(); $('#readsStatus').textContent = 'Read markers cleared. Recent discussions will show as unread.'; };
+    return 'Forum privacy';
+  },
   comfort() { const c = document.documentElement.classList, seg = (n, t, o, v) => `<fieldset class="seg s3"><legend>${t}</legend>${o.map(([k, l]) => `<label><input type="radio" name="${n}" value="${k}"${k === v ? ' checked' : ''}>${l}</label>`).join('')}</fieldset>`; let t = ''; try { t = localStorage.getItem('eva-theme') || ''; } catch {} M.innerHTML = `<h1>Reading comfort</h1><p class="m">Saved on this device.</p><form id="cf">${seg('size', 'Text size', [['', 'Standard'], ['l', 'Large'], ['xl', 'Larger']], c.contains('size-xl') ? 'xl' : c.contains('size-l') ? 'l' : '')}${seg('theme', 'Colours', [['', 'Light'], ['dark', 'Dark']], t === 'dark' ? t : '')}</form><div class="card"><h2>How it looks</h2><p>Share what helped you. Leave treatment decisions to each person and their care team.</p></div>`; return 'Reading comfort'; },
   spaces: home,
   saved: () => swap('/'),
@@ -221,7 +295,7 @@ async function route(first) {
   const fragment = location.hash.slice(1);
   const matches = cur && /^[a-f0-9]{8}$/.test(fragment) ? cur.replies.filter(r => r.id.startsWith(fragment)) : [];
   const el = fragment && document.getElementById(matches.length === 1 ? 'r-' + matches[0].id : fragment);
-  if (el && el.classList.contains('rep')) el.classList.add('linkedReply'); if (el?.id === 'reply') (el.querySelector('textarea') || el).focus({ preventScroll: true }); el ? el.scrollIntoView({ block: el.classList.contains('rep') ? 'start' : 'center' })  : scrollTo(0, first === 'back' ? spots[currentRoute()] || 0 : 0); if (first !== true && el?.id !== 'reply') ((first === 'back' && prev && $(`main a[href="${B}${CSS.escape(prev).replace(/\\/g, '')}"]`)) || M).focus({ preventScroll: true });
+  if (el && el.classList.contains('rep')) el.classList.add('linkedReply'); if (el?.id === 'reply') (el.querySelector('textarea') || el).focus({ preventScroll: true }); el ? el.scrollIntoView({ block: el.classList.contains('rep') || a === 'privacy' ? 'start' : 'center' })  : scrollTo(0, first === 'back' ? spots[currentRoute()] || 0 : 0); if (first !== true && el?.id !== 'reply') ((first === 'back' && prev && $(`main a[href="${B}${CSS.escape(prev).replace(/\\/g, '')}"]`)) || M).focus({ preventScroll: true });
 }
 const ask = (h, p, btns) => new Promise(ok => { const d = $('#dlg'); d.innerHTML = `<h2 id="dh">${h}</h2><p>${p}</p>${btns}<button class="txt" data-x="" autofocus>Cancel</button>`; d.onclick = e => { const b = e.target.closest('[data-x]'); if (b) { ok(b.dataset.x); d.close(); } }; d.oncancel = () => ok(''); d.showModal(); });
 
