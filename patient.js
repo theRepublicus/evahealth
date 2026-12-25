@@ -93,7 +93,7 @@ function facts(s){
 }
 function readable(x){return x==='HER2'?x:x==='Disease extent'?'stage':x.toLowerCase()}
 function evidence(s){
- if(bad(s))return 'An answer conflicts with a listed criterion'
+ if(bad(s))return 'Check this requirement with the study team'
  const rows=tests(s),met=rows.filter(([i])=>answers[i]>=0).map(r=>r[1]),missing=rows.filter(([i])=>!(answers[i]>=0)).map(r=>r[1])
  if(!met.length&&rows.some(([i])=>answers[i]===-1)&&rows.every(([i])=>i in answers))return 'Ask the team to check '+rows.map(r=>readable(r[1])).join(', ')
  if(!met.length)return rows.length?'Check '+rows.map(r=>readable(r[1])).join(', '):'Ask the team if you can join'
@@ -820,7 +820,7 @@ function showCriteria(s,{rows,matches,failed,conditional}){
  const items=rows.map(row=>{
   const [i,label,requirement]=row
   const conflict=failed.includes(row), met=matches.includes(row)
-  const state=conflict?'Possible conflict':met?'Matches':conditional.includes(row)||answers[i]===-1?'Ask the team':'Unanswered'
+  const state=conflict?'Check with the study team':met?'Matches':conditional.includes(row)||answers[i]===-1?'Ask the team':'Unanswered'
   const value=i in answers?esc(answerName(i)):'No answer yet'
   return `<li><div><strong>${esc(label)}</strong><span class="criteriaState ${conflict?'warn':met?'ok':''}">${state}</span></div>
    <span>Study · ${esc(requirement)}</span>${i in answers?`<span>You · ${value}</span>`:''}</li>`
@@ -836,7 +836,7 @@ function updateCheck(s){
  const missing=rows.filter(([i])=>!(i in answers))
  updateContact(s)
  $('#check').innerHTML=`<h2>Check your answers</h2>
- ${failed.length?'<p class="outside">Possible conflict · Review your answers with the study team.</p>':matches.length?scorePanel(result):''}
+ ${failed.length?'<p class="outside">Some requirements differ from your answers. Ask the study team if you can join.</p>':matches.length?scorePanel(result):''}
  ${missing.length&&!failed.length?`<button class="checkNext" onclick="refine('${s.id}')">${missing.length===rows.length?'Start check':'Continue check'} <span>${missing.length} ${missing.length===1?'question':'questions'} →</span></button>`:''}
  <section id="eligibilitySummary"></section>`
  showCriteria(s,result)

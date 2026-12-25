@@ -1377,11 +1377,8 @@ body .trial .sources:has(.visitBadge){flex-wrap:wrap}
  body .studyList article.trial.scanRow{grid-template-columns:minmax(0,1fr) auto}
  .scanRow .rowMain{grid-row:auto}
 }
-.conflictList summary{cursor:pointer;font-weight:600;padding:7px 0}
 .openingNote{color:#664c5c;font-size:13px;line-height:1.45}
 .openingNote{margin:12px 0}
-.conflictList{margin:18px 0;padding:12px 18px;background:#fff2f3;border-radius:18px}
-.conflictList button.help{display:block;text-align:left;white-space:normal;line-height:1.5;padding:12px 0}
 #siteReview label{display:block;margin:12px 0;font-weight:600}
 #siteReview :is(input,select,textarea){display:block;width:100%;font:inherit;font-size:16px;padding:10px;border:1px solid #bfaab4;border-radius:10px;margin-top:4px;background:white;color:#401c38}
 
@@ -1553,6 +1550,21 @@ body .results #resultTotal{font-size:16px;font-weight:700}
 #appliedFilters .filterNext{margin:6px 0 12px}
 #appliedFilters #resumeQuestions{margin:0 0 4px}
 body .results #hits>.cards,body .results #hits>.studyList{margin-top:4px}
+
+.results .hiddenStudies{margin:20px 0 0;border-top:1px solid var(--edge);color:var(--muted);font-size:15px;line-height:1.45}
+.results details.hiddenStudies>summary{color:var(--ink);cursor:pointer;font-weight:600;padding:14px 0}
+.hiddenStudies p{margin:0 0 12px;max-width:70ch}
+.hiddenStudies ul{margin:0;padding:0;list-style:none}
+.hiddenStudies li{border-top:1px solid var(--edge);padding:8px 0 14px}
+.hiddenStudies .studyLink{display:block;text-align:left;color:var(--accent);font-size:16px;line-height:1.4;font-weight:650;min-height:44px;padding:6px 0}
+.hiddenReason{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 16px;max-width:740px}
+.hiddenReason+.hiddenReason{margin-top:10px}
+.hiddenReason>div{flex:1 1 240px;min-width:0;overflow-wrap:anywhere}
+.hiddenReason strong{color:var(--ink)}
+.hiddenReason span{display:block}
+.hiddenReason .help{min-height:44px;padding:0;font-size:15px}
+.hiddenStudies button:hover{text-decoration:underline}
+body #check p.outside{color:var(--ink);background:none}
 </style><style>/* The same two links head every Eva page and the community forum. Keep the forum's copy in step. */
 body header nav.siteNav{display:flex;flex:none;width:auto;min-width:0;justify-content:flex-end;flex-wrap:nowrap;align-items:center;gap:8px!important;margin:0;padding:0;background:none;border:0}
 body header nav.siteNav>a{display:inline-flex!important;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:0;border-radius:28px;background:none;color:#381c34;font:600 16px/1.2 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;letter-spacing:0;text-decoration:none;white-space:nowrap}
@@ -1996,7 +2008,7 @@ form:focus-within{box-shadow:0 0 0 4px #a51f5022,0 12px 28px #6e214619}
  matchMedia('(max-width:960px)').addEventListener('change',()=>dismiss(null))
  mountEvaBrowse(document.querySelector('.resourceMenu')||document.querySelector('header nav.siteNav,header .verifyNav'))
 })()
-})();</script><script defer src="/explore.js"></script><script data-app="./finder-app.js?v=b020ae0494190119">// Paint the homepage before loading matching, postcode data and the trial snapshot.
+})();</script><script defer src="/explore.js"></script><script data-app="./finder-app.js?v=9dd1698903358b6a">// Paint the homepage before loading matching, postcode data and the trial snapshot.
 (()=>{
  const src=document.currentScript.dataset.app
  const home=/\/(index\.html)?$/.test(location.pathname)&&!location.hash

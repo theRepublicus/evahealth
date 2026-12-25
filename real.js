@@ -233,7 +233,8 @@ function tests(s){
  if(/[hn]/.test(r))out.push([3,'Hormone receptors',r.includes('h')?'Positive':'Negative',v=>v===(r.includes('h')?0:1)])
  return s.tests=out.concat(s.checks||[])
 }
-function bad(s,a=answers){return tests(s).some(([i,,,ok])=>i in a&&a[i]!==-1&&!ok(a[i]))}
+function differsFromAnswer([i,,,ok],a){return i in a&&a[i]!==-1&&!ok(a[i])}
+function bad(s,a=answers){return tests(s).some(row=>differsFromAnswer(row,a))}
 function searchTrials(value){
  term=value
  limit=9
@@ -249,16 +250,19 @@ function searchSites(s,sites,query){
  const words=searchKey(query).split(' ').filter(word=>!s.search.includes(word))
  return words.length?sites.filter(l=>words.every(word=>l.searchKey.includes(word))):sites
 }
-function conflictingStudies(){
- if(book||!ready)return []
- return all.filter(s=>s.type===choices[category]&&bad(s)&&(!accessOnly||accessFor(s))&&searchSites(s,cardSites(s),term).some(l=>!limOnly||verifiedSite(s,l)))
-}
-function conflictList(){
- const studies=conflictingStudies()
+function hiddenByAnswers(){
+ if(book||!ready)return ''
+ const studies=all.filter(s=>s.type===choices[category]&&bad(s)&&(!accessOnly||accessFor(s))&&searchSites(s,cardSites(s),term).some(l=>!limOnly||verifiedSite(s,l)))
  if(!studies.length)return ''
- return `<details class="conflictList"><summary>Possible conflicts (${studies.length})</summary>
- <p>These studies are outside your results based on your answers. Review the requirements with your care team.</p>
- ${studies.map(s=>`<button class="help" onclick="openTrial('${s.id}')"><b>${esc(s.name)} →</b></button>`).join('')}</details>`
+ const reason=([i,label,requirement])=>`
+  <div class="hiddenReason"><div><strong>${esc(label==='Disease extent'?'Stage':label)}</strong>
+  <span>Study requires · ${esc(requirement)}</span>
+  <span>Your answer · ${esc(answerName(i))}</span></div>
+  <button class="help" aria-label="Edit answer for ${esc(label)}" onclick="editingAnswer=null;editInline(${i})">Edit answer</button></div>`
+ return `<details class="hiddenStudies"><summary>${studies.length} ${studies.length===1?'study':'studies'} hidden by your answers</summary>
+ <p>These studies have requirements that differ from your answers. You can still view each study and ask the study team if you can join.</p>
+ <ul>${studies.map(s=>`<li><button class="studyLink" onclick="openTrial('${s.id}')">${esc(s.name)} →</button>
+ ${tests(s).filter(row=>differsFromAnswer(row,answers)).map(reason).join('')}</li>`).join('')}</ul></details>`
 }
 function pool(maxKm=radius(),a=answers,code=originCode(),only=limOnly,query=term,remote=accessOnly){
  return all.filter(s=>book?saved.has(s.id):(!remote||accessFor(s))&&!bad(s,a)&&searchSites(s,cardSites(s,maxKm,code),query).some(l=>!only||verifiedSite(s,l)))
@@ -704,7 +708,7 @@ function draw(inProgress=false){
  $('#hits').innerHTML=`<div class="sr" role="status">${countText()}</div>
  ${rows.length?`<h2 class="sr">Study results</h2><div class="${listLayout?'studyList':'cards'}">${renderCards(rows.slice(0,limit))}</div>`:ready?'':checking?'Loading studies…':'Unable to load studies.'}
  ${rows.length>limit?`<button class="pill more" onclick="showMore()">Show ${Math.min(9,rows.length-limit)} more · ${rows.length-limit} left ↓</button>`:ready?moreOptions(rows,p):''}
- ${conflictList()}
+ ${hiddenByAnswers()}
 `
  if(ready) countFinderResults()
 }
@@ -786,7 +790,7 @@ function finishCardChecks(id,changes){
  const focus=target?.querySelector('.cardCheck,.cardBottom .primary')||$('#resultTotal')
  focus?.focus({preventScroll:true})
  const {matches,rows,failed}=checkResults(study)
- const message=failed.length?(same?'Saved study conflicts with this answer.':'This study no longer matches your answers.'):
+ const message=failed.length?(same?'This study is still saved. Check the requirement with the study team.':'Your answer moved this study out of the results.'):
   keys.every(k=>changes[k]===-1)?'Marked as unsure. No studies ruled out.':
   `${matches.length} of ${rows.length} checks met. Matches updated across studies.`
  clearTimeout(timer)
