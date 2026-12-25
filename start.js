@@ -23,7 +23,10 @@
    if(form)form.removeEventListener('submit',capture,true)
    if(pending?.isConnected)pending===form?form.requestSubmit():pending.click()
   }
-  document.head.append(script)
+  const steps=document.createElement('script')
+  steps.src='/next-steps.js?v=STEPS_VERSION'
+  steps.async=script.async=false
+  document.head.append(steps,script)
  }
  function capture(e){
   const button=e.composedPath().find(el=>el.tagName==='BUTTON')

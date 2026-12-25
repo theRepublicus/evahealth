@@ -473,6 +473,7 @@ function sitePanel(s){
  <div class="openingNote">${verifiedSite(s,l)?'Ask the team if this site has places available.':isANZ(s.id)?'Ask the team which locations have places.':'Ask Eva to check local availability.'}</div>
  <div class="applyDock"><button class="primary" id="contact" onclick="enquiry('${s.id}')">${verifiedSite(s,l)?'Contact study team':'Request status'} →</button>
  <small id="contactHint"></small></div>
+ ${window.contactPlan?.(s,l)||""}
  ${sites.length>1?`<details id="sites"><summary>All Australian sites (${sites.length})</summary>
  ${nearby.length<sites.length?'<p>Includes sites outside your filters.</p>':''}
  ${sites.map(x=>`<button class="siteSelect" style="background:${x===l?'#f7e9ef':'#f6f5f8'};color:#392132" aria-pressed="${x===l}" onclick="chooseSite('${s.id}',${s.sites.indexOf(x)})">${hospitalImage(x)}<span>${x===l?'Selected · ':''}${esc(siteText(x))}<small style="display:block;font-weight:400">${esc(x.review.label)}${unnamedSite(x)?' · Hospital name unconfirmed':''}</small></span></button>`).join('')}</details>`:''}
@@ -847,6 +848,7 @@ function showCriteria(s,{rows,matches,failed,conditional}){
    <span>Study · ${esc(requirement)}</span>${i in answers?`<span>You · ${value}</span>`:''}</li>`
  }).join('')
  panel.innerHTML=`
+ ${window.criteriaPrompt?.(s,failed[0]||conditional[0]||rows.find(([i])=>answers[i]===-1))||''}
  ${rows.length?`<ul>${items}</ul><button type="button" class="help" onclick="review('${s.id}')">Review or add answers →</button>`:'<p>No criteria are available for automatic comparison.</p>'}
  ${s.conditionalAge?'<p>Your team will also check previous treatment, disease progression, organ function and the requirements for each study group.</p>':''}
  <p>The study team checks the full rules before you can join.</p>`
@@ -933,6 +935,7 @@ function profilePage(){
   `<button type="button" data-question="${i}" onclick="editResponse(${i})"><span>${esc(i<6?sharedFields[i]:quiz[i][0])}</span><strong>${esc(answerName(i))}</strong><span>Edit</span></button>`
  ).join('')}</section>`:''
  $('#hits').innerHTML=`<div class="profileBody">
+ ${window.profilePlan?.()||""}
  ${keys.length?`<div class="profileHeading"><h2>Your answers</h2><button class="help" onclick="clearResponses()">Clear answers</button></div>
  ${group('About you',keys.filter(i=>i<4))}
  ${group('Location',keys.filter(i=>i===4||i===5))}
@@ -987,12 +990,12 @@ function savedTools(rows){
 }
 function clearBrowserData(){
  if(!confirm('Remove saved searches, trials, progress and answers from this browser?'))return
- try{for(const key of [watchKey,profileKey,savedKey,'eva.trialAccount.v1',progressKey])localStorage.removeItem(key)}
+ try{for(const key of [watchKey,profileKey,savedKey,'eva.trialAccount.v1',progressKey,'eva.followups.v1'])localStorage.removeItem(key)}
  catch{toast('Clear site data in your browser to finish.');return}
  trialProgress={};remember=false;saved.clear();answers={};chosen.clear();fixedSites.clear();lastInline=null;shortlist()
 }
 addEventListener('storage',e=>{
- if(![savedKey,progressKey,null].includes(e.key))return
+ if(![savedKey,progressKey,'eva.followups.v1',null].includes(e.key))return
  readProgress()
  try{
  const ids=JSON.parse(localStorage.getItem(savedKey)||'[]')

@@ -4583,5 +4583,100 @@
   "内容超出一页。请减少研究或回答的数量。",
   "內容超出一頁。請減少研究或回答的數量。",
   "El contenido no cabe en una página. Selecciona menos estudios o respuestas."
+ ],
+ "Follow up now": [
+  "现在跟进",
+  "現在跟進",
+  "Hacer seguimiento ahora"
+ ],
+ "Follow up": [
+  "跟进日期",
+  "跟進日期",
+  "Seguimiento"
+ ],
+ "Already contacted this hospital?": [
+  "已联系这家医院？",
+  "已聯繫這家醫院？",
+  "¿Ya has contactado con este hospital?"
+ ],
+ "Contact date": [
+  "联系日期",
+  "聯繫日期",
+  "Fecha de contacto"
+ ],
+ "Follow-up date": [
+  "跟进日期",
+  "跟進日期",
+  "Fecha de seguimiento"
+ ],
+ "Saved in Profile on this device only. No notifications or messages are sent.": [
+  "仅保存在此设备的个人资料中。不会发送通知或消息。",
+  "僅保存在此設備的個人資料中。不會發送通知或消息。",
+  "Se guarda en Perfil solo en este dispositivo. No se envían avisos ni mensajes."
+ ],
+ "Save follow-up": [
+  "保存跟进安排",
+  "保存跟進安排",
+  "Guardar seguimiento"
+ ],
+ "Remove follow-up": [
+  "删除跟进安排",
+  "刪除跟進安排",
+  "Eliminar seguimiento"
+ ],
+ "Choose a follow-up date on or after the contact date.": [
+  "跟进日期不能早于联系日期。",
+  "跟進日期不能早於聯繫日期。",
+  "Elige una fecha de seguimiento igual o posterior a la de contacto."
+ ],
+ "Could not save changes on this device.": [
+  "无法在此设备上保存更改。",
+  "無法在此設備上保存更改。",
+  "No se pudieron guardar los cambios en este dispositivo."
+ ],
+ "Follow-up saved": [
+  "已保存跟进安排",
+  "已保存跟進安排",
+  "Seguimiento guardado"
+ ],
+ "Follow-up removed": [
+  "已删除跟进安排",
+  "已刪除跟進安排",
+  "Seguimiento eliminado"
+ ],
+ "Your next steps": [
+  "接下来可以做什么",
+  "接下來可以做甚麼",
+  "Tus próximos pasos"
+ ],
+ "Site unavailable": [
+  "该研究地点已不在列表中",
+  "該研究地點已不在列表中",
+  "Centro no disponible"
+ ],
+ "Contacted": [
+  "已联系",
+  "已聯繫",
+  "Contacto realizado"
+ ],
+ "Review unanswered questions": [
+  "查看尚未回答的问题",
+  "查看尚未回答的問題",
+  "Revisar preguntas pendientes"
+ ],
+ "Ask your study team": [
+  "向研究团队咨询",
+  "向研究團隊咨詢",
+  "Pregunta al equipo del estudio"
+ ],
+ "How does this requirement apply to me?": [
+  "这项要求对我有什么影响？",
+  "這項要求對我有甚麼影響？",
+  "¿Cómo se aplica este requisito a mi caso?"
+ ],
+ "Review my answer": [
+  "查看我的回答",
+  "查看我的回答",
+  "Revisar mi respuesta"
  ]
 }
