@@ -23,7 +23,9 @@ with sync_playwright() as p:
           for(const trial of all)for(const site of trial.sites){
             chosen.set(trial.id,site)
             updateContact(trial)
-            if(verifiedSite(trial,site)){
+            if(isANZ(trial.id)){
+              if(!$('#contact').textContent.startsWith('Find study contacts'))throw Error('ANZCTR contact')
+            }else if(verifiedSite(trial,site)){
               if(!$('#contact').textContent.startsWith('Contact study team'))throw Error('Verified')
               verified++
             }else{

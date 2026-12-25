@@ -1,7 +1,7 @@
 // Every finder screen has its own page. Old "#" links are still understood and move to the new address.
 const pageOf={trials:'/trials.html',saved:'/saved.html',recommended:'/recommended.html',quiz:'/quiz.html',trial:'/trial.html'}
 const trialUrl=id=>pageOf.trial+'?id='+id
-const studyId=/^NCT\d{8}$/
+const studyId=/^(?:NCT\d{8}|ACTRN\d{14})$/
 function place(){
  const hash=location.hash.slice(1).split('~')[0],query=new URLSearchParams(location.search)
  const file=location.pathname.split('/').pop().replace(/\.html$/,'')

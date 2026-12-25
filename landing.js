@@ -128,7 +128,7 @@ function refreshHome(){
  })
 
  const active=rows[homeType]
- homeEl('scope').textContent=ready&&!live?'Registry snapshot · '+date(stamp):homeType?'Scans, support and other research.':'New treatments and combinations for breast cancer.'
+ homeEl('scope').textContent=ready?(live?'ClinicalTrials.gov checked today':'ClinicalTrials.gov · '+date(stamp))+(anzFeed?' · ANZCTR · '+date(anzFeed.asOf):' · ANZCTR unavailable'):homeType?'Scans, support and other research.':'New treatments and combinations for breast cancer.'
  const cards=homeEl('cards')
  const focus=homeRoot.activeElement?.dataset.trial
  cards.replaceChildren()

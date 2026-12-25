@@ -72,6 +72,7 @@ const detailsById={
  NCT06982521:['Advanced hormone receptor-positive, HER2-negative breast cancer with a PIK3CA change','Participants receive fulvestrant with either zovegalisib or capivasertib.']
 }
 function audience(s){
+ if(s.inclusion)return s.inclusion
  const stages=tests(s).find(t=>t[0]===1)
  return s.takeaways?.who||(s.current&&detailsById[s.id]?.[0])||stages?.[2]||(s.focused?'Breast cancer · confirm the subtype with the team':'Several cancer types · confirm the breast cancer group is open')
 }
@@ -210,7 +211,7 @@ function applySiteSources(s){
  for(const l of s.sites){
   l.key=[s.id,l.name,l.city,l.zip].join('|')
   l.local=localSites[l.key]
-  l.review=resolveSite(l)
+  l.review=s.id.startsWith('ACTRN')?{available:true,label:'ANZCTR location',note:'This location has not confirmed places.'}:resolveSite(l)
  }
  // Keep every registry row addressable. The search excludes unavailable sites.
  s.sites.sort((a,b)=>Number(b.review.available)-Number(a.review.available)||Number(unnamedSite(a))-Number(unnamedSite(b)))
@@ -286,7 +287,7 @@ function refreshSite(s){
  const panel=$('#studySites')
  if(!panel)return
  panel.innerHTML=sitePanel(s)
- $('#reviewSiteName').textContent=siteLabel(selected(s))
+
  updateContact(s)
 }
 function chooseSite(id,n){
@@ -375,6 +376,7 @@ function renderCards(rows){
  }).join('')
 }
 function locationStrip(s,sites,first,index){
+ if(!first&&isANZ(s.id))return '<p class="anzArea">'+esc([...new Set(s.sites.map(l=>l.state).filter(Boolean))].join(', ')||'Australia')+' · Confirm location</p>'
  if(!first)return ''
  if(listLayout&&!book){
   const label=l=>hospitalLine(l)+distanceBadge(l)
@@ -420,7 +422,7 @@ function studyRow(s,sites,first,index){
  <div class="rowMain"><h3 class="trialTitle"><button class="openTitle" aria-label="View study · ${esc(s.name)}" onclick="openTrial('${s.id}')"></button>${medicalText(s.name,true)}</h3>
  ${locationStrip(s,sites,first,index)}
  <div class="rowMeta">${visitBadge(s)}${first?listingBadge(s.id,first):''}<details class="rowSummary"><summary>Study summary</summary>
- ${cardBrief(s)}<small>${live?'Registry listing':'Snapshot'} · ${s.id}</small></details></div></div>
+ ${cardBrief(s)}<small>${isANZ(s.id)?'ANZCTR':live?'Registry listing':'Snapshot'} · ${s.id}</small></details></div></div>
  <div class="rowActions"><button class="primary" onclick="openTrial('${s.id}')">View study →</button>${saveAction(s)}</div>
  </article>`
 }
@@ -434,7 +436,7 @@ function card(s,sites,first,index){
  ${compact?actions+savedTracker(s)+savedVisits(s):''}
  ${(book?section==='saved':listLayout)?`<details class="listBrief"><summary>Study summary</summary>${cardBrief(s)}</details>`:cardBrief(s)}
  ${compact?'':actions}
- <div class="sources">${visitBadge(s)}${first?listingBadge(s.id,first):''}<span>${live?'Registry listing':'Snapshot'} · ${s.id}${first?' '+distanceBadge(first):''}</span></div>
+ <div class="sources">${visitBadge(s)}${first?listingBadge(s.id,first):''}<span>${isANZ(s.id)?'ANZCTR':live?'Registry listing':'Snapshot'} · ${s.id}${first?' '+distanceBadge(first):''}</span></div>
  </div></article>`
 }
 
@@ -443,7 +445,7 @@ function sitePanel(s){
  return `<div class="locationHead"><h2>Study site</h2>
  ${nearby.length>1?`<div class="siteArrows"><button aria-label="Previous site" onclick="moveStudySite(-1)">‹</button><span>${index+1} / ${nearby.length}</span><button aria-label="Next site" onclick="moveStudySite(1)">›</button></div>`:''}</div>
  <div aria-live="polite" aria-atomic="true"><div class="siteIdentity">${hospitalImage(l)}<div><b>${esc(siteLabel(l))}</b><div>${unnamedSite(l)?'':esc([l.city,l.state].filter(Boolean).join(', '))} ${distanceBadge(l)}</div>${siteSource(l)}</div></div></div>
- <div class="openingNote">${verifiedSite(s,l)?'Ask the team if this site has places available.':'Ask Eva to check local availability.'}</div>
+ <div class="openingNote">${verifiedSite(s,l)?'Ask the team if this site has places available.':isANZ(s.id)?'Ask the team which locations have places.':'Ask Eva to check local availability.'}</div>
  <div class="applyDock"><button class="primary" id="contact" onclick="enquiry('${s.id}')">${verifiedSite(s,l)?'Contact study team':'Request status'} →</button>
  <small id="contactHint"></small></div>
  ${sites.length>1?`<details id="sites"><summary>All Australian sites (${sites.length})</summary>
@@ -512,6 +514,7 @@ function requestStatus(s,place){
  }
 }
 function enquiry(id){
+ if(isANZ(id))return popup(`<h2>Contact the study team</h2><p>Open the ANZCTR record and look under Contacts. Ask whether your location is taking participants and quote ${id}.</p>${official(id,'Open ANZCTR contacts ↗')}`)
  const s=findStudy(id)
  if(!s)return
  const site=selected(s)
@@ -536,6 +539,7 @@ function enquiry(id){
 }
 const monthNames='January February March April May June July August September October November December'.split(' ')
 function recruitmentTiming(s,compact=false){
+ if(isANZ(s.id))return 'ANZCTR · '+date(anzFeed.asOf)+' · Confirm places'
  const status=live?'Listed as recruiting in Australia.':'Listed as recruiting on '+date(stamp)+'.'
  const start=s.start
  if(!start||!/^\d{4}(-(?:0[1-9]|1[0-2])(-\d{2})?)?$/.test(start.date))return compact?'Start date unavailable':status+' '
@@ -559,16 +563,22 @@ function cardBrief(s,detail=false){
  <div>${esc(recruitmentTiming(s,true))}</div>
  </div>`
 }
-function takeaways(s){
- const t=s.takeaways
- if(!t?.what)return '<h2>Study summary</h2>'+cardBrief(s,true)
- return `<details class="evaBrief" open>
- <summary>${briefIcon}
- <span><b>${briefTitle}</b></span><span class="fold"></span></summary>
- <ul><li><b>What it is</b> · ${medicalText(t.what)}</li>
- <li><b>Who it’s for</b> · ${medicalText(t.who)}.</li>
- <li><b>Study status</b> · ${esc(recruitmentTiming(s))}</li></ul>
- <div class="briefSource">Source · ${official(s.id,'ClinicalTrials.gov')}</div></details>`
+function patientOverview(s){
+ const a=isANZ(s.id)
+ const brief=eligibilityBriefs[s.id]?.date===s.updated?eligibilityBriefs[s.id]:null
+ const summary=brief?.overview||s.overview||s.takeaways?.detail||s.takeaways?.what||s.title
+ const groups=brief?.include||[a?s.inclusion:s.takeaways?.who,tests(s).find(t=>t[0]===0)?.[2]].filter(Boolean)
+ const excluded=brief?.exclude||(s.exclusion?[s.exclusion]:[])
+ const list=items=>items.length?'<ul>'+items.map(item=>'<li>'+medicalText(item)+'</li>').join('')+'</ul>':'<p>Check the current registry record with the study team.</p>'
+ return `<section class="sheet patientOverview"><h2>Study overview</h2>
+ <p>${medicalText(summary)}</p>
+ <h3>Who may be able to join</h3>${list(groups)}
+ <h3>What may rule someone out</h3>${list(excluded)}
+ <p class="criteriaNote">These are selected criteria. The study team checks the full list and any exceptions.</p>
+ <div class="recordMeta">${esc(s.sponsor)} · ${esc(s.phase)}<br>
+ ${a?'ANZCTR · Registered '+date(s.updated)+' · Exported '+date(anzFeed.asOf):'ClinicalTrials.gov · Updated '+date(s.updated)}
+ <br>${official(s.id,'Full criteria and study record ↗')} · ${s.id}
+ ${a?'<br><a href="/sources/">How Eva summarises ANZCTR records</a>':''}</div></section>`
 }
 const patientTerms=[
  [/sacituzumab govitecan|sacituzumab tirumotecan/i,'Targeted cancer medicine','This medicine attaches to a protein called TROP2 on cells and delivers a cancer drug. It can affect healthy cells too.'],
@@ -780,23 +790,11 @@ function openTrial(id){
  <div class="studyTitle vista"><h1>${medicalText(s.name)}</h1><span class="vistaArt" aria-hidden="true">${studyIllustration(s.art||0,s.type==='General research')}</span></div>
  <div class="layout">
  <div class="intro">
- ${takeaways(s)}</div>
+ ${patientOverview(s)}</div>
  <section class="sheet" id="check" tabindex="-1" aria-live="polite"></section>
  <aside class="station"><div class="sheet" id="studySites">${sitePanel(s)}</div>
  ${visitPanel(s)}<section class="sheet trialSteps">${stepGraphic(id)}</section></aside>
- <section class="sheet registry"><h2>Study details</h2>
- <div class="sources">${official(id,id)} · ${live?'Recruiting':'Snapshot only'} · ${esc(s.phase)} · Updated ${date(s.updated)}</div>
- <details><summary>${studyIcon("file")} Original study overview</summary><h3>${esc(s.title)}</h3><p>Lead sponsor · ${esc(s.sponsor)}</p><div class="bodyCopy">${medicalText(s.summary??"Loading overview…")}</div></details>
- <details><summary>${studyIcon("layers")} Full study rules from ClinicalTrials.gov</summary><p>Sex listed · ${esc(s.sex)}</p><div class="bodyCopy">${medicalText(s.criteria??"Loading criteria…")}</div>${official(id)}</details>
- <details class="coordinatorTools"><summary>For study coordinators</summary>
- <p id="reviewSiteName">${esc(siteLabel(selected(s)))}</p><button class="help" onclick="siteReview('${id}')">Prepare a site update →</button> <a href="/verification.html">Review recruitment status →</a></details></section>
  </div></section>`
- if(s.criteria===undefined){
-  const [overview,criteria]=main.querySelectorAll('.registry details .bodyCopy')
-  fullRecord(s).then(()=>{
-   overview.innerHTML=medicalText(s.summary);criteria.innerHTML=medicalText(s.criteria)
-  }).catch(()=>{overview.textContent=criteria.textContent='Open the registry record for the full text.'})
- }
  updateCheck(s);scrollTo(0,0)
  evaCount('t')
  const heading=main.querySelector("h1");heading.tabIndex=-1;heading.focus({preventScroll:true})
@@ -806,7 +804,7 @@ function updateContact(s){
  const contact=$('#contact')
  const site=selected(s)
  const direct=verifiedSite(s,site)
- const label=direct?'Contact study team':'Request status'
+ const label=isANZ(s.id)?'Find study contacts':direct?'Contact study team':'Request status'
  contact.setAttribute('aria-label',label+' at '+siteLabel(site))
  contact.textContent=label+' →'
  contact.onclick=()=>enquiry(s.id)
@@ -833,7 +831,7 @@ function updateCheck(s){
  const {rows,failed,matches}=result
  const missing=rows.filter(([i])=>!(i in answers))
  updateContact(s)
- $('#check').innerHTML=`<h2>Key requirements</h2>
+ $('#check').innerHTML=`<h2>Check your answers</h2>
  ${failed.length?'<p class="outside">Possible conflict · Review your answers with the study team.</p>':matches.length?scorePanel(result):''}
  ${missing.length&&!failed.length?`<button class="checkNext" onclick="refine('${s.id}')">${missing.length===rows.length?'Start check':'Continue check'} <span>${missing.length} ${missing.length===1?'question':'questions'} →</span></button>`:''}
  <section id="eligibilitySummary"></section>`
@@ -930,7 +928,7 @@ addEventListener('storage',e=>{
  readProgress()
  try{
  const ids=JSON.parse(localStorage.getItem(savedKey)||'[]')
- saved.clear();for(const id of ids)if(/^NCT\d{8}$/.test(id))saved.add(id)
+ saved.clear();for(const id of ids)if(studyId.test(id))saved.add(id)
  }catch{}
  if(mode==='list'||mode==='home')draw()
  else {updateSaved();refreshSteps()}
@@ -977,7 +975,7 @@ function brief(ids){
  button.disabled=true;note.textContent='Preparing your PDF…'
  const labels=[...modal.querySelectorAll('[name=answer]:checked')].map(x=>(sharedFields[x.value]||quiz[+x.value][0])+' · '+answerName(+x.value))
  try{
- if(!window.downloadReal)await new Promise((resolve,reject)=>{const el=document.createElement('script');el.src='./pdf-tools.js?v=visits2';el.onload=resolve;el.onerror=reject;document.body.append(el)})
+ if(!window.downloadReal)await new Promise((resolve,reject)=>{const el=document.createElement('script');el.src='./pdf-tools.js?v=anzctr1';el.onload=resolve;el.onerror=reject;document.body.append(el)})
  await Promise.all(picked.map(fullRecord))
  await downloadReal(picked,labels,sites)
  note.textContent='PDF ready. Check your downloads.'

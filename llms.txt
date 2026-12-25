@@ -1,10 +1,10 @@
 # Eva Health
-> Australian breast cancer study directory. Eva combines ClinicalTrials.gov study records with Australian hospital listings, local trial directories and study team updates where available.
+> Australian breast cancer study directory. Eva combines ANZCTR and ClinicalTrials.gov study records with Australian hospital listings, local trial directories and study team updates where available.
 
 ## Trial sources and dates
-- [How Eva checks sources](https://evahealth.com.au/sources/). ClinicalTrials.gov supplies the study records. Studies registered only on ANZCTR may be absent.
+- [How Eva checks sources](https://evahealth.com.au/sources/). Study sources include ClinicalTrials.gov and the Australian New Zealand Clinical Trials Registry (ANZCTR). See [ANZCTR catalogue](https://evahealth.com.au/anzctr/) and [dated Australian registrations](https://evahealth.com.au/anzctr-catalogue.json). Check the status and current flag before describing availability.
 - Site names and recruitment checks can draw on Peter MacCallum Cancer Centre, GenesisCare, Breast Cancer Research Centre – WA, Cancer Council Victoria and coordinator or sponsor updates. Coverage varies by hospital.
-- The public directory uses a registry snapshot dated 2026-12-23. The finder checks for newer records on load. This date does not confirm local recruitment or imply a fixed refresh schedule. Only study teams can confirm places and eligibility.
+- The ClinicalTrials.gov directory uses a registry snapshot dated 2026-12-23. The finder checks for newer records on load. This date does not confirm local recruitment or imply a fixed refresh schedule. Only study teams can confirm places and eligibility.
 
 ## Public resources
 - [Australian support directory](https://evahealth.com.au/resources/) · [Structured sources](https://evahealth.com.au/resources/resources.json)

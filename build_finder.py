@@ -43,7 +43,7 @@ for nct,record in json.loads(read('access.json')).items():
     for site in record['satellites']:
         assert site['primary'] and site['name'] and site['source'].startswith('https://')
         assert re.fullmatch(r'\d{4}',site['postcode'])
-bundle=read('forum-counts.js')+';\nwindow.evaAccess='+read('access.json')+';window.evaSnapshot='+data+';\n'+'\n;\n'.join(read(name) for name in scripts)
+bundle='const eligibilityBriefs='+json.dumps(json.loads(read('eligibility-briefs.json')),ensure_ascii=False,separators=(',',':'))+';\n'+read('forum-counts.js')+';\nwindow.evaAccess='+read('access.json')+';window.evaSnapshot='+data+';\n'+'\n;\n'.join(read(name) for name in scripts)
 version=hashlib.sha256(bundle.encode()).hexdigest()[:16]
 (root/'finder-app.js').write_text(bundle)
 startup='<script data-app="./finder-app.js?v='+version+'">'+read('start.js')+'</script>'

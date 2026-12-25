@@ -87,7 +87,7 @@ async function downloadReal(studies,labels,sites){
  line(s.id+'  |  '+s.type+'  |  '+s.phase,12,bold)
  const l=sites?.get(s.id)||selected(s)
  line([siteLabel(l),l.city,l.state].join(' · '),14,bold)
- line(url(s.id));line(statusText+'  |  Record updated '+date(s.updated))
+ line(url(s.id));line(isANZ(s.id)?'ANZCTR · Registered '+date(s.updated)+' · Exported '+date(anzFeed.asOf):statusText+'  |  Record updated '+date(s.updated))
  for(const [key,value] of facts(s))line(key+' · '+value,11)
  line('Study rules to check with the team',14,bold)
  for(const [,label,req] of tests(s))line(label+' · '+req,11)

@@ -1,3 +1,4 @@
+const eligibilityBriefs={"NCT06966700":{"date":"2026-12-14","exclude":["Cancer that has spread to distant organs or extensive lymph node involvement (cN3)."]},"NCT04802759":{"date":"2026-12-01","exclude":["Some groups exclude previous use of study drugs or recent experimental treatment. The group and dates matter."]},"NCT05417516":{"date":"2026-12-02","exclude":["Being under 50 or having a known BRCA1 or BRCA2 mutation."]},"NCT06757634":{"date":"2026-10-09","exclude":["Another cancer that is currently active, except adequately treated non-melanoma skin cancer."]},"NCT07861932":{"date":"2026-11-17","exclude":["Active or untreated disease in the brain or spinal cord, or significant or uncontrolled heart disease."]},"NCT05866458":{"date":"2026-11-25","exclude":["Inflammatory breast cancer or cancer invading the skin or chest wall."]},"NCT07545122":{"date":"2026-11-16","exclude":["A history of severe skin reactions or a significant uncontrolled infection."]},"NCT07085767":{"date":"2026-12-08","exclude":["Cancer that returned during hormone therapy given after initial treatment."]},"NCT06618287":{"date":"2026-12-17","exclude":["A history of serious recurring infections or severe heart disease."]},"NCT07671092":{"date":"2026-10-13","exclude":["Pregnancy or breastfeeding."]},"NCT05563220":{"date":"2026-12-11","exclude":["Active or newly diagnosed spread to the brain or spinal cord. The team can check whether treated, stable disease is allowed."]},"NCT06790693":{"date":"2026-12-02","exclude":["Pregnancy, breastfeeding or plans to become pregnant during the study or required contraception period."]},"NCT04895709":{"date":"2026-12-10","exclude":["Pregnancy, breastfeeding or untreated spread to the brain or spinal cord."]},"NCT06982521":{"date":"2026-11-05","exclude":["Previous treatment with a CDK2 inhibitor."]},"NCT03424005":{"date":"2026-12-07","exclude":["Stage 1 of this trial excludes certain previous immunotherapies, including immune checkpoint inhibitors."]},"NCT04889924":{"date":"2026-12-04","exclude":["Surgery for cancer in the same breast within the past 10 years."]},"NCT06445738":{"date":"2026-01-15","exclude":["Triple-negative breast cancer."]},"NCT06172478":{"date":"2026-11-24","exclude":["A history of interstitial lung disease, or signs of this condition on screening scans."]},"NCT06465069":{"date":"2026-12-04","exclude":["Uncontrolled spread to the brain or spinal cord, or uncontrolled high calcium levels."]},"NCT06841354":{"date":"2026-12-22","exclude":["Breast cancer that can be treated with the aim of curing it."]},"NCT05123482":{"date":"2026-12-03","exclude":["Treatment with a nitrosourea or mitomycin C within six weeks of the first study dose."]},"NCT07413939":{"date":"2026-12-04","exclude":["Other cancer treatment at the same time or recent experimental treatment."]},"NCT06380751":{"date":"2026-12-21","exclude":["Previous drug treatment for recurrent or metastatic disease, except up to 28 days of hormone therapy before randomisation.","Cancer that has spread to the brain or the tissues around it, or spinal cord compression.","Major surgery or significant injury in the four weeks before the first dose, or planned major surgery during treatment.","Certain blood disorders, uncontrolled infections or ongoing side effects of earlier cancer treatment."],"include":["Adults with hormone receptor-positive, HER2-negative breast cancer that has spread or cannot be treated locally with the aim of curing it.","A test showing a qualifying inherited change in BRCA1, BRCA2 or PALB2.","Able to manage daily activities independently, with stable activity levels for two weeks (ECOG 0 or 1).","A tumour tissue sample and adequate organ and bone marrow function."],"overview":"Researchers are comparing saruparib plus hormone therapy with a CDK4/6 inhibitor plus hormone therapy for advanced breast cancer. The medicines you receive depend on your study group."},"NCT05696626":{"date":"2026-11-13","exclude":["Cancer spreading through the lymph vessels of the lungs."]},"NCT07801508":{"date":"2026-10-13","exclude":["Kidney function or blood counts below the study limits."]},"NCT06103864":{"date":"2026-11-20","exclude":["A serious or uncontrolled medical condition that the team considers unsafe."]},"NCT06084481":{"date":"2026-10-14","exclude":["Recent cancer treatment. The waiting period depends on the medicine or radiation treatment you had."]},"NCT06435429":{"date":"2026-02-10","exclude":["Major surgery or trauma within four weeks before allocation to a group, or pregnancy or breastfeeding."]},"NCT06726148":{"date":"2026-12-21","exclude":["Previous use of a CDK2 inhibitor or blood and organ test results outside the study limits."]},"NCT05872295":{"date":"2026-09-28","exclude":["Current or suspected lung inflammation, or previous non-infectious lung inflammation that needed steroids."]},"NCT06120283":{"date":"2026-12-02","exclude":["Cancer in the tissues around the brain or spinal cord, or untreated, uncontrolled brain metastases."]},"NCT07222267":{"date":"2026-11-12","exclude":["Previous treatment targeting KAT6A, KAT6B or KAT7, or active disease in the tissues around the brain or spinal cord."]},"NCT07661641":{"date":"2026-09-04","exclude":["Recent cancer therapy. The study requires a longer gap for certain antibody treatments."]},"NCT07623369":{"date":"2026-08-21","exclude":["Active disease in the tissues around the brain or spinal cord, or untreated or uncontrolled brain metastases."]},"NCT07174336":{"date":"2026-12-04","exclude":["Type 1 diabetes, or type 2 diabetes with an HbA1c of 8% or higher."]},"NCT07368998":{"date":"2026-12-02","exclude":["Metaplastic breast cancer or previous chemotherapy for recurrent locally advanced or metastatic disease."]},"NCT05633654":{"date":"2026-12-15","exclude":["Stage IV breast cancer or a previous invasive cancer in either breast."]},"NCT07115043":{"date":"2026-12-07","exclude":["Previous treatment targeting TIGIT."]},"NCT06393374":{"date":"2026-12-14","exclude":["Certain inherited BRCA changes if you can receive olaparib after initial treatment, or severe nerve damage."]},"NCT07524855":{"date":"2026-12-18","exclude":["Inflammatory breast cancer or certain forms of spread to the brain or surrounding tissues. Ask about exceptions for treated disease."]},"NCT07608848":{"date":"2026-06-10","exclude":["A known allergy to the study imaging medicines."]},"NCT06401304":{"date":"2024-05-06","exclude":["Being unable to have breast-conserving treatment, or a life expectancy under six months."]},"NCT06533332":{"date":"2026-05-29","exclude":["Cancer medicines that work throughout the body in the four weeks before the first study dose."]},"NCT04585750":{"date":"2026-12-10","exclude":["Radiation therapy within 14 days of the study medicine or recent cancer drug treatment."]},"NCT06784193":{"date":"2026-11-20","exclude":["Previous use of a KAT6A or KAT6B inhibitor."]},"NCT07072728":{"date":"2026-10-29","exclude":["Taking part in an experimental drug study now or another clinical trial in the past three months."]},"NCT07527819":{"date":"2026-12-08","exclude":["Previous removal of both ovaries or treatment to stop both ovaries working."]},"NCT07341737":{"date":"2026-09-15","exclude":["Ongoing moderate or severe side effects from previous treatment. The study allows some exceptions."]},"NCT06305962":{"date":"2026-11-02","exclude":["A previous organ transplant or certain other active cancers."]},"NCT04606446":{"date":"2026-10-21","exclude":["Fluid buildup in the abdomen that cannot be managed with treatment."]},"NCT07100106":{"date":"2026-12-17","exclude":["Cancer in internal organs causing symptoms that could soon become life-threatening."]},"NCT07492641":{"date":"2026-12-08","exclude":["Previous drug treatment for advanced or metastatic cancer."]},"NCT07060807":{"date":"2026-11-03","exclude":["Cancer that could be treated with the aim of curing it, or the option of further hormone-based therapy for advanced disease."]},"NCT06756932":{"date":"2026-09-14","exclude":["Previous treatment with a BCL-2 inhibitor. Some groups have additional restrictions."]},"NCT07358377":{"date":"2026-08-11","exclude":["Active brain metastases or plans for another cancer treatment during the study."]},"NCT07062965":{"date":"2026-11-20","exclude":["A detected PIK3CA, AKT1 or PTEN change in tumour tissue."]},"NCT05706129":{"date":"2026-08-11","exclude":["Major surgery in the 12 weeks before enrolment or difficulty lying in the required scanner position."]},"NCT07660055":{"date":"2026-12-21","exclude":["Kidney function below the study threshold, including creatinine clearance under 60 mL/min."]},"NCT06910657":{"date":"2026-08-05","exclude":["Previous treatment with a cancer-targeting virus or certain recent infections or vaccinations."]},"NCT05592938":{"date":"2026-07-17","exclude":["Cancer in separate regions of the breast. Several areas in the same quadrant may be allowed."]},"NCT05867251":{"date":"2026-09-28","exclude":["Recent treatment with an experimental medicine or cancer therapy. The waiting period depends on the drug."]},"NCT07339176":{"date":"2026-10-21","exclude":["A serious physical or mental health condition that would interfere with participation."]},"NCT05216432":{"date":"2025-09-22","exclude":["Some groups exclude prior PI3K-alpha, AKT or mTOR inhibitors. The team can check your treatment history."]},"NCT06400472":{"date":"2026-11-04","exclude":["Known or suspected uncontrolled spread to the brain or spinal cord."]},"NCT06926075":{"date":"2026-03-17","exclude":["Some anti-inflammatory medicines and statins may affect participation. Ask your doctor before changing any medicine."]},"NCT06242470":{"date":"2026-10-28","exclude":["A medical or mental health condition that makes study treatment unsafe or difficult to complete."]},"NCT07173751":{"date":"2026-10-30","exclude":["Previous drug treatment for advanced disease or previous treatment with a combined PD-1 or PD-L1 and VEGF antibody."]},"NCT07369505":{"date":"2026-01-27","exclude":["Certain previous cancers. The rules depend on the cancer type and how it was treated."]},"NCT06827236":{"date":"2026-11-10","exclude":["A small bowel blockage requiring hospital care in the three months before the first dose."]},"NCT05072314":{"date":"2026-11-12","exclude":["Additional procedures planned at the same time as breast surgery, such as removal of a fallopian tube."]},"NCT05184790":{"date":"2026-05-19","exclude":["Being under 18."]},"NCT05735080":{"date":"2026-04-01","exclude":["Previous use of a CDK2 inhibitor or a combined CDK2, CDK4 and CDK6 inhibitor."]},"NCT04947189":{"date":"2026-11-18","exclude":["Difficulty attending follow-up visits or a condition that affects absorption of the medicine."]},"NCT06926920":{"date":"2026-01-30","exclude":["Previous use of a topoisomerase 1 inhibitor, including certain antibody-drug combinations."]}};
 // Same-tab funnel. Never pass page data, route parameters or a visitor ID.
 function evaCount(action) {
   if (location.origin !== 'https://evahealth.com.au' || navigator.webdriver ||
@@ -36,7 +37,7 @@ window.evaAccess={
 // Every finder screen has its own page. Old "#" links are still understood and move to the new address.
 const pageOf={trials:'/trials.html',saved:'/saved.html',recommended:'/recommended.html',quiz:'/quiz.html',trial:'/trial.html'}
 const trialUrl=id=>pageOf.trial+'?id='+id
-const studyId=/^NCT\d{8}$/
+const studyId=/^(?:NCT\d{8}|ACTRN\d{14})$/
 function place(){
  const hash=location.hash.slice(1).split('~')[0],query=new URLSearchParams(location.search)
  const file=location.pathname.split('/').pop().replace(/\.html$/,'')
@@ -58,7 +59,7 @@ const postalPoints={"2620":[-35.3966,149.2189],"2540":[-34.9592,150.60125],"2611
 const localityPoints={"Sydney": [-33.86785, 151.20732], "Wollongong": [-34.424, 150.89345], "Brisbane": [-27.46794, 153.02809], "Adelaide": [-34.92866, 138.59863], "Geelong": [-38.14711, 144.36069], "Westmead": [-33.80383, 150.98768], "Gold Coast": [-28.00029, 153.43088], "Heidelberg": [-37.75, 145.06667], "Perth": [-31.95224, 115.8614], "Melbourne": [-37.814, 144.96332], "Elizabeth Vale": [-34.74857, 138.66819], "Ballarat": [-37.56622, 143.84957], "Frankston": [-38.14458, 145.12291], "Macquarie Park": [-33.78105, 151.12757], "Camperdown": [-33.88965, 151.17642], "South Brisbane": [-27.48034, 153.02049], "Bedford Park": [-35.02204, 138.56815], "Clayton": [-37.91667, 145.11667], "Nedlands": [-31.98184, 115.8073], "Blacktown": [-33.76667, 150.91667], "Concord": [-33.84722, 151.10381], "St Leonards": [-33.82344, 151.19836], "Macquarie University": [-33.78105, 151.12757]}
 
 ;
-const apiURL='https://clinicaltrials.gov/api/v2/studies?query.cond=Breast%20Cancer&query.locn=Australia&filter.overallStatus=RECRUITING&pageSize=100&countTotal=true&fields=NCTId,BriefTitle,Condition,OverallStatus,LastUpdatePostDate,LocationFacility,LocationCity,LocationState,LocationZip,LocationCountry,LocationStatus,StudyType,Phase,DesignPrimaryPurpose,MinimumAge,MaximumAge,Sex,EligibilityCriteria,BriefSummary,LeadSponsorName,StartDate,StartDateType'
+const apiURL='https://clinicaltrials.gov/api/v2/studies?query.cond=Breast%20Cancer&query.locn=Australia&filter.overallStatus=RECRUITING&pageSize=100&countTotal=true&fields=NCTId,SecondaryId,BriefTitle,Condition,OverallStatus,LastUpdatePostDate,LocationFacility,LocationCity,LocationState,LocationZip,LocationCountry,LocationStatus,StudyType,Phase,DesignPrimaryPurpose,MinimumAge,MaximumAge,Sex,EligibilityCriteria,BriefSummary,LeadSponsorName,StartDate,StartDateType'
 const regions={'New South Wales':'NSW',Queensland:'QLD',Victoria:'VIC',Tasmania:'TAS','South Australia':'SA','Western Australia':'WA','Australian Capital Territory':'ACT','Northern Territory':'NT'}
 function region(l){
  if(regions[l.state])return regions[l.state]
@@ -77,7 +78,7 @@ function study(s){
  const {nctId:id,briefTitle:title}=s.identificationModule
  if(!/^NCT\d{8}$/.test(id)||!title)return
  const d=s.designModule||{},e=s.eligibilityModule||{},years=x=>/^\d+ Years?$/i.test(x)?parseInt(x):null
- return {id,title,start:s.statusModule.startDateStruct,updated:s.statusModule.lastUpdatePostDateStruct?.date||'',conditions,summary:s.descriptionModule?.briefSummary||'',criteria:e.eligibilityCriteria||'',age:[years(e.minimumAge),years(e.maximumAge)],sex:e.sex,sponsor:s.sponsorCollaboratorsModule?.leadSponsor?.name||'',phase:(d.phases||[]).filter(x=>x!=='NA').map(x=>x.replace('EARLY_PHASE','Early phase ').replace('PHASE','Phase ')).join(' / ')||(d.studyType==='OBSERVATIONAL'?'Observational':'Interventional'),type:d.designInfo?.primaryPurpose==='TREATMENT'?'New treatments':'General research',sites:sites.map(l=>({name:l.facility||'Study site',city:l.city||'',zip:l.zip||'',state:region(l)}))}
+ return {id,title,aliases:(s.identificationModule.secondaryIdInfos||[]).flatMap(a=>(a.id||'').toUpperCase().match(/ACTRN[0-9]{14}/g)||[]),start:s.statusModule.startDateStruct,updated:s.statusModule.lastUpdatePostDateStruct?.date||'',conditions,summary:s.descriptionModule?.briefSummary||'',criteria:e.eligibilityCriteria||'',age:[years(e.minimumAge),years(e.maximumAge)],sex:e.sex,sponsor:s.sponsorCollaboratorsModule?.leadSponsor?.name||'',phase:(d.phases||[]).filter(x=>x!=='NA').map(x=>x.replace('EARLY_PHASE','Early phase ').replace('PHASE','Phase ')).join(' / ')||(d.studyType==='OBSERVATIONAL'?'Observational':'Interventional'),type:d.designInfo?.primaryPurpose==='TREATMENT'?'New treatments':'General research',sites:sites.map(l=>({name:l.facility||'Study site',city:l.city||'',zip:l.zip||'',state:region(l)}))}
 }
 function normalize(data){
  const rows=data.map(d=>study(d.protocolSection)).filter(Boolean)
@@ -823,6 +824,7 @@ const detailsById={
  NCT06982521:['Advanced hormone receptor-positive, HER2-negative breast cancer with a PIK3CA change','Participants receive fulvestrant with either zovegalisib or capivasertib.']
 }
 function audience(s){
+ if(s.inclusion)return s.inclusion
  const stages=tests(s).find(t=>t[0]===1)
  return s.takeaways?.who||(s.current&&detailsById[s.id]?.[0])||stages?.[2]||(s.focused?'Breast cancer · confirm the subtype with the team':'Several cancer types · confirm the breast cancer group is open')
 }
@@ -961,7 +963,7 @@ function applySiteSources(s){
  for(const l of s.sites){
   l.key=[s.id,l.name,l.city,l.zip].join('|')
   l.local=localSites[l.key]
-  l.review=resolveSite(l)
+  l.review=s.id.startsWith('ACTRN')?{available:true,label:'ANZCTR location',note:'This location has not confirmed places.'}:resolveSite(l)
  }
  // Keep every registry row addressable. The search excludes unavailable sites.
  s.sites.sort((a,b)=>Number(b.review.available)-Number(a.review.available)||Number(unnamedSite(a))-Number(unnamedSite(b)))
@@ -1037,7 +1039,7 @@ function refreshSite(s){
  const panel=$('#studySites')
  if(!panel)return
  panel.innerHTML=sitePanel(s)
- $('#reviewSiteName').textContent=siteLabel(selected(s))
+
  updateContact(s)
 }
 function chooseSite(id,n){
@@ -1126,6 +1128,7 @@ function renderCards(rows){
  }).join('')
 }
 function locationStrip(s,sites,first,index){
+ if(!first&&isANZ(s.id))return '<p class="anzArea">'+esc([...new Set(s.sites.map(l=>l.state).filter(Boolean))].join(', ')||'Australia')+' · Confirm location</p>'
  if(!first)return ''
  if(listLayout&&!book){
   const label=l=>hospitalLine(l)+distanceBadge(l)
@@ -1171,7 +1174,7 @@ function studyRow(s,sites,first,index){
  <div class="rowMain"><h3 class="trialTitle"><button class="openTitle" aria-label="View study · ${esc(s.name)}" onclick="openTrial('${s.id}')"></button>${medicalText(s.name,true)}</h3>
  ${locationStrip(s,sites,first,index)}
  <div class="rowMeta">${visitBadge(s)}${first?listingBadge(s.id,first):''}<details class="rowSummary"><summary>Study summary</summary>
- ${cardBrief(s)}<small>${live?'Registry listing':'Snapshot'} · ${s.id}</small></details></div></div>
+ ${cardBrief(s)}<small>${isANZ(s.id)?'ANZCTR':live?'Registry listing':'Snapshot'} · ${s.id}</small></details></div></div>
  <div class="rowActions"><button class="primary" onclick="openTrial('${s.id}')">View study →</button>${saveAction(s)}</div>
  </article>`
 }
@@ -1185,7 +1188,7 @@ function card(s,sites,first,index){
  ${compact?actions+savedTracker(s)+savedVisits(s):''}
  ${(book?section==='saved':listLayout)?`<details class="listBrief"><summary>Study summary</summary>${cardBrief(s)}</details>`:cardBrief(s)}
  ${compact?'':actions}
- <div class="sources">${visitBadge(s)}${first?listingBadge(s.id,first):''}<span>${live?'Registry listing':'Snapshot'} · ${s.id}${first?' '+distanceBadge(first):''}</span></div>
+ <div class="sources">${visitBadge(s)}${first?listingBadge(s.id,first):''}<span>${isANZ(s.id)?'ANZCTR':live?'Registry listing':'Snapshot'} · ${s.id}${first?' '+distanceBadge(first):''}</span></div>
  </div></article>`
 }
 
@@ -1194,7 +1197,7 @@ function sitePanel(s){
  return `<div class="locationHead"><h2>Study site</h2>
  ${nearby.length>1?`<div class="siteArrows"><button aria-label="Previous site" onclick="moveStudySite(-1)">‹</button><span>${index+1} / ${nearby.length}</span><button aria-label="Next site" onclick="moveStudySite(1)">›</button></div>`:''}</div>
  <div aria-live="polite" aria-atomic="true"><div class="siteIdentity">${hospitalImage(l)}<div><b>${esc(siteLabel(l))}</b><div>${unnamedSite(l)?'':esc([l.city,l.state].filter(Boolean).join(', '))} ${distanceBadge(l)}</div>${siteSource(l)}</div></div></div>
- <div class="openingNote">${verifiedSite(s,l)?'Ask the team if this site has places available.':'Ask Eva to check local availability.'}</div>
+ <div class="openingNote">${verifiedSite(s,l)?'Ask the team if this site has places available.':isANZ(s.id)?'Ask the team which locations have places.':'Ask Eva to check local availability.'}</div>
  <div class="applyDock"><button class="primary" id="contact" onclick="enquiry('${s.id}')">${verifiedSite(s,l)?'Contact study team':'Request status'} →</button>
  <small id="contactHint"></small></div>
  ${sites.length>1?`<details id="sites"><summary>All Australian sites (${sites.length})</summary>
@@ -1263,6 +1266,7 @@ function requestStatus(s,place){
  }
 }
 function enquiry(id){
+ if(isANZ(id))return popup(`<h2>Contact the study team</h2><p>Open the ANZCTR record and look under Contacts. Ask whether your location is taking participants and quote ${id}.</p>${official(id,'Open ANZCTR contacts ↗')}`)
  const s=findStudy(id)
  if(!s)return
  const site=selected(s)
@@ -1287,6 +1291,7 @@ function enquiry(id){
 }
 const monthNames='January February March April May June July August September October November December'.split(' ')
 function recruitmentTiming(s,compact=false){
+ if(isANZ(s.id))return 'ANZCTR · '+date(anzFeed.asOf)+' · Confirm places'
  const status=live?'Listed as recruiting in Australia.':'Listed as recruiting on '+date(stamp)+'.'
  const start=s.start
  if(!start||!/^\d{4}(-(?:0[1-9]|1[0-2])(-\d{2})?)?$/.test(start.date))return compact?'Start date unavailable':status+' '
@@ -1310,16 +1315,22 @@ function cardBrief(s,detail=false){
  <div>${esc(recruitmentTiming(s,true))}</div>
  </div>`
 }
-function takeaways(s){
- const t=s.takeaways
- if(!t?.what)return '<h2>Study summary</h2>'+cardBrief(s,true)
- return `<details class="evaBrief" open>
- <summary>${briefIcon}
- <span><b>${briefTitle}</b></span><span class="fold"></span></summary>
- <ul><li><b>What it is</b> · ${medicalText(t.what)}</li>
- <li><b>Who it’s for</b> · ${medicalText(t.who)}.</li>
- <li><b>Study status</b> · ${esc(recruitmentTiming(s))}</li></ul>
- <div class="briefSource">Source · ${official(s.id,'ClinicalTrials.gov')}</div></details>`
+function patientOverview(s){
+ const a=isANZ(s.id)
+ const brief=eligibilityBriefs[s.id]?.date===s.updated?eligibilityBriefs[s.id]:null
+ const summary=brief?.overview||s.overview||s.takeaways?.detail||s.takeaways?.what||s.title
+ const groups=brief?.include||[a?s.inclusion:s.takeaways?.who,tests(s).find(t=>t[0]===0)?.[2]].filter(Boolean)
+ const excluded=brief?.exclude||(s.exclusion?[s.exclusion]:[])
+ const list=items=>items.length?'<ul>'+items.map(item=>'<li>'+medicalText(item)+'</li>').join('')+'</ul>':'<p>Check the current registry record with the study team.</p>'
+ return `<section class="sheet patientOverview"><h2>Study overview</h2>
+ <p>${medicalText(summary)}</p>
+ <h3>Who may be able to join</h3>${list(groups)}
+ <h3>What may rule someone out</h3>${list(excluded)}
+ <p class="criteriaNote">These are selected criteria. The study team checks the full list and any exceptions.</p>
+ <div class="recordMeta">${esc(s.sponsor)} · ${esc(s.phase)}<br>
+ ${a?'ANZCTR · Registered '+date(s.updated)+' · Exported '+date(anzFeed.asOf):'ClinicalTrials.gov · Updated '+date(s.updated)}
+ <br>${official(s.id,'Full criteria and study record ↗')} · ${s.id}
+ ${a?'<br><a href="/sources/">How Eva summarises ANZCTR records</a>':''}</div></section>`
 }
 const patientTerms=[
  [/sacituzumab govitecan|sacituzumab tirumotecan/i,'Targeted cancer medicine','This medicine attaches to a protein called TROP2 on cells and delivers a cancer drug. It can affect healthy cells too.'],
@@ -1531,23 +1542,11 @@ function openTrial(id){
  <div class="studyTitle vista"><h1>${medicalText(s.name)}</h1><span class="vistaArt" aria-hidden="true">${studyIllustration(s.art||0,s.type==='General research')}</span></div>
  <div class="layout">
  <div class="intro">
- ${takeaways(s)}</div>
+ ${patientOverview(s)}</div>
  <section class="sheet" id="check" tabindex="-1" aria-live="polite"></section>
  <aside class="station"><div class="sheet" id="studySites">${sitePanel(s)}</div>
  ${visitPanel(s)}<section class="sheet trialSteps">${stepGraphic(id)}</section></aside>
- <section class="sheet registry"><h2>Study details</h2>
- <div class="sources">${official(id,id)} · ${live?'Recruiting':'Snapshot only'} · ${esc(s.phase)} · Updated ${date(s.updated)}</div>
- <details><summary>${studyIcon("file")} Original study overview</summary><h3>${esc(s.title)}</h3><p>Lead sponsor · ${esc(s.sponsor)}</p><div class="bodyCopy">${medicalText(s.summary??"Loading overview…")}</div></details>
- <details><summary>${studyIcon("layers")} Full study rules from ClinicalTrials.gov</summary><p>Sex listed · ${esc(s.sex)}</p><div class="bodyCopy">${medicalText(s.criteria??"Loading criteria…")}</div>${official(id)}</details>
- <details class="coordinatorTools"><summary>For study coordinators</summary>
- <p id="reviewSiteName">${esc(siteLabel(selected(s)))}</p><button class="help" onclick="siteReview('${id}')">Prepare a site update →</button> <a href="/verification.html">Review recruitment status →</a></details></section>
  </div></section>`
- if(s.criteria===undefined){
-  const [overview,criteria]=main.querySelectorAll('.registry details .bodyCopy')
-  fullRecord(s).then(()=>{
-   overview.innerHTML=medicalText(s.summary);criteria.innerHTML=medicalText(s.criteria)
-  }).catch(()=>{overview.textContent=criteria.textContent='Open the registry record for the full text.'})
- }
  updateCheck(s);scrollTo(0,0)
  evaCount('t')
  const heading=main.querySelector("h1");heading.tabIndex=-1;heading.focus({preventScroll:true})
@@ -1557,7 +1556,7 @@ function updateContact(s){
  const contact=$('#contact')
  const site=selected(s)
  const direct=verifiedSite(s,site)
- const label=direct?'Contact study team':'Request status'
+ const label=isANZ(s.id)?'Find study contacts':direct?'Contact study team':'Request status'
  contact.setAttribute('aria-label',label+' at '+siteLabel(site))
  contact.textContent=label+' →'
  contact.onclick=()=>enquiry(s.id)
@@ -1584,7 +1583,7 @@ function updateCheck(s){
  const {rows,failed,matches}=result
  const missing=rows.filter(([i])=>!(i in answers))
  updateContact(s)
- $('#check').innerHTML=`<h2>Key requirements</h2>
+ $('#check').innerHTML=`<h2>Check your answers</h2>
  ${failed.length?'<p class="outside">Possible conflict · Review your answers with the study team.</p>':matches.length?scorePanel(result):''}
  ${missing.length&&!failed.length?`<button class="checkNext" onclick="refine('${s.id}')">${missing.length===rows.length?'Start check':'Continue check'} <span>${missing.length} ${missing.length===1?'question':'questions'} →</span></button>`:''}
  <section id="eligibilitySummary"></section>`
@@ -1681,7 +1680,7 @@ addEventListener('storage',e=>{
  readProgress()
  try{
  const ids=JSON.parse(localStorage.getItem(savedKey)||'[]')
- saved.clear();for(const id of ids)if(/^NCT\d{8}$/.test(id))saved.add(id)
+ saved.clear();for(const id of ids)if(studyId.test(id))saved.add(id)
  }catch{}
  if(mode==='list'||mode==='home')draw()
  else {updateSaved();refreshSteps()}
@@ -1728,7 +1727,7 @@ function brief(ids){
  button.disabled=true;note.textContent='Preparing your PDF…'
  const labels=[...modal.querySelectorAll('[name=answer]:checked')].map(x=>(sharedFields[x.value]||quiz[+x.value][0])+' · '+answerName(+x.value))
  try{
- if(!window.downloadReal)await new Promise((resolve,reject)=>{const el=document.createElement('script');el.src='./pdf-tools.js?v=visits2';el.onload=resolve;el.onerror=reject;document.body.append(el)})
+ if(!window.downloadReal)await new Promise((resolve,reject)=>{const el=document.createElement('script');el.src='./pdf-tools.js?v=anzctr1';el.onload=resolve;el.onerror=reject;document.body.append(el)})
  await Promise.all(picked.map(fullRecord))
  await downloadReal(picked,labels,sites)
  note.textContent='PDF ready. Check your downloads.'
@@ -1962,7 +1961,7 @@ function refreshHome(){
  })
 
  const active=rows[homeType]
- homeEl('scope').textContent=ready&&!live?'Registry snapshot · '+date(stamp):homeType?'Scans, support and other research.':'New treatments and combinations for breast cancer.'
+ homeEl('scope').textContent=ready?(live?'ClinicalTrials.gov checked today':'ClinicalTrials.gov · '+date(stamp))+(anzFeed?' · ANZCTR · '+date(anzFeed.asOf):' · ANZCTR unavailable'):homeType?'Scans, support and other research.':'New treatments and combinations for breast cancer.'
  const cards=homeEl('cards')
  const focus=homeRoot.activeElement?.dataset.trial
  cards.replaceChildren()
@@ -2154,10 +2153,11 @@ function land(id){
 }
 Object.assign(paths,{search:'M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0m-2 6 6 6',pin:'M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0',filter:'M4 7h7m4 0h5M4 17h3m4 0h9M15 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0M11 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0'})
 const $=s=>document.querySelector(s),main=$('main'),modal=$('dialog'),esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
-const url=id=>'https://clinicaltrials.gov/study/'+id
+const isANZ=id=>/^ACTRN[0-9]{14}$/.test(id)
+const url=id=>isANZ(id)?'https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?ACTRN='+id:'https://clinicaltrials.gov/study/'+id
 const official=(id,label='View registry record',anchor='')=>`<a href="${url(id)+anchor}" rel="noopener noreferrer" target="_blank">${label}</a>`
 const choices=['New treatments','General research'],savedKey='eva.registry.bookmarks.1',saved=new Set(),checked=new Set()
-try{for(const k of JSON.parse(localStorage.getItem(savedKey)||'[]'))if(/^NCT\d{8}$/.test(k))saved.add(k)}catch{}
+try{for(const k of JSON.parse(localStorage.getItem(savedKey)||'[]'))if(studyId.test(k))saved.add(k)}catch{}
 const quiz=[
  ['How old are you?',[], 'Studies often set age limits. Enter your age in whole years, or choose “I’m not sure”.'],
  ['How has your care team described your breast cancer?',['DCIS (stage 0)','Early invasive','Locally advanced','Metastatic (stage 4)'],'Studies may be for different stages. If you’re unsure, choose “I’m not sure”.'],
@@ -2189,7 +2189,7 @@ function toast(s){clearTimeout(timer);$('#toast').textContent=s;timer=setTimeout
 function popup(html){modal.innerHTML='<button aria-label="Close" class="close" onclick="modal.close()">'+icon('close')+'</button>'+html;if(!modal.open)modal.showModal();modal.scrollTop=0;const heading=modal.querySelector('h2');if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true})}}
 function about(){popup(`<h2>Data &amp; privacy</h2>
  <p>Saved trials, progress and any answers you choose to remember stay in this browser. Anyone using it can see them. Avoid saving on shared devices.</p>
- <p>Eva checks <a href="https://clinicaltrials.gov/" target="_blank" rel="noreferrer">ClinicalTrials.gov</a> for breast cancer studies with an Australian site listed as recruiting. Where available, we also check hospital listings, Australian trial directories and study team updates. Your answers aren’t sent with these requests. <a href="/sources/">How Eva checks sources</a>.</p>
+ <p>Eva uses ANZCTR and ClinicalTrials.gov to find Australian breast cancer studies. Where available, we also check hospital listings, Australian trial directories and study team updates. Your answers aren’t sent with these requests. <a href="/sources/">How Eva checks sources</a>.</p>
  <p>Eva checks selected requirements only. Ask the team if the breast cancer group is open at your hospital.</p>
  <details><summary>How studies are listed</summary>
  <p>New treatments covers trials of therapies or combinations. General research includes scans, support, dose changes and studies awaiting review. Verified listings have been confirmed with the site. So far these are all at The Kinghorn Cancer Centre. Ask the study team about current openings.</p>
@@ -2202,6 +2202,7 @@ function seal(verified){
  return `<svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.8" stroke="currentColor" stroke-width="1.5" fill="${verified?'currentColor':'none'}"/><path d="m5.9 10.1 2.7 2.7 5.6-5.6" fill="none" stroke="${verified?'white':'currentColor'}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>`
 }
 function listingBadge(id,displayedSite=null){
+ if(isANZ(id))return '<span class="listing">ANZCTR · Site unconfirmed</span>'
  const study=findStudy(id)
  const site=displayedSite||selected(study)
  const onCard=!!displayedSite
@@ -2297,7 +2298,27 @@ function refreshOptions(){
  if(skip)skip.textContent=trialTotal(matching(Infinity).length)
 }
 
+let anzFeed=null
+async function readANZ(){
+ try{
+  const feed=await retrieve('./anzctr.json')
+  if(!Array.isArray(feed.held)||!Array.isArray(feed.studies)||!feed.studies.length||!feed.studies.every(s=>isANZ(s.id)&&s.sites?.length&&s.title&&s.updated))throw Error()
+  return feed
+ }catch{return null}
+}
+function combinedStudies(rows){
+ const titleKey=t=>searchKey(t).replaceAll(' ','')
+ const keys=new Set(rows.flatMap(s=>[s.id,titleKey(s.title),...(s.aliases||[])]))
+ const extra=[]
+ for(const s of anzFeed?.studies||[]){
+  if(keys.has(s.id)||keys.has(titleKey(s.title)))continue
+  keys.add(s.id);keys.add(titleKey(s.title))
+  extra.push({...s,sites:s.sites.map(l=>({...l}))})
+ }
+ return rows.concat(extra)
+}
 function prepare(rows){
+ rows=combinedStudies(rows)
  const ranked=['NCT05417516','NCT07085767','NCT07527819']
  for(const s of rows){
  applySiteSources(s)
@@ -2307,9 +2328,13 @@ function prepare(rows){
  if(review?.breastCancerCategory!==choices[0])s.type=choices[1]
  const topic=/triple.negative/i.test(s.title)?'triple-negative breast cancer':/HER2.positive/i.test(s.title)?'HER2-positive breast cancer':/metastatic|advanced/i.test(s.title)?'advanced cancer':'breast cancer'
  const kind=s.phase==='Observational'?'Observational study of ':s.type==='New treatments'?'Treatment study for ':'Research on '
- s.name=review?.title||kind+topic
+ s.name=isANZ(s.id)?s.name:review?.title||kind+topic
  s.blurb=review?.desc||'The registry lists breast cancer among the conditions studied. Open the original study overview for details and ask the team which groups are open.'
  s.shortPlan=review?.card||s.blurb
+ if(isANZ(s.id)){
+  s.type=choices[s.treatment?0:1]
+  s.blurb=s.shortPlan=s.overview
+ }
  s.current=!!review
  s.checks=studyChecks(s,review)
  s.takeaways=review?.takeaways
@@ -2317,8 +2342,9 @@ function prepare(rows){
  s.rule=review?.rule||''
  s.conditionalAge=!!review?.conditionalAge
  s.focused=review?.breastOnly??s.conditions.every(c=>/breast|tnbc|dcis/i.test(c))
- s.rank=ranked.includes(s.id)?1000-ranked.indexOf(s.id):(s.focused?100:0)+s.sites.length
- s.search=searchKey([s.id,s.name,s.title,s.blurb,s.shortPlan,s.sponsor,s.takeaways?.what,s.takeaways?.who,...s.conditions].join(' '))
+ s.rank=isANZ(s.id)?90:ranked.includes(s.id)?1000-ranked.indexOf(s.id):(s.focused?100:0)+s.sites.length
+ const aliases=anzFeed?.held.filter(a=>a.match===s.id&&a.reason==='cross-registration').map(a=>a.id)||[]
+ s.search=searchKey([s.id,...aliases,s.name,s.title,s.blurb,s.shortPlan,s.sponsor,s.takeaways?.what,s.takeaways?.who,...s.conditions].join(' '))
  for(const l of s.sites)l.searchKey=searchKey([l.city,l.name,siteLabel(l),l.zip,l.state,Object.keys(regions).find(name=>regions[name]===l.state)].join(' '))
  }
  const sequence=[0,0]
@@ -2342,7 +2368,7 @@ function searchTrials(value){
  term=value
  limit=9
  const id=value.trim().toUpperCase()
- const exact=/^NCT[0-9]{8}$/.test(id)&&findStudy(id)
+ const exact=studyId.test(id)&&all.find(s=>s.id===id||s.search.includes(id.toLowerCase()))
  if(exact&&choices.includes(exact.type))return switchCat(choices.indexOf(exact.type))
  draw()
 }
@@ -2442,7 +2468,7 @@ function facility(l){
 function compareSites(a,b){return facility(a).localeCompare(facility(b),'en-AU',{sensitivity:'base'})}
 function cardSites(s,maxKm=radius(),code=originCode(),site=siteFilter){
  if(!code&&!locationFilter&&!site&&sortBy!=='site')return book?s.sites:s.sites.filter(l=>l.review.available)
- const sites=s.sites.filter(l=>book||(namedLocation(l)&&(!site||facility(l)===site)&&(!locationFilter||l.state===locationFilter)&&siteKm(l,code)<=maxKm))
+ const sites=s.sites.filter(l=>book||((namedLocation(l)||isANZ(s.id)&&l.review.available&&!site)&&(!site||facility(l)===site)&&(!locationFilter||l.state===locationFilter)&&siteKm(l,code)<=maxKm))
  if(!book&&sortBy==='site')return sites.sort(compareSites)
  return code?sites.sort((a,b)=>siteKm(a,code)-siteKm(b,code)):sites
 }
@@ -2521,7 +2547,7 @@ function shortlist(tab='saved'){
  else history.replaceState(null,'',pageOf[tab])
  book=true;showList()
 }
-function pickSite(){
+function siteOptions(){
  const counts=new Map()
  for(const s of all){
   if(s.type!==choices[category]||bad(s)||(accessOnly&&!accessFor(s)))continue
@@ -2530,51 +2556,89 @@ function pickSite(){
    counts.set(name,(counts.get(name)||0)+1)
   }
  }
- const names=[...counts.keys()].sort((a,b)=>a.localeCompare(b,'en-AU'))
- popup(`<button class="help" onclick="filterPanel()">← Filters</button><h2>Hospital or trial site</h2>
- <input type="search" id="siteQuery" aria-label="Search hospitals and trial sites" placeholder="Search sites, e.g. Peter Mac">
- <div id="siteChoices"></div>`)
- const query=$('#siteQuery'),list=$('#siteChoices')
- function renderSites(){
-  const matches=names.filter(name=>searchKey(name).includes(searchKey(query.value)))
-  list.innerHTML=['',...matches].map(name=>`<button class="edit" value="${esc(name)}" aria-pressed="${siteFilter===name}">${esc(name||'All sites')}<span>${name?trialTotal(counts.get(name)):''}</span></button>`).join('')+
-   (matches.length?'':'<p>No matching sites. Try another name or adjust your filters.</p>')
- }
- list.onclick=e=>{
-  const button=e.target.closest('button')
-  if(!button)return
-  siteFilter=button.value;chosen.clear();limit=9;draw();filterPanel();$('#pickSite').focus()
- }
- query.oninput=renderSites
- renderSites();query.focus()
+ if(siteFilter&&!counts.has(siteFilter))counts.set(siteFilter,0)
+ return [...counts].sort(([a],[b])=>a.localeCompare(b,'en-AU')).map(([name,n])=>[name,name+' · '+trialTotal(n)])
 }
 function filterPanel(){
  if(editingAnswer!==null){editingAnswer=null;draw()}
  const rows=filtered(),count=matching(radius(),answers,originCode(),true).length
  const remoteRows=pool(radius(),answers,originCode(),limOnly,term,true)
  const here=remoteRows.filter(s=>s.type===choices[category]).length
- const more=useful().some(i=>!(i in answers))
- const health=[0,1,2,3].find(i=>!(i in answers)&&rows.some(s=>tests(s).some(t=>t[0]===i)))
+ const options=(items,value)=>items.map(([v,label])=>`<option value="${esc(v)}" ${String(value)===String(v)?'selected':''}>${esc(label)}</option>`).join('')
+ const field=(id,label,value,items,disabled=false)=>`<label for="${id}">${esc(label)}</label><div class="drop"><select id="${id}" ${disabled?'disabled':''}>${options(items,value)}</select></div>`
+ const searchable=(id,label,value,empty)=>`<div id="${id}Label">${label}</div>
+ <details name="locationList"><summary id="${id}" class="drop" aria-labelledby="${id}Label ${id}">${esc(value||empty)}</summary>
+ <input type="search" placeholder="Search ${label.toLowerCase()}" aria-label="Search ${label.toLowerCase()}" ${id==='answer4'?'inputmode="numeric" maxlength="4"':''}>
+ <select size="5" aria-labelledby="${id}Label"></select><small role="status"></small></details>`
+ const question=i=>field('answer'+i,sharedFields[i]||quiz[i][0],answers[i]??'',
+  [['','Any'],...(i===0?Array.from({length:121},(_,age)=>[age,age]):quiz[i][1].map((name,k)=>[k,name])),[-1,'I’m not sure']])
+ const topics=new Set([...useful(),...Object.keys(answers).map(Number).filter(i=>i>5&&quiz[i])])
+ const visits=[['','All visits'],['only',`Remote or local only (${here})`]]
+ if(!here&&remoteRows.length)visits.push(['other',`Remote or local in ${choices[1-category].toLowerCase()} (${remoteRows.length})`])
  popup(`<div class="kicker">${choices[category]}</div><h2>Filter studies</h2>
  <div class="filterPanel">
  <div class="kicker">Location</div>
- <button class="edit" id="pickSite" onclick="pickSite()">Hospital or trial site <span>${esc(siteFilter||'All sites')} →</span></button>
- <label>State or territory<select id="region" onchange="locationFilter=this.value;chosen.clear();limit=9;draw();$('#region').focus()"><option value="">All Australia</option>${Object.entries(regions).map(([n,c])=>`<option value="${c}" ${c===locationFilter?'selected':''}>${n}</option>`).join('')}</select></label>
- <div class="travelPair">
- <button class="edit" onclick="locationPrompt(true)">Postcode <span>${originCode()||'Add'} →</span></button>
- <button class="edit" onclick="travelPrompt()">Travel distance <span>${isFinite(radius())?radius()+' km':'Anywhere'} →</span></button>
- </div>
+ ${searchable('pickSite','Hospital or trial site',siteFilter,'All sites')}
+ ${field('region','State or territory',locationFilter,[['','All Australia'],...Object.entries(regions).map(([n,c])=>[c,n])])}
+ ${searchable('answer4','Postcode',originCode(),'Any postcode')}
+ ${field('answer5','Travel distance',answers[5]??'',originCode()?[['','Anywhere'],...quiz[5][1].slice(0,4).map((n,i)=>[i,n])]:[['','Select a postcode first']],!originCode())}
  <div class="kicker">Trial options</div>
- <label><input id="limOnly" type="checkbox" ${limOnly?'checked':''} onchange="limOnly=this.checked;history.replaceState(null,'',pageOf.trials+(limOnly?'?only=verified':''));limit=9;draw();$('#limOnly').focus()">Verified listings only (${count})</label>
+ ${field('listingVerification','Listing verification',limOnly?'only':'',[['','All listings'],['only',`Verified listings only (${count})`]])}
  <small>Other hospitals may also offer these trials.</small>
- <label><input id="accessOnly" type="checkbox" ${accessOnly?'checked':''} onchange="accessOnly=this.checked;limit=9;draw();$('#accessOnly').focus()">Confirmed remote or local visits (${here})</label>
- ${!here&&remoteRows.length?`<button class="help otherType" onclick="modal.close();accessOnly=true;switchCat(1-category)">See ${trialTotal(remoteRows.length)} with remote or local visits in ${choices[1-category].toLowerCase()} →</button>`:'<small>Some visits may still require travel.</small>'}
+ ${field('accessOnly','Visit type',accessOnly?'only':'',visits)}
+ <small>Some visits may still require travel.</small>
  <div class="kicker">Your health</div>
- <button class="edit" onclick="${health!=null?'refine(&quot;&quot;,'+health+')':'review()'}">${health!=null?'Health questions':'Review my answers'}<span>→</span></button>
- ${more?'<button class="edit" onclick="extra()">Treatment history<span>→</span></button>':''}
+ ${[0,1,2,3].map(question).join('')}
+ ${topics.size?'<div class="kicker">Tests and treatment</div>'+[...topics].sort((a,b)=>a-b).map(question).join(''):''}
  <button id="reset" class="help" onclick="clearAll()">Clear all filters and answers</button>
- <div class="filterAction"> <button class="primary" onclick="modal.close()">Show ${trialTotal(rows.length)}</button></div>
+ <div class="filterAction"><button class="primary" onclick="modal.close()">Show ${trialTotal(rows.length)}</button></div>
  </div>`)
+ function change(id,value){
+  const top=modal.scrollTop
+  if(id==='pickSite')siteFilter=value
+  else if(id==='region')locationFilter=value
+  else if(id==='listingVerification'){
+   limOnly=value==='only'
+   history.replaceState(null,'',pageOf.trials+(limOnly?'?only=verified':''))
+  }else if(id==='accessOnly'){
+   accessOnly=!!value
+   if(value==='other')category=1-category
+  }else{
+   const i=Number(id.slice(6))
+   lastInline=null
+   if(value==='')delete answers[i]
+   else answers[i]=i===4?value:Number(value)
+   if(i===4){delete answers[5];if(value)sortBy='near'}
+   persist()
+  }
+  if(['region','pickSite','answer4','answer5'].includes(id))chosen.clear()
+  limit=9;draw()
+  modal.scrollTop=top
+  document.getElementById(id)?.focus()
+ }
+ for(const select of modal.querySelectorAll('.drop select'))select.onchange=()=>change(select.id,select.value)
+ for(const menu of modal.querySelectorAll('.filterPanel details')){
+  const summary=menu.querySelector('summary'),input=menu.querySelector('input'),list=menu.querySelector('select')
+  const post=summary.id==='answer4'
+  summary.onclick=()=>{
+   if(menu.open)return
+   const items=post?Object.keys(postalPoints).sort().map(code=>[code,code]):siteOptions()
+   input.value=''
+   input.oninput=()=>{
+    const q=searchKey(input.value)
+    const matches=items.filter(([name])=>searchKey(name).includes(q))
+    list.innerHTML=options([['',post?'Any postcode':'All sites'],...matches],post?originCode():siteFilter)
+    menu.querySelector('small').textContent=matches.length?'':'No matches. Try another search.'
+   }
+   input.oninput();requestAnimationFrame(()=>{if(menu.open)input.focus()})
+  }
+  list.onchange=()=>change(summary.id,list.value)
+  input.onkeydown=e=>{
+   if(e.key==='ArrowDown'){e.preventDefault();list.focus()}
+   if(e.key==='Enter'&&input.value&&(!post||input.value.length===4)&&list.options.length===2){e.preventDefault();change(summary.id,list.options[1].value)}
+  }
+  menu.onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();menu.open=false;summary.focus()}}
+ }
 }
 function showList(initial=false){
  document.body.classList.remove('home');homeRoot=null
@@ -2592,7 +2656,7 @@ function showList(initial=false){
  <option value="verified">Verified first</option><option value="match">Most checks matched</option><option value="near">Closest hospital</option><option value="site">Site A–Z</option>
  </select></label><button id="viewSwitch" onclick="toggleLayout()"></button></div></div>`}
  <div id="hits"></div>
- <div class="registryStatus" ${book?'hidden':''}><span id="source" role="status"></span><button onclick="about()">Data &amp; privacy</button></div></section>`
+ <div class="registryStatus" ${book?'hidden':''}><a href="/anzctr/">All ANZCTR records</a><span id="source" role="status"></span><button onclick="about()">Data &amp; privacy</button></div></section>`
  if(!initial){draw();scrollTo(0,0);const h=main.querySelector('h1');h.tabIndex=-1;h.focus({preventScroll:true})}
 }
 let lastInline=null,editingAnswer=null,questionsHidden=false
@@ -2756,12 +2820,12 @@ function draw(inProgress=false){
  $('#activeScope').hidden=!$('#activeScope').textContent
  const source=$('#source')
  source.parentElement.dataset.state=checking||!statusText?'loading':live?'live':'offline'
- source.textContent=live?statusText.split(' · ').pop():statusText||'Checking ClinicalTrials.gov…'
+ source.textContent=(statusText||'Checking ClinicalTrials.gov…')+(anzFeed?' · ANZCTR snapshot '+date(anzFeed.asOf):' · ANZCTR unavailable')
  const count=$('#studyCount')
  if(count)count.textContent=countText()
  updateHint()
  $('#hits').innerHTML=`<div class="sr" role="status">${countText()}</div>
- ${!checking&&!live&&ready?`<div class="cacheNote">As of ${date(stamp)} · Confirm openings. <button class="help" onclick="load()">Refresh</button></div>`:''}
+ ${!checking&&!live&&ready?`<div class="cacheNote">ClinicalTrials.gov snapshot ${date(stamp)} · Confirm openings. <button class="help" onclick="load()">Refresh</button></div>`:''}
  ${answerPills()}
  ${rows.length||editingAnswer!==null?nextFilter(rows,inProgress===true):''}
  ${rows.length?`<h2 class="sr">Study results</h2><div class="${listLayout?'studyList':'cards'}">${renderCards(rows.slice(0,limit))}</div>`:ready?'':checking?'Loading studies…':'Unable to load studies.'}
@@ -3000,6 +3064,7 @@ let checking=false
 async function load(){
  if(checking)return
  checking=true
+ anzFeed=(await readANZ())||anzFeed
  if(!ready){
   const seed=window.evaSnapshot
   try{
@@ -3016,7 +3081,8 @@ async function load(){
   }catch{statusText='Checking ClinicalTrials.gov…'}
  }
  draw()
- const linked=place().id
+ const requested=place().id
+ const linked=anzFeed?.held.find(a=>a.id===requested&&a.reason==='cross-registration')?.match||requested
  if(mode==='list'&&findStudy(linked)){category=choices.indexOf(findStudy(linked).type);history.replaceState(null,'',pageOf.trials);openTrial(linked)}
  // Give the cached results a paint before any registry traffic or parsing.
  if(ready&&!document.hidden)await new Promise(resolve=>{
@@ -3030,6 +3096,9 @@ async function load(){
   if(!rows)for(const study of all)applySiteSources(study)
  }
  if(modal.open&&modal.querySelector('.answerChoice'))await new Promise(resolve=>modal.addEventListener('close',resolve,{once:true}))
+ if(!rows&&ready){
+  all=prepare(all.filter(s=>!isANZ(s.id)))
+ }
  checking=false;live=false
  if(rows){
   // Serialise before prepare adds UI data, functions and local site overrides.
@@ -3049,7 +3118,7 @@ async function load(){
  }else{chosen.delete(id);fixedSites.delete(id)}
  }
  }
- statusText=live?'Registry checked '+new Date().toLocaleDateString('en-AU'):ready?'Registry snapshot · '+date(stamp):'Registry unavailable'
+ statusText=live?'ClinicalTrials.gov checked '+new Date().toLocaleDateString('en-AU'):ready?'ClinicalTrials.gov snapshot · '+date(stamp):'Registry unavailable'
  if(mode==='list'&&$('#hits .filterNext .finishQuestions'))return
  if(mode==='detail'&&!all.some(s=>s.id===focused)){back();popup('<h2>Study no longer in this search</h2>')}
  else if(mode==='list'||mode==='home')draw();else if(focused){const y=scrollY;openTrial(focused);scrollTo(0,y)}
@@ -3058,13 +3127,13 @@ async function load(){
 function unavailableStudy(id){
  history.replaceState(null,'',pageOf.trials)
  book=false;showList()
- popup(`<h2>This trial isn’t in Eva’s current list</h2><p>Check the study record for locations and recruitment updates.</p>${official(id,'View '+id+' on ClinicalTrials.gov')}<button class="primary" onclick="modal.close()">Browse other trials</button>`)
+ popup(`<h2>This trial isn’t in Eva’s current list</h2><p>Check the study record for locations and recruitment updates.</p>${official(id,'View '+id+' on '+(isANZ(id)?'ANZCTR':'ClinicalTrials.gov'))}<button class="primary" onclick="modal.close()">Browse other trials</button>`)
 }
 window.onpopstate=()=>{
  if(modal.open)modal.close()
  if(onHomeRoute()){const y=mode==='detail'&&history.state?.homeScroll!=null?history.state.homeScroll:0;homePage(false);scrollTo(0,y);return}
  const here=place(),id=history.state?.study||here.id
- if(/^NCT\d{8}$/.test(id)){
+ if(studyId.test(id)){
   if(findStudy(id)){book=!!history.state?.book;mode='detail';openTrial(id)}
   else if(!checking)unavailableStudy(id)
   return
@@ -3085,7 +3154,8 @@ else{
  showList(true)
 }
 load().then(()=>{
- const id=place().id
+ const requested=place().id
+ const id=anzFeed?.held.find(a=>a.id===requested&&a.reason==='cross-registration')?.match||requested
  if(mode!=='list'||!id)return
  if(findStudy(id)){history.replaceState(null,'',pageOf.trials);openTrial(id)}
  else unavailableStudy(id)

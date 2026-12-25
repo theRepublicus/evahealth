@@ -1,0 +1,456 @@
+{
+ "NCT06966700": {
+  "date": "2026-12-14",
+  "exclude": [
+   "Cancer that has spread to distant organs or extensive lymph node involvement (cN3)."
+  ]
+ },
+ "NCT04802759": {
+  "date": "2026-12-01",
+  "exclude": [
+   "Some groups exclude previous use of study drugs or recent experimental treatment. The group and dates matter."
+  ]
+ },
+ "NCT05417516": {
+  "date": "2026-12-02",
+  "exclude": [
+   "Being under 50 or having a known BRCA1 or BRCA2 mutation."
+  ]
+ },
+ "NCT06757634": {
+  "date": "2026-10-09",
+  "exclude": [
+   "Another cancer that is currently active, except adequately treated non-melanoma skin cancer."
+  ]
+ },
+ "NCT07861932": {
+  "date": "2026-11-17",
+  "exclude": [
+   "Active or untreated disease in the brain or spinal cord, or significant or uncontrolled heart disease."
+  ]
+ },
+ "NCT05866458": {
+  "date": "2026-11-25",
+  "exclude": [
+   "Inflammatory breast cancer or cancer invading the skin or chest wall."
+  ]
+ },
+ "NCT07545122": {
+  "date": "2026-11-16",
+  "exclude": [
+   "A history of severe skin reactions or a significant uncontrolled infection."
+  ]
+ },
+ "NCT07085767": {
+  "date": "2026-12-08",
+  "exclude": [
+   "Cancer that returned during hormone therapy given after initial treatment."
+  ]
+ },
+ "NCT06618287": {
+  "date": "2026-12-17",
+  "exclude": [
+   "A history of serious recurring infections or severe heart disease."
+  ]
+ },
+ "NCT07671092": {
+  "date": "2026-10-13",
+  "exclude": [
+   "Pregnancy or breastfeeding."
+  ]
+ },
+ "NCT05563220": {
+  "date": "2026-12-11",
+  "exclude": [
+   "Active or newly diagnosed spread to the brain or spinal cord. The team can check whether treated, stable disease is allowed."
+  ]
+ },
+ "NCT06790693": {
+  "date": "2026-12-02",
+  "exclude": [
+   "Pregnancy, breastfeeding or plans to become pregnant during the study or required contraception period."
+  ]
+ },
+ "NCT04895709": {
+  "date": "2026-12-10",
+  "exclude": [
+   "Pregnancy, breastfeeding or untreated spread to the brain or spinal cord."
+  ]
+ },
+ "NCT06982521": {
+  "date": "2026-11-05",
+  "exclude": [
+   "Previous treatment with a CDK2 inhibitor."
+  ]
+ },
+ "NCT03424005": {
+  "date": "2026-12-07",
+  "exclude": [
+   "Stage 1 of this trial excludes certain previous immunotherapies, including immune checkpoint inhibitors."
+  ]
+ },
+ "NCT04889924": {
+  "date": "2026-12-04",
+  "exclude": [
+   "Surgery for cancer in the same breast within the past 10 years."
+  ]
+ },
+ "NCT06445738": {
+  "date": "2026-01-15",
+  "exclude": [
+   "Triple-negative breast cancer."
+  ]
+ },
+ "NCT06172478": {
+  "date": "2026-11-24",
+  "exclude": [
+   "A history of interstitial lung disease, or signs of this condition on screening scans."
+  ]
+ },
+ "NCT06465069": {
+  "date": "2026-12-04",
+  "exclude": [
+   "Uncontrolled spread to the brain or spinal cord, or uncontrolled high calcium levels."
+  ]
+ },
+ "NCT06841354": {
+  "date": "2026-12-22",
+  "exclude": [
+   "Breast cancer that can be treated with the aim of curing it."
+  ]
+ },
+ "NCT05123482": {
+  "date": "2026-12-03",
+  "exclude": [
+   "Treatment with a nitrosourea or mitomycin C within six weeks of the first study dose."
+  ]
+ },
+ "NCT07413939": {
+  "date": "2026-12-04",
+  "exclude": [
+   "Other cancer treatment at the same time or recent experimental treatment."
+  ]
+ },
+ "NCT06380751": {
+  "date": "2026-12-21",
+  "exclude": [
+   "Previous drug treatment for recurrent or metastatic disease, except up to 28 days of hormone therapy before randomisation.",
+   "Cancer that has spread to the brain or the tissues around it, or spinal cord compression.",
+   "Major surgery or significant injury in the four weeks before the first dose, or planned major surgery during treatment.",
+   "Certain blood disorders, uncontrolled infections or ongoing side effects of earlier cancer treatment."
+  ],
+  "include": [
+   "Adults with hormone receptor-positive, HER2-negative breast cancer that has spread or cannot be treated locally with the aim of curing it.",
+   "A test showing a qualifying inherited change in BRCA1, BRCA2 or PALB2.",
+   "Able to manage daily activities independently, with stable activity levels for two weeks (ECOG 0 or 1).",
+   "A tumour tissue sample and adequate organ and bone marrow function."
+  ],
+  "overview": "Researchers are comparing saruparib plus hormone therapy with a CDK4/6 inhibitor plus hormone therapy for advanced breast cancer. The medicines you receive depend on your study group."
+ },
+ "NCT05696626": {
+  "date": "2026-11-13",
+  "exclude": [
+   "Cancer spreading through the lymph vessels of the lungs."
+  ]
+ },
+ "NCT07801508": {
+  "date": "2026-10-13",
+  "exclude": [
+   "Kidney function or blood counts below the study limits."
+  ]
+ },
+ "NCT06103864": {
+  "date": "2026-11-20",
+  "exclude": [
+   "A serious or uncontrolled medical condition that the team considers unsafe."
+  ]
+ },
+ "NCT06084481": {
+  "date": "2026-10-14",
+  "exclude": [
+   "Recent cancer treatment. The waiting period depends on the medicine or radiation treatment you had."
+  ]
+ },
+ "NCT06435429": {
+  "date": "2026-02-10",
+  "exclude": [
+   "Major surgery or trauma within four weeks before allocation to a group, or pregnancy or breastfeeding."
+  ]
+ },
+ "NCT06726148": {
+  "date": "2026-12-21",
+  "exclude": [
+   "Previous use of a CDK2 inhibitor or blood and organ test results outside the study limits."
+  ]
+ },
+ "NCT05872295": {
+  "date": "2026-09-28",
+  "exclude": [
+   "Current or suspected lung inflammation, or previous non-infectious lung inflammation that needed steroids."
+  ]
+ },
+ "NCT06120283": {
+  "date": "2026-12-02",
+  "exclude": [
+   "Cancer in the tissues around the brain or spinal cord, or untreated, uncontrolled brain metastases."
+  ]
+ },
+ "NCT07222267": {
+  "date": "2026-11-12",
+  "exclude": [
+   "Previous treatment targeting KAT6A, KAT6B or KAT7, or active disease in the tissues around the brain or spinal cord."
+  ]
+ },
+ "NCT07661641": {
+  "date": "2026-09-04",
+  "exclude": [
+   "Recent cancer therapy. The study requires a longer gap for certain antibody treatments."
+  ]
+ },
+ "NCT07623369": {
+  "date": "2026-08-21",
+  "exclude": [
+   "Active disease in the tissues around the brain or spinal cord, or untreated or uncontrolled brain metastases."
+  ]
+ },
+ "NCT07174336": {
+  "date": "2026-12-04",
+  "exclude": [
+   "Type 1 diabetes, or type 2 diabetes with an HbA1c of 8% or higher."
+  ]
+ },
+ "NCT07368998": {
+  "date": "2026-12-02",
+  "exclude": [
+   "Metaplastic breast cancer or previous chemotherapy for recurrent locally advanced or metastatic disease."
+  ]
+ },
+ "NCT05633654": {
+  "date": "2026-12-15",
+  "exclude": [
+   "Stage IV breast cancer or a previous invasive cancer in either breast."
+  ]
+ },
+ "NCT07115043": {
+  "date": "2026-12-07",
+  "exclude": [
+   "Previous treatment targeting TIGIT."
+  ]
+ },
+ "NCT06393374": {
+  "date": "2026-12-14",
+  "exclude": [
+   "Certain inherited BRCA changes if you can receive olaparib after initial treatment, or severe nerve damage."
+  ]
+ },
+ "NCT07524855": {
+  "date": "2026-12-18",
+  "exclude": [
+   "Inflammatory breast cancer or certain forms of spread to the brain or surrounding tissues. Ask about exceptions for treated disease."
+  ]
+ },
+ "NCT07608848": {
+  "date": "2026-06-10",
+  "exclude": [
+   "A known allergy to the study imaging medicines."
+  ]
+ },
+ "NCT06401304": {
+  "date": "2024-05-06",
+  "exclude": [
+   "Being unable to have breast-conserving treatment, or a life expectancy under six months."
+  ]
+ },
+ "NCT06533332": {
+  "date": "2026-05-29",
+  "exclude": [
+   "Cancer medicines that work throughout the body in the four weeks before the first study dose."
+  ]
+ },
+ "NCT04585750": {
+  "date": "2026-12-10",
+  "exclude": [
+   "Radiation therapy within 14 days of the study medicine or recent cancer drug treatment."
+  ]
+ },
+ "NCT06784193": {
+  "date": "2026-11-20",
+  "exclude": [
+   "Previous use of a KAT6A or KAT6B inhibitor."
+  ]
+ },
+ "NCT07072728": {
+  "date": "2026-10-29",
+  "exclude": [
+   "Taking part in an experimental drug study now or another clinical trial in the past three months."
+  ]
+ },
+ "NCT07527819": {
+  "date": "2026-12-08",
+  "exclude": [
+   "Previous removal of both ovaries or treatment to stop both ovaries working."
+  ]
+ },
+ "NCT07341737": {
+  "date": "2026-09-15",
+  "exclude": [
+   "Ongoing moderate or severe side effects from previous treatment. The study allows some exceptions."
+  ]
+ },
+ "NCT06305962": {
+  "date": "2026-11-02",
+  "exclude": [
+   "A previous organ transplant or certain other active cancers."
+  ]
+ },
+ "NCT04606446": {
+  "date": "2026-10-21",
+  "exclude": [
+   "Fluid buildup in the abdomen that cannot be managed with treatment."
+  ]
+ },
+ "NCT07100106": {
+  "date": "2026-12-17",
+  "exclude": [
+   "Cancer in internal organs causing symptoms that could soon become life-threatening."
+  ]
+ },
+ "NCT07492641": {
+  "date": "2026-12-08",
+  "exclude": [
+   "Previous drug treatment for advanced or metastatic cancer."
+  ]
+ },
+ "NCT07060807": {
+  "date": "2026-11-03",
+  "exclude": [
+   "Cancer that could be treated with the aim of curing it, or the option of further hormone-based therapy for advanced disease."
+  ]
+ },
+ "NCT06756932": {
+  "date": "2026-09-14",
+  "exclude": [
+   "Previous treatment with a BCL-2 inhibitor. Some groups have additional restrictions."
+  ]
+ },
+ "NCT07358377": {
+  "date": "2026-08-11",
+  "exclude": [
+   "Active brain metastases or plans for another cancer treatment during the study."
+  ]
+ },
+ "NCT07062965": {
+  "date": "2026-11-20",
+  "exclude": [
+   "A detected PIK3CA, AKT1 or PTEN change in tumour tissue."
+  ]
+ },
+ "NCT05706129": {
+  "date": "2026-08-11",
+  "exclude": [
+   "Major surgery in the 12 weeks before enrolment or difficulty lying in the required scanner position."
+  ]
+ },
+ "NCT07660055": {
+  "date": "2026-12-21",
+  "exclude": [
+   "Kidney function below the study threshold, including creatinine clearance under 60 mL/min."
+  ]
+ },
+ "NCT06910657": {
+  "date": "2026-08-05",
+  "exclude": [
+   "Previous treatment with a cancer-targeting virus or certain recent infections or vaccinations."
+  ]
+ },
+ "NCT05592938": {
+  "date": "2026-07-17",
+  "exclude": [
+   "Cancer in separate regions of the breast. Several areas in the same quadrant may be allowed."
+  ]
+ },
+ "NCT05867251": {
+  "date": "2026-09-28",
+  "exclude": [
+   "Recent treatment with an experimental medicine or cancer therapy. The waiting period depends on the drug."
+  ]
+ },
+ "NCT07339176": {
+  "date": "2026-10-21",
+  "exclude": [
+   "A serious physical or mental health condition that would interfere with participation."
+  ]
+ },
+ "NCT05216432": {
+  "date": "2025-09-22",
+  "exclude": [
+   "Some groups exclude prior PI3K-alpha, AKT or mTOR inhibitors. The team can check your treatment history."
+  ]
+ },
+ "NCT06400472": {
+  "date": "2026-11-04",
+  "exclude": [
+   "Known or suspected uncontrolled spread to the brain or spinal cord."
+  ]
+ },
+ "NCT06926075": {
+  "date": "2026-03-17",
+  "exclude": [
+   "Some anti-inflammatory medicines and statins may affect participation. Ask your doctor before changing any medicine."
+  ]
+ },
+ "NCT06242470": {
+  "date": "2026-10-28",
+  "exclude": [
+   "A medical or mental health condition that makes study treatment unsafe or difficult to complete."
+  ]
+ },
+ "NCT07173751": {
+  "date": "2026-10-30",
+  "exclude": [
+   "Previous drug treatment for advanced disease or previous treatment with a combined PD-1 or PD-L1 and VEGF antibody."
+  ]
+ },
+ "NCT07369505": {
+  "date": "2026-01-27",
+  "exclude": [
+   "Certain previous cancers. The rules depend on the cancer type and how it was treated."
+  ]
+ },
+ "NCT06827236": {
+  "date": "2026-11-10",
+  "exclude": [
+   "A small bowel blockage requiring hospital care in the three months before the first dose."
+  ]
+ },
+ "NCT05072314": {
+  "date": "2026-11-12",
+  "exclude": [
+   "Additional procedures planned at the same time as breast surgery, such as removal of a fallopian tube."
+  ]
+ },
+ "NCT05184790": {
+  "date": "2026-05-19",
+  "exclude": [
+   "Being under 18."
+  ]
+ },
+ "NCT05735080": {
+  "date": "2026-04-01",
+  "exclude": [
+   "Previous use of a CDK2 inhibitor or a combined CDK2, CDK4 and CDK6 inhibitor."
+  ]
+ },
+ "NCT04947189": {
+  "date": "2026-11-18",
+  "exclude": [
+   "Difficulty attending follow-up visits or a condition that affects absorption of the medicine."
+  ]
+ },
+ "NCT06926920": {
+  "date": "2026-01-30",
+  "exclude": [
+   "Previous use of a topoisomerase 1 inhibitor, including certain antibody-drug combinations."
+  ]
+ }
+}
