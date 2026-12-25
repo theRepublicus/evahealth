@@ -16,6 +16,7 @@ subprocess.run(['node','audit-sites.cjs'],check=True)
 for asset in ['verification.js','verification.html','site-audit.json']:shutil.copy(asset,root)
 for f in 'favicon.png favicon.svg apple-touch-icon.png directory.css au.json review.json eva-rooftop.webp fraunces.ttf pdf-tools.js interface.css illustrations.js eva-sunlight.webp report-guide.js team.html finder.html trials.html saved.html recommended.html quiz.html trial.html'.split():shutil.copy(f,root)
 shutil.copytree('hospitals',root/'hospitals')
+shutil.copytree('screening-map',root/'screening-map')
 e=html.escape
 shutil.copytree('hospital-images',root/'hospital-images')
 shutil.copy('planner.css',root)

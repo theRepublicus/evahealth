@@ -4343,5 +4343,125 @@
   "18–75 岁",
   "18–75 歲",
   "18–75 años"
+ ],
+ "New lump or breast change?": [
+  "发现新的肿块或乳房变化？",
+  "發現新的腫塊或乳房變化？",
+  "New lump or breast change?"
+ ],
+ "See your GP promptly, even after a normal screen. Don’t wait for routine screening.": [
+  "即使最近筛查正常，也请尽快看全科医生，不要等到常规筛查。",
+  "即使最近篩查正常，也請儘快看家庭醫生，不要等到常規篩查。",
+  "See your GP promptly, even after a normal screen. Don’t wait for routine screening."
+ ],
+ "Where would you like to book?": [
+  "您想在哪里预约？",
+  "您想在哪裡預約？",
+  "Where would you like to book?"
+ ],
+ "Choose a state or territory for routine mammogram bookings. Your local service confirms availability.": [
+  "选择州或领地查询常规乳房X光筛查。预约情况请向当地服务机构确认。",
+  "選擇州或領地查詢常規乳房X光篩查。預約情況請向當地服務機構確認。",
+  "Choose a state or territory for routine mammogram bookings. Your local service confirms availability."
+ ],
+ "When can I get a free mammogram?": [
+  "几岁可以接受免费乳房X光筛查？",
+  "幾歲可以接受免費乳房X光篩查？",
+  "When can I get a free mammogram?"
+ ],
+ "Women under 40 are outside the routine BreastScreen age range. Speak with your GP about concerns or family history.": [
+  "40岁以下女性不属于常规筛查年龄范围。如有疑虑或家族史，请咨询全科医生。",
+  "40歲以下女性不屬於常規篩查年齡範圍。如有疑慮或家族史，請諮詢家庭醫生。",
+  "Women under 40 are outside the routine BreastScreen age range. Speak with your GP about concerns or family history."
+ ],
+ "Women aged 40–49 without symptoms can request a free screen. Ask your GP about the benefits and limitations for you.": [
+  "40至49岁且没有症状的女性可申请免费筛查。请与全科医生讨论筛查的好处和局限。",
+  "40至49歲且沒有症狀的女性可申請免費篩查。請與家庭醫生討論篩查的好處和局限。",
+  "Women aged 40–49 without symptoms can request a free screen. Ask your GP about the benefits and limitations for you."
+ ],
+ "Women aged 50–74 without symptoms are invited every two years. You can contact BreastScreen directly if your letter hasn’t arrived.": [
+  "50至74岁且没有症状的女性每两年会收到一次邀请。如未收到，可直接联系 BreastScreen。",
+  "50至74歲且沒有症狀的女性每兩年會收到一次邀請。如未收到，可直接聯絡 BreastScreen。",
+  "Women aged 50–74 without symptoms are invited every two years. You can contact BreastScreen directly if your letter hasn’t arrived."
+ ],
+ "Women aged 75 or older without symptoms can request a free screen. Discuss whether to continue with your GP.": [
+  "75岁及以上且没有症状的女性可申请免费筛查。请与全科医生讨论是否继续筛查。",
+  "75歲及以上且沒有症狀的女性可申請免費篩查。請與家庭醫生討論是否繼續篩查。",
+  "Women aged 75 or older without symptoms can request a free screen. Discuss whether to continue with your GP."
+ ],
+ "If you’ve had breast cancer or have a high inherited risk, ask your care team about your own follow-up plan.": [
+  "曾患乳腺癌或有较高遗传风险？请向医疗团队确认您的随访计划。",
+  "曾患乳癌或有較高遺傳風險？請向醫療團隊確認您的覆診計劃。",
+  "If you’ve had breast cancer or have a high inherited risk, ask your care team about your own follow-up plan."
+ ],
+ "Under 40": [
+  "40岁以下",
+  "40歲以下",
+  "Under 40"
+ ],
+ "75 or older": [
+  "75岁及以上",
+  "75歲及以上",
+  "75 or older"
+ ],
+ "Under 40? Speak with your GP about your individual needs. Routine BreastScreen appointments start at 40.": [
+  "40岁以下请先咨询全科医生。常规筛查从40岁开始。",
+  "40歲以下請先諮詢家庭醫生。常規篩查從40歲開始。",
+  "Under 40? Speak with your GP about your individual needs. Routine BreastScreen appointments start at 40."
+ ],
+ "All BreastScreen contacts": [
+  "各地筛查联系方式",
+  "各地篩查聯絡方式",
+  "All BreastScreen contacts"
+ ],
+ "Visit BreastScreen ACT →": [
+  "访问英文网站 BreastScreen ACT →",
+  "瀏覽英文網站 BreastScreen ACT →",
+  "Visit BreastScreen ACT →"
+ ],
+ "Call 02 6205 4444": [
+  "致电 02 6205 4444",
+  "致電 02 6205 4444",
+  "Call 02 6205 4444"
+ ],
+ "Visit BreastScreen NSW →": [
+  "访问英文网站 BreastScreen NSW →",
+  "瀏覽英文網站 BreastScreen NSW →",
+  "Visit BreastScreen NSW →"
+ ],
+ "Call 13 20 50": [
+  "致电 13 20 50",
+  "致電 13 20 50",
+  "Call 13 20 50"
+ ],
+ "Visit BreastScreen NT →": [
+  "访问英文网站 BreastScreen NT →",
+  "瀏覽英文網站 BreastScreen NT →",
+  "Visit BreastScreen NT →"
+ ],
+ "Call 08 8922 6448": [
+  "致电 08 8922 6448",
+  "致電 08 8922 6448",
+  "Call 08 8922 6448"
+ ],
+ "Visit BreastScreen QLD →": [
+  "访问英文网站 BreastScreen QLD →",
+  "瀏覽英文網站 BreastScreen QLD →",
+  "Visit BreastScreen QLD →"
+ ],
+ "Visit BreastScreen SA →": [
+  "访问英文网站 BreastScreen SA →",
+  "瀏覽英文網站 BreastScreen SA →",
+  "Visit BreastScreen SA →"
+ ],
+ "Visit BreastScreen VIC →": [
+  "访问英文网站 BreastScreen VIC →",
+  "瀏覽英文網站 BreastScreen VIC →",
+  "Visit BreastScreen VIC →"
+ ],
+ "Visit BreastScreen WA →": [
+  "访问英文网站 BreastScreen WA →",
+  "瀏覽英文網站 BreastScreen WA →",
+  "Visit BreastScreen WA →"
  ]
 }

@@ -32,6 +32,17 @@ def finder(states,services):
     </style>
     <section class="bs" aria-label="BreastScreen Australia">
     <p class="help"><strong>New lump or breast change?</strong> See your GP promptly, even after a normal screen. Don’t wait for routine screening.</p>
+    <link rel="stylesheet" href="/screening-map/leaflet.css"><link rel="stylesheet" href="/screening-map/finder.css">
+    <div translate="no" id="nearby"><small id="zhReview" hidden></small>
+    <form><label for="bsPost" data-word="label">Enter your postcode</label><div><input id="bsPost" placeholder="2000" inputmode="numeric" maxlength="4" autocomplete="off" required><button data-word="find">Find clinics</button></div></form>
+    <small data-word="help"></small><div id="bsError" role="alert"></div>
+    <div id="bsResults" hidden>
+    <div class="modes"><button data-mode="all" data-word="all" aria-pressed="true"></button><button data-mode="fixed" data-word="fixed" aria-pressed="false"></button><button data-mode="mobile" data-word="mobile" aria-pressed="false"></button></div>
+    <div id="bsMap" role="region"></div><strong aria-live="polite" id="bsSummary"></strong>
+    <small data-word="note"></small><small data-word="coverage"></small>
+    <div id="bsList"></div><button id="bsMore" data-word="more"></button><small data-word="ask"></small></div>
+    <noscript>Choose a service under All BreastScreen contacts below.</noscript></div>
+    <script defer src="/screening-map/leaflet.js"></script><script defer src="/screening-map/finder.js"></script>
     <div class="pick"><fieldset><legend>Where would you like to book?</legend>
     <div class="places">"""+choices+"""</div></fieldset>
     <div id="booking" aria-live="polite" aria-atomic="true"><p>Choose a state or territory for routine mammogram bookings. Your local service confirms availability.</p></div></div>
