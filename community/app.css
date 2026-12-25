@@ -74,13 +74,12 @@ button,.btn,.tile,.chip,.row h3 a,#side a{transition:background-color .12s,color
 @media(max-width:1080px){.home .shell{grid-template-columns:1fr}.home #rail{grid-column:1}}@media(max-width:760px){.tiles{grid-template-columns:1fr 1fr;gap:10px}.tiles a{padding:14px}.nophone{display:none}.rep .by small{font-size:.875rem;letter-spacing:-.005em}.ban{padding:16px 18px;min-height:104px}.ban .art{width:46%;-webkit-mask:linear-gradient(90deg,transparent,#000 40%);mask:linear-gradient(90deg,transparent,#000 40%)}.ban h1{font-size:1.5rem;max-width:62%}.ban p{font-size:.9375rem;max-width:58%}.first.ph{display:inline}.prof{flex-wrap:nowrap;gap:14px}.prof .av.l{width:64px;height:64px}.prof h1{font-size:1.625rem}#say{display:flex;position:fixed;left:16px;right:16px;bottom:calc(68px + env(safe-area-inset-bottom));z-index:5;background:var(--card);box-shadow:0 4px 18px #351c3226}.replying #say,.opening #say{display:none}.dks{display:none!important}.phs{display:flex!important}article.card .acts{gap:6px 4px}article.card>.acts{margin-inline:-6px}article.card .acts>button{padding:0 7px;gap:3px;white-space:nowrap;font-size:.875rem}article.card .acts>.go{padding:0 11px}article.card .acts>.go .i{display:none}.in .forumHelp .fl{display:block;margin:0}.in .forumHelp ul{display:flex;flex-wrap:wrap;gap:0 20px}.row p{-webkit-line-clamp:1}.sorts{gap:14px}.call{align-items:start;flex-direction:column}.call .btn{width:100%}.mine li{display:block}main .hd .go{width:100%;min-height:48px}.by>div{flex:1}.seg.s3{grid-template-columns:1fr}main section{margin-top:30px}html{scroll-padding:76px 0 140px}#tabs a{font-size:min(.8125rem,3.7vw)}#top .btn{padding:0 14px}}
 @media print{#say{display:none!important}}@media print{#top,#side,#rail,#tabs,.forumHelp,.skip,.noprint,#toast,#hero{display:none!important}.shell{display:block;padding:0}body{background:#fff;color:#000;font-size:15pt;padding:0}.mine li{break-inside:avoid;padding:10pt 0 26pt}.m{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-/* Same two links as evahealth.com.au (site-nav.css there). The first row scrolls away on small screens; search stays. */
-.siteNav{display:flex;align-items:center;gap:8px;order:9}.siteNav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:28px;color:var(--ink);font-weight:600;font-size:1rem;text-decoration:none;white-space:nowrap}.siteNav a:hover{background:var(--soft)}.siteNav a[aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}.siteNav .quizCta{padding:0 22px;background:#a51f50;color:#fff}.siteNav .quizCta:hover{background:#381c34;color:#fff}.stack .av+.av{margin-left:-4px}
-@media(max-width:1080px){#top{top:-66px}#top>div{flex-wrap:wrap}.siteNav{order:0;margin-left:auto}#find{flex:1 1 50%;margin:0}}.logo svg{margin-top:11px}@media(max-width:760px){.fn b{width:100%}.logo{font-size:2.125rem;gap:4px}.logo svg{width:26px}#top{top:-60px}}@media(max-width:420px){#top>div{gap:8px 4px}.siteNav{gap:0}.siteNav a{padding:0 8px;font-size:.9375rem}.siteNav .quizCta{padding:0 15px}}
-@media(max-width:360px){#top>div{gap:8px 0;padding-inline:3%}.logo{font-size:1.75rem;gap:3px}.logo svg{width:22px}.siteNav{gap:0}.siteNav a{padding:0 4px;font-size:.8125rem}.siteNav .quizCta{padding:0 9px}}
+
+.logo svg{margin-top:11px}@media(max-width:760px){.fn b{width:100%}.logo{font-size:2.125rem;gap:4px}.logo svg{width:26px}}
+
 .kf{position:relative;margin-bottom:18px}.kf label{margin:0}.kf input{padding-right:112px}.kf button{position:absolute;right:4px;bottom:2px;color:var(--link)}.how a{display:inline-block;padding:6px 0}#rail .start li{padding:0}#rail .start a{display:flex;padding:8px 0}
 .own{margin-right:10px}.btn[href^="tel:"]{white-space:nowrap}.call+.note{margin:18px 0}
-/* Phones: a floating, see-through bar with icons. Names stay for screen readers. */
+/* Signed-in mobile shortcuts */
 @media(max-width:760px){body{padding-bottom:0}.forumHelp,.in .forumHelp{padding-bottom:calc(112px + env(safe-area-inset-bottom))}html{scroll-padding-bottom:104px}
 #tabs{inset:auto 16px calc(12px + env(safe-area-inset-bottom));max-width:440px;margin:auto;padding:5px;gap:2px;border:1px solid #ffffff3d;border-radius:36px;background:#2a1227ad;transform:translateZ(0);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:0 8px 28px #1e122059,inset 0 1px 0 #ffffff24}
 #tabs a,#tabs a[aria-current]{color:#fff;min-height:54px;padding:0;place-items:center;align-content:center;border-radius:30px;transition:background-color .15s}#tabs a[aria-current]{background:#ffffff33}#tabs a:active{background:#ffffff26}#tabs a:focus-visible{outline:3px solid #ffc194;outline-offset:-3px}
@@ -100,6 +99,33 @@ button,.btn,.tile,.chip,.row h3 a,#side a{transition:background-color .12s,color
 @media screen{
  #evaFooter{content-visibility:auto;contain-intrinsic-height:auto 800px}
  #list .row:nth-child(n+3){content-visibility:auto;contain-intrinsic-height:auto 175px}
+}
+/* Put the live discussions first. The sidebar supplies desktop topic links. */
+.feedHead h1{font-size:clamp(1.65rem,3vw,2.2rem);margin:0}
+.feedActions{display:flex;align-items:center;gap:8px;margin-top:12px}
+#topic,#tabs:empty{display:none}
+#tabs{grid-template-columns:repeat(4,1fr)}
+.bar{margin-top:6px}
+.bar #who,#feedSort{max-width:50%;text-overflow:ellipsis}
+#feedSort{width:auto;field-sizing:content;min-height:44px;font-weight:600;color:var(--link);border:0;padding:0 24px 0 0;background:transparent url("/community/chevron.svg") no-repeat right 4px center/16px}
+@media(min-width:1081px){
+ .feedHead{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+ .feedHead h1{font-size:1.75rem}
+ .feedActions{margin:0}
+}
+#find{min-width:0}
+@media(max-width:760px){
+ #topic{display:block;flex:1;width:0;text-overflow:ellipsis;padding-left:10px}
+ .feedActions .btn{padding:0 12px;gap:4px;font-size:.9375rem}
+ #top .btn{padding:0 6px;white-space:nowrap}
+ #find input{padding-right:6px}
+ .bar{margin-top:8px}
+ .bar{flex-direction:row;align-items:center;border-bottom:1px solid var(--line)}
+ .bar #who{align-self:center}
+}
+@media(max-width:370px){
+ .feedActions .btn .i,.logo svg{display:none}
+ .feedActions .btn{padding:0 8px;font-size:.875rem}
 }
 /* Generated homepage footer */
 body #evaFooter{display:block;width:100%;max-width:none;padding:0;background:#381c34;color:#fffaf5;text-align:left;margin:0;font:400 16px/1.5 var(--sys),Arial,sans-serif}

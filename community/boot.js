@@ -34,8 +34,7 @@ if (!API || saved.get()) startRead('me');
 { const to = new URLSearchParams(location.search).get('go'); if (to?.[0] === '/') history.replaceState(0, '', publicURL(to) + location.hash); }
 const initialThread = here().match(/^\/t\/([a-z0-9-]+)\/?$/i);
 if (initialThread) startRead('thread/' + initialThread[1]);
-if (here() === '/') {
+if (['/', '/conversations'].includes(here()) && !location.search) {
   startRead('feed');
-  if (API && saved.get()) startRead('notices');
 }
 }
