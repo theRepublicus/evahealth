@@ -1,7 +1,7 @@
 <!doctype html><html lang="en-AU"><head><meta charset="utf-8"><link rel="icon" sizes="32x32" href="./favicon.png"><link rel="icon" type="image/svg+xml" sizes="any" href="./favicon.svg"><link rel="apple-touch-icon" href="./apple-touch-icon.png"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Guided quiz · Eva</title>
 
 
-<link rel="preload" as="script" fetchpriority="high" href="./finder-app.js?v=cc2af24a6fe651a1"><style>
+<link rel="preload" as="script" fetchpriority="high" href="./finder-app.js?v=0ec4774c0b861c9a"><style>
 
 
 *{box-sizing:border-box}body{margin:0;background:#fffbf6;color:#381933;font:16px/1.5 DM,Arial,sans-serif;--berry:#a33458;--pink:#eb5870;--line:#eadbd7}button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0;font-weight:550}button,a{transition:.18s}button:hover,a{color:var(--berry)}button:focus-visible,a:focus-visible{outline:3px solid #9350a0;outline-offset:4px}svg{flex:none;vertical-align:middle}header,nav,.row,.logo,.pill,.option,.inline,.match,footer{display:flex;align-items:center}header,footer,.row{justify-content:space-between}header{height:96px;border-bottom:1px solid var(--line);padding:0 6%;font-size:15px}nav{gap:34px}.logo{font:550 52px/.9 Fraunces;letter-spacing:-4px;gap:7px;padding-bottom:9px}.logo svg{margin-top:11px}.brand{margin-left:25px;border-left:1px solid #ddcfcd;padding:4px 0 4px 24px;font-weight:550}.pill,.primary{border-radius:100px;padding:12px 21px;gap:9px;border:1px solid #d7c5c7}.pill:hover,.option:hover{border-color:var(--pink);background:#fff2f2}.inline{gap:8px}main,footer{width:min(86%,1170px);margin:auto}main{min-height:calc(100svh - 181px);display:grid;align-items:center;padding:52px 0 64px;gap:6%;grid-template-columns:48% 46%}h1,h2,h3{font:450 clamp(40px,3.85vw,56px)/1.09 Fraunces;letter-spacing:-.045em;margin:26px 0 16px;text-wrap:balance}h2{font-size:34px}h3{font-size:26px}em{font-style:normal;color:#be3f5e}.meter{display:flex;gap:6px;width:172px}.meter i{background:#f2dedc;height:6px;flex:1;border-radius:8px}.meter .on{background:var(--pink)}.step{font-size:14px;gap:16px;color:#883953;font-weight:650}.help{font-size:15px;color:#704f60;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#cdb6bb}.options{display:grid;gap:12px;margin:30px 0 22px}.option{border-radius:18px;border:1px solid #e6d6d6;background:#fff;padding:13px 22px 13px 16px;gap:17px;text-align:left;font-size:18px;min-height:73px;box-shadow:0 3px 0 #56273906}.option:hover{transform:translateY(-2px)}.option>svg:last-child{margin-left:auto}.icon{display:grid;place-items:center;width:45px;height:45px;border-radius:50%;flex:none}.option.selected{border-color:var(--berry);background:#ffe9ee}.art{position:relative;margin-top:-28px}.art>svg{width:100%;display:block}.match{position:relative;background:white;margin:-15% auto 0;width:83%;border-radius:23px;padding:22px 23px;gap:16px;box-shadow:0 10px 36px #68283d17,0 2px 6px #68283d08;text-align:left;font-size:20px;line-height:1.4;font-weight:650}.match small{display:block;font-size:14px;font-weight:450;color:#775e6d;margin-top:3px}.arrow,.primary{background:#431d3c;color:white}.arrow{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:50%;margin-left:auto}.match:hover .arrow,.primary:hover{background:var(--berry);color:white}.match:hover{transform:translateY(-3px)}.match .icon{background:#ffedf0;color:#bc395a;width:52px;height:52px}.muted,footer{font-size:14px;color:#735e6b}footer{border-top:1px solid var(--line);min-height:85px;gap:14px}footer button{text-decoration:underline;text-underline-offset:3px}.sub{gap:18px}.sub:empty{display:none}.sub button{font-size:15px}.sub .right{margin-left:auto;color:var(--berry)}.notice,.why{background:#fbecee;padding:14px 18px;border-radius:15px;margin:16px 0;font-size:15px}.wide{grid-column:1/-1;width:min(800px,100%);margin:auto}article,dialog{background:white;border:1px solid var(--line);border-radius:24px;padding:26px;margin:18px 0}article h3{margin:10px 0}article .row,.wide>.row{gap:12px;flex-wrap:wrap}p{margin:12px 0 18px}.primary{border:0;display:inline-flex;align-items:center}dialog{margin:auto;max-width:min(94%,550px);max-height:90svh;color:inherit;padding:32px}dialog::backdrop{background:#32102666}dialog h2{margin-top:12px}.close{float:right}.edit{padding:16px 0;border-bottom:1px solid var(--line);width:100%;text-align:left}.edit span{display:block;color:var(--berry)}.edit svg{float:right}.status{color:#246852;font-weight:600;font-size:14px}.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.mobile{display:none}h1:focus{outline:none}
@@ -1814,28 +1814,33 @@ form:focus-within{box-shadow:0 0 0 4px #a51f5022,0 12px 28px #6e214619}
  #questions details p{margin:0 0 22px;font-size:16px}
 }
 #institutions{background:white;border-bottom:1px solid #efdfda;padding:22px 0 30px}
-.instHead,.instControls,#instList{display:flex;align-items:center}
-.instHead{justify-content:space-between;gap:8px;margin-bottom:18px}
-#instTitle{font:650 clamp(18px,2vw,24px)/1.2 var(--system),Arial,sans-serif;letter-spacing:-.03em}
-.instControls button{width:42px;height:44px;display:grid;place-items:center;font-size:27px;border-radius:50%}
-.instControls button:hover{background:#fff1ed;text-decoration:none}
-#instPause{font-size:15px}
-#instList{--columns:4;justify-content:space-evenly;min-height:84px}
-#instList button{width:calc(100% / var(--columns));min-height:78px;display:flex;align-items:center;justify-content:center;padding:6px 12px;gap:12px;font-size:clamp(16px,1.4vw,21px);line-height:1.15;text-align:left;letter-spacing:-.025em;border-radius:16px}
-#instList button:hover{background:#fff7f2;text-decoration:none}
-#instList img{width:100%;max-width:195px;max-height:68px;object-fit:contain}
-#instList svg{width:34px;flex:none;color:#9e3158}
-#instList span{max-width:15ch}
-@media(max-width:1000px){#instList{--columns:3}}
+#instTitle{font:650 clamp(18px,2vw,24px)/1.2 var(--system),Arial,sans-serif;letter-spacing:-.03em;margin:0 0 16px}
+#instList{overflow:clip;min-height:94px}
+.instTrack,.instGroup{display:flex;width:max-content}
+.instTrack{animation:instRoll var(--cycle) linear infinite}
+@keyframes instRoll{to{transform:translateX(-50%)}}
+.instGroup button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;flex:none;width:clamp(230px,21vw,290px);min-height:94px;border-radius:14px;font-size:15px;line-height:1.2;letter-spacing:-.015em}
+.instGroup button:hover{background:#fff7f2;text-decoration:none}
+.instGroup button:focus-visible{outline:2px solid #a51f50;outline-offset:-3px}
+.instGroup img{width:78%;height:65px;object-fit:contain}
+.instGroup button:has(img[alt=""]) img{height:54px}
+.instTrack.static,.instTrack:has(:focus-visible){animation:none;width:100%}
+.instTrack:has(:focus-visible) .instGroup[aria-hidden]{display:none}
+.instTrack.static .instGroup,.instTrack:has(:focus-visible) .instGroup{width:100%;flex-wrap:wrap;justify-content:center}
 @media(max-width:750px){
- #instList{--columns:2}
- #instList button{font-size:15px;padding:4px 6px;gap:6px;min-height:80px}
- #instList svg{width:24px}
- #institutions{padding:14px 0 16px}
- .instHead{margin:0}
- .instControls button{width:38px}
+ #institutions{padding:16px 0}
+ #instTitle{margin-bottom:10px}
+ .instGroup button{width:clamp(176px,48vw,215px);font-size:13px;gap:5px}
+ .instGroup img{height:52px;width:84%}
+ .instGroup button:has(img[alt=""]) img{height:46px}
+ .instTrack{animation-duration:calc(var(--cycle)*.84)}
 }
-@media(max-width:370px){#instList svg{display:none}#instTitle{font-size:16px}}
+@media(prefers-reduced-motion:reduce){
+ .instTrack{animation:none;width:100%}
+ .instGroup{width:100%;flex-wrap:wrap;justify-content:center}
+ .instGroup[aria-hidden]{display:none}
+ .instGroup button{max-width:50%}
+}
 .reading{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,315px),1fr));gap:16px;margin-top:28px}
 .reading a{padding:18px 20px;background:#fff1e8;border-radius:18px;display:flex;align-items:center}
 .reading a:nth-child(even){background:#faedef}
@@ -1961,11 +1966,7 @@ section.wrap.nextSteps{border-top:1px solid #e8dedd;padding-block:36px}
 </section>
 <section id="institutions" aria-labelledby="instTitle">
  <div class="wrap">
-  <div class="instHead"><h2 id="instTitle">With studies from</h2>
-   <div class="instControls" style="min-height:44px">
-    <button id="instPause" aria-label="Pause institution rotation">Ⅱ</button>
-   </div>
-  </div>
+  <h2 id="instTitle">With studies from</h2>
   <div id="instList"></div>
  </div>
 </section>
@@ -2107,7 +2108,7 @@ section.wrap.nextSteps{border-top:1px solid #e8dedd;padding-block:36px}
  matchMedia('(max-width:960px)').addEventListener('change',()=>dismiss(null))
  mountEvaBrowse(document.querySelector('.resourceMenu')||document.querySelector('header nav.siteNav,header .verifyNav'))
 })()
-})();</script><script defer src="/explore.js"></script><script data-app="./finder-app.js?v=cc2af24a6fe651a1">// Paint the homepage before loading matching, postcode data and the trial snapshot.
+})();</script><script defer src="/explore.js"></script><script data-app="./finder-app.js?v=0ec4774c0b861c9a">// Paint the homepage before loading matching, postcode data and the trial snapshot.
 (()=>{
  const src=document.currentScript.dataset.app
  const home=/\/(index\.html)?$/.test(location.pathname)&&!location.hash

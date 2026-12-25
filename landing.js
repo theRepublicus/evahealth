@@ -217,34 +217,40 @@ function setupTour(){
 }
 // Only display institutions represented in the current Australian study records.
 function setupInstitutions(){
- const root=homeRoot, area=homeEl('institutions'),list=homeEl('instList')
+ const area=homeEl('institutions'),list=homeEl('instList')
+ // Hospitals sharing a health service mark retain their individual site names.
  const entries=[
   ['Breast Cancer Trials','bct.webp'],['Peter MacCallum Cancer Centre','peter-mac.webp'],
-  ['University of Sydney','usyd.svg'],['Sydney Adventist Hospital','sah.svg'],['Monash University'],['Westmead Hospital'],
-  ['Royal North Shore Hospital'],['Linear Clinical Research'],['Macquarie University'],
-  ['Princess Alexandra Hospital'],['Monash Health'],['Sir Charles Gairdner Hospital'],
-  ['Liverpool Hospital'],['Blacktown Hospital']
- ].map(([name,image])=>({name,image,studies:all.filter(s=>[s.sponsor,...s.sites.map(siteLabel)].some(v=>v.toLowerCase().includes(name.toLowerCase())))})).filter(e=>e.studies.length)
- area.dispose?.()
+  ['University of Sydney','usyd.svg'],['Sydney Adventist Hospital','sah.svg'],
+  ['Monash University','monash.webp'],['Westmead Hospital','wslhd.webp',true],
+  ['Linear Clinical Research','linear.svg'],['Royal North Shore Hospital','nslhd.webp',true],
+  ['Macquarie University','macquarie.webp'],['Princess Alexandra Hospital','metro-south.webp',true],
+  ['Monash Health','monash-health.webp'],['Liverpool Hospital','swslhd.webp',true],
+  ['Sir Charles Gairdner Hospital','scgh.webp',true],['Blacktown Hospital','wslhd.webp',true]
+ ].map(([name,image,caption])=>({name,image,caption,studies:all.filter(s=>[s.sponsor,...s.sites.map(siteLabel)].some(v=>v.toLowerCase().includes(name.toLowerCase())))})).filter(e=>e.studies.length)
  area.hidden=!entries.length
+ list.replaceChildren()
  if(!entries.length)return
- const pause=homeEl('instPause')
- let start=0,paused=false
- function render(step=0){
-  const count=parseInt(getComputedStyle(list).getPropertyValue('--columns'))||2
-  start=(start+step+entries.length)%entries.length
-  pause.parentElement.hidden=count>=entries.length
-  pause.hidden=motionPreference.matches
-  list.style.flexWrap=motionPreference.matches?"wrap":"nowrap"
-  pause.setAttribute('aria-label',(paused?'Resume':'Pause')+' institution rotation')
-  pause.innerHTML='<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="'+(paused?'M4 2L14 8L4 14Z':'M3 2h4v12H3zM9 2h4v12H9z')+'"/></svg>'
-  list.replaceChildren()
-  for(let i=0;i<(motionPreference.matches?entries.length:Math.min(count,entries.length));i++){
-   const {name,image,studies}=entries[(start+i)%entries.length]
+ const track=document.createElement('div')
+ track.className='instTrack'
+ track.style.setProperty('--cycle',entries.length*7+'s')
+ const rolling=entries.length>4
+ if(!rolling)track.classList.add('static')
+ for(let copy=0;copy<(rolling?2:1);copy++){
+  const group=document.createElement('div')
+  group.className='instGroup'
+  if(copy)group.setAttribute('aria-hidden','true')
+  for(const {name,image,caption,studies} of entries){
    const button=document.createElement('button')
+   button.type='button'
+   if(copy)button.tabIndex=-1
    button.setAttribute('aria-label','View studies from '+name)
-   button.innerHTML=image?'<img alt="'+name+'" src="./institutions/'+image+'">':
-    '<svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="'+(name.includes('University')?'M2 11L16 4l14 7H2ZM6 15v10m7-10v10m6-10v10m7-10v10M2 28h28':'M6 28V5h20v23ZM12 28v-7h8v7M16 9v8m-4-4h8')+'"/></svg><span>'+name+'</span>'
+   const logo=document.createElement('img')
+   logo.alt=caption?'':name
+   logo.src='./institutions/'+image
+   logo.draggable=false
+   button.append(logo)
+   if(caption)button.append(document.createTextNode(name))
    button.onclick=()=>{
     popup('<h2>'+name+'</h2><p>Listed as a sponsor or study site in Australia.</p>'+studies.map(s=>'<button class="option institutionStudy" data-id="'+s.id+'">'+esc(s.name)+' →</button>').join(''))
     modal.querySelectorAll('.institutionStudy').forEach(b=>b.onclick=()=>{
@@ -256,23 +262,11 @@ function setupInstitutions(){
      openHomeStudy(s)
     })
    }
-   list.append(button)
-   if(step&&!motionPreference.matches)button.animate([{opacity:.25,transform:'translateX('+(step*12)+'px)'},{opacity:1,transform:'none'}],{duration:400,easing:'ease-out'})
+   group.append(button)
   }
+  track.append(group)
  }
- pause.onclick=()=>{paused=!paused;render()}
- render()
- const media=()=>render()
- let width=area.clientWidth
- const observer=new ResizeObserver(()=>{if(width!==area.clientWidth){width=area.clientWidth;render()}})
- observer.observe(area)
- motionPreference.addEventListener('change',media)
- const timer=setInterval(()=>{
-  if(!root.host.isConnected)return area.dispose()
-  const box=area.getBoundingClientRect()
-  if(!paused&&!motionPreference.matches&&!document.hidden&&!modal.open&&!pause.parentElement.hidden&&box.top<innerHeight&&box.bottom>0&&!list.matches(':focus-within')&&!(matchMedia('(hover:hover)').matches&&list.matches(':hover')))render(1)
- },4800)
- area.dispose=()=>{clearInterval(timer);observer.disconnect();motionPreference.removeEventListener('change',media)}
+ list.append(track)
 }
 function openHomeStudy(s){
  category=choices.indexOf(s.type)

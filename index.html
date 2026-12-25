@@ -1814,28 +1814,33 @@ form:focus-within{box-shadow:0 0 0 4px #a51f5022,0 12px 28px #6e214619}
  #questions details p{margin:0 0 22px;font-size:16px}
 }
 #institutions{background:white;border-bottom:1px solid #efdfda;padding:22px 0 30px}
-.instHead,.instControls,#instList{display:flex;align-items:center}
-.instHead{justify-content:space-between;gap:8px;margin-bottom:18px}
-#instTitle{font:650 clamp(18px,2vw,24px)/1.2 var(--system),Arial,sans-serif;letter-spacing:-.03em}
-.instControls button{width:42px;height:44px;display:grid;place-items:center;font-size:27px;border-radius:50%}
-.instControls button:hover{background:#fff1ed;text-decoration:none}
-#instPause{font-size:15px}
-#instList{--columns:4;justify-content:space-evenly;min-height:84px}
-#instList button{width:calc(100% / var(--columns));min-height:78px;display:flex;align-items:center;justify-content:center;padding:6px 12px;gap:12px;font-size:clamp(16px,1.4vw,21px);line-height:1.15;text-align:left;letter-spacing:-.025em;border-radius:16px}
-#instList button:hover{background:#fff7f2;text-decoration:none}
-#instList img{width:100%;max-width:195px;max-height:68px;object-fit:contain}
-#instList svg{width:34px;flex:none;color:#9e3158}
-#instList span{max-width:15ch}
-@media(max-width:1000px){#instList{--columns:3}}
+#instTitle{font:650 clamp(18px,2vw,24px)/1.2 var(--system),Arial,sans-serif;letter-spacing:-.03em;margin:0 0 16px}
+#instList{overflow:clip;min-height:94px}
+.instTrack,.instGroup{display:flex;width:max-content}
+.instTrack{animation:instRoll var(--cycle) linear infinite}
+@keyframes instRoll{to{transform:translateX(-50%)}}
+.instGroup button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;flex:none;width:clamp(230px,21vw,290px);min-height:94px;border-radius:14px;font-size:15px;line-height:1.2;letter-spacing:-.015em}
+.instGroup button:hover{background:#fff7f2;text-decoration:none}
+.instGroup button:focus-visible{outline:2px solid #a51f50;outline-offset:-3px}
+.instGroup img{width:78%;height:65px;object-fit:contain}
+.instGroup button:has(img[alt=""]) img{height:54px}
+.instTrack.static,.instTrack:has(:focus-visible){animation:none;width:100%}
+.instTrack:has(:focus-visible) .instGroup[aria-hidden]{display:none}
+.instTrack.static .instGroup,.instTrack:has(:focus-visible) .instGroup{width:100%;flex-wrap:wrap;justify-content:center}
 @media(max-width:750px){
- #instList{--columns:2}
- #instList button{font-size:15px;padding:4px 6px;gap:6px;min-height:80px}
- #instList svg{width:24px}
- #institutions{padding:14px 0 16px}
- .instHead{margin:0}
- .instControls button{width:38px}
+ #institutions{padding:16px 0}
+ #instTitle{margin-bottom:10px}
+ .instGroup button{width:clamp(176px,48vw,215px);font-size:13px;gap:5px}
+ .instGroup img{height:52px;width:84%}
+ .instGroup button:has(img[alt=""]) img{height:46px}
+ .instTrack{animation-duration:calc(var(--cycle)*.84)}
 }
-@media(max-width:370px){#instList svg{display:none}#instTitle{font-size:16px}}
+@media(prefers-reduced-motion:reduce){
+ .instTrack{animation:none;width:100%}
+ .instGroup{width:100%;flex-wrap:wrap;justify-content:center}
+ .instGroup[aria-hidden]{display:none}
+ .instGroup button{max-width:50%}
+}
 .reading{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,315px),1fr));gap:16px;margin-top:28px}
 .reading a{padding:18px 20px;background:#fff1e8;border-radius:18px;display:flex;align-items:center}
 .reading a:nth-child(even){background:#faedef}
@@ -1961,11 +1966,7 @@ section.wrap.nextSteps{border-top:1px solid #e8dedd;padding-block:36px}
 </section>
 <section id="institutions" aria-labelledby="instTitle">
  <div class="wrap">
-  <div class="instHead"><h2 id="instTitle">With studies from</h2>
-   <div class="instControls" style="min-height:44px">
-    <button id="instPause" aria-label="Pause institution rotation">Ⅱ</button>
-   </div>
-  </div>
+  <h2 id="instTitle">With studies from</h2>
   <div id="instList"></div>
  </div>
 </section>
@@ -2125,7 +2126,7 @@ section.wrap.nextSteps{border-top:1px solid #e8dedd;padding-block:36px}
  matchMedia('(max-width:960px)').addEventListener('change',()=>dismiss(null))
  mountEvaBrowse(document.querySelector('.resourceMenu')||document.querySelector('header nav.siteNav,header .verifyNav'))
 })()
-})();</script><script defer src="/explore.js"></script><script data-app="./finder-app.js?v=cc2af24a6fe651a1">// Paint the homepage before loading matching, postcode data and the trial snapshot.
+})();</script><script defer src="/explore.js"></script><script data-app="./finder-app.js?v=0ec4774c0b861c9a">// Paint the homepage before loading matching, postcode data and the trial snapshot.
 (()=>{
  const src=document.currentScript.dataset.app
  const home=/\/(index\.html)?$/.test(location.pathname)&&!location.hash
