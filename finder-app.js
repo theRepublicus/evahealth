@@ -1300,6 +1300,7 @@ function siteReview(id){
  }
 }
 function requestStatus(s,place){
+ evaJourney('status')
  const study=s.id
  popup(`<div class="enquiry"><div class="kicker">Study ${study}</div>
  <h2>Request status</h2>
@@ -1328,6 +1329,7 @@ function requestStatus(s,place){
     signal:abort.signal,body:JSON.stringify({study,site:place,email})
    })
    if(response.status!==204)throw response.status
+   evaJourney('accepted')
    form.reset()
    if(modal.open&&form.isConnected)popup(`<div class="enquiry"><h2>Request received</h2>
     <strong>${esc(place)}</strong><p>Eva will email you when the site responds.</p>
@@ -1346,6 +1348,7 @@ function enquiry(id){
  const site=selected(s)
  const place=unnamedSite(site)?siteLabel(site):[siteLabel(site),siteLabel(site).includes(site.city)?'':site.city,site.state].filter(Boolean).join(', ')
  if(!verifiedSite(s,site))return requestStatus(s,place)
+ evaJourney('open')
  const result=checkResults(s)
  const topics=result.rows.filter(r=>!result.matches.includes(r)).map(r=>r[1])
  const ask=topics.length?'Could you confirm the requirements for '+topics.join(', ')+'? ':''
@@ -1590,7 +1593,7 @@ function openTrial(id){
  ${visitPanel(s)}<button class="help" onclick="copyTrialLink('${id}')">Copy link</button></aside>
  </div></section>`
  updateCheck(s);scrollTo(0,0)
- evaCount('t')
+ evaCount('t');evaJourney('view')
  const heading=main.querySelector("h1");heading.tabIndex=-1;heading.focus({preventScroll:true})
 }
 function updateContact(s){
@@ -3080,9 +3083,41 @@ function draw(inProgress=false){
  if(ready) countFinderResults()
 }
 function countFinderResults(){
- if(mode==='list' && !book && !modal.open && place().page==='trials' && ready) evaCount('f')
+ if(mode==='list' && !book && !modal.open && place().page==='trials' && ready){evaCount('f');evaJourney('list')}
 }
 function heart(id){return icon('heart',20,saved.has(id)?'#f48ca4':'none')}
+// Count fixed milestones once per tab visit. No route, trial, identity or answer is sent.
+function evaJourney(event) {
+ try {
+  if(location.origin!=='https://evahealth.com.au'||self!==top||navigator.webdriver||
+     navigator.globalPrivacyControl||navigator.doNotTrack==='1'||window.doNotTrack==='1')return
+  const key='eva.ux.1',now=Date.now()
+  const day=new Intl.DateTimeFormat('sv-SE',{timeZone:'Australia/Sydney'}).format(now)
+  let visit=JSON.parse(sessionStorage.getItem(key)||'null')
+  if(!visit||visit.day!==day||visit.until<=now)visit={day,device:innerWidth<=760?'m':'d',flags:''}
+  const codes={list:'l',view:'v',save:'s',card:'a',open:'o',options:'c',click:'k',status:'t',accepted:'f',registry:'p'}
+  if(!Object.hasOwn(codes,event))return
+  const seen=x=>visit.flags.includes(x)
+  let batch=codes[event]
+  if(event==='view'&&seen('l'))batch+='w'
+  if(event==='card')batch+='s'
+  if(seen('v'))batch+=({save:'r',card:'r',open:'e',click:'i',status:'h'})[event]||''
+  batch=[...batch].filter(x=>!seen(x)).join('')
+  visit.flags+=batch
+  visit.until=now+1800000
+  sessionStorage.setItem(key,JSON.stringify(visit))
+  for(const code of batch)fetch('https://eva-visit-counts.khalaresearch.chatgpt.site/ux',{
+   method:'POST',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',
+   cache:'no-store',keepalive:true,priority:'low',body:visit.device+code
+  }).catch(()=>{})
+ }catch{ /* Measurement must never interrupt the patient journey. */ }
+}
+document.addEventListener('click',event=>{
+ if(!event.isTrusted)return
+ if(event.target.closest?.('#info a[href^="mailto:"],#info a[href^="tel:"]'))evaJourney('click')
+ else if(event.target.closest?.('.enquiry a.official,.statusRequest a.official'))evaJourney('registry')
+},true)
+
 function toggle(id,undo=false){
  if(saved.has(id))saved.delete(id)
  else{
@@ -3101,6 +3136,7 @@ function toggle(id,undo=false){
   if(btn){btn.setAttribute('aria-pressed',String(saved.has(id)));btn.innerHTML=heart(id)+(saved.has(id)?' Saved':' Save')}
  }
  if(!stored)return
+ if(!undo&&saved.has(id))evaJourney(mode==='list'&&!book?'card':'save')
  toast(saved.has(id)?'Saved in My trials':'Removed from My trials')
  if(!undo&&!modal.open){
   const on=saved.has(id),action=document.createElement('button')
@@ -3291,6 +3327,7 @@ async function contacts(id,message=''){
  }).join('')
  const local=c.locations.find(l=>l.country==='Australia'&&l.status==='RECRUITING'&&l.facility===site.name&&l.city===site.city)
  info.innerHTML=local?(group(siteLabel(site),local.contacts)||'<p>No direct site contact listed. Quote the location and study ID when you enquire.</p>')+group('Central study team',c.centralContacts):'This site could not be confirmed. Check the official contacts before travelling.'
+ if(info.querySelector('a[href^="mailto:"],a[href^="tel:"]'))evaJourney('options')
   }catch{info.textContent='Contact details couldn’t load.'}
 }
 const registryCache='eva.public.au.v1'

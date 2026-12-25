@@ -540,6 +540,7 @@ function siteReview(id){
  }
 }
 function requestStatus(s,place){
+ evaJourney('status')
  const study=s.id
  popup(`<div class="enquiry"><div class="kicker">Study ${study}</div>
  <h2>Request status</h2>
@@ -568,6 +569,7 @@ function requestStatus(s,place){
     signal:abort.signal,body:JSON.stringify({study,site:place,email})
    })
    if(response.status!==204)throw response.status
+   evaJourney('accepted')
    form.reset()
    if(modal.open&&form.isConnected)popup(`<div class="enquiry"><h2>Request received</h2>
     <strong>${esc(place)}</strong><p>Eva will email you when the site responds.</p>
@@ -586,6 +588,7 @@ function enquiry(id){
  const site=selected(s)
  const place=unnamedSite(site)?siteLabel(site):[siteLabel(site),siteLabel(site).includes(site.city)?'':site.city,site.state].filter(Boolean).join(', ')
  if(!verifiedSite(s,site))return requestStatus(s,place)
+ evaJourney('open')
  const result=checkResults(s)
  const topics=result.rows.filter(r=>!result.matches.includes(r)).map(r=>r[1])
  const ask=topics.length?'Could you confirm the requirements for '+topics.join(', ')+'? ':''
@@ -830,7 +833,7 @@ function openTrial(id){
  ${visitPanel(s)}<button class="help" onclick="copyTrialLink('${id}')">Copy link</button></aside>
  </div></section>`
  updateCheck(s);scrollTo(0,0)
- evaCount('t')
+ evaCount('t');evaJourney('view')
  const heading=main.querySelector("h1");heading.tabIndex=-1;heading.focus({preventScroll:true})
 }
 function updateContact(s){
