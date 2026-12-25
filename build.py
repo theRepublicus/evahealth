@@ -196,6 +196,7 @@ import hashlib
 # Use the same definitions as the interactive finder.
 terms=Path('patient.js').read_text().split('const patientTerms=')[1].split('let definitionId=')[0]
 helpjs=dropdown()+'(()=>{const patientTerms='+terms+Path('word-help.js').read_text()+'\nenableWordHelp(document.querySelector("main"))})()'
+helpjs+=";(()=>{let s=document.createElement('script');s.src='/language.js';document.head.append(s)})()"
 (root/'public-words.js').write_text(helpjs)
 wordversion=hashlib.sha256(helpjs.encode()).hexdigest()[:12]
 from patient_answers import publish as publish_answers
@@ -311,8 +312,14 @@ for route in routes:
  shutil.copyfile(shell,target)
 (root/'404.html').write_text(bundle(True))
 
-from chinese import publish_chinese
-publish_chinese(write,pages,base,rows,all_states,stamp)
+from languages import publish_languages
+publish_languages(write,pages)
+from languages import forum_language
+for folder in ("community","c"):
+ for shellfile in (root/folder).rglob("*.html"):
+  shellfile.write_text(forum_language(shellfile.read_text(),(root/"language.js").read_text()))
+errorfile=root/"404.html"
+errorfile.write_text(forum_language(errorfile.read_text(),(root/"language.js").read_text()))
 from trial_links import publish_trial_links
 publish_trial_links(root,rows)
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{base+p}</loc></url>\n' for p in sorted(pages))+'</urlset>')

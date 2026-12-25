@@ -1,0 +1,3072 @@
+{
+ "Forum": [
+  "论坛",
+  "論壇",
+  "Foro"
+ ],
+ "All Studies": [
+  "全部研究",
+  "全部研究",
+  "Estudios"
+ ],
+ "Language": [
+  "语言",
+  "語言",
+  "Idioma"
+ ],
+ "Guided Quiz": [
+  "引导问卷",
+  "引導問卷",
+  "Cuestionario"
+ ],
+ "Breast cancer trial finder": [
+  "乳腺癌试验查询",
+  "乳癌試驗查詢",
+  "Buscador de ensayos de cáncer de mama"
+ ],
+ "All trials": [
+  "所有试验",
+  "所有試驗",
+  "Todos los ensayos"
+ ],
+ "Saved": [
+  "已收藏",
+  "已收藏",
+  "Guardados"
+ ],
+ "Find breast cancer": [
+  "查找身边的",
+  "查找身邊的",
+  "Ensayos de"
+ ],
+ "trials": [
+  "乳腺癌",
+  "乳癌",
+  "cáncer de mama"
+ ],
+ "near you.": [
+  "临床试验",
+  "臨床試驗",
+  "cerca de ti"
+ ],
+ "Find studies at Australian hospitals or connect with others living with breast cancer.": [
+  "查找澳大利亚医院的研究，或与其他乳腺癌患者交流。",
+  "查找澳大利亞醫院的研究，或與其他乳癌患者交流。",
+  "Busca estudios en hospitales australianos o habla con otras personas con cáncer de mama."
+ ],
+ "Your postcode": [
+  "你的邮编",
+  "你的郵編",
+  "Tu código postal"
+ ],
+ "Find trials": [
+  "查找试验",
+  "查找試驗",
+  "Buscar ensayos"
+ ],
+ "Browse across Australia": [
+  "查看全澳试验",
+  "查看全澳試驗",
+  "Ver toda Australia"
+ ],
+ "How far can you travel?": [
+  "你能前往多远的地方？",
+  "你能前往多遠的地方？",
+  "¿Hasta dónde puedes viajar?"
+ ],
+ "Change postcode": [
+  "更改邮编",
+  "更改郵編",
+  "Cambiar código postal"
+ ],
+ "Connect with others": [
+  "与病友交流",
+  "與病友交流",
+  "Conectar con otras personas"
+ ],
+ "You’re not alone.": [
+  "你并不孤单。",
+  "你並不孤單。",
+  "No estás a solas."
+ ],
+ "Some days you might want to ask a question. Other days it helps to read how someone else got through their first appointment or a difficult week of treatment.": [
+  "有时你想问个问题，有时读一读其他人是怎样度过第一次看诊或艰难的治疗周，也能带来安慰。",
+  "有時你想問個問題，有時讀一讀其他人是怎樣度過第一次看診或艱難的治療周，也能帶來安慰。",
+  "Quizá hoy quieras preguntar algo. O quizá te ayude leer cómo afrontó otra persona su primera consulta o una semana difícil de tratamiento."
+ ],
+ "Read the forum": [
+  "浏览论坛",
+  "瀏覽論壇",
+  "Leer el foro"
+ ],
+ "What’s on your mind?": [
+  "你想聊什么？",
+  "你想聊甚麼？",
+  "¿Qué te preocupa?"
+ ],
+ "I’ve just been diagnosed": [
+  "我刚确诊",
+  "我剛確診",
+  "Acabo de recibir el diagnóstico"
+ ],
+ "I’m going through treatment": [
+  "我正在接受治疗",
+  "我正在接受治療",
+  "Estoy en tratamiento"
+ ],
+ "I’m living with metastatic breast cancer": [
+  "我患有转移性乳腺癌",
+  "我患有轉移性乳癌",
+  "Vivo con cáncer de mama metastásico"
+ ],
+ "Prefer a private conversation?": [
+  "想私下聊聊？",
+  "想私下聊聊？",
+  "¿Prefieres hablar en privado?"
+ ],
+ "Breast Cancer Network Australia offers free, confidential support.": [
+  "澳大利亚乳腺癌网络提供免费、保密的支持。",
+  "澳大利亞乳癌網絡提供免費、保密的支持。",
+  "Breast Cancer Network Australia ofrece apoyo gratuito y confidencial."
+ ],
+ "Check hours or request a call": [
+  "查看服务时间或预约回电",
+  "查看服務時間或預約回電",
+  "Ver horarios o solicitar una llamada"
+ ],
+ "With studies from": [
+  "研究来自以下机构",
+  "研究來自以下機構",
+  "Con estudios de"
+ ],
+ "Explore studies": [
+  "探索研究",
+  "探索研究",
+  "Explorar estudios"
+ ],
+ "New treatments": [
+  "新疗法",
+  "新療法",
+  "Nuevos tratamientos"
+ ],
+ "General research": [
+  "一般研究",
+  "一般研究",
+  "Investigación general"
+ ],
+ "Our sources": [
+  "资料来源",
+  "資料來源",
+  "Fuentes"
+ ],
+ "View study": [
+  "查看研究",
+  "查看研究",
+  "Ver estudio"
+ ],
+ "Who it’s for": [
+  "适用人群",
+  "適用人群",
+  "Para quién"
+ ],
+ "What would help today?": [
+  "今天你需要什么帮助？",
+  "今天你需要甚麼幫助？",
+  "¿Qué te ayudaría hoy?"
+ ],
+ "Understand my pathology report": [
+  "了解我的病理报告",
+  "瞭解我的病理報告",
+  "Entender mi informe de anatomía patológica"
+ ],
+ "Prepare questions for my doctor": [
+  "准备问医生的问题",
+  "準備問醫生的問題",
+  "Preparar preguntas para mi médico"
+ ],
+ "Find support for me or my family": [
+  "为我或家人寻找支持",
+  "為我或家人尋找支持",
+  "Buscar apoyo para mí o mi familia"
+ ],
+ "All tools": [
+  "所有工具",
+  "所有工具",
+  "Todas las herramientas"
+ ],
+ "Explore research": [
+  "探索研究",
+  "探索研究",
+  "Explorar la investigación"
+ ],
+ "How it works": [
+  "使用方法",
+  "使用方法",
+  "Cómo funciona"
+ ],
+ "Find nearby trials": [
+  "查找附近的试验",
+  "查找附近的試驗",
+  "Buscar ensayos cercanos"
+ ],
+ "Could I join?": [
+  "我能参加吗？",
+  "我能參加嗎？",
+  "¿Podría participar?"
+ ],
+ "Save a study": [
+  "收藏研究",
+  "收藏研究",
+  "Guardar un estudio"
+ ],
+ "Choose a postcode and travel distance.": [
+  "选择邮编和出行距离。",
+  "選擇郵編和出行距離。",
+  "Elige un código postal y una distancia."
+ ],
+ "Example only": [
+  "仅为示例",
+  "僅為示例",
+  "Solo un ejemplo"
+ ],
+ "Try an example age": [
+  "试选示例年龄",
+  "試選示例年齡",
+  "Prueba con una edad de ejemplo"
+ ],
+ "I’m not sure": [
+  "不确定",
+  "不確定",
+  "No lo sé"
+ ],
+ "Next · Save a study": [
+  "下一步 · 收藏研究",
+  "下一步 · 收藏研究",
+  "Siguiente · Guardar un estudio"
+ ],
+ "Find trials near me": [
+  "查找附近的试验",
+  "查找附近的試驗",
+  "Buscar ensayos cerca de mí"
+ ],
+ "Teletrials": [
+  "远程试验",
+  "遠程試驗",
+  "Ensayos a distancia"
+ ],
+ "Could you take part closer to home?": [
+  "能在家附近参加吗？",
+  "能在家附近參加嗎？",
+  "¿Podrías participar más cerca de casa?"
+ ],
+ "In a teletrial, a local hospital works with the main trial team. Some studies also offer phone or video visits. What’s possible depends on the study and hospital.": [
+  "远程试验由当地医院和主要试验团队合作开展。有些研究还提供电话或视频看诊。具体安排取决于研究和医院。",
+  "遠程試驗由當地醫院和主要試驗團隊合作開展。有些研究還提供電話或視頻看診。具體安排取決於研究和醫院。",
+  "En un ensayo a distancia, un hospital local colabora con el equipo principal. Algunos estudios ofrecen consultas por teléfono o vídeo. Las opciones dependen del estudio y del hospital."
+ ],
+ "See study with remote or local visits": [
+  "查看可远程或就近看诊的研究",
+  "查看可遠程或就近看診的研究",
+  "Ver estudio con consultas a distancia o locales"
+ ],
+ "Across Australia · Some visits are in person": [
+  "全澳各地 · 部分看诊需本人到场",
+  "全澳各地 · 部分看診需本人到場",
+  "En toda Australia · Algunas visitas son presenciales"
+ ],
+ "Plan questions for your doctor": [
+  "准备问医生的问题",
+  "準備問醫生的問題",
+  "Preparar preguntas para tu médico"
+ ],
+ "At a local hospital": [
+  "在当地医院",
+  "在當地醫院",
+  "En un hospital local"
+ ],
+ "Some blood tests or scans may be available nearby.": [
+  "部分验血或影像检查可能可以就近进行。",
+  "部分驗血或影像檢查可能可以就近進行。",
+  "Quizá puedas hacerte algunos análisis o pruebas de imagen cerca de casa."
+ ],
+ "By phone or video": [
+  "通过电话或视频",
+  "通過電話或視頻",
+  "Por teléfono o vídeo"
+ ],
+ "At the main hospital": [
+  "在主要医院",
+  "在主要醫院",
+  "En el hospital principal"
+ ],
+ "Screening or treatment may still mean a trip.": [
+  "筛查或治疗可能仍需出行。",
+  "篩查或治療可能仍需出行。",
+  "Quizá tengas que viajar para las pruebas o el tratamiento."
+ ],
+ "Breast cancer trial guides": [
+  "乳腺癌试验指南",
+  "乳癌試驗指南",
+  "Guías de ensayos de cáncer de mama"
+ ],
+ "Triple-negative breast cancer": [
+  "三阴性乳腺癌",
+  "三陰性乳癌",
+  "Cáncer de mama triple negativo"
+ ],
+ "HER2-positive and HER2-negative": [
+  "HER2 阳性与阴性",
+  "HER2 陽性與陰性",
+  "HER2 positivo y negativo"
+ ],
+ "Breast cancer that has spread": [
+  "已扩散的乳腺癌",
+  "已擴散的乳癌",
+  "Cáncer de mama diseminado"
+ ],
+ "After breast cancer surgery": [
+  "乳腺癌手术后",
+  "乳癌手術後",
+  "Tras la cirugía de mama"
+ ],
+ "Finding trials near home": [
+  "查找家附近的试验",
+  "查找家附近的試驗",
+  "Ensayos cerca de casa"
+ ],
+ "Asking for a referral": [
+  "申请转诊",
+  "申請轉診",
+  "Pedir una derivación"
+ ],
+ "Trials by city": [
+  "按城市查看试验",
+  "按城市查看試驗",
+  "Ensayos por ciudad"
+ ],
+ "All Australian cities": [
+  "澳大利亚所有城市",
+  "澳大利亞所有城市",
+  "Todas las ciudades australianas"
+ ],
+ "Common questions": [
+  "常见问题",
+  "常見問題",
+  "Preguntas frecuentes"
+ ],
+ "Where does Eva get trial information?": [
+  "Eva 的试验信息来自哪里？",
+  "Eva 的試驗信息來自哪裡？",
+  "¿De dónde obtiene Eva los datos?"
+ ],
+ "Eva combines ANZCTR and ClinicalTrials.gov study records with Australian hospital listings, local directories and study team updates where available. The registry date tells you when we checked the records. Ask the hospital whether it has places today.": [
+  "Eva 汇总 ANZCTR、ClinicalTrials.gov 的记录以及澳大利亚医院、当地目录和研究团队提供的信息。登记日期表示我们核查记录的时间。请向医院确认目前是否有名额。",
+  "Eva 匯總 ANZCTR、ClinicalTrials.gov 的記錄以及澳大利亞醫院、當地目錄和研究團隊提供的信息。登記日期表示我們核查記錄的時間。請向醫院確認目前是否有名額。",
+  "Eva reúne datos de ANZCTR y ClinicalTrials.gov con información disponible de hospitales australianos, directorios locales y equipos de investigación. La fecha indica cuándo revisamos los registros. Consulta las plazas actuales con el hospital."
+ ],
+ "See how we check each source": [
+  "了解我们如何核查资料",
+  "瞭解我們如何核查資料",
+  "Cómo verificamos las fuentes"
+ ],
+ "Do I need test results to start?": [
+  "开始前需要检查结果吗？",
+  "開始前需要檢查結果嗎？",
+  "¿Necesito resultados para empezar?"
+ ],
+ "No. Choose “I’m not sure” and keep browsing. You can add results later.": [
+  "不需要。选择“不确定”即可继续，稍后可以补充结果。",
+  "不需要。選擇“不確定”即可繼續，稍後可以補充結果。",
+  "No. Elige «No lo sé» para continuar. Puedes añadir los resultados después."
+ ],
+ "studies test a new treatment or combination.": [
+  "研究会测试新疗法或治疗组合。",
+  "研究會測試新療法或治療組合。",
+  "estudian un tratamiento nuevo o una combinación."
+ ],
+ "includes scans, support, dose or schedule changes and comparisons of existing treatments.": [
+  "包括影像检查、支持服务、剂量或时间调整以及现有疗法的比较。",
+  "包括影像檢查、支持服務、劑量或時間調整以及現有療法的比較。",
+  "incluye pruebas de imagen, apoyo, cambios de dosis o calendario y comparaciones de tratamientos existentes."
+ ],
+ "Does a match mean I can join?": [
+  "匹配代表我能参加吗？",
+  "匹配代表我能參加嗎？",
+  "¿Una coincidencia significa que puedo participar?"
+ ],
+ "No. Eva checks some study rules. The team decides if you can join and if there’s a place.": [
+  "不一定。Eva 只核对部分条件。研究团队决定你能否参加并确认名额。",
+  "不一定。Eva 只核對部分條件。研究團隊決定你能否參加並確認名額。",
+  "No. Eva comprueba algunos criterios. El equipo decide si puedes participar y si hay plazas."
+ ],
+ "What happens to my information?": [
+  "我的信息如何处理？",
+  "我的信息如何處理？",
+  "¿Qué ocurre con mis datos?"
+ ],
+ "Eva estimates distances on your device. Anyone using this browser can see saved trials and any answers you choose to remember.": [
+  "Eva 在你的设备上估算距离。使用此浏览器的人都能看到你收藏的试验和选择保存的答案。",
+  "Eva 在你的設備上估算距離。使用此瀏覽器的人都能看到你收藏的試驗和選擇保存的答案。",
+  "Eva calcula las distancias en tu dispositivo. Quien use este navegador podrá ver los ensayos y las respuestas que decidas guardar."
+ ],
+ "Tools": [
+  "工具",
+  "工具",
+  "Herramientas"
+ ],
+ "Research": [
+  "研究",
+  "研究",
+  "Investigación"
+ ],
+ "Help": [
+  "帮助",
+  "幫助",
+  "Ayuda"
+ ],
+ "Trials": [
+  "试验",
+  "試驗",
+  "Ensayos"
+ ],
+ "Find support": [
+  "寻找支持",
+  "尋找支持",
+  "Buscar apoyo"
+ ],
+ "Community forum": [
+  "交流论坛",
+  "交流論壇",
+  "Foro de la comunidad"
+ ],
+ "Find a trial near you": [
+  "查找附近的试验",
+  "查找附近的試驗",
+  "Busca un ensayo cercano"
+ ],
+ "Answer a few questions to narrow your search.": [
+  "回答几个问题，缩小搜索范围。",
+  "回答幾個問題，縮小搜索範圍。",
+  "Responde a unas preguntas para acotar la búsqueda."
+ ],
+ "Breast cancer trials across Australia.": [
+  "澳大利亚各地的乳腺癌试验。",
+  "澳大利亞各地的乳癌試驗。",
+  "Ensayos de cáncer de mama en Australia."
+ ],
+ "Study directory": [
+  "研究目录",
+  "研究目錄",
+  "Directorio de estudios"
+ ],
+ "Patient guide": [
+  "患者指南",
+  "患者指南",
+  "Guía para pacientes"
+ ],
+ "FAQs": [
+  "常见问题",
+  "常見問題",
+  "Preguntas frecuentes"
+ ],
+ "Tools and support": [
+  "工具与支持",
+  "工具與支持",
+  "Herramientas y apoyo"
+ ],
+ "Questions for my doctor": [
+  "问医生的问题",
+  "問醫生的問題",
+  "Preguntas para mi médico"
+ ],
+ "Estimate travel costs": [
+  "估算交通费用",
+  "估算交通費用",
+  "Calcular gastos de viaje"
+ ],
+ "Read my pathology report": [
+  "阅读我的病理报告",
+  "閱讀我的病理報告",
+  "Leer mi informe de patología"
+ ],
+ "Treatment research report": [
+  "治疗研究报告",
+  "治療研究報告",
+  "Informe de investigación"
+ ],
+ "About Eva": [
+  "关于 Eva",
+  "關於 Eva",
+  "Acerca de Eva"
+ ],
+ "Data & privacy": [
+  "数据与隐私",
+  "數據與隱私",
+  "Datos y privacidad"
+ ],
+ "Photo credits": [
+  "图片来源",
+  "圖片來源",
+  "Créditos de fotos"
+ ],
+ "Study sources": [
+  "研究来源",
+  "研究來源",
+  "Fuentes de los estudios"
+ ],
+ "How do new treatments and general research differ?": [
+  "新疗法和一般研究有什么区别？",
+  "新療法和一般研究有甚麼區別？",
+  "¿En qué se diferencian los nuevos tratamientos de la investigación general?"
+ ],
+ "Search trials": [
+  "搜索试验",
+  "搜索試驗",
+  "Buscar ensayos"
+ ],
+ "Add filters": [
+  "添加筛选条件",
+  "添加篩選條件",
+  "Filtrar"
+ ],
+ "Filters": [
+  "筛选",
+  "篩選",
+  "Filtros"
+ ],
+ "Filter studies": [
+  "筛选研究",
+  "篩選研究",
+  "Filtrar estudios"
+ ],
+ "Save search": [
+  "保存搜索",
+  "保存搜索",
+  "Guardar búsqueda"
+ ],
+ "Sort by": [
+  "排序",
+  "排序",
+  "Ordenar"
+ ],
+ "Verified first": [
+  "已核实优先",
+  "已覈實優先",
+  "Verificados"
+ ],
+ "Most checks matched": [
+  "符合条件最多",
+  "符合條件最多",
+  "Más coincidencias"
+ ],
+ "Closest hospital": [
+  "最近的医院",
+  "最近的醫院",
+  "Hospital más cercano"
+ ],
+ "Site A–Z": [
+  "按机构名称排序",
+  "按機構名稱排序",
+  "Centro A–Z"
+ ],
+ "Compare studies": [
+  "比较研究",
+  "比較研究",
+  "Comparar estudios"
+ ],
+ "Clear": [
+  "清除",
+  "清除",
+  "Borrar"
+ ],
+ "All ANZCTR records": [
+  "全部 ANZCTR 记录",
+  "全部 ANZCTR 記錄",
+  "Todos los registros de ANZCTR"
+ ],
+ "Optional": [
+  "选答",
+  "選答",
+  "Opcional"
+ ],
+ "How old are you?": [
+  "你今年几岁？",
+  "你今年幾歲？",
+  "¿Cuántos años tienes?"
+ ],
+ "Skip anything you’re unsure about.": [
+  "不确定的问题可以跳过。",
+  "不確定的問題可以跳過。",
+  "Puedes omitir lo que no sepas."
+ ],
+ "Why we ask": [
+  "为什么要问？",
+  "為甚麼要問？",
+  "Por qué lo preguntamos"
+ ],
+ "Studies often set age limits. Enter your age in whole years, or choose “I’m not sure”.": [
+  "研究通常有年龄限制。请输入周岁，或选择“不确定”。",
+  "研究通常有年齡限制。請輸入週歲，或選擇“不確定”。",
+  "Los estudios suelen tener límites de edad. Indica tus años cumplidos o elige «No lo sé»."
+ ],
+ "Where to look": [
+  "在哪里查看",
+  "在哪裡查看",
+  "Dónde buscar"
+ ],
+ "Use your age today in whole years.": [
+  "请填写今天的周岁。",
+  "請填寫今天的週歲。",
+  "Indica tu edad actual en años cumplidos."
+ ],
+ "Age in years": [
+  "年龄（周岁）",
+  "年齡（週歲）",
+  "Edad en años"
+ ],
+ "Continue": [
+  "继续",
+  "繼續",
+  "Continuar"
+ ],
+ "Loading…": [
+  "加载中…",
+  "加載中…",
+  "Cargando…"
+ ],
+ "Loading studies…": [
+  "正在加载研究…",
+  "正在加載研究…",
+  "Cargando estudios…"
+ ],
+ "Show results": [
+  "显示结果",
+  "顯示結果",
+  "Ver resultados"
+ ],
+ "Review answers": [
+  "查看答案",
+  "查看答案",
+  "Revisar respuestas"
+ ],
+ "See general research": [
+  "查看一般研究",
+  "查看一般研究",
+  "Ver investigación general"
+ ],
+ "See new treatments": [
+  "查看新疗法",
+  "查看新療法",
+  "Ver nuevos tratamientos"
+ ],
+ "Add postcode": [
+  "添加邮编",
+  "添加郵編",
+  "Añadir código postal"
+ ],
+ "Hide questions": [
+  "隐藏问题",
+  "隱藏問題",
+  "Ocultar preguntas"
+ ],
+ "Show questions": [
+  "显示问题",
+  "顯示問題",
+  "Mostrar preguntas"
+ ],
+ "What was your HER2 test result?": [
+  "你的 HER2 检测结果是什么？",
+  "你的 HER2 檢測結果是甚麼？",
+  "¿Cuál fue tu resultado de HER2?"
+ ],
+ "Positive": [
+  "阳性",
+  "陽性",
+  "Positivo"
+ ],
+ "Negative": [
+  "阴性",
+  "陰性",
+  "Negativo"
+ ],
+ "Help with this question": [
+  "查看问题说明",
+  "查看問題說明",
+  "Ayuda con esta pregunta"
+ ],
+ "See a sample report": [
+  "查看报告示例",
+  "查看報告示例",
+  "Ver un informe de ejemplo"
+ ],
+ "Example only · Reports vary": [
+  "仅供参考 · 报告格式可能不同",
+  "僅供參考 · 報告格式可能不同",
+  "Solo un ejemplo · Los informes varían"
+ ],
+ "Breast pathology report": [
+  "乳腺病理报告",
+  "乳腺病理報告",
+  "Informe de patología mamaria"
+ ],
+ "List view": [
+  "列表",
+  "列表",
+  "Lista"
+ ],
+ "Grid view": [
+  "网格",
+  "網格",
+  "Cuadrícula"
+ ],
+ "Study results": [
+  "研究结果",
+  "研究結果",
+  "Resultados"
+ ],
+ "Registry listing": [
+  "登记记录",
+  "登記記錄",
+  "En el registro"
+ ],
+ "Verified listing": [
+  "已核实",
+  "已覈實",
+  "Verificado"
+ ],
+ "View registry listing": [
+  "查看登记记录",
+  "查看登記記錄",
+  "Ver registro"
+ ],
+ "What it is": [
+  "研究内容",
+  "研究內容",
+  "En qué consiste"
+ ],
+ "What’s involved": [
+  "参与安排",
+  "參與安排",
+  "Qué implica"
+ ],
+ "+ Compare": [
+  "+ 比较",
+  "+ 比較",
+  "+ Comparar"
+ ],
+ "Save": [
+  "收藏",
+  "收藏",
+  "Guardar"
+ ],
+ "Saved trials": [
+  "已收藏的试验",
+  "已收藏的試驗",
+  "Ensayos guardados"
+ ],
+ "For you": [
+  "为你推荐",
+  "為你推薦",
+  "Para ti"
+ ],
+ "Saved in this browser": [
+  "已保存在此浏览器中",
+  "已保存在此瀏覽器中",
+  "Guardados en este navegador"
+ ],
+ "Choose Save on a study to find it here on this browser.": [
+  "收藏研究后，即可在此浏览器中查看。",
+  "收藏研究後，即可在此瀏覽器中查看。",
+  "Elige Guardar en un estudio para verlo aquí en este navegador."
+ ],
+ "Results": [
+  "结果",
+  "結果",
+  "Resultados"
+ ],
+ "Study overview": [
+  "研究概览",
+  "研究概覽",
+  "Resumen del estudio"
+ ],
+ "Who may be able to join": [
+  "哪些人可能参加",
+  "哪些人可能參加",
+  "Quién podría participar"
+ ],
+ "What may rule someone out": [
+  "哪些情况可能无法参加",
+  "哪些情況可能無法參加",
+  "Qué podría impedir la participación"
+ ],
+ "These are selected criteria. The study team checks the full list and any exceptions.": [
+  "这里只列出部分条件。研究团队会核对所有条件和例外情况。",
+  "這裡只列出部分條件。研究團隊會核對所有條件和例外情況。",
+  "Estos son algunos criterios. El equipo comprueba la lista completa y las excepciones."
+ ],
+ "Full criteria and study record": [
+  "全部条件和研究记录",
+  "全部條件和研究記錄",
+  "Criterios completos y registro"
+ ],
+ "Check your answers": [
+  "核对答案",
+  "核對答案",
+  "Comprueba tus respuestas"
+ ],
+ "Start check": [
+  "开始核对",
+  "開始核對",
+  "Empezar"
+ ],
+ "Unanswered": [
+  "未回答",
+  "未回答",
+  "Sin responder"
+ ],
+ "Disease extent": [
+  "疾病范围",
+  "疾病範圍",
+  "Extensión de la enfermedad"
+ ],
+ "Treatment for this cancer": [
+  "本次癌症的治疗",
+  "本次癌症的治療",
+  "Tratamiento de este cáncer"
+ ],
+ "ECOG activity score": [
+  "ECOG 活动评分",
+  "ECOG 活動評分",
+  "Puntuación ECOG"
+ ],
+ "Review or add answers": [
+  "查看或补充答案",
+  "查看或補充答案",
+  "Revisar o añadir respuestas"
+ ],
+ "The study team checks the full rules before you can join.": [
+  "参加前由研究团队核对全部条件。",
+  "參加前由研究團隊核對全部條件。",
+  "El equipo revisará todos los requisitos antes de que participes."
+ ],
+ "Study site": [
+  "研究地点",
+  "研究地點",
+  "Centro de estudio"
+ ],
+ "Listed as recruiting": [
+  "登记为招募中",
+  "登記為招募中",
+  "En registro como abierto"
+ ],
+ "Registry listing · Places unconfirmed": [
+  "登记记录 · 名额未确认",
+  "登記記錄 · 名額未確認",
+  "Registro · Plazas sin confirmar"
+ ],
+ "Ask Eva to check local availability.": [
+  "请 Eva 核实当地名额。",
+  "請 Eva 覈實當地名額。",
+  "Pide a Eva que compruebe si hay plazas."
+ ],
+ "Request status": [
+  "查询状态",
+  "查詢狀態",
+  "Consultar estado"
+ ],
+ "All Australian sites": [
+  "全澳研究地点",
+  "全澳研究地點",
+  "Centros australianos"
+ ],
+ "Study locations": [
+  "研究地点",
+  "研究地點",
+  "Lugares del estudio"
+ ],
+ "View site map": [
+  "查看地图",
+  "查看地圖",
+  "Ver mapa"
+ ],
+ "Next steps": [
+  "下一步",
+  "下一步",
+  "Próximos pasos"
+ ],
+ "Location": [
+  "地点",
+  "地點",
+  "Ubicación"
+ ],
+ "Hospital or trial site": [
+  "医院或试验地点",
+  "醫院或試驗地點",
+  "Hospital o centro"
+ ],
+ "All sites": [
+  "所有地点",
+  "所有地點",
+  "Todos los centros"
+ ],
+ "Search hospital or trial site": [
+  "搜索医院或试验地点",
+  "搜索醫院或試驗地點",
+  "Buscar hospital o centro"
+ ],
+ "State or territory": [
+  "州或领地",
+  "州或領地",
+  "Estado o territorio"
+ ],
+ "All Australia": [
+  "全澳大利亚",
+  "全澳大利亞",
+  "Toda Australia"
+ ],
+ "Postcode": [
+  "邮编",
+  "郵編",
+  "Código postal"
+ ],
+ "Any postcode": [
+  "不限邮编",
+  "不限郵編",
+  "Cualquier código"
+ ],
+ "Search postcode": [
+  "搜索邮编",
+  "搜索郵編",
+  "Buscar código"
+ ],
+ "Travel distance": [
+  "出行距离",
+  "出行距離",
+  "Distancia"
+ ],
+ "Select a postcode first": [
+  "请先选择邮编",
+  "請先選擇郵編",
+  "Primero elige un código postal"
+ ],
+ "Trial options": [
+  "试验选项",
+  "試驗選項",
+  "Opciones"
+ ],
+ "Listing verification": [
+  "核实状态",
+  "覈實狀態",
+  "Verificación"
+ ],
+ "All listings": [
+  "所有记录",
+  "所有記錄",
+  "Todos"
+ ],
+ "Verified listings only": [
+  "仅限已核实",
+  "僅限已覈實",
+  "Solo verificados"
+ ],
+ "Other hospitals may also offer these trials.": [
+  "其他医院也可能开展这些试验。",
+  "其他醫院也可能開展這些試驗。",
+  "Otros hospitales también podrían ofrecer estos ensayos."
+ ],
+ "Visit type": [
+  "看诊方式",
+  "看診方式",
+  "Tipo de visita"
+ ],
+ "All visits": [
+  "所有方式",
+  "所有方式",
+  "Todas las visitas"
+ ],
+ "Remote or local only": [
+  "仅限远程或当地",
+  "僅限遠程或當地",
+  "Solo a distancia o locales"
+ ],
+ "Remote or local in general research": [
+  "一般研究中的远程或当地看诊",
+  "一般研究中的遠程或當地看診",
+  "A distancia o locales en investigación general"
+ ],
+ "Some visits may still require travel.": [
+  "部分看诊可能仍需出行。",
+  "部分看診可能仍需出行。",
+  "Algunas visitas podrían requerir viajar."
+ ],
+ "Your health": [
+  "你的健康",
+  "你的健康",
+  "Tu salud"
+ ],
+ "Age": [
+  "年龄",
+  "年齡",
+  "Edad"
+ ],
+ "Any": [
+  "不限",
+  "不限",
+  "Cualquiera"
+ ],
+ "Breast cancer stage": [
+  "乳腺癌分期",
+  "乳癌分期",
+  "Estadio del cáncer de mama"
+ ],
+ "DCIS (stage 0)": [
+  "导管原位癌（0 期）",
+  "導管原位癌（0 期）",
+  "CDIS (estadio 0)"
+ ],
+ "Early invasive": [
+  "早期浸润性",
+  "早期浸潤性",
+  "Invasivo temprano"
+ ],
+ "Locally advanced": [
+  "局部晚期",
+  "局部晚期",
+  "Localmente avanzado"
+ ],
+ "Metastatic (stage 4)": [
+  "转移性（4 期）",
+  "轉移性（4 期）",
+  "Metastásico (estadio 4)"
+ ],
+ "HER2 status": [
+  "HER2 状态",
+  "HER2 狀態",
+  "Estado de HER2"
+ ],
+ "HER2-negative": [
+  "HER2 阴性",
+  "HER2 陰性",
+  "HER2 negativo"
+ ],
+ "HER2-positive": [
+  "HER2 阳性",
+  "HER2 陽性",
+  "HER2 positivo"
+ ],
+ "Positive (ER+ or PR+)": [
+  "阳性（ER+ 或 PR+）",
+  "陽性（ER+ 或 PR+）",
+  "Positivo (ER+ o PR+)"
+ ],
+ "Negative (ER− and PR−)": [
+  "阴性（ER− 和 PR−）",
+  "陰性（ER− 和 PR−）",
+  "Negativo (ER− y PR−)"
+ ],
+ "Tests and treatment": [
+  "检查与治疗",
+  "檢查與治療",
+  "Pruebas y tratamiento"
+ ],
+ "Breast surgery": [
+  "乳腺手术",
+  "乳腺手術",
+  "Cirugía de mama"
+ ],
+ "Yes": [
+  "是",
+  "是",
+  "Sí"
+ ],
+ "No": [
+  "否",
+  "否",
+  "No"
+ ],
+ "Current hormone treatment": [
+  "目前的内分泌治疗",
+  "目前的內分泌治療",
+  "Tratamiento hormonal actual"
+ ],
+ "PIK3CA change": [
+  "PIK3CA 变异",
+  "PIK3CA 變異",
+  "Alteración de PIK3CA"
+ ],
+ "Recurrence": [
+  "复发",
+  "復發",
+  "Recidiva"
+ ],
+ "Clear all filters and answers": [
+  "清除所有筛选条件和答案",
+  "清除所有篩選條件和答案",
+  "Borrar filtros y respuestas"
+ ],
+ "How has your care team described your breast cancer?": [
+  "医疗团队如何描述你的乳腺癌？",
+  "醫療團隊如何描述你的乳癌？",
+  "¿Cómo ha descrito tu equipo médico tu cáncer de mama?"
+ ],
+ "What did your hormone receptor tests (ER and PR) show?": [
+  "你的激素受体（ER 和 PR）检测结果是什么？",
+  "你的激素受體（ER 和 PR）檢測結果是甚麼？",
+  "¿Cuál fue el resultado de los receptores hormonales (ER y PR)?"
+ ],
+ "Where are you based?": [
+  "你住在哪里？",
+  "你住在哪裡？",
+  "¿Dónde vives?"
+ ],
+ "Anywhere in Australia": [
+  "澳大利亚全境",
+  "澳大利亞全境",
+  "Cualquier lugar de Australia"
+ ],
+ "Have you had surgery to remove breast cancer?": [
+  "你做过乳腺癌切除手术吗？",
+  "你做過乳癌切除手術嗎？",
+  "¿Te han operado para extirpar el cáncer de mama?"
+ ],
+ "Are you taking hormone therapy for breast cancer now?": [
+  "你目前正在接受乳腺癌内分泌治疗吗？",
+  "你目前正在接受乳癌內分泌治療嗎？",
+  "¿Recibes ahora tratamiento hormonal para el cáncer de mama?"
+ ],
+ "Has a tumour or blood test found a PIK3CA gene change?": [
+  "肿瘤或血液检测是否发现 PIK3CA 基因变异？",
+  "腫瘤或血液檢測是否發現 PIK3CA 基因變異？",
+  "¿Se detectó una alteración de PIK3CA en el tumor o en sangre?"
+ ],
+ "Has your breast cancer returned after treatment?": [
+  "治疗后乳腺癌是否复发？",
+  "治療後乳癌是否復發？",
+  "¿Ha reaparecido el cáncer de mama tras el tratamiento?"
+ ],
+ "Have you had chemotherapy for breast cancer before?": [
+  "以前接受过乳腺癌化疗吗？",
+  "以前接受過乳癌化療嗎？",
+  "¿Has recibido quimioterapia para el cáncer de mama?"
+ ],
+ "Skip": [
+  "跳过",
+  "跳過",
+  "Omitir"
+ ],
+ "Back": [
+  "返回",
+  "返回",
+  "Volver"
+ ],
+ "Next": [
+  "下一步",
+  "下一步",
+  "Siguiente"
+ ],
+ "Close": [
+  "关闭",
+  "關閉",
+  "Cerrar"
+ ],
+ "Edit": [
+  "编辑",
+  "編輯",
+  "Editar"
+ ],
+ "Your answers": [
+  "你的答案",
+  "你的答案",
+  "Tus respuestas"
+ ],
+ "See all trials": [
+  "查看所有试验",
+  "查看所有試驗",
+  "Ver todos los ensayos"
+ ],
+ "Stage": [
+  "分期",
+  "分期",
+  "Estadio"
+ ],
+ "Hormone receptors": [
+  "激素受体",
+  "激素受體",
+  "Receptores hormonales"
+ ],
+ "Search": [
+  "搜索",
+  "搜索",
+  "Buscar"
+ ],
+ "Sign in": [
+  "登录",
+  "登錄",
+  "Iniciar sesión"
+ ],
+ "Conversations": [
+  "讨论",
+  "討論",
+  "Conversaciones"
+ ],
+ "Spaces": [
+  "话题",
+  "話題",
+  "Espacios"
+ ],
+ "Newly diagnosed": [
+  "刚确诊",
+  "剛確診",
+  "Diagnóstico reciente"
+ ],
+ "Clinical trials": [
+  "临床试验",
+  "臨床試驗",
+  "Ensayos clínicos"
+ ],
+ "Treatment and side effects": [
+  "治疗和副作用",
+  "治療和副作用",
+  "Tratamiento y efectos secundarios"
+ ],
+ "Cancer that has spread": [
+  "癌症扩散",
+  "癌症擴散",
+  "Cáncer diseminado"
+ ],
+ "Life after treatment": [
+  "治疗后的生活",
+  "治療後的生活",
+  "Vida tras el tratamiento"
+ ],
+ "Family and carers": [
+  "家人和照护者",
+  "家人和照護者",
+  "Familia y cuidadores"
+ ],
+ "Money and daily life": [
+  "经济与日常生活",
+  "經濟與日常生活",
+  "Dinero y vida cotidiana"
+ ],
+ "Try again": [
+  "重试",
+  "重試",
+  "Reintentar"
+ ],
+ "Go home": [
+  "返回首页",
+  "返回首頁",
+  "Ir al inicio"
+ ],
+ "Privacy": [
+  "隐私",
+  "隱私",
+  "Privacidad"
+ ],
+ "Community": [
+  "社区",
+  "社區",
+  "Comunidad"
+ ],
+ "Guidelines": [
+  "社区准则",
+  "社區准則",
+  "Normas"
+ ],
+ "Reading comfort": [
+  "阅读设置",
+  "閱讀設置",
+  "Ajustes de lectura"
+ ],
+ "Preview all tools": [
+  "预览所有工具",
+  "預覽所有工具",
+  "Ver herramientas"
+ ],
+ "Find free breast screening": [
+  "免费乳腺筛查",
+  "免費乳腺篩查",
+  "Buscar cribado gratuito"
+ ],
+ "Understand a pathology report": [
+  "了解病理报告",
+  "瞭解病理報告",
+  "Entender el informe de patología"
+ ],
+ "Find a breast cancer care team": [
+  "寻找乳腺癌医疗团队",
+  "尋找乳癌醫療團隊",
+  "Buscar un equipo médico"
+ ],
+ "Prepare questions for your doctor": [
+  "准备问医生的问题",
+  "準備問醫生的問題",
+  "Preparar preguntas para tu médico"
+ ],
+ "Estimate trial travel costs": [
+  "估算试验交通费用",
+  "估算試驗交通費用",
+  "Calcular costes de viaje"
+ ],
+ "Find breast cancer support": [
+  "寻找乳腺癌支持",
+  "尋找乳癌支持",
+  "Buscar apoyo"
+ ],
+ "Patient questions": [
+  "患者问题",
+  "患者問題",
+  "Preguntas de pacientes"
+ ],
+ "Explore research charts": [
+  "浏览研究图表",
+  "瀏覽研究圖表",
+  "Ver gráficos"
+ ],
+ "Australian trial footprint": [
+  "澳大利亚试验分布",
+  "澳大利亞試驗分布",
+  "Ensayos en Australia"
+ ],
+ "Compare breast cancer rates by age": [
+  "按年龄比较乳腺癌发病率",
+  "按年齡比較乳癌發病率",
+  "Comparar tasas por edad"
+ ],
+ "Explore trial access by state": [
+  "按州查看试验机会",
+  "按州查看試驗機會",
+  "Acceso por estado"
+ ],
+ "See where treatment is heading": [
+  "了解治疗趋势",
+  "瞭解治療趨勢",
+  "Avances en tratamientos"
+ ],
+ "Explore new treatment trials": [
+  "查看新疗法试验",
+  "查看新療法試驗",
+  "Ver nuevos tratamientos"
+ ],
+ "Browse other breast cancer studies": [
+  "浏览其他乳腺癌研究",
+  "瀏覽其他乳癌研究",
+  "Otros estudios de cáncer de mama"
+ ],
+ "Search Australian trial registrations": [
+  "搜索澳大利亚试验登记",
+  "搜索澳大利亞試驗登記",
+  "Buscar registros australianos"
+ ],
+ "Tools and research": [
+  "工具与研究",
+  "工具與研究",
+  "Herramientas e investigación"
+ ],
+ "My trials": [
+  "我的试验",
+  "我的試驗",
+  "Mis ensayos"
+ ],
+ "Radiation after breast surgery": [
+  "乳腺术后放疗",
+  "乳腺術後放療",
+  "Radioterapia tras cirugía mamaria"
+ ],
+ "First hormone treatment for advanced breast cancer": [
+  "晚期乳腺癌的一线内分泌治疗",
+  "晚期乳癌的一線內分泌治療",
+  "Primera hormonoterapia para cáncer de mama avanzado"
+ ],
+ "Fertility during early breast cancer treatment": [
+  "早期乳腺癌治疗期间的生育能力",
+  "早期乳癌治療期間的生育能力",
+  "Fertilidad durante el tratamiento del cáncer de mama temprano"
+ ],
+ "Radiation after a lumpectomy": [
+  "肿块切除术后放疗",
+  "腫塊切除術後放療",
+  "Radioterapia tras una tumorectomía"
+ ],
+ "Testing medicines after surgery for triple-negative breast cancer": [
+  "三阴性乳腺癌术后药物研究",
+  "三陰性乳癌術後藥物研究",
+  "Fármacos tras cirugía de cáncer de mama triple negativo"
+ ],
+ "Targeted medicines for advanced breast cancer with a PIK3CA change": [
+  "PIK3CA 变异晚期乳腺癌的靶向药",
+  "PIK3CA 變異晚期乳癌的靶向藥",
+  "Fármacos dirigidos para cáncer de mama avanzado con alteración de PIK3CA"
+ ],
+ "New drug combination for advanced cancer with a PIK3CA change": [
+  "PIK3CA 变异晚期癌症的新药组合",
+  "PIK3CA 變異晚期癌症的新藥組合",
+  "Nueva combinación para cáncer avanzado con alteración de PIK3CA"
+ ],
+ "New medicine with letrozole for advanced breast cancer": [
+  "新药联合来曲唑治疗晚期乳腺癌",
+  "新藥聯合來曲唑治療晚期乳癌",
+  "Nuevo fármaco con letrozol para cáncer de mama avanzado"
+ ],
+ "Surgery or radiation for underarm lymph nodes": [
+  "腋窝淋巴结手术或放疗",
+  "腋窩淋巴結手術或放療",
+  "Cirugía o radioterapia de ganglios axilares"
+ ],
+ "Treatment for advanced HER2-positive breast cancer": [
+  "HER2 阳性晚期乳腺癌的治疗",
+  "HER2 陽性晚期乳癌的治療",
+  "Tratamiento del cáncer de mama avanzado HER2 positivo"
+ ],
+ "New medicine with chemo for advanced breast cancer": [
+  "新药联合化疗治疗晚期乳腺癌",
+  "新藥聯合化療治療晚期乳癌",
+  "Nuevo fármaco con quimioterapia para cáncer de mama avanzado"
+ ],
+ "Three medicines for advanced breast cancer": [
+  "三种药物治疗晚期乳腺癌",
+  "三種藥物治療晚期乳癌",
+  "Tres fármacos para cáncer de mama avanzado"
+ ],
+ "New medicine with fulvestrant for hormone-sensitive breast cancer": [
+  "新药联合氟维司群治疗激素敏感型乳腺癌",
+  "新藥聯合氟維司群治療激素敏感型乳癌",
+  "Nuevo fármaco con fulvestrant para cáncer de mama hormonosensible"
+ ],
+ "HER2 treatment after Enhertu for cancer that has spread": [
+  "转移性癌症使用 Enhertu 后的 HER2 治疗",
+  "轉移性癌症使用 Enhertu 後的 HER2 治療",
+  "Tratamiento anti-HER2 tras Enhertu para cáncer diseminado"
+ ],
+ "First treatment for advanced breast cancer with a PIK3CA change": [
+  "PIK3CA 变异晚期乳腺癌的一线治疗",
+  "PIK3CA 變異晚期乳癌的一線治療",
+  "Primer tratamiento del cáncer de mama avanzado con alteración de PIK3CA"
+ ],
+ "New tablet with hormone therapy after CDK4/6 treatment": [
+  "CDK4/6 治疗后新药片联合内分泌治疗",
+  "CDK4/6 治療後新藥片聯合內分泌治療",
+  "Nuevo comprimido con hormonoterapia tras tratamiento con inhibidores de CDK4/6"
+ ],
+ "Targeted medicine for advanced breast cancer after CDK4/6 treatment": [
+  "晚期乳腺癌 CDK4/6 治疗后的靶向药",
+  "晚期乳癌 CDK4/6 治療後的靶向藥",
+  "Fármaco dirigido tras inhibidores de CDK4/6 para cáncer de mama avanzado"
+ ],
+ "New medicine with hormone therapy for breast cancer that has spread": [
+  "新药联合内分泌治疗转移性乳腺癌",
+  "新藥聯合內分泌治療轉移性乳癌",
+  "Nuevo fármaco con hormonoterapia para cáncer de mama metastásico"
+ ],
+ "Testing two medicines for high-risk early breast cancer": [
+  "两种药物用于高风险早期乳腺癌的研究",
+  "兩種藥物用於高風險早期乳癌的研究",
+  "Dos fármacos para cáncer de mama temprano de alto riesgo"
+ ],
+ "Treatment after surgery for triple-negative breast cancer": [
+  "三阴性乳腺癌术后治疗",
+  "三陰性乳癌術後治療",
+  "Tratamiento tras cirugía de cáncer de mama triple negativo"
+ ],
+ "Comparing doses of inavolisib for advanced breast cancer": [
+  "比较晚期乳腺癌的伊那利塞剂量",
+  "比較晚期乳癌的伊那利塞劑量",
+  "Comparación de dosis de inavolisib para cáncer de mama avanzado"
+ ],
+ "Medicine combinations for breast cancer": [
+  "乳腺癌联合用药",
+  "乳癌聯合用藥",
+  "Combinaciones de fármacos para cáncer de mama"
+ ],
+ "Two new medicines for advanced breast cancer": [
+  "两种晚期乳腺癌新药",
+  "兩種晚期乳癌新藥",
+  "Dos nuevos fármacos para cáncer de mama avanzado"
+ ],
+ "Targeted treatment for inherited forms of advanced breast cancer": [
+  "遗传性晚期乳腺癌的靶向治疗",
+  "遺傳性晚期乳癌的靶向治療",
+  "Terapia dirigida para cáncer de mama hereditario avanzado"
+ ],
+ "Treatment for advanced PD-L1-positive triple-negative breast cancer": [
+  "PD-L1 阳性晚期三阴性乳腺癌治疗",
+  "PD-L1 陽性晚期三陰性乳癌治療",
+  "Tratamiento del cáncer de mama triple negativo avanzado PD-L1 positivo"
+ ],
+ "Hormone treatment for advanced cancer that has grown": [
+  "晚期癌症进展后的内分泌治疗",
+  "晚期癌症進展後的內分泌治療",
+  "Hormonoterapia tras progresión de cáncer avanzado"
+ ],
+ "Comparing doses and timing for advanced triple-negative breast cancer": [
+  "比较晚期三阴性乳腺癌的用药剂量与时间",
+  "比較晚期三陰性乳癌的用藥劑量與時間",
+  "Dosis y pautas para cáncer de mama triple negativo avanzado"
+ ],
+ "MRI before surgery for early breast cancer": [
+  "早期乳腺癌术前磁共振检查",
+  "早期乳癌術前磁共振檢查",
+  "Resonancia antes de operar un cáncer de mama temprano"
+ ],
+ "Targeted medicine for advanced triple-negative breast cancer": [
+  "晚期三阴性乳腺癌靶向药",
+  "晚期三陰性乳癌靶向藥",
+  "Fármaco dirigido para cáncer de mama triple negativo avanzado"
+ ],
+ "New medicine for advanced ER-positive breast cancer after CDK4/6 treatment": [
+  "ER 阳性晚期乳腺癌 CDK4/6 治疗后的新药",
+  "ER 陽性晚期乳癌 CDK4/6 治療後的新藥",
+  "Nuevo fármaco tras inhibidores de CDK4/6 para cáncer de mama avanzado ER positivo"
+ ],
+ "Medicine combinations for advanced breast cancer": [
+  "晚期乳腺癌联合用药",
+  "晚期乳癌聯合用藥",
+  "Combinaciones para cáncer de mama avanzado"
+ ],
+ "New medicine for advanced breast cancer": [
+  "晚期乳腺癌新药",
+  "晚期乳癌新藥",
+  "Nuevo fármaco para cáncer de mama avanzado"
+ ],
+ "Hormone treatments for breast cancer that has spread": [
+  "转移性乳腺癌的内分泌治疗",
+  "轉移性乳癌的內分泌治療",
+  "Hormonoterapia para cáncer de mama metastásico"
+ ],
+ "Chemo combination for advanced triple-negative breast cancer": [
+  "晚期三阴性乳腺癌联合化疗",
+  "晚期三陰性乳癌聯合化療",
+  "Quimioterapia combinada para cáncer de mama triple negativo avanzado"
+ ],
+ "Repeat radiation for breast cancer": [
+  "乳腺癌再次放疗",
+  "乳癌再次放療",
+  "Reirradiación del cáncer de mama"
+ ],
+ "Recovery after breast surgery": [
+  "乳腺手术后康复",
+  "乳腺手術後康復",
+  "Recuperación tras cirugía mamaria"
+ ],
+ "PET scans to check response to immunotherapy": [
+  "PET 扫描评估免疫治疗反应",
+  "PET 掃描評估免疫治療反應",
+  "PET para evaluar la respuesta a la inmunoterapia"
+ ],
+ "High-dose radiation for cancer that has spread": [
+  "转移性癌症的大剂量放疗",
+  "轉移性癌症的大劑量放療",
+  "Radioterapia de dosis alta para cáncer diseminado"
+ ],
+ "Two radiation doses after breast surgery": [
+  "乳腺术后两种放疗剂量",
+  "乳腺術後兩種放療劑量",
+  "Dos dosis de radioterapia tras cirugía mamaria"
+ ],
+ "Targeted drug delivery for advanced cancers": [
+  "晚期癌症的靶向给药",
+  "晚期癌症的靶向給藥",
+  "Administración dirigida de fármacos en cáncer avanzado"
+ ],
+ "Personalised assessment of inherited cancer risk": [
+  "遗传性癌症风险个体化评估",
+  "遺傳性癌症風險個體化評估",
+  "Evaluación personalizada del riesgo hereditario de cáncer"
+ ],
+ "AI in breast screening": [
+  "人工智能用于乳腺筛查",
+  "人工智能用於乳腺篩查",
+  "Inteligencia artificial en el cribado mamario"
+ ],
+ "Imaging tissue removed during breast surgery": [
+  "乳腺手术切除组织的成像",
+  "乳腺手術切除組織的成像",
+  "Imágenes del tejido extirpado en cirugía mamaria"
+ ],
+ "Paxalisib combinations for advanced breast cancer": [
+  "Paxalisib 联合用药治疗晚期乳腺癌",
+  "Paxalisib 聯合用藥治療晚期乳癌",
+  "Combinaciones de paxalisib para cáncer de mama avanzado"
+ ],
+ "Imaging breast tissue during surgery": [
+  "乳腺手术中的组织成像",
+  "乳腺手術中的組織成像",
+  "Imágenes del tejido mamario durante la cirugía"
+ ],
+ "Recovery after breast or gynaecological cancer": [
+  "乳腺癌或妇科癌症后康复",
+  "乳癌或婦科癌症後康復",
+  "Recuperación tras cáncer de mama o ginecológico"
+ ],
+ "Text message support after breast cancer treatment": [
+  "乳腺癌治疗后的短信支持",
+  "乳癌治療後的短信支持",
+  "Apoyo por mensajes tras tratar el cáncer de mama"
+ ],
+ "Exercise during breast cancer treatment": [
+  "乳腺癌治疗期间的运动",
+  "乳癌治療期間的運動",
+  "Ejercicio durante el tratamiento del cáncer de mama"
+ ],
+ "Adding olaparib before breast cancer surgery": [
+  "乳腺癌术前加用奥拉帕利",
+  "乳癌術前加用奧拉帕利",
+  "Añadir olaparib antes de la cirugía de mama"
+ ],
+ "Memory and exercise training after chemotherapy": [
+  "化疗后的记忆和运动训练",
+  "化療後的記憶和運動訓練",
+  "Entrenamiento de memoria y ejercicio tras quimioterapia"
+ ],
+ "Pain relief during breast surgery": [
+  "乳腺手术期间的镇痛",
+  "乳腺手術期間的鎮痛",
+  "Alivio del dolor durante la cirugía mamaria"
+ ],
+ "New medicine for hormone-sensitive breast cancer": [
+  "激素敏感型乳腺癌新药",
+  "激素敏感型乳癌新藥",
+  "Nuevo fármaco para cáncer de mama hormonosensible"
+ ],
+ "New medicine doses for advanced cancer": [
+  "晚期癌症新药剂量",
+  "晚期癌症新藥劑量",
+  "Dosis de un nuevo fármaco para cáncer avanzado"
+ ],
+ "New antibody for triple-negative breast cancer": [
+  "三阴性乳腺癌新抗体",
+  "三陰性乳癌新抗體",
+  "Nuevo anticuerpo para cáncer de mama triple negativo"
+ ],
+ "New HER2 treatment for advanced cancer": [
+  "晚期癌症的 HER2 新疗法",
+  "晚期癌症的 HER2 新療法",
+  "Nuevo tratamiento anti-HER2 para cáncer avanzado"
+ ],
+ "New medicine for advanced cancer with a TP53 change": [
+  "TP53 变异晚期癌症新药",
+  "TP53 變異晚期癌症新藥",
+  "Nuevo fármaco para cáncer avanzado con alteración de TP53"
+ ],
+ "HER3 treatment after chemo for breast cancer that has spread": [
+  "转移性乳腺癌化疗后的 HER3 治疗",
+  "轉移性乳癌化療後的 HER3 治療",
+  "Terapia anti-HER3 tras quimioterapia para cáncer de mama metastásico"
+ ],
+ "New medicine for breast cancer that has spread": [
+  "转移性乳腺癌新药",
+  "轉移性乳癌新藥",
+  "Nuevo fármaco para cáncer de mama metastásico"
+ ],
+ "Anxiety treatment after a cancer diagnosis": [
+  "确诊癌症后的焦虑治疗",
+  "確診癌症後的焦慮治療",
+  "Tratamiento de la ansiedad tras un diagnóstico de cáncer"
+ ],
+ "New medicine for advanced ER-positive breast cancer": [
+  "ER 阳性晚期乳腺癌新药",
+  "ER 陽性晚期乳癌新藥",
+  "Nuevo fármaco para cáncer de mama avanzado ER positivo"
+ ],
+ "New medicine for advanced cancer after earlier treatment": [
+  "既往治疗后晚期癌症新药",
+  "既往治療後晚期癌症新藥",
+  "Nuevo fármaco para cáncer avanzado tras tratamiento previo"
+ ],
+ "New combination treatment for advanced triple-negative breast cancer": [
+  "晚期三阴性乳腺癌的新联合疗法",
+  "晚期三陰性乳癌的新聯合療法",
+  "Nueva combinación para cáncer de mama triple negativo avanzado"
+ ],
+ "New medicine for advanced ER-positive cancer": [
+  "ER 阳性晚期癌症新药",
+  "ER 陽性晚期癌症新藥",
+  "Nuevo fármaco para cáncer avanzado ER positivo"
+ ],
+ "Targeted radiation for advanced PD-L1-positive cancer": [
+  "PD-L1 阳性晚期癌症的靶向放疗",
+  "PD-L1 陽性晚期癌症的靶向放療",
+  "Radioterapia dirigida para cáncer avanzado PD-L1 positivo"
+ ],
+ "New medicine for breast cancer that has returned": [
+  "复发性乳腺癌新药",
+  "復發性乳癌新藥",
+  "Nuevo fármaco para cáncer de mama recurrente"
+ ],
+ "Injections into advanced tumours": [
+  "晚期肿瘤内注射",
+  "晚期腫瘤內注射",
+  "Inyecciones en tumores avanzados"
+ ],
+ "New scan for cancer that has spread": [
+  "转移性癌症的新影像检查",
+  "轉移性癌症的新影像檢查",
+  "Nueva prueba de imagen para cáncer diseminado"
+ ],
+ "New tablet for advanced breast cancer after CDK4/6 treatment": [
+  "晚期乳腺癌 CDK4/6 治疗后的新药片",
+  "晚期乳癌 CDK4/6 治療後的新藥片",
+  "Nuevo comprimido tras inhibidores de CDK4/6 para cáncer de mama avanzado"
+ ],
+ "New targeted medicine for advanced cancer": [
+  "晚期癌症新靶向药",
+  "晚期癌症新靶向藥",
+  "Nuevo fármaco dirigido para cáncer avanzado"
+ ],
+ "New medicine for advanced cancer with a PIK3CA change": [
+  "PIK3CA 变异晚期癌症新药",
+  "PIK3CA 變異晚期癌症新藥",
+  "Nuevo fármaco para cáncer avanzado con alteración de PIK3CA"
+ ],
+ "New medicine for advanced breast cancer after CDK4/6 treatment": [
+  "晚期乳腺癌 CDK4/6 治疗后的新药",
+  "晚期乳癌 CDK4/6 治療後的新藥",
+  "Nuevo fármaco tras inhibidores de CDK4/6 para cáncer de mama avanzado"
+ ],
+ "New medicine for advanced triple-negative breast cancer": [
+  "晚期三阴性乳腺癌新药",
+  "晚期三陰性乳癌新藥",
+  "Nuevo fármaco para cáncer de mama triple negativo avanzado"
+ ],
+ "New medicine for advanced solid tumours": [
+  "晚期实体瘤新药",
+  "晚期實體瘤新藥",
+  "Nuevo fármaco para tumores sólidos avanzados"
+ ],
+ "New medicine safety in advanced triple-negative breast cancer": [
+  "晚期三阴性乳腺癌新药安全性",
+  "晚期三陰性乳癌新藥安全性",
+  "Seguridad de un nuevo fármaco para cáncer de mama triple negativo avanzado"
+ ],
+ "New medicine for advanced HER2-negative breast cancer": [
+  "HER2 阴性晚期乳腺癌新药",
+  "HER2 陰性晚期乳癌新藥",
+  "Nuevo fármaco para cáncer de mama avanzado HER2 negativo"
+ ],
+ "New tablet for advanced hormone-sensitive breast cancer": [
+  "激素敏感型晚期乳腺癌新药片",
+  "激素敏感型晚期乳癌新藥片",
+  "Nuevo comprimido para cáncer de mama avanzado hormonosensible"
+ ],
+ "First test of a new medicine for advanced cancer": [
+  "晚期癌症新药首次试验",
+  "晚期癌症新藥首次試驗",
+  "Primer ensayo de un fármaco para cáncer avanzado"
+ ],
+ "Imaging study for advanced triple-negative breast cancer": [
+  "晚期三阴性乳腺癌影像研究",
+  "晚期三陰性乳癌影像研究",
+  "Imágenes en cáncer de mama triple negativo avanzado"
+ ],
+ "Virus treatment for advanced cancer": [
+  "晚期癌症病毒疗法",
+  "晚期癌症病毒療法",
+  "Terapia con virus para cáncer avanzado"
+ ],
+ "Scan and radiation treatment for advanced cancer": [
+  "晚期癌症影像检查和放疗",
+  "晚期癌症影像檢查和放療",
+  "Prueba de imagen y radioterapia para cáncer avanzado"
+ ],
+ "Safety of a new medicine for advanced cancer": [
+  "晚期癌症新药安全性",
+  "晚期癌症新藥安全性",
+  "Seguridad de un nuevo fármaco para cáncer avanzado"
+ ],
+ "New medicine for advanced or returning breast cancer": [
+  "晚期或复发性乳腺癌新药",
+  "晚期或復發性乳癌新藥",
+  "Nuevo fármaco para cáncer de mama avanzado o recurrente"
+ ],
+ "New scan for advanced cancer": [
+  "晚期癌症新影像检查",
+  "晚期癌症新影像檢查",
+  "Nueva prueba de imagen para cáncer avanzado"
+ ],
+ "Donor cell treatment for advanced cancer": [
+  "晚期癌症供体细胞疗法",
+  "晚期癌症供體細胞療法",
+  "Terapia con células de donante para cáncer avanzado"
+ ],
+ "Targeted radiation for advanced cancer": [
+  "晚期癌症靶向放疗",
+  "晚期癌症靶向放療",
+  "Radioterapia dirigida para cáncer avanzado"
+ ],
+ "Two new scans for advanced breast cancer": [
+  "晚期乳腺癌的两种新影像检查",
+  "晚期乳癌的兩種新影像檢查",
+  "Dos nuevas pruebas de imagen para cáncer de mama avanzado"
+ ],
+ "Tumour movement during radiation": [
+  "放疗期间肿瘤的移动",
+  "放療期間腫瘤的移動",
+  "Movimiento del tumor durante la radioterapia"
+ ],
+ "New medicine by drip with hormone therapy for advanced cancer": [
+  "新药静脉滴注联合内分泌治疗晚期癌症",
+  "新藥靜脈滴注聯合內分泌治療晚期癌症",
+  "Nuevo fármaco por infusión con hormonoterapia para cáncer avanzado"
+ ],
+ "You may be able to have follow-ups from home.": [
+  "你或许可以在家接受随访。",
+  "你或許可以在家接受隨訪。",
+  "Tal vez puedas hacer el seguimiento desde casa."
+ ],
+ "Guided quiz": [
+  "引导问卷",
+  "引導問卷",
+  "Cuestionario"
+ ],
+ "Translation pending clinical review": [
+  "译文待临床审核",
+  "譯文待臨床審核",
+  "Traducción pendiente de revisión clínica"
+ ],
+ "Skip to content": [
+  "跳至正文",
+  "跳至正文",
+  "Saltar al contenido"
+ ],
+ "Sorry": [
+  "抱歉",
+  "抱歉",
+  "Lo sentimos"
+ ],
+ "We couldn't connect. Check your internet and try again.": [
+  "无法连接，请检查网络后重试。",
+  "無法連接，請檢查網絡後重試。",
+  "No se pudo conectar. Comprueba tu conexión e inténtalo de nuevo."
+ ],
+ "Latest": [
+  "最新",
+  "最新",
+  "Recientes"
+ ],
+ "New conversation": [
+  "发起讨论",
+  "發起討論",
+  "Nueva conversación"
+ ],
+ "New post": [
+  "发帖",
+  "發帖",
+  "Nueva publicación"
+ ],
+ "Replies": [
+  "回复",
+  "回復",
+  "Respuestas"
+ ],
+ "Reply": [
+  "回复",
+  "回復",
+  "Responder"
+ ],
+ "Home": [
+  "首页",
+  "首頁",
+  "Inicio"
+ ],
+ "Join": [
+  "加入",
+  "加入",
+  "Unirse"
+ ],
+ "Inbox": [
+  "收件箱",
+  "收件箱",
+  "Bandeja de entrada"
+ ],
+ "Sign out": [
+  "退出",
+  "退出",
+  "Cerrar sesión"
+ ],
+ "Search conversations": [
+  "搜索讨论",
+  "搜索討論",
+  "Buscar conversaciones"
+ ],
+ "Menu": [
+  "菜单",
+  "菜單",
+  "Menú"
+ ],
+ "Posts are shared by the community and aren't medical advice.": [
+  "社区帖子不构成医疗建议。",
+  "社區帖子不構成醫療建議。",
+  "Las publicaciones de la comunidad no son consejos médicos."
+ ],
+ "Need to talk to someone now?": [
+  "现在需要找人聊聊吗？",
+  "現在需要找人聊聊嗎？",
+  "¿Necesitas hablar con alguien ahora?"
+ ],
+ "Emergency": [
+  "紧急情况",
+  "緊急情況",
+  "Emergencias"
+ ],
+ "Lifeline, any time": [
+  "Lifeline 全天服务",
+  "Lifeline 全天服務",
+  "Lifeline, a cualquier hora"
+ ],
+ "BCNA helpline, opening hours": [
+  "BCNA 热线服务时间",
+  "BCNA 熱線服務時間",
+  "Horario de atención de BCNA"
+ ],
+ "Cancer Council, opening hours": [
+  "癌症协会服务时间",
+  "癌症協會服務時間",
+  "Horario de Cancer Council"
+ ],
+ "Breast cancer clinical trials in Australia": [
+  "澳大利亚乳腺癌临床试验",
+  "澳大利亞乳癌臨床試驗",
+  "Ensayos clínicos de cáncer de mama en Australia"
+ ],
+ "Breast cancer trials in Australia": [
+  "澳大利亚乳腺癌试验",
+  "澳大利亞乳癌試驗",
+  "Ensayos de cáncer de mama en Australia"
+ ],
+ "View all studies": [
+  "查看全部研究",
+  "查看全部研究",
+  "Ver todos los estudios"
+ ],
+ "See all studies": [
+  "查看全部研究",
+  "查看全部研究",
+  "Ver todos los estudios"
+ ],
+ "Show more": [
+  "显示更多",
+  "顯示更多",
+  "Mostrar más"
+ ],
+ "Open trial finder": [
+  "打开试验查询",
+  "打開試驗查詢",
+  "Abrir buscador"
+ ],
+ "Start again": [
+  "重新开始",
+  "重新開始",
+  "Empezar de nuevo"
+ ],
+ "Study summary": [
+  "研究摘要",
+  "研究摘要",
+  "Resumen del estudio"
+ ],
+ "View in English": [
+  "查看英文原文",
+  "查看英文原文",
+  "Ver en inglés"
+ ],
+ "Compare": [
+  "比较",
+  "比較",
+  "Comparar"
+ ],
+ "Study": [
+  "研究",
+  "研究",
+  "Estudio"
+ ],
+ "Anywhere": [
+  "不限距离",
+  "不限距離",
+  "Cualquier distancia"
+ ],
+ "Your postcode stays on this device": [
+  "邮编仅保存在此设备上",
+  "郵編僅保存在此設備上",
+  "El código postal se queda en este dispositivo"
+ ],
+ "Cancel": [
+  "取消",
+  "取消",
+  "Cancelar"
+ ],
+ "Done": [
+  "完成",
+  "完成",
+  "Listo"
+ ],
+ "Not sure": [
+  "不确定",
+  "不確定",
+  "No lo sé"
+ ],
+ "Edit answers": [
+  "修改答案",
+  "修改答案",
+  "Editar respuestas"
+ ],
+ "What is it?": [
+  "这是什么？",
+  "這是甚麼？",
+  "¿Qué es?"
+ ],
+ "Some treatments depend on your HER2 result.": [
+  "有些疗法取决于你的 HER2 结果。",
+  "有些療法取決於你的 HER2 結果。",
+  "Algunos tratamientos dependen del resultado de HER2."
+ ],
+ "Study sites": [
+  "研究地点",
+  "研究地點",
+  "Centros"
+ ],
+ "Personal details": [
+  "个人信息",
+  "個人信息",
+  "Datos personales"
+ ],
+ "Treatment history": [
+  "治疗史",
+  "治療史",
+  "Historial de tratamiento"
+ ],
+ "Health questions": [
+  "健康问题",
+  "健康問題",
+  "Preguntas de salud"
+ ],
+ "Next step": [
+  "下一步",
+  "下一步",
+  "Siguiente paso"
+ ],
+ "Mark when done": [
+  "完成后勾选",
+  "完成後勾選",
+  "Marcar al terminar"
+ ],
+ "Save this trial": [
+  "收藏此试验",
+  "收藏此試驗",
+  "Guardar este ensayo"
+ ],
+ "Share with your cancer doctor": [
+  "分享给肿瘤科医生",
+  "分享給腫瘤科醫生",
+  "Compartir con tu oncólogo"
+ ],
+ "Copy link": [
+  "复制链接",
+  "複製鏈接",
+  "Copiar enlace"
+ ],
+ "Download PDF": [
+  "下载 PDF",
+  "下載 PDF",
+  "Descargar PDF"
+ ],
+ "Ask if you need a referral": [
+  "询问是否需要转诊",
+  "詢問是否需要轉診",
+  "Preguntar si necesitas una derivación"
+ ],
+ "Early invasive or Locally advanced": [
+  "早期浸润性或局部晚期",
+  "早期浸潤性或局部晚期",
+  "Invasivo temprano o localmente avanzado"
+ ],
+ "No previous treatment for this diagnosis": [
+  "本次确诊后尚未接受治疗",
+  "本次確診後尚未接受治療",
+  "Sin tratamiento previo para este diagnóstico"
+ ],
+ "ECOG 0 or 1": [
+  "ECOG 0 或 1",
+  "ECOG 0 或 1",
+  "ECOG 0 o 1"
+ ],
+ "Find a study by postcode, state or type of research.": [
+  "按邮编、州或研究类型查找研究。",
+  "按郵編、州或研究類型查找研究。",
+  "Busca por código postal, estado o tipo de investigación."
+ ],
+ "Search by postcode": [
+  "按邮编搜索",
+  "按郵編搜索",
+  "Buscar por código postal"
+ ],
+ "Browse all ANZCTR studies and past registrations": [
+  "浏览所有 ANZCTR 研究及以往登记",
+  "瀏覽所有 ANZCTR 研究及以往登記",
+  "Ver estudios e inscripciones anteriores de ANZCTR"
+ ],
+ "Browse by state": [
+  "按州浏览",
+  "按州瀏覽",
+  "Ver por estado"
+ ],
+ "New South Wales": [
+  "新南威尔士州",
+  "新南威爾士州",
+  "Nueva Gales del Sur"
+ ],
+ "Western Australia": [
+  "西澳大利亚州",
+  "西澳大利亞州",
+  "Australia Occidental"
+ ],
+ "South Australia": [
+  "南澳大利亚州",
+  "南澳大利亞州",
+  "Australia Meridional"
+ ],
+ "Queensland": [
+  "昆士兰州",
+  "昆士蘭州",
+  "Queensland"
+ ],
+ "Victoria": [
+  "维多利亚州",
+  "維多利亞州",
+  "Victoria"
+ ],
+ "Tasmania": [
+  "塔斯马尼亚州",
+  "塔斯馬尼亞州",
+  "Tasmania"
+ ],
+ "Australian Capital Territory": [
+  "澳大利亚首都领地",
+  "澳大利亞首都領地",
+  "Territorio de la Capital Australiana"
+ ],
+ "Northern Territory": [
+  "北领地",
+  "北領地",
+  "Territorio del Norte"
+ ],
+ "Studies may be for different stages. If you’re unsure, choose “I’m not sure”.": [
+  "不同研究针对的分期可能不同。如不清楚，请选“不确定”。",
+  "不同研究針對的分期可能不同。如不清楚，請選“不確定”。",
+  "Los estudios pueden ser para estadios distintos. Si tienes dudas, elige «No lo sé»."
+ ],
+ "Some studies test medicines that target oestrogen or progesterone receptors.": [
+  "部分研究测试针对雌激素或孕激素受体的药物。",
+  "部分研究測試針對雌激素或孕激素受體的藥物。",
+  "Algunos estudios prueban medicamentos dirigidos a los receptores de estrógeno o progesterona."
+ ],
+ "Check the stage in your cancer doctor’s letter or cancer summary. Ask your team if the cancer has changed since diagnosis.": [
+  "请查看肿瘤科医生的信或病情摘要中的分期。确诊后病情是否变化，请咨询医疗团队。",
+  "請查看腫瘤科醫生的信或病情摘要中的分期。確診後病情是否變化，請咨詢醫療團隊。",
+  "Consulta el estadio en la carta de oncología o el resumen clínico. Pregunta si ha cambiado desde el diagnóstico."
+ ],
+ "Look for HER2 in your lab report (pathology). If it says 2+ or “equivocal”, ask your team for the final result.": [
+  "请在病理报告中查找 HER2。若结果为 2+ 或“不明确”，请向医疗团队确认最终结果。",
+  "請在病理報告中查找 HER2。若結果為 2+ 或“不明確”，請向醫療團隊確認最終結果。",
+  "Busca HER2 en tu informe de patología. Si dice 2+ o «equívoco», consulta el resultado final con tu equipo."
+ ],
+ "Look for ER (oestrogen) and PR (progesterone) in your breast pathology report.": [
+  "请在乳腺病理报告中查找 ER（雌激素受体）和 PR（孕激素受体）。",
+  "請在乳腺病理報告中查找 ER（雌激素受體）和 PR（孕激素受體）。",
+  "Busca ER (estrógeno) y PR (progesterona) en el informe de patología mamaria."
+ ],
+ "Your postcode helps us show the nearest trials first.": [
+  "邮编有助于优先显示就近试验。",
+  "郵編有助於優先顯示就近試驗。",
+  "El código postal permite mostrar primero los ensayos cercanos."
+ ],
+ "Use the postcode you would travel from.": [
+  "请填写出发地的邮编。",
+  "請填寫出發地的郵編。",
+  "Usa el código postal de tu lugar de partida."
+ ],
+ "Choose the distance you feel comfortable travelling for visits.": [
+  "请选择你愿意为看诊出行的距离。",
+  "請選擇你願意為看診出行的距離。",
+  "Elige la distancia que te resulte cómoda para las visitas."
+ ],
+ "We estimate distance in a straight line. Driving may take you further.": [
+  "距离按直线估算，实际行车距离可能更远。",
+  "距離按直線估算，實際行車距離可能更遠。",
+  "La distancia se calcula en línea recta. Por carretera puede ser mayor."
+ ],
+ "Postcode 2000 · Within 25 km": [
+  "邮编 2000 · 25 公里以内",
+  "郵編 2000 · 25 公里以內",
+  "Código postal 2000 · Hasta 25 km"
+ ],
+ "Answer what you know. Only the study team can confirm if you can join.": [
+  "回答你知道的问题。只有研究团队能确认你是否可以参加。",
+  "回答你知道的問題。只有研究團隊能確認你是否可以參加。",
+  "Responde lo que sepas. Solo el equipo puede confirmar si puedes participar."
+ ],
+ "Saving a study doesn’t enrol you.": [
+  "收藏研究不代表报名参加。",
+  "收藏研究不代表報名參加。",
+  "Guardar un estudio no te inscribe."
+ ],
+ "ClinicalTrials.gov snapshot": [
+  "ClinicalTrials.gov 记录",
+  "ClinicalTrials.gov 記錄",
+  "Registro de ClinicalTrials.gov"
+ ],
+ "Updated": [
+  "更新于",
+  "更新於",
+  "Actualizado"
+ ],
+ "Full study details": [
+  "研究详情",
+  "研究詳情",
+  "Detalles del estudio"
+ ],
+ "Breast cancer trials": [
+  "乳腺癌试验",
+  "乳癌試驗",
+  "Ensayos de cáncer de mama"
+ ],
+ "Postcode or suburb": [
+  "邮编或地区",
+  "郵編或地區",
+  "Código postal o localidad"
+ ],
+ "Clear all": [
+  "全部清除",
+  "全部清除",
+  "Borrar todo"
+ ],
+ "Apply filters": [
+  "应用筛选",
+  "應用篩選",
+  "Aplicar filtros"
+ ],
+ "See results": [
+  "查看结果",
+  "查看結果",
+  "Ver resultados"
+ ],
+ "Save changes": [
+  "保存更改",
+  "保存更改",
+  "Guardar cambios"
+ ],
+ "Email": [
+  "电子邮箱",
+  "電子郵箱",
+  "Correo electrónico"
+ ],
+ "Email address": [
+  "电子邮箱",
+  "電子郵箱",
+  "Correo electrónico"
+ ],
+ "Create account": [
+  "创建账号",
+  "創建賬號",
+  "Crear cuenta"
+ ],
+ "Password": [
+  "密码",
+  "密碼",
+  "Contraseña"
+ ],
+ "Forgot password?": [
+  "忘记密码？",
+  "忘記密碼？",
+  "¿Olvidaste la contraseña?"
+ ],
+ "Support": [
+  "支持",
+  "支持",
+  "Apoyo"
+ ],
+ "Welcome": [
+  "欢迎",
+  "歡迎",
+  "Bienvenida"
+ ],
+ "All conversations": [
+  "全部讨论",
+  "全部討論",
+  "Todas las conversaciones"
+ ],
+ "Start a conversation": [
+  "发起讨论",
+  "發起討論",
+  "Iniciar una conversación"
+ ],
+ "Topics": [
+  "话题",
+  "話題",
+  "Temas"
+ ],
+ "Recent": [
+  "最近",
+  "最近",
+  "Recientes"
+ ],
+ "Popular": [
+  "热门",
+  "熱門",
+  "Populares"
+ ],
+ "Unanswered questions": [
+  "待回答的问题",
+  "待回答的問題",
+  "Preguntas sin responder"
+ ],
+ "Read more": [
+  "阅读更多",
+  "閱讀更多",
+  "Leer más"
+ ],
+ "Load more": [
+  "加载更多",
+  "加載更多",
+  "Cargar más"
+ ],
+ "Log in": [
+  "登录",
+  "登錄",
+  "Iniciar sesión"
+ ],
+ "Join the conversation": [
+  "参与讨论",
+  "參與討論",
+  "Participar en la conversación"
+ ],
+ "Community guidelines": [
+  "社区准则",
+  "社區准則",
+  "Normas de la comunidad"
+ ],
+ "Breast cancer forum": [
+  "乳腺癌论坛",
+  "乳癌論壇",
+  "Foro de cáncer de mama"
+ ],
+ "Join the community": [
+  "加入社区",
+  "加入社區",
+  "Unirse a la comunidad"
+ ],
+ "Welcome to the": [
+  "欢迎来到",
+  "歡迎來到",
+  "Te damos la bienvenida a"
+ ],
+ "Eva community": [
+  "Eva 社区",
+  "Eva 社區",
+  "la comunidad Eva"
+ ],
+ "A place to talk about breast cancer, share experiences or just read at your own pace.": [
+  "在这里聊聊乳腺癌、分享经历，或按自己的节奏阅读。",
+  "在這裡聊聊乳癌、分享經歷，或按自己的節奏閱讀。",
+  "Un espacio para hablar del cáncer de mama, compartir experiencias o leer a tu ritmo."
+ ],
+ "Browse posts": [
+  "浏览帖子",
+  "瀏覽帖子",
+  "Ver publicaciones"
+ ],
+ "Ask a question": [
+  "提问",
+  "提問",
+  "Hacer una pregunta"
+ ],
+ "View discussions": [
+  "查看讨论",
+  "查看討論",
+  "Ver conversaciones"
+ ],
+ "Loading discussions…": [
+  "正在加载讨论…",
+  "正在加載討論…",
+  "Cargando conversaciones…"
+ ],
+ "Start the first conversation": [
+  "发起首次讨论",
+  "發起首次討論",
+  "Iniciar la primera conversación"
+ ],
+ "Money, travel and daily life": [
+  "经济、出行与日常生活",
+  "經濟、出行與日常生活",
+  "Dinero, viajes y vida cotidiana"
+ ],
+ "Posts are shared by the community and aren’t medical advice.": [
+  "社区帖子不构成医疗建议。",
+  "社區帖子不構成醫療建議。",
+  "Las publicaciones de la comunidad no son consejos médicos."
+ ],
+ "Search the community": [
+  "搜索社区",
+  "搜索社區",
+  "Buscar en la comunidad"
+ ],
+ "View locations": [
+  "查看地点",
+  "查看地點",
+  "Ver centros"
+ ],
+ "Australian locations": [
+  "澳大利亚研究地点",
+  "澳大利亞研究地點",
+  "Centros en Australia"
+ ],
+ "The study team makes the final decision.": [
+  "研究团队作最终决定。",
+  "研究團隊作最終決定。",
+  "El equipo del estudio toma la decisión final."
+ ],
+ "Ask your cancer doctor": [
+  "咨询你的肿瘤科医生",
+  "咨詢你的腫瘤科醫生",
+  "Preguntas para tu oncólogo"
+ ],
+ "Related studies": [
+  "相关研究",
+  "相關研究",
+  "Estudios relacionados"
+ ],
+ "Official study details": [
+  "官方研究详情",
+  "官方研究詳情",
+  "Información oficial del estudio"
+ ],
+ "trial finder": [
+  "试验查询",
+  "試驗查詢",
+  "buscador de ensayos"
+ ],
+ "before travelling.": [
+  "确认后再出行。",
+  "確認後再出行。",
+  "antes de viajar."
+ ],
+ "Study check": [
+  "研究条件核对",
+  "研究條件核對",
+  "Comprobar criterios"
+ ],
+ "Edit answer": [
+  "修改答案",
+  "修改答案",
+  "Editar respuesta"
+ ],
+ "Back to study": [
+  "返回研究",
+  "返回研究",
+  "Volver al estudio"
+ ],
+ "Only the study team can say if you can join.": [
+  "只有研究团队能确认你能否参加。",
+  "只有研究團隊能確認你能否參加。",
+  "Solo el equipo puede confirmar si puedes participar."
+ ],
+ "Read the full study rules": [
+  "阅读全部研究条件",
+  "閱讀全部研究條件",
+  "Leer todos los criterios"
+ ],
+ "Your answer updates all studies.": [
+  "你的回答会更新所有研究。",
+  "你的回答會更新所有研究。",
+  "Tu respuesta actualiza todos los estudios."
+ ],
+ "Skip to trials": [
+  "跳至试验",
+  "跳至試驗",
+  "Ir a los ensayos"
+ ],
+ "Study requires": [
+  "研究要求",
+  "研究要求",
+  "El estudio requiere"
+ ],
+ "Search by treatment, hospital, suburb or trial ID": [
+  "按治疗、医院、地区或试验编号搜索",
+  "按治療、醫院、地區或試驗編號搜索",
+  "Buscar por tratamiento, hospital, localidad o código de ensayo"
+ ],
+ "Did you have breast-conserving surgery (a lumpectomy) for this cancer?": [
+  "你是否为本次癌症做过保乳手术（肿块切除术）？",
+  "你是否為本次癌症做過保乳手術（腫塊切除術）？",
+  "¿Te hicieron cirugía conservadora (tumorectomía) por este cáncer?"
+ ],
+ "Before treatment, did your team say the lymph nodes under your arm were clear of cancer at diagnosis?": [
+  "治疗前，医生是否说确诊时腋窝淋巴结没有癌细胞？",
+  "治療前，醫生是否說確診時腋窩淋巴結沒有癌細胞？",
+  "Antes del tratamiento, ¿te dijeron que los ganglios de la axila estaban libres de cáncer en el diagnóstico?"
+ ],
+ "Have you tested positive for a harmful BRCA1 or BRCA2 change?": [
+  "是否检测出有害的 BRCA1 或 BRCA2 变异？",
+  "是否檢測出有害的 BRCA1 或 BRCA2 變異？",
+  "¿Has tenido un resultado positivo para una alteración perjudicial en BRCA1 o BRCA2?"
+ ],
+ "On your lab report, was the largest tumour measurement 3 cm or less?": [
+  "报告中肿瘤的最大尺寸是否为 3 厘米或更小？",
+  "報告中腫瘤的最大尺寸是否為 3 釐米或更小？",
+  "Según el informe, ¿la medida máxima del tumor era de 3 cm o menos?"
+ ],
+ "Have you taken cancer medicines for inoperable locally advanced or metastatic breast cancer? Leave out treatment for early disease.": [
+  "你是否因无法手术的局部晚期或转移性乳腺癌用过抗癌药？不包括早期治疗。",
+  "你是否因無法手術的局部晚期或轉移性乳癌用過抗癌藥？不包括早期治療。",
+  "¿Has tomado fármacos para cáncer de mama localmente avanzado inoperable o metastásico? Excluye el tratamiento en fase temprana."
+ ],
+ "Have you ever had fulvestrant (Faslodex)?": [
+  "你是否用过氟维司群（Faslodex）？",
+  "你是否用過氟維司群（Faslodex）？",
+  "¿Has recibido fulvestrant (Faslodex)?"
+ ],
+ "Have both ovaries been removed or permanently stopped by ovarian ablation?": [
+  "双侧卵巢是否已切除或经消融永久停止功能？",
+  "雙側卵巢是否已切除或經消融永久停止功能？",
+  "¿Te han extirpado ambos ovarios o han dejado de funcionar permanentemente por ablación?"
+ ],
+ "Is your team planning chemotherapy with immunotherapy such as pembrolizumab before surgery?": [
+  "医生是否计划在手术前采用化疗联合免疫治疗（如帕博利珠单抗）？",
+  "醫生是否計劃在手術前採用化療聯合免疫治療（如帕博利珠單抗）？",
+  "¿Se prevé quimioterapia con inmunoterapia como pembrolizumab antes de la cirugía?"
+ ],
+ "Did your doctor diagnose this cancer as inflammatory breast cancer?": [
+  "医生是否将此次癌症诊断为炎性乳腺癌？",
+  "醫生是否將此次癌症診斷為炎性乳癌？",
+  "¿Te diagnosticaron cáncer de mama inflamatorio?"
+ ],
+ "Search results": [
+  "搜索结果",
+  "搜索結果",
+  "Resultados de búsqueda"
+ ],
+ "Breast cancer clinical trials near you in Australia": [
+  "查找澳大利亚附近的乳腺癌临床试验",
+  "查找澳大利亞附近的乳癌臨床試驗",
+  "Ensayos de cáncer de mama cerca de ti en Australia"
+ ],
+ "View study details": [
+  "查看研究详情",
+  "查看研究詳情",
+  "Ver detalles del estudio"
+ ],
+ "Study team": [
+  "研究团队",
+  "研究團隊",
+  "Equipo del estudio"
+ ],
+ "Read the guide": [
+  "阅读指南",
+  "閱讀指南",
+  "Leer la guía"
+ ],
+ "Compare trials": [
+  "比较试验",
+  "比較試驗",
+  "Comparar ensayos"
+ ],
+ "Visit the forum": [
+  "前往论坛",
+  "前往論壇",
+  "Ir al foro"
+ ],
+ "Save trial": [
+  "收藏试验",
+  "收藏試驗",
+  "Guardar ensayo"
+ ],
+ "Help and support": [
+  "帮助与支持",
+  "幫助與支持",
+  "Ayuda y apoyo"
+ ],
+ "Travel costs": [
+  "出行费用",
+  "出行費用",
+  "Gastos de viaje"
+ ],
+ "Appointment questions": [
+  "就诊问题",
+  "就診問題",
+  "Preguntas para la consulta"
+ ],
+ "Pathology reports": [
+  "病理报告",
+  "病理報告",
+  "Informes de patología"
+ ],
+ "Care teams": [
+  "医疗团队",
+  "醫療團隊",
+  "Equipos médicos"
+ ],
+ "Support services": [
+  "支持服务",
+  "支持服務",
+  "Servicios de apoyo"
+ ],
+ "Free breast screening": [
+  "免费乳腺筛查",
+  "免費乳腺篩查",
+  "Cribado mamario gratuito"
+ ],
+ "After drug treatment before surgery, did surgery find invasive cancer left in your breast or nearby lymph nodes?": [
+  "术前药物治疗后，手术时是否发现乳房或附近淋巴结仍有浸润性癌？",
+  "術前藥物治療後，手術時是否發現乳房或附近淋巴結仍有浸潤性癌？",
+  "Tras el tratamiento farmacológico preoperatorio, ¿se encontró cáncer invasivo residual en la mama o los ganglios cercanos durante la cirugía?"
+ ],
+ "Have you taken a CDK4/6 inhibitor such as ribociclib, palbociclib or abemaciclib for breast cancer?": [
+  "你用过瑞波西利、哌柏西利或阿贝西利等 CDK4/6 抑制剂治疗乳腺癌吗？",
+  "你用過瑞波西利、哌柏西利或阿貝西利等 CDK4/6 抑制劑治療乳癌嗎？",
+  "¿Has tomado inhibidores de CDK4/6 como ribociclib, palbociclib o abemaciclib para el cáncer de mama?"
+ ],
+ "Have you had a drug specifically targeting CDK2? Standard CDK4/6 medicines such as ribociclib do not count.": [
+  "用过专门针对 CDK2 的药物吗？瑞波西利等常规 CDK4/6 药物不算。",
+  "用過專門針對 CDK2 的藥物嗎？瑞波西利等常規 CDK4/6 藥物不算。",
+  "¿Has recibido un fármaco específico contra CDK2? No cuentes los inhibidores habituales de CDK4/6 como ribociclib."
+ ],
+ "Have you been diagnosed with type 1 diabetes?": [
+  "你确诊过 1 型糖尿病吗？",
+  "你確診過 1 型糖尿病嗎？",
+  "¿Te han diagnosticado diabetes tipo 1?"
+ ],
+ "After chemotherapy, did your team find cancer cells in a sentinel lymph node under your arm?": [
+  "化疗后，医生是否在腋窝前哨淋巴结中发现癌细胞？",
+  "化療後，醫生是否在腋窩前哨淋巴結中發現癌細胞？",
+  "Tras la quimioterapia, ¿encontraron células cancerosas en un ganglio centinela de la axila?"
+ ],
+ "Before this diagnosis, did you have surgery for cancer in the same breast in the past 10 years?": [
+  "本次确诊前的十年内，你是否因癌症在同一侧乳房做过手术？",
+  "本次確診前的十年內，你是否因癌症在同一側乳房做過手術？",
+  "En los diez años previos a este diagnóstico, ¿te operaron por cáncer en la misma mama?"
+ ],
+ "Has this cancer spread to the brain, spinal cord or the membranes around them, even if already treated?": [
+  "此次癌症是否扩散到脑、脊髓或其周围的膜？即使已治疗也算。",
+  "此次癌症是否擴散到腦、脊髓或其周圍的膜？即使已治療也算。",
+  "¿Se ha extendido este cáncer al cerebro, la médula espinal o las membranas que los rodean, aunque ya se haya tratado?"
+ ],
+ "Have you had HER2-targeted treatment for advanced breast cancer?": [
+  "你是否因晚期乳腺癌接受过 HER2 靶向治疗？",
+  "你是否因晚期乳癌接受過 HER2 靶向治療？",
+  "¿Has recibido terapia anti-HER2 para cáncer de mama avanzado?"
+ ],
+ "Has your doctor diagnosed chronic liver disease?": [
+  "医生是否诊断你患有慢性肝病？",
+  "醫生是否診斷你患有慢性肝病？",
+  "¿Te han diagnosticado enfermedad hepática crónica?"
+ ],
+ "Did your team say they can measure at least one tumour on scans using the study’s rules (RECIST)?": [
+  "医生是否说按研究标准（RECIST）能在影像上测量至少一个肿瘤？",
+  "醫生是否說按研究標準（RECIST）能在影像上測量至少一個腫瘤？",
+  "¿Te han dicho que se puede medir al menos un tumor en las imágenes según los criterios del estudio (RECIST)?"
+ ],
+ "Did your doctor say your PD-L1 result makes standard PD-1 or PD-L1 immunotherapy with chemotherapy unsuitable?": [
+  "医生是否说根据 PD-L1 结果，你不适合标准的 PD-1 或 PD-L1 免疫治疗联合化疗？",
+  "醫生是否說根據 PD-L1 結果，你不適合標準的 PD-1 或 PD-L1 免疫治療聯合化療？",
+  "¿Te ha dicho el médico que el resultado de PD-L1 hace inadecuada la inmunoterapia estándar anti-PD-1 o anti-PD-L1 con quimioterapia?"
+ ],
+ "Has your team confirmed that you currently have active brain metastases? Stable, treated disease is different.": [
+  "医疗团队是否确认你目前有活动性脑转移？已治疗且稳定的情况有所不同。",
+  "醫療團隊是否確認你目前有活動性腦轉移？已治療且穩定的情況有所不同。",
+  "¿Ha confirmado tu equipo que tienes metástasis cerebrales activas? Las tratadas y estables son diferentes."
+ ],
+ "Did your cancer grow on trastuzumab deruxtecan (Enhertu), or did you have to stop it because of side effects?": [
+  "使用德曲妥珠单抗（Enhertu）期间肿瘤是否进展，或你是否因副作用必须停药？",
+  "使用德曲妥珠單抗（Enhertu）期間腫瘤是否進展，或你是否因副作用必須停藥？",
+  "¿Progresó el cáncer durante el tratamiento con trastuzumab deruxtecán (Enhertu) o tuviste que suspenderlo por efectos secundarios?"
+ ],
+ "Are you currently pregnant or breastfeeding? Choose No if this does not apply to you.": [
+  "你现在是否怀孕或在哺乳？如不适用请选择“否”。",
+  "你現在是否懷孕或在哺乳？如不適用請選擇“否”。",
+  "¿Estás embarazada o en periodo de lactancia? Elige «No» si no corresponde."
+ ],
+ "Has your doctor called this metaplastic breast cancer? This is a tumour type, different from metastatic cancer.": [
+  "医生说这是化生性乳腺癌吗？这是一种肿瘤类型，与转移性癌症不同。",
+  "醫生說這是化生性乳癌嗎？這是一種腫瘤類型，與轉移性癌症不同。",
+  "¿Te han diagnosticado cáncer de mama metaplásico? Es un tipo de tumor distinto del cáncer metastásico."
+ ],
+ "Did a tissue test detect a change in PIK3CA, AKT1 or PTEN?": [
+  "组织检测是否发现 PIK3CA、AKT1 或 PTEN 变异？",
+  "組織檢測是否發現 PIK3CA、AKT1 或 PTEN 變異？",
+  "¿Se detectó alguna alteración de PIK3CA, AKT1 o PTEN en una muestra de tejido?"
+ ],
+ "Have you had chemotherapy for breast cancer that could not be removed or had spread to distant organs?": [
+  "你是否因无法切除或已扩散到远处器官的乳腺癌接受过化疗？",
+  "你是否因無法切除或已擴散到遠處器官的乳癌接受過化療？",
+  "¿Has recibido quimioterapia por cáncer de mama inoperable o extendido a órganos distantes?"
+ ],
+ "Have you ever taken a BCL-2 inhibitor such as venetoclax?": [
+  "你用过维奈克拉等 BCL-2 抑制剂吗？",
+  "你用過維奈克拉等 BCL-2 抑制劑嗎？",
+  "¿Has tomado algún inhibidor de BCL-2 como venetoclax?"
+ ],
+ "Did your team use the KEYNOTE-522 treatment plan with pembrolizumab and chemotherapy before surgery?": [
+  "术前是否使用了 KEYNOTE-522 方案，包括帕博利珠单抗和化疗？",
+  "術前是否使用了 KEYNOTE-522 方案，包括帕博利珠單抗和化療？",
+  "¿Se usó antes de la cirugía el esquema KEYNOTE-522 con pembrolizumab y quimioterapia?"
+ ],
+ "Have you already started cancer treatment for this diagnosis, including radiation?": [
+  "你是否已开始针对本次确诊的癌症进行治疗，包括放疗？",
+  "你是否已開始針對本次確診的癌症進行治療，包括放療？",
+  "¿Has iniciado algún tratamiento para este cáncer, incluida la radioterapia?"
+ ],
+ "Has a doctor ever found cancer in the lining around your brain or spinal cord (leptomeningeal disease)?": [
+  "医生是否曾在脑或脊髓周围的膜上发现癌症（软脑膜病变）？",
+  "醫生是否曾在腦或脊髓周圍的膜上發現癌症（軟腦膜病變）？",
+  "¿Te han detectado cáncer en las membranas que rodean el cerebro o la médula espinal (enfermedad leptomeníngea)?"
+ ],
+ "Have you had non-infectious lung inflammation (ILD or pneumonitis) that required steroids?": [
+  "你是否曾因非感染性肺部炎症（间质性肺病或肺炎）需要使用类固醇？",
+  "你是否曾因非感染性肺部炎症（間質性肺病或肺炎）需要使用類固醇？",
+  "¿Has tenido inflamación pulmonar no infecciosa (enfermedad intersticial o neumonitis) que requiriera corticoides?"
+ ],
+ "Did genetic testing confirm an inherited harmful change in BRCA1, BRCA2 or PALB2?": [
+  "基因检测是否确认你有遗传性的 BRCA1、BRCA2 或 PALB2 有害变异？",
+  "基因檢測是否確認你有遺傳性的 BRCA1、BRCA2 或 PALB2 有害變異？",
+  "¿Confirmaron las pruebas genéticas una alteración hereditaria perjudicial de BRCA1, BRCA2 o PALB2?"
+ ],
+ "Have you ever been diagnosed with myelodysplastic syndrome (MDS) or acute myeloid leukaemia (AML)?": [
+  "你是否曾确诊骨髓增生异常综合征（MDS）或急性髓系白血病（AML）？",
+  "你是否曾確診骨髓增生異常綜合徵（MDS）或急性髓系白血病（AML）？",
+  "¿Te han diagnosticado síndrome mielodisplásico (SMD) o leucemia mieloide aguda (LMA)?"
+ ],
+ "Did your cancer grow while you were taking an aromatase inhibitor together with palbociclib or ribociclib?": [
+  "使用芳香化酶抑制剂联合哌柏西利或瑞波西利期间，癌症是否进展？",
+  "使用芳香化酶抑制劑聯合哌柏西利或瑞波西利期間，癌症是否進展？",
+  "¿Progresó el cáncer mientras tomabas un inhibidor de la aromatasa con palbociclib o ribociclib?"
+ ],
+ "Has your team diagnosed grade 3 or 4 interstitial lung disease during previous treatment?": [
+  "既往治疗期间，医生是否诊断过 3 级或 4 级间质性肺病？",
+  "既往治療期間，醫生是否診斷過 3 級或 4 級間質性肺病？",
+  "¿Te diagnosticaron enfermedad pulmonar intersticial de grado 3 o 4 durante un tratamiento previo?"
+ ],
+ "Have you previously received a TROP-2 antibody-drug conjugate such as sacituzumab govitecan (Trodelvy)?": [
+  "曾使用 TROP-2 抗体偶联药物，如戈沙妥珠单抗（Trodelvy）吗？",
+  "曾使用 TROP-2 抗體偶聯藥物，如戈沙妥珠單抗（Trodelvy）嗎？",
+  "¿Has recibido un conjugado anticuerpo-fármaco contra TROP-2 como sacituzumab govitecán (Trodelvy)?"
+ ],
+ "Has your doctor said you cannot safely have a breast MRI?": [
+  "医生是否说你无法安全接受乳腺磁共振检查？",
+  "醫生是否說你無法安全接受乳腺磁共振檢查？",
+  "¿Te ha dicho el médico que no es seguro hacerte una resonancia mamaria?"
+ ],
+ "Have you had chemotherapy specifically for metastatic breast cancer?": [
+  "你是否专门因转移性乳腺癌接受过化疗？",
+  "你是否專門因轉移性乳癌接受過化療？",
+  "¿Has recibido quimioterapia específicamente para cáncer de mama metastásico?"
+ ],
+ "Have you gone through menopause, had your ovaries removed or started ovarian suppression with a GnRH medicine?": [
+  "你是否已绝经、切除卵巢或开始使用 GnRH 药物抑制卵巢功能？",
+  "你是否已絕經、切除卵巢或開始使用 GnRH 藥物抑制卵巢功能？",
+  "¿Has pasado la menopausia, te han extirpado los ovarios o has iniciado supresión ovárica con un fármaco GnRH?"
+ ],
+ "Has your doctor confirmed the cancer grew during or after your most recent treatment?": [
+  "医生是否确认癌症在最近一次治疗期间或之后进展？",
+  "醫生是否確認癌症在最近一次治療期間或之後進展？",
+  "¿Confirmó el médico que el cáncer progresó durante o después del tratamiento más reciente?"
+ ],
+ "Has your doctor said you can have docetaxel?": [
+  "医生说你可以使用多西他赛吗？",
+  "醫生說你可以使用多西他賽嗎？",
+  "¿Te ha dicho el médico que puedes recibir docetaxel?"
+ ],
+ "Did you finish radiation to this breast more than five years ago?": [
+  "距离这侧乳房完成放疗是否已超过五年？",
+  "距離這側乳房完成放療是否已超過五年？",
+  "¿Terminaste la radioterapia de esta mama hace más de cinco años?"
+ ],
+ "Did your team find cancer in more than one quadrant of the same breast?": [
+  "医疗团队是否在同侧乳房的多个象限发现癌症？",
+  "醫療團隊是否在同側乳房的多個象限發現癌症？",
+  "¿Encontraron cáncer en más de un cuadrante de la misma mama?"
+ ],
+ "Has your surgeon confirmed that breast-conserving surgery is an option for you?": [
+  "外科医生是否确认你可以选择保乳手术？",
+  "外科醫生是否確認你可以選擇保乳手術？",
+  "¿Ha confirmado el cirujano que la cirugía conservadora de mama es una opción para ti?"
+ ],
+ "Are you due to have a lumpectomy or mastectomy under general anaesthetic for a newly suspected or diagnosed breast cancer?": [
+  "是否即将因新近疑似或确诊的乳腺癌在全麻下接受肿块切除术或乳房切除术？",
+  "是否即將因新近疑似或確診的乳癌在全麻下接受腫塊切除術或乳房切除術？",
+  "¿Te van a realizar una tumorectomía o mastectomía bajo anestesia general por una sospecha o diagnóstico reciente de cáncer de mama?"
+ ],
+ "Is your planned breast operation for cancer that has returned in or near the breast?": [
+  "计划中的手术是否针对乳房内或附近复发的癌症？",
+  "計劃中的手術是否針對乳房內或附近復發的癌症？",
+  "¿La operación prevista es por una recaída en la mama o cerca de ella?"
+ ],
+ "Are you willing to have new tumour biopsies before and during treatment?": [
+  "你愿意在治疗前及治疗期间接受新的肿瘤活检吗？",
+  "你願意在治療前及治療期間接受新的腫瘤活檢嗎？",
+  "¿Aceptarías nuevas biopsias del tumor antes y durante el tratamiento?"
+ ],
+ "Has a test confirmed that your breast cancer is Nectin-4 positive?": [
+  "检查是否确认你的乳腺癌为 Nectin-4 阳性？",
+  "檢查是否確認你的乳癌為 Nectin-4 陽性？",
+  "¿Se ha confirmado que tu cáncer de mama es positivo para Nectin-4?"
+ ],
+ "Have you had a skin reaction your care team described as severe skin toxicity?": [
+  "你是否出现过医疗团队称为严重皮肤毒性的皮肤反应？",
+  "你是否出現過醫療團隊稱為嚴重皮膚毒性的皮膚反應？",
+  "¿Has tenido una reacción cutánea que tu equipo calificó de toxicidad cutánea grave?"
+ ],
+ "Did your pathology team classify this cancer as HER2-positive or HER2-low?": [
+  "病理团队是否将此次癌症归为 HER2 阳性或 HER2 低表达？",
+  "病理團隊是否將此次癌症歸為 HER2 陽性或 HER2 低表達？",
+  "¿Clasificó el equipo de patología el cáncer como HER2 positivo o de baja expresión?"
+ ],
+ "Did a tumour test find the specific TP53 change called Y220C?": [
+  "肿瘤检测是否发现称为 Y220C 的特定 TP53 变异？",
+  "腫瘤檢測是否發現稱為 Y220C 的特定 TP53 變異？",
+  "¿Se detectó la alteración específica Y220C de TP53 en el tumor?"
+ ],
+ "Have you previously received an antibody targeting HER3?": [
+  "你以前使用过针对 HER3 的抗体吗？",
+  "你以前使用過針對 HER3 的抗體嗎？",
+  "¿Has recibido antes un anticuerpo contra HER3?"
+ ],
+ "Have you received a KAT6A/B inhibitor in a previous study or treatment?": [
+  "既往研究或治疗中是否使用过 KAT6A/B 抑制剂？",
+  "既往研究或治療中是否使用過 KAT6A/B 抑制劑？",
+  "¿Has recibido un inhibidor de KAT6A/B en un estudio o tratamiento anterior?"
+ ],
+ "Has the team confirmed an anxiety score of 18 or above on the Hamilton Anxiety Scale (HAM-A)?": [
+  "团队是否确认你的汉密尔顿焦虑量表（HAM-A）评分为 18 分或以上？",
+  "團隊是否確認你的漢密爾頓焦慮量表（HAM-A）評分為 18 分或以上？",
+  "¿Ha confirmado tu equipo una puntuación de 18 o más en la escala de ansiedad de Hamilton (HAM-A)?"
+ ],
+ "Have you participated in another clinical trial in the three months before planned enrolment?": [
+  "计划入组前的三个月内是否参加过其他临床试验？",
+  "計劃入組前的三個月內是否參加過其他臨床試驗？",
+  "¿Has participado en otro ensayo clínico en los tres meses anteriores a la fecha de inclusión prevista?"
+ ],
+ "Have you ever been diagnosed with lysosomal acid lipase deficiency (LIPA deficiency)?": [
+  "你是否曾确诊溶酶体酸性脂肪酶缺乏症（LIPA 缺乏症）？",
+  "你是否曾確診溶酶體酸性脂肪酶缺乏症（LIPA 缺乏症）？",
+  "¿Te han diagnosticado deficiencia de lipasa ácida lisosomal (deficiencia de LIPA)?"
+ ],
+ "Have you had repeated infections that your doctor classified as serious?": [
+  "是否反复出现医生认定为严重的感染？",
+  "是否反復出現醫生認定為嚴重的感染？",
+  "¿Has tenido infecciones repetidas que el médico calificó de graves?"
+ ],
+ "Have you ever had a solid organ transplant, such as a liver or kidney transplant?": [
+  "你是否曾接受肝或肾等实体器官移植？",
+  "你是否曾接受肝或腎等實體器官移植？",
+  "¿Has recibido un trasplante de órgano sólido, como hígado o riñón?"
+ ],
+ "Have you had a cancer treatment targeting B7-H3?": [
+  "你是否接受过针对 B7-H3 的抗癌治疗？",
+  "你是否接受過針對 B7-H3 的抗癌治療？",
+  "¿Has recibido tratamiento oncológico dirigido a B7-H3?"
+ ],
+ "Has your team identified a tumour that can be injected directly?": [
+  "医疗团队是否找到可直接注射的肿瘤？",
+  "醫療團隊是否找到可直接注射的腫瘤？",
+  "¿Ha identificado tu equipo un tumor que se pueda inyectar directamente?"
+ ],
+ "Has your doctor said you currently have uncontrolled diabetes?": [
+  "医生说你目前的糖尿病控制不佳吗？",
+  "醫生說你目前的糖尿病控制不佳嗎？",
+  "¿Te ha dicho el médico que actualmente tienes diabetes no controlada?"
+ ],
+ "Have you ever had interstitial lung disease or pneumonitis?": [
+  "你是否曾患间质性肺病或肺部炎症（pneumonitis）？",
+  "你是否曾患間質性肺病或肺部炎症（pneumonitis）？",
+  "¿Has tenido enfermedad pulmonar intersticial o neumonitis?"
+ ],
+ "Are you currently using hormone replacement therapy (HRT)? This is different from hormone treatment for cancer.": [
+  "你目前在使用激素替代疗法（HRT）吗？这与癌症内分泌治疗不同。",
+  "你目前在使用激素替代療法（HRT）嗎？這與癌症內分泌治療不同。",
+  "¿Usas actualmente terapia hormonal sustitutiva? Es distinta de la hormonoterapia para el cáncer."
+ ],
+ "Will you have had major surgery in the 12 weeks before your planned enrolment date?": [
+  "计划入组日期前 12 周内，你是否会有大手术经历？",
+  "計劃入組日期前 12 周內，你是否會有大手術經歷？",
+  "¿Te habrán realizado una cirugía mayor en las 12 semanas anteriores a la inclusión prevista?"
+ ],
+ "Have you had treatment with a virus designed to attack cancer cells (oncolytic virus)?": [
+  "你是否接受过专门攻击癌细胞的病毒（溶瘤病毒）治疗？",
+  "你是否接受過專門攻擊癌細胞的病毒（溶瘤病毒）治療？",
+  "¿Has recibido tratamiento con un virus diseñado para atacar las células cancerosas (virus oncolítico)?"
+ ],
+ "Do you currently weigh at least 35 kg?": [
+  "你目前体重是否至少 35 公斤？",
+  "你目前體重是否至少 35 公斤？",
+  "¿Pesas actualmente al menos 35 kg?"
+ ],
+ "Have you received a radioactive medicine to treat cancer? Do not include diagnostic scans or external radiation.": [
+  "是否接受过放射性药物治疗癌症？不包括诊断扫描或外照射放疗。",
+  "是否接受過放射性藥物治療癌症？不包括診斷掃描或外照射放療。",
+  "¿Has recibido un medicamento radiactivo para tratar el cáncer? Excluye las pruebas diagnósticas y la radioterapia externa."
+ ],
+ "Has your team confirmed a measurable tumour outside the skull on a scan?": [
+  "团队是否通过影像检查确认颅外有可测量的肿瘤？",
+  "團隊是否通過影像檢查確認顱外有可測量的腫瘤？",
+  "¿Ha confirmado tu equipo mediante imágenes un tumor medible fuera del cráneo?"
+ ],
+ "Has your doctor diagnosed current class III or IV heart failure (NYHA class 3 or 4)?": [
+  "医生是否诊断你目前患有 III 或 IV 级心力衰竭（NYHA 3 或 4 级）？",
+  "醫生是否診斷你目前患有 III 或 IV 級心力衰竭（NYHA 3 或 4 級）？",
+  "¿Te han diagnosticado insuficiencia cardíaca actual de clase III o IV (NYHA 3 o 4)?"
+ ],
+ "Has your team confirmed that the cancer shows the target called GRPR?": [
+  "医疗团队是否确认癌症表达 GRPR 靶点？",
+  "醫療團隊是否確認癌症表達 GRPR 靶點？",
+  "¿Ha confirmado tu equipo que el cáncer expresa la diana GRPR?"
+ ],
+ "Are you scheduled to have radiation treatment at a participating centre?": [
+  "你是否已安排在参与研究的中心接受放疗？",
+  "你是否已安排在參與研究的中心接受放療？",
+  "¿Tienes programada radioterapia en un centro participante?"
+ ],
+ "Does your radiation plan include a planning CT and at least one cone beam CT during treatment?": [
+  "你的放疗计划是否包括定位 CT 及治疗期间至少一次锥形束 CT？",
+  "你的放療計劃是否包括定位 CT 及治療期間至少一次錐形束 CT？",
+  "¿Tu plan incluye una TC de planificación y al menos una TC de haz cónico durante la radioterapia?"
+ ],
+ "Has your team confirmed that you are postmenopausal?": [
+  "医疗团队是否确认你已绝经？",
+  "醫療團隊是否確認你已絕經？",
+  "¿Ha confirmado tu equipo que estás en la posmenopausia?"
+ ],
+ "What is your most recent ECOG activity score, as confirmed by your team?": [
+  "医疗团队确认的最近一次 ECOG 活动评分是多少？",
+  "醫療團隊確認的最近一次 ECOG 活動評分是多少？",
+  "¿Cuál es tu puntuación funcional ECOG más reciente confirmada por tu equipo?"
+ ],
+ "What was the combined positive score (CPS) on your PD-L1 test?": [
+  "你的 PD-L1 检测中联合阳性评分（CPS）是多少？",
+  "你的 PD-L1 檢測中聯合陽性評分（CPS）是多少？",
+  "¿Cuál fue la puntuación positiva combinada (CPS) de tu prueba de PD-L1?"
+ ],
+ "Has the breast cancer spread to a distant organ or bone?": [
+  "乳腺癌是否扩散至远处器官或骨骼？",
+  "乳癌是否擴散至遠處器官或骨骼？",
+  "¿Se ha extendido el cáncer de mama a un órgano distante o a los huesos?"
+ ],
+ "Is your tumour oestrogen receptor positive (ER-positive)?": [
+  "肿瘤是否为雌激素受体阳性（ER 阳性）？",
+  "腫瘤是否為雌激素受體陽性（ER 陽性）？",
+  "¿Tu tumor es positivo para receptores de estrógeno (ER positivo)?"
+ ],
+ "Is your team planning a GnRH medicine to suppress your ovaries during chemotherapy before surgery?": [
+  "医生是否计划在术前化疗期间用 GnRH 药物抑制卵巢功能？",
+  "醫生是否計劃在術前化療期間用 GnRH 藥物抑制卵巢功能？",
+  "¿Prevé tu equipo usar un fármaco GnRH para suprimir la función ovárica durante la quimioterapia preoperatoria?"
+ ],
+ "Has a doctor confirmed you have a clinically significant active infection right now?": [
+  "医生是否确认你目前有临床意义的活动性感染？",
+  "醫生是否確認你目前有臨床意義的活動性感染？",
+  "¿Ha confirmado un médico que tienes ahora una infección activa clínicamente significativa?"
+ ],
+ "Has your doctor confirmed that standard treatments are no longer effective or none are available for this cancer?": [
+  "医生是否确认标准治疗已无效，或这种癌症没有可用的标准治疗？",
+  "醫生是否確認標準治療已無效，或這種癌症沒有可用的標準治療？",
+  "¿Ha confirmado el médico que los tratamientos habituales ya no funcionan o que no hay ninguno disponible para este cáncer?"
+ ],
+ "Did your team confirm that your cancer is PD-L1 positive?": [
+  "医疗团队是否确认癌症为 PD-L1 阳性？",
+  "醫療團隊是否確認癌症為 PD-L1 陽性？",
+  "¿Ha confirmado tu equipo que el cáncer es PD-L1 positivo?"
+ ],
+ "Has a scan shown at least one tumour that has not had radiation treatment?": [
+  "影像检查是否发现至少一个未接受过放疗的肿瘤？",
+  "影像檢查是否發現至少一個未接受過放療的腫瘤？",
+  "¿Las imágenes muestran al menos un tumor que no ha recibido radioterapia?"
+ ],
+ "Has the team confirmed an adjustment disorder screening score (ADNM-20) of at least 47.5?": [
+  "团队是否确认你的适应障碍筛查（ADNM-20）评分至少为 47.5 分？",
+  "團隊是否確認你的適應障礙篩查（ADNM-20）評分至少為 47.5 分？",
+  "¿Ha confirmado tu equipo al menos 47,5 puntos en la prueba de detección de trastorno de adaptación (ADNM-20)?"
+ ],
+ "Has your team confirmed that a stored tumour sample is available for the study?": [
+  "团队是否确认有可供研究使用的已保存肿瘤样本？",
+  "團隊是否確認有可供研究使用的已保存腫瘤樣本？",
+  "¿Ha confirmado tu equipo que hay una muestra de tumor almacenada para el estudio?"
+ ],
+ "Do you currently have doctor-confirmed grade 2 or higher peripheral neuropathy, such as numbness in your hands or feet?": [
+  "你目前是否有医生确认的 2 级或以上周围神经病变，例如手脚麻木？",
+  "你目前是否有醫生確認的 2 級或以上周圍神經病變，例如手腳麻木？",
+  "¿Tienes neuropatía periférica actual de grado 2 o superior confirmada por un médico, como entumecimiento de manos o pies?"
+ ],
+ "Did your team confirm a left ventricular ejection fraction (LVEF) of at least 55% on the screening heart scan?": [
+  "团队是否确认筛查心脏影像中左心室射血分数（LVEF）至少为 55%？",
+  "團隊是否確認篩查心臟影像中左心室射血分數（LVEF）至少為 55%？",
+  "¿Confirmó tu equipo una fracción de eyección del ventrículo izquierdo (FEVI) de al menos el 55 % en la prueba cardíaca de selección?"
+ ],
+ "Has a biopsy confirmed the breast cancer diagnosis?": [
+  "活检是否确认了乳腺癌诊断？",
+  "活檢是否確認了乳癌診斷？",
+  "¿Se ha confirmado el diagnóstico de cáncer de mama mediante biopsia?"
+ ],
+ "Has your team confirmed active cancer in the membranes around the brain or spinal cord?": [
+  "团队是否确认脑或脊髓周围的膜中有活动性癌症？",
+  "團隊是否確認腦或脊髓周圍的膜中有活動性癌症？",
+  "¿Ha confirmado tu equipo cáncer activo en las membranas que rodean el cerebro o la médula espinal?"
+ ],
+ "Have you had non-infectious pneumonitis that your doctor graded as 3 or higher?": [
+  "你是否曾患医生评定为 3 级或以上的非感染性肺炎？",
+  "你是否曾患醫生評定為 3 級或以上的非感染性肺炎？",
+  "¿Has tenido neumonitis no infecciosa clasificada por el médico como grado 3 o superior?"
+ ],
+ "Have you previously had immune checkpoint treatment such as pembrolizumab or nivolumab?": [
+  "你以前是否接受过帕博利珠单抗或纳武利尤单抗等免疫检查点治疗？",
+  "你以前是否接受過帕博利珠單抗或納武利尤單抗等免疫檢查點治療？",
+  "¿Has recibido antes tratamiento con inhibidores de puntos de control inmunitario como pembrolizumab o nivolumab?"
+ ],
+ "Are you planning a mastectomy for this cancer?": [
+  "你是否计划因本次癌症进行乳房切除术？",
+  "你是否計劃因本次癌症進行乳房切除術？",
+  "¿Tienes prevista una mastectomía por este cáncer?"
+ ],
+ "Before this diagnosis, did you have invasive breast cancer or DCIS in either breast?": [
+  "本次确诊前，任一侧乳房是否曾患浸润性乳腺癌或导管原位癌（DCIS）？",
+  "本次確診前，任一側乳房是否曾患浸潤性乳癌或導管原位癌（DCIS）？",
+  "Antes de este diagnóstico, ¿tuviste cáncer de mama invasivo o carcinoma ductal in situ en alguna mama?"
+ ],
+ "Have you had exactly one line of chemotherapy for metastatic breast cancer? A line is one course or combination, not one dose.": [
+  "你是否恰好接受过一线转移性乳腺癌化疗？一线指一个疗程或联合方案，不是一次给药。",
+  "你是否恰好接受過一線轉移性乳癌化療？一線指一個療程或聯合方案，不是一次給藥。",
+  "¿Has recibido exactamente una línea de quimioterapia para cáncer de mama metastásico? Una línea es un curso o combinación, no una dosis."
+ ],
+ "Has a doctor ever documented severe dry eye syndrome?": [
+  "医生是否曾记录你患有严重干眼症？",
+  "醫生是否曾記錄你患有嚴重乾眼症？",
+  "¿Ha documentado un médico que tienes síndrome de ojo seco grave?"
+ ],
+ "Are you willing to provide an existing or new tumour sample for testing?": [
+  "你愿意提供已有或新采集的肿瘤样本用于检测吗？",
+  "你願意提供已有或新採集的腫瘤樣本用於檢測嗎？",
+  "¿Aceptarías aportar una muestra tumoral existente o nueva para análisis?"
+ ],
+ "Has your care team confirmed that a vein can be used for blood samples?": [
+  "医疗团队是否确认可以通过静脉采血？",
+  "醫療團隊是否確認可以通過靜脈採血？",
+  "¿Ha confirmado tu equipo que se puede usar una vena para extraer sangre?"
+ ],
+ "Has your team confirmed that the lymph nodes under your arm are clear for this diagnosis?": [
+  "医疗团队是否确认本次诊断中腋窝淋巴结没有癌细胞？",
+  "醫療團隊是否確認本次診斷中腋窩淋巴結沒有癌細胞？",
+  "¿Ha confirmado tu equipo que los ganglios de la axila están libres de cáncer en este diagnóstico?"
+ ],
+ "3 or 4": [
+  "3 或 4",
+  "3 或 4",
+  "3 o 4"
+ ],
+ "Below 10": [
+  "低于 10",
+  "低於 10",
+  "Menos de 10"
+ ],
+ "10 or higher": [
+  "10 或以上",
+  "10 或以上",
+  "10 o más"
+ ]
+}

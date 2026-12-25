@@ -20,6 +20,8 @@ if '--bundle-only' not in sys.argv:
     sys.exit(0)
 subprocess.run(['node','build_guides.cjs'],cwd=root,check=True)
 html=read('finder.template.html').replace('<body>','<body><template id="homeTemplate">'+read('landing.html').replace('<!--GUIDES-->',read('guide-links.html'))+'</template>')
+from languages import picker,style,events
+html=html.replace('<!--LANGUAGE-->',picker('en')).replace('</body>',events+'</body>').replace('</head>','<style>'+style+'</style></head>')
 html=html.replace('<!--SITE-NAV-->',read('site-nav.html').strip(),1)
 html=html.replace('</head>','<style>'+read('site-nav.css')+'</style></head>',1)
 html=re.sub('<link rel="preload"[^>]+>', '',html)

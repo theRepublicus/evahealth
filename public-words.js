@@ -170,4 +170,4 @@ function enableWordHelp(root){
  observer.observe(root,{childList:true,subtree:true})
 }
 
-enableWordHelp(document.querySelector("main"))})()
+enableWordHelp(document.querySelector("main"))})();(()=>{let s=document.createElement('script');s.src='/language.js';document.head.append(s)})()

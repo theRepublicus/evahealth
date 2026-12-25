@@ -1,41 +1,55 @@
-import os,shutil,json
-from playwright.sync_api import sync_playwright
-from pathlib import Path
-import threading,http.server
-srv=http.server.ThreadingHTTPServer(('localhost',8172),http.server.SimpleHTTPRequestHandler)
-threading.Thread(target=srv.serve_forever,daemon=True).start()
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+from threading import Thread
+from shutil import which
+from playwright.sync_api import sync_playwright,expect
+class Handler(SimpleHTTPRequestHandler):
+ def log_message(self,*args):pass
+server=ThreadingHTTPServer(('127.0.0.1',0),Handler)
+Thread(target=server.serve_forever,daemon=True).start()
+base=f'http://127.0.0.1:{server.server_port}'
 with sync_playwright() as p:
- b=p.chromium.launch(executable_path=os.getenv("CHROMIUM") or shutil.which("chromium"),args=['--no-sandbox'])
- for w in (320,390,1280):
-  page=b.new_page(viewport={'width':w,'height':820})
-  page.set_default_timeout(2500)
+ browser=p.chromium.launch(executable_path=which('chromium'))
+ for width in [320,390,1280]:
+  page=browser.new_page(viewport={'width':width,'height':850},reduced_motion='reduce')
   page.route('https://**',lambda r:r.abort())
-  page.goto('http://localhost:8172/')
-  page.locator('a[lang=zh-Hans]:visible').first.click()
-  for path in ('zh','zh-hant'):
-   if path=='zh-hant':page.locator('a[lang=zh-Hant]').click()
-   page.wait_for_url('**/'+path+'/')
-   assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
-   assert page.locator('li').count()==len(json.loads(Path("studies.json").read_text())["studies"])+len(json.loads(Path("anzctr.json").read_text())["studies"])
-   page.click('#guided')
-   page.locator('#quizbox button').first.click()
-   page.fill('#quizbox input','55')
-   for step in range(4):page.locator('#quizbox button').first.click()
-   assert page.locator('#ranked').is_visible() and page.locator('li:visible .reason').first.inner_text()
-   assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
-   page.click('#resetQuiz')
-   page.select_option('#region','NSW')
-   assert 0<page.locator('li:visible').count()<=6
-   page.click('#clear')
-   page.click('#more')
-   assert page.locator('li:visible').count()==12
-   for key in [json.loads(Path(f).read_text())["studies"][0]["id"] for f in ("anzctr.json","studies.json")]:
-    page.fill('#term',key)
-    assert page.locator('li:visible a').get_attribute('href').endswith(key)
-   page.locator('#ask input').nth(3).check()
-   page.emulate_media(media='print')
-   assert page.locator('#ask label:visible').count()==1
-   assert page.locator('li:visible').count()==0
-   page.emulate_media(media='screen')
-   print(w,path,'passed')
+  errors=[]
+  page.on('pageerror',lambda e:errors.append(str(e)))
+  page.set_default_timeout(4000)
+  def choose(lang):
+   page.locator('.evaLang summary').click()
+   page.locator(f'.evaLang [lang="{lang}"]').click()
+   expect(page.locator('html')).to_have_attribute('lang','en-AU' if lang=='en' else lang)
+  for path,lang,title in [('zh','zh-Hans','查找身边的'),('zh-hant','zh-Hant','查找身邊的'),('es','es','Ensayos de')]:
+   page.goto(base+'/'+path+'/')
+   expect(page.locator('#patientHome h1').first).to_contain_text(title)
+   assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(width,path)
+   page.locator('#postcode').first.fill('2000')
+   choose('en')
+   expect(page.locator('#postcode').first).to_have_value('2000')
+   choose(lang)
+   page.locator('.finderNav>a').last.click()
+   expect(page.get_by_text({'es':'¿Cuántos años tienes?','zh':'你今年几岁？','zh-hant':'你今年幾歲？'}[path],exact=True).first).to_be_visible()
+   page.goto(base+'/trials.html')
+   expect(page.locator('.trialTitle').first).to_be_visible()
+   page.wait_for_function('document.documentElement.lang!=="en-AU"')
+   card=page.locator('.trial').first
+   assert page.evaluate('quiz.every(q=>q[0])')
+   assert page.evaluate('''()=>{const find=all.find(s=>s.id==='NCT07173751');return !find||searchSites(find,find.sites,document.documentElement.lang==='es'?'quimioterapia':'化療'.replace('療',document.documentElement.lang==='zh-Hans'?'疗':'療')).length>0}''')
+   study=card.get_attribute('data-study')
+   titleText=card.locator('.trialTitle').inner_text()
+   card.locator('.cardBottom .primary').click()
+   expect(page.locator('.patientOverview h2')).to_have_text({'es':'Resumen del estudio','zh':'研究概览','zh-hant':'研究概覽'}[path])
+   assert study in page.url
+   expect(page.locator('.studyTitle h1')).to_have_text(titleText,use_inner_text=True)
+   choose('en')
+   expect(page.locator('.patientOverview h2')).to_have_text('Study overview')
+   assert study in page.url and not errors,errors
+   print(width,path,'passed')
+  page.goto(base+'/community/')
+  choose('zh-Hans')
+  expect(page.locator('.boardIntro h1')).to_contain_text('欢迎来到')
+  page.goto(base+'/studies/')
+  expect(page.locator('main h1')).to_contain_text('澳大利亚乳腺癌')
+  choose('en')
+  assert not errors,errors
   page.close()

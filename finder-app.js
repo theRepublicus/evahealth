@@ -2553,10 +2553,10 @@ function searchTrials(value){
  draw()
 }
 function searchKey(value){
- return value.toLowerCase().replace(/['’]/g,'').replace(/[^a-z0-9]+/g,' ').trim()
+ return value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f'’]/g,'').replace(/[^a-z0-9\u3400-\u9fff]+/g,' ').trim()
 }
 function searchSites(s,sites,query){
- const words=searchKey(query).split(' ').filter(word=>!s.search.includes(word))
+ const words=searchKey(query).split(' ').filter(word=>!s.search.includes(word)&&!window.evaSearchText?.(s,word))
  return words.length?sites.filter(l=>words.every(word=>l.searchKey.includes(word))):sites
 }
 function hiddenByAnswers(){
