@@ -1160,33 +1160,45 @@ function siteReview(id){
   catch{status.textContent='Select and copy this update.';const box=document.createElement('textarea');box.value=draft;status.append(box);box.select()}
  }
 }
-const statusInbox='jack@pylon.partners'
 function requestStatus(s,place){
- const id=s.id
- const locationName=place.replace(/[\r\n]+/g,' ')
- const subject='Eva | Status request | '+id
- const body=[
-  'Hello Eva,',
-  '',
-  'Please check whether this site is accepting people for the breast cancer study.',
-  'Study: '+id,
-  'Site: '+locationName,
-  'Registry: '+url(id),
-  '',
-  'Please email me when you hear back. Please keep my email address private.'
- ].join('\r\n')
- const mail='mailto:'+statusInbox+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body)
- popup(`<div class="enquiry"><div class="kicker">Study ${id}</div>
+ const study=s.id
+ popup(`<div class="enquiry"><div class="kicker">Study ${study}</div>
  <h2>Request status</h2>
- <strong>${esc(locationName)}</strong>
- <p>Eva will ask this site if the study is still open. We’ll email you when we hear back.</p>
- <p>Press <strong>Send</strong> in your email app to submit your request. We’ll receive your email address and the study and site details. Your eligibility answers aren’t included.</p>
- <a id="sendStatus" class="primary" href="${esc(mail)}">Open email app →</a>
- <details><summary>No email app?</summary>
- <p>Send this request to <strong>${esc(statusInbox)}</strong></p>
- <p>${esc(subject)}</p><p>${esc(body).replaceAll('\r\n','<br>')}</p>
- </details>
- <a class="official" href="${url(id)}#contacts-and-locations" target="_blank" rel="noreferrer">View registry contacts ↗</a></div>`)
+ <strong>${esc(place)}</strong>
+ <p>Eva will ask this site if the study is open and email you when we hear back.</p>
+ <form id="statusRequest" method="post">
+ <label for="statusEmail"><strong>Your email address</strong></label>
+ <input id="statusEmail" type="email" autocomplete="email" inputmode="email" autocapitalize="none" maxlength="254" required style="width:100%;box-sizing:border-box;margin:8px 0;padding:14px;border:1px solid #997989;border-radius:14px;font:inherit;font-size:16px">
+ <p style="font-size:14px;line-height:1.5">By submitting, you agree to share your email, the study and the site with Eva for this check. We won’t include your eligibility answers or sign you up.</p>
+ <div role="alert" style="color:#971742"></div>
+ <button type="submit" class="primary" style="width:100%">Submit request →</button>
+ </form>
+ <a class="official" href="${url(study)}#contacts-and-locations" target="_blank" rel="noreferrer">View registry contacts ↗</a></div>`)
+ const form=$('#statusRequest'),button=form.querySelector('button'),error=form.querySelector('[role=alert]')
+ form.onsubmit=async event=>{
+  event.preventDefault()
+  if(button.disabled)return
+  const email=form.querySelector('input').value.trim()
+  error.textContent=''
+  button.disabled=true
+  button.textContent='Submitting…'
+  const abort=new AbortController(),timer=setTimeout(()=>abort.abort(),15000)
+  try{
+   const response=await fetch('https://eva-visit-counts.khalaresearch.chatgpt.site/status',{
+    method:'POST',referrerPolicy:'no-referrer',credentials:'omit',redirect:'error',cache:'no-store',
+    signal:abort.signal,body:JSON.stringify({study,site:place,email})
+   })
+   if(response.status!==204)throw response.status
+   form.reset()
+   if(modal.open&&form.isConnected)popup(`<div class="enquiry"><h2>Request received</h2>
+    <strong>${esc(place)}</strong><p>Eva will email you when the site responds.</p>
+    <button class="primary" onclick="modal.close()">Back to study</button></div>`)
+  }catch(status){
+   error.textContent=status===400?'Check your email address and try again.':status===422?'This location has changed. Use the registry contacts below.':status===429?'Please try again later.':'We couldn’t confirm your request. Please try again.'
+   button.disabled=false
+   button.textContent='Try again →'
+  }finally{clearTimeout(timer)}
+ }
 }
 function enquiry(id){
  const s=findStudy(id)

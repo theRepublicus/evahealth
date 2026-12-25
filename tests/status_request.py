@@ -36,13 +36,25 @@ with sync_playwright() as p:
         }"""))
         page.click('#contact')
         expect(page.locator('dialog h2')).to_have_text('Request status')
-        assert page.evaluate("""() => {
-          const link=new URL($('#sendStatus').href)
-          const body=link.searchParams.get('body')
-          return link.protocol==='mailto:' && link.pathname==='jack@pylon.partners' &&
-            body.includes(focused) && body.includes(siteLabel(selected(findStudy(focused)))) &&
-            modal.scrollWidth<=modal.clientWidth+1
-        }""")
+        requests=[]
+        def handle(route):
+            requests.append(route.request.post_data_json)
+            assert "referer" not in route.request.headers
+            route.fulfill(status=503 if len(requests)==1 else 204,headers={"Access-Control-Allow-Origin":"*"})
+        page.route("https://eva-visit-counts.khalaresearch.chatgpt.site/status",handle)
+        assert page.evaluate("modal.scrollWidth<=modal.clientWidth+1")
+        page.fill("#statusEmail","bad")
+        page.click("#statusRequest button")
+        assert not requests
+        page.fill("#statusEmail","test@example.invalid")
+        page.click("#statusRequest button")
+        expect(page.locator("#statusRequest [role=alert]")).to_contain_text("try again")
+        page.click("#statusRequest button")
+        expect(page.locator('dialog h2')).to_have_text('Request received')
+        assert len(requests)==2 and requests[0]==requests[1]
+        assert set(requests[0])=={"study","site","email"}
+        assert requests[0]["study"]=="NCT07173751"
+        assert page.locator("#studySites .siteIdentity b").inner_text() in requests[0]["site"]
         page.keyboard.press('Escape')
         page.evaluate("()=>{const t=findStudy(focused);chooseSite(t.id,t.sites.findIndex(l=>verifiedSite(t,l)))}")
         page.click('#contact')
