@@ -7,7 +7,8 @@ def publish(page,write,states,rows,stamp):
     slugs=['breast-screening','breast-cancer-statistics','trial-access']
     names=['Find free breast screening','Compare breast cancer rates by age','Explore trial access by state']
     stats=json.loads(Path('incidence.json').read_text())
-    updated=['2026-12-25',stats['updated'],stamp]
+    anz=json.loads(Path('anzctr.json').read_text())
+    updated=['2026-12-25',stats['updated'],max(stamp,anz['asOf'])]
     style="""<style>
     main .au{max-width:790px;margin:auto}
     .au .panel{background:#f9e7e6;border-radius:22px;padding:clamp(16px,4vw,32px);margin:24px 0}
@@ -83,13 +84,17 @@ def publish(page,write,states,rows,stamp):
         a.onchange=b.onchange=series.onchange=compare;compare();""",
         f'<p>Australian Institute of Health and Welfare, <a href="https://www.aihw.gov.au/reports/cancer/cancer-data-in-australia/data">Cancer data in Australia</a>, <a href="{esc(stats["source"])}">Book 1a, Table S1a.1 (Excel)</a>. Female breast cancer (C50), age-specific rates. Observed data through {year}.</p>')
     groups={k:{} for k in states}
-    for study in rows:
-        for loc in study['locations']:
-            if loc.get('hospital') and loc['state'] in groups:
-                groups[loc['state']].setdefault(study['id'],set()).add(loc['hospital'])
+    titles={}
+    for study in rows+anz['studies']:
+        sid=study['id']
+        assert sid not in titles
+        titles[sid]=esc(study['name'])
+        for loc in study.get('locations',study.get('sites',[])):
+            if loc['state'] in groups:
+                paths=groups[loc['state']].setdefault(sid,set())
+                if loc.get('hospital'):paths.add(loc['hospital'])
     total=len(set().union(*groups.values()))
-    titles={s['id']:esc(s['name']) for s in rows}
-    csv='snapshot,state,study_id,hospital_page\n'
+    csv='snapshot,state,study_id,hospital_page,coverage\n'
     summary='<table><thead><tr><th>Region</th><th>Studies</th><th>Site pages</th></tr></thead><tbody>'
     lists=''
     for k,studies in groups.items():
@@ -98,19 +103,23 @@ def publish(page,write,states,rows,stamp):
         summary+=f'<tr><th><a href="#list{k}">{k}</a></th><td>{n}<i style="width:{100*n/max(1,total):.1f}%"></i></td><td>{sites}</td></tr>'
         lists+=f'<details id="list{k}"><summary>{states[k]} ({n})</summary>'
         for sid,paths in sorted(studies.items()):
-            lists+=f'<a class="line" href="/studies/{sid.lower()}/">{titles[sid]} · {sid}</a>'
+            link='/trial.html?id='+sid if sid.startswith('ACTRN') else '/studies/'+sid.lower()+'/'
+            label='' if paths else ' · State only'
+            lists+=f'<a class="line" href="{link}">{titles[sid]} · {sid}{label}</a>'
+            snapshot=anz['asOf'] if sid.startswith('ACTRN') else stamp
+            if not paths:csv+=f'{snapshot},{k},{sid},,state only\n'
             for path in sorted(paths):
-                csv+=f'{stamp},{k},{sid},https://evahealth.com.au{path}\n'
+                csv+=f'{snapshot},{k},{sid},https://evahealth.com.au{path},linked facility\n'
         if not n:
-            lists+='<p>No linked sites in this snapshot. There may be other local studies. <a href="/studies/">Explore national options</a>.</p>'
+            lists+='<p>No listed studies in this snapshot. There may be other local studies. <a href="/studies/">Explore national options</a>.</p>'
         lists+='</details>'
     write('/tools/'+slugs[2]+'/sites.csv',csv)
     emit(2,'Australian breast cancer trials by state','Breast cancer trials by state',
         'Compare Australian breast cancer studies by state and territory. Explore study lists, check hospital locations and download the underlying site data.',
-        f"""<p>{total} of Eva’s {len(rows)} Australian studies had at least one linked hospital or research site. Ask the study team about places before travelling.</p>
+        f"""<p>{total} studies list an Australian state or territory. ‘State only’ means Eva has no linked hospital for that study in that region. Ask the study team about places before travelling.</p>
         <div class="panel"><label>Find a study by title or registry ID<input type="search" style="display:block;width:100%;font:inherit;border:1px solid #aa818d;border-radius:12px;padding:12px;margin-top:8px" placeholder="Try surgery or HER2"></label><output aria-live="polite"></output></div>
         <h2>All studies by location</h2>{summary}</tbody></table><p>Select a region to see its studies. The table always shows the full snapshot.</p>{lists}
-        <a class="cta" href="sites.csv" download>Download site data (CSV)</a>""",
+        <a class="cta" href="sites.csv" download>Download trial data (CSV)</a>""",
         """const lists=[...document.querySelectorAll('.au details')],input=q('input');
         function filter(){const term=input.value.trim().toLowerCase(),ids=new Set();
         lists.forEach(d=>{let n=0;d.querySelectorAll('a.line').forEach(a=>{a.hidden=!a.textContent.toLowerCase().includes(term);a.style.display=a.hidden?'none':'block';if(!a.hidden){ids.add(a.href);n++}});
@@ -120,4 +129,4 @@ def publish(page,write,states,rows,stamp):
         function show(d){input.value='';filter();d.open=true;d.scrollIntoView()}
         document.querySelectorAll('.au th a').forEach(a=>a.onclick=()=>show(q(a.hash)));
         lists.forEach(d=>{if('#'+d.id===location.hash)show(d)});""",
-        f'<p>Eva Health, Australian breast cancer trial access snapshot, {stamp}. Based on the <a href="/studies.json">public study directory</a>. Each registry ID counts once per region and once nationally. Site counts use distinct linked facility pages. Unlinked locations are excluded. A zero means a gap in this dataset. Listings don’t confirm local recruitment or eligibility.</p>')
+        f'<p>Eva Health, Australian breast cancer trial access snapshot. <a href="/studies.json">ClinicalTrials.gov via Eva</a> ({stamp}, {len(rows)} studies) and <a href="/anzctr/">ANZCTR</a> ({anz["asOf"]}, {len(anz["studies"])} additional studies after matching registrations). Each registry ID counts once per region and once nationally. Site counts use distinct linked facility pages. Locations without a known state or territory are excluded. A zero means a gap in this dataset. Listings don’t confirm local recruitment or eligibility.</p>')
