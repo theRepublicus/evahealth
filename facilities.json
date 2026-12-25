@@ -352,7 +352,7 @@
   "h": 0
  },
  "Eastern Health": {
-  "addr": "",
+  "addr": "Box Hill Hospital, 8 Arnold Street, Box Hill VIC 3128",
   "phone": "",
   "url": "https://www.easternhealth.org.au/locations/box-hill-hospital/",
   "photo": "ex44.webp",
@@ -480,9 +480,9 @@
   "h": 1350
  },
  "Sunshine Hospital": {
-  "addr": "",
-  "phone": "",
-  "url": "",
+  "addr": "176 Furlong Road, St Albans VIC 3021",
+  "phone": "03 8345 1333",
+  "url": "https://westernhealth.org.au/location/sunshine-hospital",
   "photo": "",
   "w": 0,
   "h": 0
@@ -536,9 +536,9 @@
   "h": 0
  },
  "Sir Charles Gairdner Hospital": {
-  "addr": "",
+  "addr": "Hospital Avenue, Nedlands WA",
   "phone": "",
-  "url": "",
+  "url": "https://www.scgh.health.wa.gov.au/",
   "photo": "17.webp",
   "w": 250,
   "h": 166
@@ -760,9 +760,9 @@
   "h": 360
  },
  "Mater Hospital Sydney": {
-  "addr": "",
-  "phone": "",
-  "url": "",
+  "addr": "25 Rocklands Road, North Sydney NSW 2060",
+  "phone": "02 9900 7300",
+  "url": "https://www.svph.org.au/hospitals/mater",
   "photo": "",
   "w": 0,
   "h": 0
@@ -968,7 +968,7 @@
   "h": 0
  },
  "Tweed Valley Hospital": {
-  "addr": "",
+  "addr": "771 Cudgen Road, Cudgen NSW",
   "phone": "02 6677 2000",
   "url": "https://nnswlhd.health.nsw.gov.au/hospitals/tweed-valley-hospital",
   "photo": "ex121.webp",
