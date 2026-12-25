@@ -4708,5 +4708,50 @@
   "你收藏的试验、跟进安排和选择记住的回答都保留在此浏览器中。任何使用此浏览器的人都能看到这些信息。请避免在共享设备上保存。",
   "你收藏的試驗、跟進安排和選擇記住的回答都保留在此瀏覽器中。任何使用此瀏覽器的人都能看到這些信息。請避免在共享設備上保存。",
   "Los ensayos guardados, los seguimientos y las respuestas que decidas guardar quedan en este navegador. Cualquiera que lo use puede verlos. Evita guardarlos en dispositivos compartidos."
+ ],
+ "Registry refresh due": [
+  "登记数据需要更新",
+  "登記資料需要更新",
+  "Actualización del registro pendiente"
+ ],
+ "Study update due for review": [
+  "研究更新待核实",
+  "研究更新待核實",
+  "Actualización del estudio pendiente de revisión"
+ ],
+ "ANZCTR export": [
+  "ANZCTR 导出日期",
+  "ANZCTR 匯出日期",
+  "Exportación de ANZCTR"
+ ],
+ "Registry checked": [
+  "登记数据核对日期",
+  "登記資料核對日期",
+  "Registro consultado"
+ ],
+ "Study updated": [
+  "研究更新日期",
+  "研究更新日期",
+  "Estudio actualizado"
+ ],
+ "Site response": [
+  "医院回复日期",
+  "醫院回覆日期",
+  "Respuesta del centro"
+ ],
+ "No current coordinator confirmation": [
+  "暂无协调员近期确认",
+  "暫無協調員近期確認",
+  "Sin confirmación reciente del coordinador"
+ ],
+ "Confirm before travelling": [
+  "出发前请确认",
+  "出發前請確認",
+  "Confirma antes de viajar"
+ ],
+ "Why this study?": [
+  "为什么推荐这项研究？",
+  "為什麼推薦這項研究？",
+  "¿Por qué este estudio?"
  ]
 }

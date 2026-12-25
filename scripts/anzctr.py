@@ -86,7 +86,7 @@ def index_ct(raw,existing):
   for a in [m.get('orgStudyIdInfo',{}),*m.get('secondaryIdInfos',[])]:
    v=norm(a.get('id'))
    if len(v)>=6 and re.search(r'\d',v):ids[v]=key
-   for v in re.findall('ACTRN[0-9]{14}',str(a),re.I):ids[v.lower()]=key
+   for v in re.findall(r'\bACTRN[\s-]*[0-9]{14}\b',str(a.get('id','')),re.I):ids[norm(v)]=key
   for k in ['briefTitle','officialTitle']:
    if m.get(k):titles[norm(m[k])]=key
   if len(norm(m.get('acronym')))>=5:acronyms[norm(m['acronym'])]=key
@@ -96,7 +96,7 @@ def match(key,x,d,index):
  ids,titles,acronyms=index
  for code in [key,x[6],*d['ADDITIONAL TRIAL IDENTIFIERS']]:
   if norm(code) in ids:return ids[norm(code)],'identifier'
-  for n in re.findall(r'NCT\d{8}',code,re.I):
+  for n in re.findall(r'\bNCT[\s-]*\d{8}\b',str(code),re.I):
    if norm(n) in ids:return ids[norm(n)],'identifier'
  for title in [x[4],x[5]]:
   t=norm(title)

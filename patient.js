@@ -434,14 +434,16 @@ function listingTitle(s,first){
  return `<div class="titleBlock"><h3 class="trialTitle"><button class="openTitle" aria-label="View study · ${esc(s.name)}" onclick="openTrial('${s.id}')"></button>${medicalText(s.name,true)}</h3>${first||isANZ(s.id)?listingBadge(s.id,first,true):''}</div>`
 }
 function matchLine(s){
- const {matches,failed}=checkResults(s)
+ const {matches,failed,rows}=checkResults(s)
  if(failed.length||!matches.length)return ''
  // Translate each field and value independently. Joining them in one text
  // node makes a dynamic match impossible to look up in the language pack.
  const labels=matches.slice().sort(([a],[b])=>Number(a===0)-Number(b===0)).slice(0,2)
   .map(([i,label])=>`<span>${esc(i===1?'Stage':label)}</span> · <span>${esc(answerName(i))}</span>`)
  const extra=matches.length>2?` +${matches.length-2} <span>more</span>`:''
- return `<div class="matchLine"><strong>✓ Matches your answers</strong><div>${labels.join(' / ')}${extra}</div></div>`
+ const remaining=rows.filter(row=>!matches.includes(row)).map(([i,label])=>'<span>'+esc(i===1?'Stage':label)+'</span>').join(' · ')
+ const explanation=matches.map(([i,label])=>`<li><span>${esc(i===1?'Stage':label)}</span> · <span>${esc(answerName(i))}</span></li>`).join('')
+ return `<div class="matchLine"><strong>✓ Matches your answers</strong><div>${labels.join(' / ')}${extra}</div><details><summary style="cursor:pointer;padding:5px 0">Why this study?</summary><ul>${explanation}</ul>${remaining?`<p><strong>Still to confirm</strong> ${remaining}</p>`:''}<span>Checks matched</span> ${matches.length}/${rows.length} · <span>Only the study team can say if you can join.</span></details></div>`
 }
 function involvement(s,visits=null){
  const info=facts(s)
@@ -505,12 +507,23 @@ function card(s,sites,first,index){
  </div></article>`
 }
 
+function listingDates(s,l){
+ const anz=isANZ(s.id),snapshot=anz?anzFeed?.asOf:stamp
+ const flag=evaFreshness(snapshot,s.updated,anz)
+ const item=(label,d)=>'<span>'+label+'</span> '+(d?'<time datetime="'+esc(d)+'">'+esc(date(d))+'</time>':'—')
+ const response=l.review.confirmed?l.review.at:null
+ return '<div class="recordDates" style="font-size:14px;line-height:1.55;margin:10px 0">'+
+ item(anz?'ANZCTR export':'Registry checked',snapshot)+
+ (!anz?' · '+item('Study updated',s.updated):'')+
+ '<br>'+(response?'<span>Site response</span> '+new Date(response).toLocaleDateString('en-AU',{timeZone:'Australia/Sydney'}):'<span>No current coordinator confirmation</span>')+
+ (flag?'<br><strong>'+flag+'</strong> · <span>Confirm before travelling</span>':'')+'</div>'
+}
 function sitePanel(s){
  const l=selected(s),sites=ordered(s),nearby=rotateOptions(s),index=nearby.indexOf(l)
  return `<div class="locationHead"><h2>Study site</h2>
  ${nearby.length>1?`<div class="siteArrows"><button aria-label="Previous site" onclick="moveStudySite(-1)">‹</button><span>${index+1} / ${nearby.length}</span><button aria-label="Next site" onclick="moveStudySite(1)">›</button></div>`:''}</div>
  <div aria-live="polite" aria-atomic="true"><div class="siteIdentity">${hospitalImage(l)}<div><b>${esc(siteLabel(l))}</b><div>${unnamedSite(l)?'':esc([l.city,l.state].filter(Boolean).join(', '))} ${namedLocation(l)?distanceBadge(l):''}</div>${siteSource(l)}</div></div></div>
- <div class="openingNote">${verifiedSite(s,l)?'Ask the team if this site has places available.':isANZ(s.id)?'Ask the team which locations have places.':'Ask Eva to check local availability.'}</div>
+ ${listingDates(s,l)}<div class="openingNote">${verifiedSite(s,l)?'Ask the team if this site has places available.':isANZ(s.id)?'Ask the team which locations have places.':'Ask Eva to check local availability.'}</div>
  <div class="applyDock"><button class="primary" id="contact" onclick="enquiry('${s.id}')">${verifiedSite(s,l)?'Contact study team':'Request status'} →</button>
  <small id="contactHint"></small></div>
  ${window.contactPlan?.(s,l)||""}

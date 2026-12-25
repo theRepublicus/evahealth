@@ -13,7 +13,7 @@ stamp=data['asOf']
 pretty=date.fromisoformat(stamp).strftime('%d %B %Y')
 root.mkdir()
 subprocess.run(['node','audit-sites.cjs'],check=True)
-for asset in ['verification.js','verification.html','site-audit.json']:shutil.copy(asset,root)
+for asset in ['freshness.js','verification.js','verification.html','site-audit.json']:shutil.copy(asset,root)
 for f in 'favicon.png favicon.svg apple-touch-icon.png directory.css au.json review.json eva-rooftop.webp fraunces.ttf pdf-tools.js appointment.js interface.css illustrations.js eva-sunlight.webp report-guide.js team.html finder.html trials.html saved.html recommended.html profile.html quiz.html trial.html'.split():shutil.copy(f,root)
 shutil.copytree('hospitals',root/'hospitals')
 shutil.copytree('screening-map',root/'screening-map')
@@ -59,6 +59,9 @@ def collection(path,name,desc,selected,region=None):
   if areas:
    body+='<nav aria-label="Local trials">'+''.join(f'<a href="/cities/{c.lower().replace(" ","-")}/">{c}</a>' for c in areas)+'</nav>'
   body+='<a class="cta" href="/quiz.html">Find trials near me →</a>'
+ if path=='/treatments/':
+  count=len({l['hospital'] for s in selected for l in s['locations'] if l.get('hospital')})
+  body+=f'<h2>Where can I find a breast cancer treatment trial?</h2><p>Eva lists {len(selected)} treatment studies across {count} linked Australian centres in this registry snapshot. <a href="/cities/">Choose your city</a> to find a centre, then ask which treatment groups are open there. Bring the study ID and your treatment history to your next appointment.</p><p><a href="/questions/referral/">Do I need a referral?</a> · <a href="/tools/appointment-questions/">Prepare questions</a></p>'
  if path=='/studies/': body+='<p><a href="/anzctr/">Browse all ANZCTR studies and past registrations →</a></p>'
  if not region:body+='<nav><a href=/treatments/>New treatments</a><a href=/research/>General research</a></nav><h2>Browse by state</h2>'+nav
  else:body+='<p><a href="/studies/">All Australian studies</a> · <a href="/anzctr/">Search ANZCTR separately</a></p>'
@@ -123,7 +126,7 @@ for s in rows:
   body+=f'<article><h3><a href="{url(t)}">{e(t["name"])}</a></h3><small>{t["id"]}</small>{e(t["who"])}</article>'
  body+=f'</div><p><a href="/{category}/">Browse all {s["category"].lower()} →</a></p>'
  page(url(s),s['name']+' | '+n+' | Eva',s['what']+' See Australian sites and criteria for '+n+'.',s['name'],body,{'@type':'MedicalWebPage','citation':s['registry'],'mainEntity':{'@type':'MedicalStudy','name':s['title'],'identifier':n,'sameAs':s['registry'],'description':s['what'],'studyLocation':[{'@type':'Place','name':l['name']+', '+l['city']+', '+l['state']} for l in s['locations']]}})
-for category,path,desc in [('New treatments','treatments','Find trials testing new treatments or combinations. Ask about risks and how the team chooses your treatment.'),('General research','research','Find studies about scans, surgery, radiation and care. Some may change your treatment.')]:
+for category,path,desc in [('New treatments','treatments','Compare Australian breast cancer trials testing medicines or treatment combinations. Open a study to see who it is for, where visits take place and what to ask your oncologist.'),('General research','research','Find studies about scans, surgery, radiation and care. Some may change your treatment.')]:
  collection('/'+path+'/',category+' for breast cancer in Australia',desc,[s for s in rows if s['category']==category])
 page('/guide/','How to find a breast cancer clinical trial in Australia | Eva','Find nearby hospitals, understand eligibility checks and prepare questions about joining a breast cancer study.','How do I find a breast cancer trial?', '''<p>Answer a few questions to find studies to discuss with your doctor. If you’re unsure of a test result, choose “I’m not sure”.</p><a class="cta" href="/quiz.html">Start the guided quiz →</a>
 <p>Looking for a routine mammogram? <a href="/tools/breast-screening/">Find free breast screening in your state or territory</a>.</p><h2>Which studies should I look at?</h2><p>Choose <a href="/treatments/">new treatments</a> to see medicines and combinations being tested. Choose <a href="/research/">general research</a> for studies that may involve scans, surgery or how existing care is given. Ask what changes for you if you take part.</p>

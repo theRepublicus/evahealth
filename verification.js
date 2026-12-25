@@ -42,7 +42,8 @@
   }))
   const rows=audit.rows.concat(locations).map(r=>{
    const review=!r.anz&&latest.get(r.key),age=review?(now-review.at)/day:Infinity
-   return {...r,review,due:age>=14,current:age<30,expired:!!review&&age>=30,conflict:r.conflict&&age>=30,unnamed:r.unidentified}
+   const stale=evaFreshness(r.anz?anz.asOf:audit.asOf,r.updated,r.anz)
+   return {...r,stale,review,due:age>=14,current:age<30,expired:!!review&&age>=30,conflict:r.conflict&&age>=30,unnamed:r.unidentified}
   }).sort((a,b)=>b.conflict-a.conflict||b.unnamed-a.unnamed||b.due-a.due||a.site.localeCompare(b.site))
   function draw(){
    const q=$('input').value.toLowerCase(),f=$('#filter').value,pool=f==='held'?held:rows
@@ -50,6 +51,7 @@
    const count=k=>rows.filter(r=>r[k]).length
    $('#stats').textContent=f==='held'?(catalogue?shown.length+' of '+held.length+' registrations labelled recruiting outside the finder · Check before adding · '+date(catalogue.asOf):'Catalogue unavailable'):
     shown.length+' of '+rows.length+' locations · '+(feed?rows.filter(r=>r.current&&r.review.status==='open').length+' confirmed open · '+count('current')+' recent responses · '+count('expired')+' expired · '+(rows.length-count('current')-count('expired'))+' without confirmation':'Confirmation feed unavailable')+' · '+count('unnamed')+' unnamed · '+count('geography')+' state checks · '+count('conflict')+' conflicts · ClinicalTrials.gov '+date(audit.asOf)+' · ANZCTR '+(anz?date(anz.asOf):'unavailable')
+   if(f!=='held')$('#stats').textContent+=' · '+new Set(rows.filter(r=>r.stale).map(r=>r.study)).size+' studies flagged (snapshot over 7 days or study update over 90 days, missing or invalid date). Does not imply closure.'
    const list=$('section');list.replaceChildren()
    for(const r of shown){
     const item=add(list,'article'),a=add(item,'div'),b=add(item,'div')
@@ -61,6 +63,7 @@
      continue
     }
     add(a,'small',r.study+(r.unnamed?(r.anz?' · Region only · No matched hospital':' · Registry placeholder · Hospital unconfirmed'):r.geography?' · Reconcile hospital with recruitment state':''))
+    if(r.stale)add(a,'small',r.stale+(r.updated?' · Last update '+r.updated:''))
     if(r.geography)add(a,'small','Recruitment states in ANZCTR · '+(r.states||'Unknown')+' · Do not assume this hospital is recruiting.')
     if(r.anz)add(a,'a','Check ANZCTR record ↗').href='https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?ACTRN='+encodeURIComponent(r.study)
     if(r.conflict&&r.study==='NCT07085767')add(a,'small','Heidelberg listed recruiting in registry ('+r.updated+'). Victorian directory listed Austin as closed on 10 July 2026. Keep unavailable pending site confirmation.')

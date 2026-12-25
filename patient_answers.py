@@ -78,6 +78,9 @@ def publish(page,write,root,rows,stamp,pretty,states,base):
    count=h.count('<strong>'+tag+'</strong>')
    if count:routes.append(f'{count} with a {label} contact')
   note=f'Contact listings on {pretty} · '+', '.join(routes)+'. ' if routes else ''
+  total=len(ids)
+  listing=f'{total} breast cancer {"study lists" if total==1 else "studies list"} {name} in {state} in the {pretty} registry snapshot. This does not confirm an open place.'
+  h=h.replace('<h2>Breast cancer trials</h2>',f'<h2>Breast cancer trials</h2><p>{listing} <a href="/sources/">How Eva checks sites</a></p>',1)
   hint=f'<aside class="wrap" data-eva-referral><h2>Enquiries at {name}</h2><p>{note}{contact}Ask whether this site is taking new participants and whether your oncologist needs to send a referral. Quote the study ID and confirm the campus before travelling.</p><p><a href="/questions/referral/">Referral questions</a> · <a href="/studies/{state.lower()}/">More studies in {state}</a> · <a href="{report}">Australian trial report</a></p></aside>'
   h=re.sub(r'<aside class="wrap" data-eva-referral>.*?</aside>','',h,flags=re.S)
   p.write_text(h.replace('<div class="band"><section class="wrap"><h2>Looking for more options?',hint+'<div class="band"><section class="wrap"><h2>Looking for more options?',1))

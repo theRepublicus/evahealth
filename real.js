@@ -177,15 +177,22 @@ async function readANZ(){
  }catch{return null}
 }
 function combinedStudies(rows){
- const titleKey=t=>searchKey(t).replaceAll(' ','')
- const keys=new Set(rows.flatMap(s=>[s.id,titleKey(s.title),...(s.aliases||[])]))
- const extra=[]
- for(const s of anzFeed?.studies||[]){
-  if(keys.has(s.id)||keys.has(titleKey(s.title)))continue
-  keys.add(s.id);keys.add(titleKey(s.title))
-  extra.push({...s,sites:s.sites.map(l=>({...l}))})
+ // Keep distinct NCT arms even when titles coincide. Only compare across registries.
+ const accepted=[],ids=new Set(),titles=new Set()
+ const codes=s=>[s.id,...(s.aliases||[])].flatMap(v=>
+  [...String(v).matchAll(/\b(?:NCT[\s-]*\d{8}|ACTRN[\s-]*\d{14})\b/gi)].map(m=>m[0].replace(/[\s-]/g,'').toUpperCase()))
+ const add=(s,extra)=>{
+  const keys=codes(s),title=searchKey(s.title||'').replaceAll(' ','')
+  if(ids.has(s.id)||extra&&(keys.some(k=>ids.has(k))||title&&titles.has(title)))return
+  ids.add(s.id)
+  for(const k of keys)if(extra||k.startsWith('ACTRN'))ids.add(k)
+  if(title)titles.add(title)
+  accepted.push(extra?{...s,sites:s.sites.map(l=>({...l}))}:s)
  }
- return rows.concat(extra)
+ for(const s of rows)add(s,false)
+ for(const link of anzFeed?.held||[])if(link.reason==='cross-registration'&&ids.has(link.match))ids.add(link.id)
+ for(const s of anzFeed?.studies||[])add(s,true)
+ return accepted
 }
 function prepare(rows){
  rows=combinedStudies(rows)

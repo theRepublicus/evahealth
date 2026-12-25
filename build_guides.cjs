@@ -61,12 +61,12 @@ for(const a of [null,...areas]){
  const dest=cityRoot+(slug?'/'+slug:'')
  const canonical='https://evahealth.com.au/cities/'+(slug?slug+'/':'')
  const title='Breast cancer clinical trials '+(city?'in '+city:'by Australian city')
- const intro=city?'Choose a hospital or browse all local studies.':'Choose a city to see local hospitals, research centres and breast cancer trials across Australia.'
+ const intro=city?(rows.length?`${rows.length} breast cancer ${rows.length===1?'study lists':'studies list'} a named site in ${city} as of ${stamp}. Choose a hospital to check contacts and ask about places.`:`No named breast cancer trial site in ${city} was matched on ${stamp}. Search by postcode for nearby options.`):'Choose a city to see local hospitals, research centres and breast cancer trials across Australia.'
  const header=`<header class="wrap"><a class="logo" href="${up}" aria-label="Eva home">${logo}eva</a><nav><a href="${up}guides/travel/">Travel guide</a><a class="pill" href="${up}saved.html">♡ My trials</a></nav></header>`
  const hero=`<div class="hero"><div class="wrap">${city?'<div class="citynav"><a href="../">All cities</a> &nbsp; / &nbsp; '+(['VIC','NSW','WA','SA','TAS','QLD'].includes(a.state)?'<a href="/studies/'+a.state.toLowerCase()+'/">'+a.state+' trials</a>':a.state)+'</div>':''}<h1>Breast cancer clinical trials <em>${city?'in '+city:'by city'}</em></h1><p>${intro}</p><div class="actions"><a id="jump" class="pill" href="${city?rows.length?'#studies':'#empty':'#browse'}">${city?rows.length?'See local studies':'Other options':'Choose a city'} ↓</a><a href="${up}">Find trials by postcode</a></div></div>${studyIllustration(a?.art??1)}</div>`
  const note=`<p class="note">ClinicalTrials.gov · <span id="updated">As of ${stamp}</span></p>`
  const body=city?`<div id="local" ${rows.length?'':'hidden'}><section class="wrap"><h2>Hospitals and research centres</h2>${note}<div id="sites">${siteButtons(rows)}</div><button id="allSites">Show all sites ↓</button></section>
- <div class="band"><section class="wrap" id="studies"><div class="bar"><h2>Recruiting studies in ${city}</h2><button hidden id="clear">All local sites</button></div>
+ <div class="band"><section class="wrap" id="studies"><div class="bar"><h2>Studies listed in ${city}</h2><button hidden id="clear">All local sites</button></div>
  <div id="count" tabindex="-1" aria-live="polite">${totalText(rows.length)}</div><p>Call before travelling to check if you can join.</p>
  <div class="grid" id="cards">${rows.slice(0,6).map((s,i)=>cityCard(s,i,'')).join('')}</div><button id="expand" ${rows.length<=6?'hidden':''}>Show ${Math.max(0,Math.min(6,rows.length-6))} more ↓</button>
  <noscript>${rows.map(s=>`<p><a href="https://clinicaltrials.gov/study/${s.id}">${safe(s.name)} · ${s.id}</a></p>`).join('')}</noscript>

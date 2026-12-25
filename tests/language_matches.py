@@ -36,6 +36,11 @@ with sync_playwright() as playwright:
             page.evaluate('()=>{answers={0:22,1:2,2:0};questionsHidden=true;limit=all.length;draw()}')
             before=page.locator('.matchLine').all_inner_texts()
             assert before
+            detail=page.locator('.matchLine details').first
+            detail.locator('summary').click()
+            expect(detail.locator('li').first).to_be_visible()
+            expect(detail).to_contain_text('Only the study team can say if you can join.')
+            detail.locator('summary').click()
             for code in [lang,'en']:
                 page.locator('.evaLang summary').click()
                 page.locator(f'.evaLang a[lang="{code}"]').click()
