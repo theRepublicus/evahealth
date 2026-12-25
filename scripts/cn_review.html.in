@@ -1,0 +1,52 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'">
+<title>Eva · Clinical translation review</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1500px;background:#fcf8f4;color:#391d34;font:16px/1.5 system-ui;padding:20px}h1,h2,p{margin:5px 0 12px}header{position:sticky;top:0;background:#fcf8f4;padding:12px 0;border-bottom:2px solid #eadde2;z-index:1}select,input,button,textarea{font:inherit;color:inherit;padding:10px;border:1px solid #bb9aaa;background:white;border-radius:9px;max-width:100%}button{background:#61203f;color:white;cursor:pointer}article{padding:16px;background:white;margin-top:14px;border-radius:13px}section{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}textarea{display:block;width:100%;height:100%;min-height:112px}label{display:block;min-width:0;overflow-wrap:anywhere}b{display:block;color:#9d204b}small{display:block;padding:6px 0;color:#70455c}summary{cursor:pointer;font-weight:650;font-size:19px}details{margin-top:16px}#status{font-weight:bold}#load{display:none}@media(max-width:800px){section{grid-template-columns:1fr}header{position:static}}
+</style>
+<h1>Eva · Chinese clinical review</h1>
+<p>For bilingual clinical reviewers only. Machine drafts may contain serious errors in drug names, numbers, exclusions or negations. Compare every line with the English registry. Flags are incomplete. Do not use these drafts to decide eligibility.</p>
+<p>Review the three patient summaries separately from the full registry text. Export before closing. Edits are held only in this window. A decision here cannot publish content.</p>
+<header><select aria-label="Study" id="pick"></select> <button id="next">Next</button> <button id="save">Export progress</button> <button id="resume">Resume file</button><input type="file" id="load" accept=".json"> <span id="status"></span></header>
+<div id="app"></div>
+<script>
+let docs=REVIEW_DATA
+const get=id=>document.getElementById(id),pick=get('pick'),app=get('app')
+docs.forEach(d=>pick.add(new Option(d.id,d.id)))
+function show(){
+ const d=docs[pick.selectedIndex]
+ app.replaceChildren()
+ const make=(p,tag,text)=>{let e=document.createElement(tag);if(text)e.textContent=text;p.append(e);return e}
+ function update(){get('status').textContent=docs.filter(x=>x.status==='Pending').length+' pending / '+docs.length;pick.options[pick.selectedIndex].textContent=d.id+' · '+d.status}
+ update()
+ make(app,'h2',d.id)
+ make(app,'small','Source '+d.source.slice(0,16)+' · Full text '+d.raw.slice(0,16))
+ const head=make(app,'article')
+ make(head,'b','Patient briefs only · both scripts')
+ const who=make(head,'input');who.placeholder='Clinical reviewer ID';who.value=d.reviewer;who.oninput=()=>{d.reviewer=who.value}
+ const state=make(head,'select');state.setAttribute('aria-label','Brief decision')
+ for(let x of ['Pending','Changes requested','Ready for sign-off'])state.add(new Option(x,x))
+ state.value=d.status;state.onchange=()=>{if(!who.value.trim()&&state.value!=='Pending'){state.value='Pending';who.focus()}d.status=state.value;update()}
+ const notes=make(head,'textarea');notes.placeholder='Review notes, exceptions and unresolved questions. No patient details.';notes.value=d.notes;notes.oninput=()=>d.notes=notes.value
+ function line(parent,key,en,a,b,edit,flags=[]){
+ const card=make(parent,'article');make(card,'b',key)
+ if(flags.length)make(card,'small',flags.join(' · '))
+ const group=make(card,'section');const source=make(group,'label');make(source,'small','English source');make(source,'div',en)
+ for(let [j,text] of [a,b].entries()){
+ const lab=make(group,'label');make(lab,'small',j?'繁體中文':'简体中文')
+ const ta=make(lab,'textarea');ta.lang=j?'zh-Hant':'zh-Hans';ta.value=text;ta.oninput=()=>{edit(j,ta.value);state.value=d.status='Pending';update()}
+ }
+ }
+ d.en.forEach((en,i)=>line(app,['Study summary','Selected inclusion criteria','Selected exclusion criteria'][i],en,d.hans[i],d.hant[i],(j,v)=>d[j?'hant':'hans'][i]=v))
+ for(const k of ['summary','inclusion','exclusion']){
+ const group=make(app,'details'),rows=d.full.filter(x=>x[0]===k)
+ make(group,'summary','Full registry · '+k+' · '+rows.length+' segments')
+ group.ontoggle=()=>{if(!group.open||group.childElementCount>1)return;rows.forEach((x,i)=>line(group,k+' '+(i+1),x[1],x[2],x[3],(j,v)=>x[2+j]=v,x[4]))}
+ }
+ scrollTo(0,0)
+}
+pick.onchange=show;get('next').onclick=()=>{pick.selectedIndex=(pick.selectedIndex+1)%docs.length;show()}
+get('save').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(docs)],{type:'application/json'}));a.download='Eva-review-progress.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+get('resume').onclick=()=>get('load').click()
+get('load').onchange=async e=>{try{const data=JSON.parse(await e.target.files[0].text());if(data.length!==docs.length||data.some((d,i)=>d.id!==docs[i].id||d.source!==docs[i].source||d.raw!==docs[i].raw||JSON.stringify(d.en)!==JSON.stringify(docs[i].en)||JSON.stringify(d.full.map(x=>x.slice(0,2)))!==JSON.stringify(docs[i].full.map(x=>x.slice(0,2)))))throw Error();docs=data;show()}catch{alert('Invalid file or changed English source. Use the matching review version.')}}
+show()
+</script></html>

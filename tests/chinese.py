@@ -17,6 +17,13 @@ with sync_playwright() as p:
    page.wait_for_url('**/'+path+'/')
    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
    assert page.locator('li').count()==len(json.loads(Path("studies.json").read_text())["studies"])+len(json.loads(Path("anzctr.json").read_text())["studies"])
+   page.click('#guided')
+   page.locator('#quizbox button').first.click()
+   page.fill('#quizbox input','55')
+   for step in range(4):page.locator('#quizbox button').first.click()
+   assert page.locator('#ranked').is_visible() and page.locator('li:visible .reason').first.inner_text()
+   assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+   page.click('#resetQuiz')
    page.select_option('#region','NSW')
    assert 0<page.locator('li:visible').count()<=6
    page.click('#clear')
