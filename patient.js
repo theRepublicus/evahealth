@@ -927,7 +927,8 @@ function jumpToStudyPart(id){
  panel.focus({preventScroll:true})
  panel.scrollIntoView({block:'start'})
 }
-function openTrial(id){
+// A refresh redraws the open study with newer data. It is not a new visit.
+function openTrial(id,refresh=false){
  document.body.classList.remove('home');homeRoot=null
  $('#toast').textContent=''
  const s=findStudy(id)
@@ -960,8 +961,10 @@ function openTrial(id){
  ${visitPanel(s)}</aside>
  </div></section>`
  updateCheck(s);loadGuide(s);loadStudyThreads();scrollTo(0,0)
- rememberStudy(id);evaCount('t');evaJourney('view')
- const heading=main.querySelector("h1");heading.tabIndex=-1;heading.focus({preventScroll:true})
+ rememberStudy(id);if(!refresh){evaCount('t');evaJourney('view')}
+ const heading=main.querySelector("h1");heading.tabIndex=-1
+ // Leave an open menu alone. Redrawing only clears focus inside the study.
+ if(!refresh||document.activeElement===document.body)heading.focus({preventScroll:true})
 }
 function updateContact(s){
  const failed=bad(s)

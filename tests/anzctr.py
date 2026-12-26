@@ -48,11 +48,12 @@ with sync_playwright() as p:
   expect(page.locator('#anzCards article')).to_have_count(1)
   page.locator('#anzCards a').first.click()
   expect(page.locator('.patientOverview')).to_contain_text('olaparib')
-  page.evaluate('''()=>{const rows=all.filter(s=>isANZ(s.id));const x={...rows[0]}
+  page.evaluate('''async()=>{const rows=all.filter(s=>isANZ(s.id));const x={...rows[0]}
   if(combinedStudies([x]).length!==rows.length+siteStudies.length)throw Error('duplicate')
   const test=all.map(s=>s.id)
   for(const id of test){
    openTrial(id)
+   await loadGuide(findStudy(id))
    const panel=document.querySelector('.patientOverview')
    if(!panel||panel.querySelectorAll('li').length<2||panel.textContent.includes('undefined'))throw Error(id)
    if(document.documentElement.scrollWidth>innerWidth)throw Error('overflow '+id)

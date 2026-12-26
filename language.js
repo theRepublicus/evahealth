@@ -183,5 +183,5 @@ function restore(){
 }
 if(forum)observe(document.body)
 restore()
-window.addEventListener('pageshow',e=>{menu.open=false;if(e.persisted)restore()})
+window.addEventListener('pageshow',e=>{if(e.persisted){menu.open=false;restore()}})
 })()

@@ -1241,7 +1241,7 @@ async function load(){
  statusText=live?'ClinicalTrials.gov checked '+new Date().toLocaleDateString('en-AU'):ready?'ClinicalTrials.gov snapshot · '+date(stamp):'Registry unavailable'
  if(mode==='list'&&$('#appliedFilters .filterNext .finishQuestions'))return
  if(mode==='detail'&&!all.some(s=>s.id===focused)){back();popup('<h2>Study no longer in this search</h2>')}
- else if(mode==='list'||mode==='home')draw();else if(focused){const y=scrollY;openTrial(focused);scrollTo(0,y)}
+ else if(mode==='list'||mode==='home')draw();else if(focused){const y=scrollY;openTrial(focused,true);scrollTo(0,y)}
  if(!ready&&$('#hits'))$('#hits').innerHTML='<p>Couldn’t load studies. <button class="help" onclick="load()">Retry</button> or <a href="https://clinicaltrials.gov/search?cond=Breast%20Cancer&country=AU">search the registry</a>.</p>'
 }
 function unavailableStudy(id){
