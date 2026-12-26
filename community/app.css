@@ -455,3 +455,13 @@ body #evaFooter button[hidden]{display:none!important}
 #evaFooter .footLinks h3{font-weight:650;color:#ffbccb}
 #evaFooter .footLinks a{overflow-wrap:anywhere}
 @media screen {body #evaFooter .closing h2{font-size:clamp(1.75rem,3vw,2.625rem)}}
+
+/* Let post titles fill the reading column while leaving the menu accessible. */
+article.card>h1{width:100%;max-width:none;text-wrap:pretty;line-height:1.13;font-size:clamp(1.625rem,2.65vw,2.25rem);letter-spacing:-.03em}
+article.card>h1 .trialHeadline{font:inherit;letter-spacing:inherit;color:inherit;text-decoration:none}
+article.card>h1 .trialHeadline:is(:hover,:focus-visible){color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.12em}
+article.card .btn.trialCta{display:flex;width:100%;justify-content:space-between;gap:16px;padding:14px 20px;min-height:60px;margin:20px 0;border-radius:16px;font-size:1.125rem;line-height:1.3;text-align:left;color:#fff;background:#a21e51;border:0;white-space:normal;text-decoration:none}
+article.card .trialCta::after{content:'→';font-size:1.375rem;line-height:1;display:grid;place-items:center;background:#ffffff29;width:32px;height:32px;border-radius:50%;flex:none}
+article.card .trialCta:hover{background:#81153e}
+article.card .trialCta:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+@media(max-width:600px){article.card .btn.trialCta{padding:13px 16px;font-size:1rem;gap:10px;margin:16px 0}}
