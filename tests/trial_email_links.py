@@ -48,9 +48,6 @@ with sync_playwright() as p:
    row='.'+('studyList' if mode=='list' else 'cards')+' article[data-study]'
    href=verify(row+' a[data-alert-topic]')
    assert href=='/community/inbox?topic='+page.locator(row).first.get_attribute('data-study')
-  page.goto(base+'/trial.html?id=NCT07085767')
-  page.click('.followTrial summary')
-  assert verify('a[data-alert-topic]')=='/community/inbox?topic=NCT07085767'
   page.goto(base+'/community/?t=b1ae2ce3-6826-4059-bfe1-89a126dacf59')
   panel=page.locator('.studyPanel')
   if not panel.evaluate('e=>e.open'):panel.locator('summary').first.click()

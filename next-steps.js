@@ -22,7 +22,8 @@ function planLabel(due,status){
 function contactPlan(s,l){
  if(!l?.key||unnamedSite(l))return ''
  const r=followList().find(x=>x.key===l.key)
- return `<details class="contactPlan"><summary>${r?planLabel(r.due,r.status):'Already contacted this hospital?'}</summary>
+ if(!r)return ''
+ return `<details class="contactPlan"><summary>${planLabel(r.due,r.status)}</summary>
  <form onsubmit="saveFollow(event,'${s.id}',${s.sites.indexOf(l)})">
  <label>Contact date<input name="day" type="date" required max="${planDay()}" value="${r?.day||planDay()}"></label>
  <label><span>Progress</span><select name="status" onchange="this.form.querySelector('[data-due-label]').textContent=this.value==='appointment'?'Appointment date':'Follow-up date'">

@@ -31,6 +31,9 @@ with sync_playwright() as play,tempfile.TemporaryDirectory() as tmp:
   }""")
   expect(page.locator('#check .nextPlan')).to_contain_text('How does this requirement apply')
   assert page.evaluate('followList().length===0')
+  # New follow-ups are not offered. One saved earlier can still be changed.
+  expect(page.locator('.contactPlan')).to_have_count(0)
+  page.evaluate("key=>storeFollow(key,{key,day:planDay(),due:planDay(7),status:'waiting'},findStudy(focused))",key)
   page.locator('.contactPlan summary').click()
   page.locator('[name=due]').fill('2001-01-01')
   page.locator('.contactPlan .primary').click()

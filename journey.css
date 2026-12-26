@@ -658,3 +658,17 @@ body .siteTip[popover]{width:min(290px,calc(100vw - 24px));padding:14px 16px;bac
 .siteTip .tipRow>span{color:#6b5a66!important}
 .siteTip .tipRow time{font-weight:600;text-align:right}
 .siteTip a{color:#8f2350}
+
+/* Card titles always take two lines, so hospitals line up across a row.
+   Longer titles are cut off here and shown in full on the study page. */
+body .cards .trial .copy .studyHeading{margin-bottom:14px}
+body .cards .trial .copy .studyHeading .titleBlock{flex:1}
+body .cards>.trial .copy .studyHeading h3.trialTitle.trialTitle{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;width:100%;height:2lh;text-wrap:wrap;align-self:start}
+/* Saving is the main action on a study. Contact is secondary. */
+body .navigator #studySites .applyDock{display:grid;gap:8px}
+body .navigator #studySites .applyDock button{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;margin:0;padding:10px 16px;border-radius:40px;font-size:17px;font-weight:600}
+body .navigator #studySites #saveStudy{background:var(--accent);color:white;border:1px solid var(--accent)}
+body .navigator #studySites #saveStudy[aria-pressed=true]{background:#ffedf1;border-color:#f5c5d1;color:#8f2350}
+body .navigator #studySites :is(#contact,#teamContact),body .navigator #studySites #teamContact+#contact{background:transparent;color:var(--accent);border:1px solid #d9b3c1;box-shadow:none}
+body .navigator #studySites #teamContact+#contact{border-color:transparent;min-height:44px;font-size:15px}
+body .navigator #studySites :is(#contact,#teamContact):hover{background:#fff0f4}

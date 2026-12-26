@@ -57,7 +57,6 @@ with sync_playwright() as p:
    assert t.evaluate('document.documentElement.scrollWidth<=innerWidth'),t.url
   t.goto(origin+'/trial.html?id='+trial)
   expect(t.locator('#studyThreads a')).to_have_count(1)
-  expect(t.locator('.followTrial')).to_be_visible()
   width()
   t.locator('a[href*="new?study="]').click()
   expect(t.locator('[data-public-study]')).to_have_text(title)

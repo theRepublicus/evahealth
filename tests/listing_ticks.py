@@ -54,6 +54,11 @@ with sync_playwright() as p:
    rows=page.evaluate("id=>{const s=findStudy(id);return s.sites.map(l=>[l.name,verifiedSite(s,l)])}",id)
    assert all(ok==('Kinghorn' in name) for name,ok in rows),rows
    assert any(ok for name,ok in rows)
+  # Studies without a named hospital must still draw, and titles keep two lines.
+  page.fill('#query','')
+  for i in (0,1):
+   page.evaluate('i=>{category=i;limit=99;draw()}',i)
+   assert page.evaluate("[...document.querySelectorAll('.cards .trialTitle')].every(h=>Math.round(h.clientHeight/parseFloat(getComputedStyle(h).lineHeight))===2)")
   page.goto(f'http://127.0.0.1:{server.server_port}/trial.html?id=NCT07173751')
   page.wait_for_selector('#contact')
   page.evaluate("chooseSite(focused,findStudy(focused).sites.findIndex(l=>/Kinghorn/.test(l.name)))")
@@ -64,6 +69,9 @@ with sync_playwright() as p:
   expect(page.locator('.siteIdentity .listing:not(.confirmed)')).to_be_visible()
   confirmed=page.evaluate("()=>all.flatMap(s=>s.sites.filter(l=>verifiedSite(s,l)).map(l=>s.id+' '+siteCheck(s,l))).sort()")
   assert 'NCT04889924 2026-12-26' in confirmed and 'NCT07527819 2026-12-26' in confirmed and len(confirmed)==6,confirmed
+  # A shared link opens on the hospital that confirmed the study.
+  page.goto(f'http://127.0.0.1:{server.server_port}/trial.html?id=NCT04889924')
+  expect(page.locator('.siteIdentity')).to_contain_text('GenesisCare Norwest')
   assert not errors,errors
   print(width,'passed')
  browser.close()

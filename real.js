@@ -113,7 +113,7 @@ function locationTick(s,l,place='card'){
   :'<span>No one at this site has confirmed this study with Eva yet.</span>'+(isANZ(s.id)?'':`<a href="https://clinicaltrials.gov/study/${s.id}" target="_blank" rel="noreferrer">View registry listing</a>`)
  const id=`tip-${place}-${s.id}-${s.sites.indexOf(l)}`
  return `<span class="listing ${check?'confirmed':''}"><button type="button" class="statusTick" aria-label="${esc(label)}" aria-describedby="${id}" aria-expanded="false" onclick="toggleTip(this)">${seal(!!check)}</button>
- <span popover="manual" class="tickTip siteTip" id="${id}"><strong>${seal(!!check)}<span>${esc(label)}</span></strong>${unnamedSite(l)?'':`<span class="tipSite">${esc(siteLabel(l))}</span>`}${note}</span></span>`
+ <span popover="manual" class="tickTip siteTip" id="${id}"><strong>${seal(!!check)}<span>${esc(label)}</span></strong>${!l||unnamedSite(l)?'':`<span class="tipSite">${esc(siteLabel(l))}</span>`}${note}</span></span>`
 }
 function positionTip(tip){
  const rect=tip.previousElementSibling.getBoundingClientRect()
