@@ -728,7 +728,7 @@ function draw(inProgress=false){
  $('#resultTotal').textContent=ready?rows.length+(rows.length===1?' study':' studies'):'Loading…'
  const watchButton=$('#saveSearch')
  watchButton.disabled=checking||!ready
- watchButton.textContent=watches().some(w=>JSON.stringify(w.query)===JSON.stringify(currentQuery()))?'Search saved →':'Save search'
+ watchButton.textContent=watches().some(w=>JSON.stringify(w.query)===JSON.stringify(currentQuery()))?'Search saved →':'Get alerts'
  $('#near').hidden=!!originCode()&&answers[5]>=0
  $('#near').innerHTML=icon('pin',16)+(originCode()?'Set travel distance':'Add postcode')
  $('#activeScope').textContent=[siteFilter,locationFilter,limOnly?'Verified':'',accessOnly?'Remote or local visits':''].filter(Boolean).join(' · ')
@@ -992,7 +992,7 @@ function contactLinks(id,site,person,message){
  const phone=/\bu\.?s\.?(?:a\.?)?\s*only\b/i.test(person.phone||'')?'':String(person.phone||'')
  const dial=phone.replace(/[^+0-9]/g,'').replace(/^\+?610?(?=[23478]\d{8}$)/,'+61')
  const subject=encodeURIComponent(id+' — '+siteLabel(site))
- const mail=/^[\w.+-]+@[\w.-]+$/.test(email)?`<a href="mailto:${esc(email)}?subject=${esc(subject)}&amp;body=${esc(encodeURIComponent(message))}">Email ${esc(email)}</a>`:''
+ const mail=/^[\w.+-]+@[\w.-]+$/.test(email)?`<a href="mailto:${esc(email)}?subject=${esc(subject)}&amp;body=${esc(encodeURIComponent(message))}"><span>Draft email</span> · ${esc(email)}</a>`:''
  const number=/^(?:\+\d{7,15}|0[23478]\d{8}|1800\d{6}|13\d{4})$/.test(dial)?`<a href="tel:${dial}">Call ${esc(phone)}</a>`:esc(phone)
  const tel=number+(phone&&person.phoneExt?' ext. '+esc(person.phoneExt):'')
  return mail||tel?`<div class="flex">${mail} ${tel}</div>`:''
@@ -1016,7 +1016,7 @@ async function contacts(id,message=''){
    return
   }
   const c=p.contactsLocationsModule
-  const local=c.locations.find(l=>l.country==='Australia'&&l.status==='RECRUITING'&&l.facility===site.name&&l.city===site.city&&(!site.zip||!l.zip||site.zip===l.zip))
+  const local=c.locations.find(l=>l.country==='Australia'&&l.status==='RECRUITING'&&l.facility===site.name&&l.city===site.city&&(l.zip||'')===(site.zip||''))
   const direct=block('Local study team',local?.contacts)
   const central=block('Central study team',c.centralContacts)
   info.innerHTML=(local?'':'<p>This site could not be confirmed. Ask the central team before travelling.</p>')+(direct+central||fallback)
@@ -1031,7 +1031,14 @@ async function contacts(id,message=''){
    info.innerHTML=links?'<p>Directory contact. We couldn’t check it live. Confirm the study ID before sharing personal details.</p>'+links:fallback
   }catch{info.textContent=fallback}
  }
- if(info.querySelector('a[href^="mailto:"],a[href^="tel:"]'))evaJourney('options')
+ if(info.querySelector('a[href^="mailto:"],a[href^="tel:"]')){
+  evaJourney('options')
+  info.onclick=e=>{
+   if(!e.target.closest('a'))return
+   const plan=document.querySelector('#studySites .contactPlan')
+   if(plan)plan.open=true
+  }
+ }
 }
 const registryCache='eva.public.au.v1'
 function readSnapshot(fallback){

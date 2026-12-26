@@ -4753,5 +4753,85 @@
   "为什么推荐这项研究？",
   "為什麼推薦這項研究？",
   "¿Por qué este estudio?"
+ ],
+ "Get alerts": [
+  "订阅提醒",
+  "訂閱提醒",
+  "Recibir avisos"
+ ],
+ "Trial alerts": [
+  "试验提醒",
+  "試驗提醒",
+  "Avisos de ensayos"
+ ],
+ "Get trial alerts": [
+  "订阅试验提醒",
+  "訂閱試驗提醒",
+  "Recibir avisos del ensayo"
+ ],
+ "Manage trial alert": [
+  "管理试验提醒",
+  "管理試驗提醒",
+  "Gestionar aviso"
+ ],
+ "Delete alert": [
+  "删除提醒",
+  "刪除提醒",
+  "Eliminar aviso"
+ ],
+ "Checked when you visit Eva on this browser.": [
+  "在此浏览器访问 Eva 时检查更新。",
+  "在此瀏覽器造訪 Eva 時檢查更新。",
+  "Se comprueban al visitar Eva en este navegador."
+ ],
+ "Check all locations for recruitment changes when you return to Eva.": [
+  "下次访问 Eva 时检查各地点的招募变化。",
+  "下次造訪 Eva 時檢查各地點的招募變化。",
+  "Al volver a Eva se comprobarán los cambios de reclutamiento en todos los centros."
+ ],
+ "Anyone using this browser can see this alert. No email is sent.": [
+  "使用此浏览器的任何人都能看到提醒。不会发送电子邮件。",
+  "使用此瀏覽器的任何人都能看到提醒。不會傳送電子郵件。",
+  "Cualquiera que use este navegador puede ver este aviso. No se envían correos."
+ ],
+ "Add weekly calendar reminder": [
+  "添加每周日历提醒",
+  "加入每週行事曆提醒",
+  "Añadir recordatorio semanal al calendario"
+ ],
+ "Location no longer listed. Confirm with the team.": [
+  "此地点已不在列表中，请向研究团队确认。",
+  "此地點已不在清單中，請向研究團隊確認。",
+  "El centro ya no figura en la lista. Consulta al equipo."
+ ],
+ "Confirmation expired": [
+  "确认已过期",
+  "確認已過期",
+  "Confirmación caducada"
+ ],
+ "Draft email": [
+  "起草邮件",
+  "撰寫郵件",
+  "Redactar correo"
+ ],
+ "Review before sending": [
+  "发送前请检查",
+  "傳送前請檢查",
+  "Revisa antes de enviar"
+ ],
+ "Call study team": [
+  "致电研究团队",
+  "致電研究團隊",
+  "Llamar al equipo"
+ ],
+ "Central study team": [
+  "研究总协调团队",
+  "研究總協調團隊",
+  "Equipo central del estudio"
+ ],
+ "Hospital contact": [
+  "医院联系方式",
+  "醫院聯絡方式",
+  "Contacto del hospital"
  ]
 }

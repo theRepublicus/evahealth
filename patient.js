@@ -530,6 +530,7 @@ function sitePanel(s){
  <button class="primary" id="contact" onclick="enquiry('${s.id}')">${verifiedSite(s,l)?'Contact study team':'Request status'} →</button>
  <small id="contactHint"></small></div>
  ${window.contactPlan?.(s,l)||""}
+ <button class="help" id="trialAlert" onclick="watchTrial('${s.id}')">${watches().some(w=>w.query.trial===s.id)?'Manage trial alert':'Get trial alerts'}</button>
  ${sites.length>1?`<details id="sites"><summary>All Australian sites (${sites.length})</summary>
  ${nearby.length<sites.length?'<p>Includes sites outside your filters.</p>':''}
  ${sites.map(x=>`<button class="siteSelect" style="background:${x===l?'#f7e9ef':'#f6f5f8'};color:#392132" aria-pressed="${x===l}" onclick="chooseSite('${s.id}',${s.sites.indexOf(x)})">${hospitalImage(x)}<span>${x===l?'Selected · ':''}${esc(siteText(x))}<small style="display:block;font-weight:400">${esc(x.review.label)}${unnamedSite(x)?' · Hospital name unconfirmed':''}</small></span></button>`).join('')}</details>`:''}
@@ -598,7 +599,7 @@ function requestStatus(s,place){
  }
 }
 function enquiry(id,direct=false){
- if(isANZ(id))return popup(`<h2>Contact the study team</h2><p>Open the ANZCTR record and look under Contacts. Ask whether your location is taking participants and quote ${id}.</p>${official(id,'Open ANZCTR contacts ↗')}`)
+ if(isANZ(id))return popup(`<h2>Contact the study team</h2><p>Open the ANZCTR record and look under Contacts. Ask whether your location is taking participants and quote ${id}.</p>${official(id,'Open ANZCTR contacts ↗')}<details><summary>What to ask</summary><p>Hello, I am asking about study ${id}. Is the study accepting enquiries in ${esc(siteLabel(selected(findStudy(id))))}? Do I need a referral?</p></details>`)
  const s=findStudy(id)
  if(!s)return
  const site=selected(s)
@@ -612,7 +613,7 @@ function enquiry(id,direct=false){
  popup(`<div class="enquiry"><div class="kicker">Study ${id}</div><h2>Contact the study team</h2>
  <strong>${esc(place)}</strong>
  <p>Ask if this site is taking participants. Email drafts exclude your questionnaire answers.</p>
- <div id="info" role="status"></div>
+ <div id="info" role="status" style="overflow-wrap:anywhere"></div><small>Review before sending</small>
  <button class="help" id="copyStudy">Copy study ID</button>
  <details><summary>What to ask</summary><p>${esc(message)}</p><button class="pill" id="copyMessage">Copy enquiry</button></details></div>`)
  $('#copyStudy').onclick=async e=>{
