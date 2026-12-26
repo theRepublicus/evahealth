@@ -19,7 +19,9 @@ with sync_playwright() as p:
   page.set_default_timeout(6000)
   errors=[]
   page.on('pageerror',lambda err:errors.append(str(err)))
-  page.route('https://**',lambda r:r.abort())
+  page.route('**/*',lambda r:r.abort() if r.request.url.startswith('https:') else r.continue_())
+  enabled=width>400
+  page.route('**/alert-ready',lambda r:r.fulfill(json={'enabled':enabled},headers={'Access-Control-Allow-Origin':'*'}))
   feed=[]
   page.route('**/reviews',lambda r:r.fulfill(json=feed,headers={'Access-Control-Allow-Origin':'*'}))
   from urllib.parse import urlparse,parse_qs
@@ -48,10 +50,7 @@ with sync_playwright() as p:
   page.wait_for_function('ready&&!checking')
   pick('Geelong')
   expect(page.locator('#teamContact')).to_have_count(0)
-  enabled=width>400
-  page.route('**/alert-ready',lambda r:r.fulfill(json={'enabled':enabled},headers={'Access-Control-Allow-Origin':'*'}))
-  with page.expect_response('**/alert-ready'):
-   page.click('#trialAlert')
+  page.click('#trialAlert')
   signup=page.locator('[data-alert-topic]')
   if enabled:
    expect(signup).to_have_attribute('href','https://eva-visit-counts.khalaresearch.chatgpt.site/alerts?topic=NCT07085767')

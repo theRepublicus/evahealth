@@ -187,6 +187,32 @@ addEventListener('storage', e => {
   if (e.key === null || e.key === 'eva.registry.bookmarks.1') syncForumSaves();
 });
 
+function addTrialEmailLinks(hits,region){
+ const base='https://eva-visit-counts.khalaresearch.chatgpt.site'
+ const first=hits.firstChild
+ const panel=hits.closest('.studyPanel')
+ if(!panel)return
+ const ready=panel.emailReady??=fetch(base+'/alert-ready',{credentials:'omit',referrerPolicy:'no-referrer'})
+  .then(r=>r.ok?r.json():null).catch(()=>null)
+ ready.then(status=>{
+  if(!status?.enabled||!hits.isConnected||hits.firstChild!==first)return
+  const create=(topic,label,context)=>{
+   const link=document.createElement('a')
+   link.className='studyAll'
+   link.rel='noreferrer'
+   link.href=base+'/alerts?topic='+encodeURIComponent(topic)
+   link.textContent=label
+   if(context)link.setAttribute('aria-label',label+' · '+context)
+   return link
+  }
+  const rows=hits.querySelectorAll('a.studyHit')
+  for(const row of rows){
+   const id=new URL(row.href).searchParams.get('id')
+   if(/^NCT\d{8}$/.test(id))row.after(create(id,'Email trial updates',row.querySelector('strong')?.textContent))
+  }
+  if(!rows.length)hits.append(create(region||'Australia',region?'Email all '+region+' trial updates':'Email all Australian trial updates'))
+ })
+}
 function studyPanel(p, category) {
   if (p && (p.gone || Safety.flags([p.title,p.body].join(' ')).length)) return;
   const text = p ? [p.title,p.body].join(' ').replace(/[‐‑–]/g, '-') : '';
@@ -251,6 +277,7 @@ function studyPanel(p, category) {
         return `<a class="studyHit" href="/trial.html?id=${s.id}&amp;from=community"><strong><span data-saved-trial="${s.id}" hidden>✓ Saved · </span>${esc(s.name)}</strong><small>${esc(s.who)}</small><small>${esc(place)} · View study →</small></a>`;
       };
       hits.innerHTML = list.length ? `<small>Check eligibility and available places with the study team.</small>${list.slice(0,3).map(card).join('')}${list.length > 3 ? `<details><summary>Show ${list.length-3} more</summary>${list.slice(3).map(card).join('')}</details>` : ''}` : '<small>No close matches in this list. Try a different topic or location.</small>' + (region.value ? '<button type="button" class="txt" data-anywhere>Search all Australia</button>' : '');
+      addTrialEmailLinks(hits,region.value);
       syncForumSaves();
       if (restore) {
         const target = [...hits.querySelectorAll('.studyHit')].find(a => new URL(a.href).searchParams.get('id') === restore);

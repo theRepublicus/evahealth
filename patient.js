@@ -457,12 +457,22 @@ function involvement(s,visits=null){
  ${plan?`<p>${esc(plan)}</p>`:''}
  ${info.slice(2,4).map(([k,v])=>`<p><b>${k}</b> · ${esc(v)}</p>`).join('')}</details>`
 }
+let trialEmailPending=false
+function trialEmailLink(s){
+ if(!/^(NCT\d{8}|ACTRN\d{14})$/.test(s.id))return ''
+ if(!trialEmailPending){
+  trialEmailPending=true
+  queueMicrotask(()=>{trialEmailPending=false;offerEmailAlerts()})
+ }
+ const label=({'zh-Hans':'接收试验邮件更新','zh-Hant':'接收試驗電郵更新',es:'Recibir novedades por correo'})[document.documentElement.lang]||'Email trial updates'
+ return '<a hidden rel="noreferrer" data-alert-topic="'+s.id+'" style="color:#762952;font-size:15px;line-height:1.5;padding:11px 0;text-decoration:underline;text-underline-offset:3px" aria-label="'+label+' · '+esc(s.name)+'">'+label+'</a>'
+}
 function studyRow(s,sites,first,index){
  return `<article class="trial scanRow" data-study="${s.id}">
  <div class="rowMain">${listingTitle(s,first)}
  ${locationStrip(s,sites,first,index)}
  ${matchLine(s)}<div class="rowMeta">${visitBadge(s)}<details class="rowSummary"><summary>Study summary</summary>
- ${cardBrief(s)}${involvement(s)}</details></div></div>
+ ${cardBrief(s)}${involvement(s)}</details>${trialEmailLink(s)}</div></div>
  <div class="rowActions"><button class="primary" onclick="openTrial('${s.id}')">View study →</button>${saveAction(s)}</div>
  </article>`
 }
@@ -507,7 +517,7 @@ function card(s,sites,first,index){
  <div class="cardPlace">${locationStrip(s,sites,first,index)}${first&&originCode()?distanceBadge(first):''}</div>
  <div class="cardBody">${cardBrief(s)}${matchLine(s)}</div>
  <div class="cardExtras">${visitBadge(s)}
- ${involvement(s)}</div>
+ ${involvement(s)}${trialEmailLink(s)}</div>
  ${actions}
  </div></article>`
 }
@@ -534,7 +544,7 @@ function sitePanel(s){
  <button class="primary" id="contact" onclick="enquiry('${s.id}')">${verifiedSite(s,l)?'Contact study team':'Request status'} →</button>
  <small id="contactHint"></small></div>
  ${window.contactPlan?.(s,l)||""}
- <button class="help" id="trialAlert" onclick="watchTrial('${s.id}')">${watches().some(w=>w.query.trial===s.id)?'Manage trial alert':'Get trial alerts'}</button>
+ <button class="help" id="trialAlert" onclick="watchTrial('${s.id}')">${watches().some(w=>w.query.trial===s.id)?'Manage trial alert':'Track in browser'}</button> ${trialEmailLink(s)}
  ${sites.length>1?`<details id="sites"><summary>All Australian sites (${sites.length})</summary>
  ${nearby.length<sites.length?'<p>Includes sites outside your filters.</p>':''}
  ${sites.map(x=>`<button class="siteSelect" style="background:${x===l?'#f7e9ef':'#f6f5f8'};color:#392132" aria-pressed="${x===l}" onclick="chooseSite('${s.id}',${s.sites.indexOf(x)})">${hospitalImage(x)}<span>${x===l?'Selected · ':''}${esc(siteText(x))}<small style="display:block;font-weight:400">${esc(x.review.label)}${unnamedSite(x)?' · Hospital name unconfirmed':''}</small></span></button>`).join('')}</details>`:''}
