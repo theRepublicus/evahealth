@@ -520,14 +520,14 @@ async function thread(id) {
       return a
     }
     const title=link(p.title.replace(' ['+study+']',''),'trialHeadline')
-    title.style.cssText='color:inherit;font:inherit;letter-spacing:inherit'
     heading.replaceChildren(title)
-    const cta=link(locationKey?'View trial at '+locationKey[0]+' →':'View trial →','btn go')
-    cta.style.cssText='margin:16px 0 4px;max-width:100%;white-space:normal;text-align:center'
+    const cta=link(locationKey?'View trial at '+locationKey[0]:'View trial','btn go trialCta')
     const card=heading.closest('article')
-    const target=card.querySelector('.body')||card.querySelector('.acts')
-    if(target)target.before(cta)
-    else card.append(cta)
+    const body=card.querySelector('.body')
+    const intro=body?.textContent.match(/^([\s\S]{1,320}?)\r?\n\s*\r?\n([\s\S]+)$/)
+    if(intro)body.replaceChildren(intro[1],cta,intro[2])
+    else if(body)body.before(cta)
+    else card.querySelector('.acts')?.before(cta)
     M.querySelector('.crumb').replaceChildren(link('← ','trialCrumb'))
     const label=document.createElement('span')
     label.dataset.publicStudy=study
