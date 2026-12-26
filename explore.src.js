@@ -105,6 +105,12 @@ class Explorer extends HTMLElement{
  }
  if(single){
  r.querySelector('.frame').append(panel);draw(current)
+ if(current===4&&this.hasAttribute('budget')&&this.nextElementSibling){
+  const next=this.nextElementSibling
+  next.addEventListener('click',()=>{
+   try{sessionStorage.setItem('eva.travel.preview',JSON.stringify([...panel.querySelectorAll('input')].map(x=>x.valueAsNumber)))}catch{}
+  })
+ }
  const series=document.getElementById('series')
  if(series&&current===6){
   const opts=panel.querySelectorAll('.choices button')
@@ -139,4 +145,35 @@ class Explorer extends HTMLElement{
  disconnectedCallback(){if(this.onResize)matchMedia('(max-width:800px)').removeEventListener('change',this.onResize)}
 }
 customElements.define('eva-explorer',Explorer)
+customElements.define('eva-path',class extends HTMLElement{
+ connectedCallback(){
+  if(this.shadowRoot)return
+  const root=this.attachShadow({mode:'open'})
+  root.innerHTML=`<style>
+  *{box-sizing:border-box}section{padding:clamp(18px,3vw,32px);border-radius:24px;background:#fff0e8;color:#361b31;font:1rem/1.55 system-ui}
+  h3{font:650 1.4rem/1.25 system-ui;letter-spacing:-.025em;margin:0 0 16px}
+  label{display:block;font-weight:600}select{width:100%;font:inherit;color:inherit;background:white;border:1px solid #bfa6ac;border-radius:14px;padding:12px;margin-top:6px}
+  h4{font-size:1.15rem;line-height:1.35;margin:20px 0 6px}p{margin:0 0 12px}
+  a{display:inline-flex;align-items:center;color:#901845;min-height:44px;font-weight:600;text-underline-offset:4px}
+  #read{padding:10px 18px;background:#941949;color:white;text-decoration:none;border-radius:28px;margin:4px 0}
+  a:focus-visible,select:focus-visible{outline:3px solid #391b33;outline-offset:3px}
+  </style><section><h3>What are researchers studying?</h3><label>Choose a topic<select></select></label>
+  <div aria-live="polite"><h4></h4><p></p></div><a id="read">Read this section →</a><br><a id="next"></a></section>
+  <a href="/explore/#research">Explore all research →</a>`
+  const get=s=>root.querySelector(s),menu=get('select')
+  const topics=['Understanding a diagnosis','Hormone-sensitive cancer','HER2-positive cancer','HER2-low cancer','Triple-negative cancer','Radiation therapy','Access in Australia']
+  const anchors=['diagnosis','hormone-sensitive','her2-positive','her2-low','triple-negative','radiation','access']
+  topics.forEach(t=>menu.add(new Option(t)))
+  function choose(){
+   const i=menu.selectedIndex
+   get('h4').textContent=data.sections[i]
+   get('p').textContent=data.answers[i]
+   get('#read').href=links[8][0]+'#'+anchors[i]
+   const target=['','er','her2','her2'][i]
+   get('#next').href=i<4?links[1][0]+(target?'#'+target:''):i===6?links[4][0]:links[3][0]
+   get('#next').textContent=i<4?'See '+(target?target.toUpperCase()+' in ':'')+'a sample report →':i===6?'Estimate travel costs →':'Prepare questions for my doctor →'
+  }
+  menu.onchange=choose;choose()
+ }
+})
 })()
