@@ -623,3 +623,6 @@ body .sectionHeading #switchCategory{
  body .results .sectionBanner.vista h1{font-size:clamp(1.25rem,6.7vw,1.75rem);max-width:84%}
  body .sectionBanner .vistaArt{width:25%}
 }
+body .navigator #studySites #teamContact{display:block;width:100%;min-height:48px;margin:0 0 6px;background:var(--accent);color:white}
+body .navigator #studySites #teamContact+#contact{padding-inline:8px;background:transparent;color:var(--accent);box-shadow:none;border:1px solid var(--edge)}
+body .enquiry #info a{min-height:44px;display:flex;align-items:center;max-width:100%;min-width:0;overflow-wrap:anywhere}

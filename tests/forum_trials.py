@@ -11,19 +11,32 @@ root = Path(__file__).resolve().parents[1]
 thread = 'https://evahealth.com.au/community/?t=00000000-0000-0000-0000-000000000001'
 directory = json.loads((root / 'studies.json').read_text())
 directory['asOf'] = date.today().isoformat()
-example = dict(directory['studies'][0], who='HER2-positive breast cancer', name='Example study',
-               locations=[dict(hospital='/hospitals/example/', state='NSW')])
+# Select a real multi-state study, but stub the post, topic and all contact details.
+records = json.loads((root / 'au.json').read_text())['studies']
+study = next(s for s in records if s['id'] == 'NCT06966700')
+site = next(l for l in study['sites'] if l['state'] == 'VIC')
+example = dict(study, who='HER2-positive breast cancer', name='Example study',
+               locations=[dict(hospital='/hospitals/example/', state='VIC')])
 directory['studies'] = [example, dict(example, id='NCT00000001', who='HER2-negative breast cancer')]
 
 
 def handle(route):
     u = urlparse(route.request.url)
-    if '/api/' in u.path:
+    if '/api/' in u.path and u.hostname != 'clinicaltrials.gov':
         data = dict(me=None, spaces=[dict(id='trials', name='Clinical trials', about='')], roles=[''])
         if '/thread/' in u.path:
             data = dict(id=thread.split('=')[1], name='Example', title=title, body='',
                         space='trials', created=time()*1000, replies=[], related=[])
         return route.fulfill(json=data, headers={'access-control-allow-origin': '*'})
+    if u.hostname == 'clinicaltrials.gov' and u.path.endswith('/' + study['id']):
+        candidate = dict(country='Australia', status='RECRUITING', city=site['city'],
+                         facility=site['name'], zip=site['zip'],
+                         contacts=[dict(role='CONTACT', email='site@example.invalid', phone='61 03 1234 5678')])
+        data = dict(identificationModule=dict(nctId=study['id'], briefTitle='Test'),
+                    conditionsModule=dict(conditions=['Breast cancer']),
+                    statusModule=dict(overallStatus='RECRUITING'),
+                    contactsLocationsModule=dict(locations=[candidate]))
+        return route.fulfill(json={'protocolSection': data}, headers={'access-control-allow-origin': '*'})
     if u.hostname != 'evahealth.com.au':
         return route.abort()
     if u.path == '/studies.json':
@@ -54,15 +67,33 @@ with sync_playwright() as pw:
         expect(hit).to_contain_text('HER2-positive')
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
         region = page.locator('.studyRegion select')
-        region.select_option('VIC')
+        region.select_option('NT')
         expect(page.locator('.studyHits')).to_contain_text('No close matches')
-        region.select_option('NSW')
+        page.locator('[data-anywhere]').click()
+        expect(hit).to_have_count(1)
+        region.select_option('VIC')
         hit.click()
         expect(page.locator('.navline .help')).to_contain_text('Back to conversation')
+        page.wait_for_function('ready && !checking')
+        expect(page.locator('.siteIdentity')).to_contain_text('VIC')
+        if page.locator('.studyJumps').is_visible():
+            page.locator('.studyJumps button').last.click()
+            expect(page.locator('#teamContact')).to_be_in_viewport()
+        page.locator('#teamContact').click()
+        email = page.locator('#info a[href^="mailto:"]')
+        expect(email).to_be_visible()
+        href = email.get_attribute('href')
+        assert 'site@example.invalid' in href and study['id'] in href and '&body=' in href
+        assert 'HER2' not in href and 'community' not in href
+        expect(page.locator('#info a[href^="tel:"]')).to_have_attribute('href', 'tel:+61312345678')
+        assert page.evaluate('modal.scrollWidth<=modal.clientWidth+1')
+        page.keyboard.press('Escape')
         page.locator('#heart').click()
         expect(page.locator('#heart')).to_have_attribute('aria-pressed', 'true')
         page.locator('.navline .help').click()
         expect(page.locator('.studyPanel')).to_be_visible()
+        expect(hit).to_be_visible()
+        expect(region).to_have_value('VIC')
         assert example['id'] in page.evaluate("localStorage.getItem('eva.registry.bookmarks.1')")
         title = 'HER2-negative or HER2-positive?'
         page.reload()

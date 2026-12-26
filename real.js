@@ -987,21 +987,51 @@ function back(){
  // Restore the keyboard position as well as the viewport.
  if(id)document.querySelector('[data-study="'+id+'"] .openTitle')?.focus({preventScroll:true})
 }
+function contactLinks(id,site,person,message){
+ const email=person.email||''
+ const phone=/\bu\.?s\.?(?:a\.?)?\s*only\b/i.test(person.phone||'')?'':String(person.phone||'')
+ const dial=phone.replace(/[^+0-9]/g,'').replace(/^\+?610?(?=[23478]\d{8}$)/,'+61')
+ const subject=encodeURIComponent(id+' — '+siteLabel(site))
+ const mail=/^[\w.+-]+@[\w.-]+$/.test(email)?`<a href="mailto:${esc(email)}?subject=${esc(subject)}&amp;body=${esc(encodeURIComponent(message))}">Email ${esc(email)}</a>`:''
+ const number=/^(?:\+\d{7,15}|0[23478]\d{8}|1800\d{6}|13\d{4})$/.test(dial)?`<a href="tel:${dial}">Call ${esc(phone)}</a>`:esc(phone)
+ const tel=number+(phone&&person.phoneExt?' ext. '+esc(person.phoneExt):'')
+ return mail||tel?`<div class="flex">${mail} ${tel}</div>`:''
+}
 async function contacts(id,message=''){
- const site=selected(findStudy(id)),info=$('#info');info.textContent='Checking the official record…'
- try{
- const p=(await retrieve('https://clinicaltrials.gov/api/v2/studies/'+id)).protocolSection
- if(!info.isConnected||!modal.open)return
- if(!study(p)){all=all.filter(s=>s.id!==id);if(focused===id){back();popup('<h2>Availability changed</h2><p>This study no longer lists a recruiting Australian site in this search.</p>'+official(id))}return}
- const c=p.contactsLocationsModule,group=(label,people)=>(people||[]).filter(x=>x.role==='CONTACT'&&(x.email||x.phone)).map(x=>{
- const mail=/^[\w.+-]+@[\w.-]+$/.test(x.email||'')?`<a href="mailto:${esc(x.email)}?subject=${id}%20-%20${esc(encodeURIComponent(siteLabel(site)))}${message?'&amp;body='+esc(encodeURIComponent(message)):''}">${esc(x.email)}</a>`:''
- const tel=x.phone?`<a href="tel:${x.phone.replace(/[^+0-9]/g,'')}">${esc(x.phone)}</a> ${x.phoneExt?' ext. '+esc(x.phoneExt):''}`:''
- return `<div class="site"><b>${esc(label)}</b> · ${esc(x.name)}<div class="flex">${mail} ${tel}</div></div>`
+ const site=selected(findStudy(id)),info=$('#info')
+ const fallback='No direct contact found. Ask your treating team about a referral and quote '+id+'.'
+ info.textContent='Checking study contacts…'
+ const block=(label,people)=>(people||[]).filter(x=>!x.role||x.role==='CONTACT').map(x=>{
+  const links=contactLinks(id,site,x,message)
+  return links?`<div class="site"><b>${label}</b>${links}</div>`:''
  }).join('')
- const local=c.locations.find(l=>l.country==='Australia'&&l.status==='RECRUITING'&&l.facility===site.name&&l.city===site.city)
- info.innerHTML=local?(group(siteLabel(site),local.contacts)||'<p>No direct site contact listed. Quote the location and study ID when you enquire.</p>')+group('Central study team',c.centralContacts):'This site could not be confirmed. Check the official contacts before travelling.'
+ try{
+  const result=await fetch('https://clinicaltrials.gov/api/v2/studies/'+id,{signal:AbortSignal.timeout(5000),credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store'})
+  if(!result.ok)throw Error()
+  const p=(await result.json()).protocolSection
+  if(!info.isConnected||!modal.open)return
+  if(!study(p)||p.identificationModule.nctId!==id){
+   all=all.filter(s=>s.id!==id)
+   if(focused===id){back();popup('<h2>Availability changed</h2><p>This study no longer lists a recruiting Australian site. Check with your treating team.</p>')}
+   return
+  }
+  const c=p.contactsLocationsModule
+  const local=c.locations.find(l=>l.country==='Australia'&&l.status==='RECRUITING'&&l.facility===site.name&&l.city===site.city&&(!site.zip||!l.zip||site.zip===l.zip))
+  const direct=block('Local study team',local?.contacts)
+  const central=block('Central study team',c.centralContacts)
+  info.innerHTML=(local?'':'<p>This site could not be confirmed. Ask the central team before travelling.</p>')+(direct+central||fallback)
+ }catch{
+  // Only use the published directory for a failed lookup, never for a closed site.
+  if(!info.isConnected||!modal.open)return
+  try{
+   const directory=await retrieve('./contacts.json')
+   if(!info.isConnected||!modal.open)return
+   const entry=directory[id+encodeURIComponent(JSON.stringify([site.name,site.city,site.zip||'']))]
+   const links=entry&&block(entry.local?'Local study team':'Central study team',[entry])
+   info.innerHTML=links?'<p>Directory contact. We couldn’t check it live. Confirm the study ID before sharing personal details.</p>'+links:fallback
+  }catch{info.textContent=fallback}
+ }
  if(info.querySelector('a[href^="mailto:"],a[href^="tel:"]'))evaJourney('options')
-  }catch{info.textContent='Contact details couldn’t load.'}
 }
 const registryCache='eva.public.au.v1'
 function readSnapshot(fallback){
@@ -1024,16 +1054,19 @@ function showSnapshot(fallback){
 let checking=false
 function openLinkedTrial(id){
   // A forum referral should go back to the original page in one step.
-  let source=history.state?.forumSource
+  let source=history.state?.forumSource, regionCode=history.state?.forumRegion
   if(new URLSearchParams(location.search).get('from')==='community'){
    try{
     const entry=JSON.parse(sessionStorage.getItem('eva.study.entry'))
     sessionStorage.removeItem('eva.study.entry')
-    if(entry?.[0]===id && Date.now()-entry[1]<60000)source=entry[2]?'conversation':'category'
+    if(entry?.[0]===id && Date.now()-entry[1]<60000){
+     source=entry[2]?'conversation':'category'
+     regionCode=entry[3]
+    }
    }catch{}
   }
   if(source){
-   history.replaceState({study:id,forumSource:source},'',trialUrl(id))
+   history.replaceState({study:id,forumSource:source,forumRegion:regionCode},'',trialUrl(id))
    mode='detail';focused=id
   }else history.replaceState(null,'',pageOf.trials)
   openTrial(id)

@@ -303,7 +303,8 @@ function chooseSite(id,n){
  chosen.set(id,site)
  fixedSites.set(id,site)
  refreshSite(s)
- $('#contact').focus({preventScroll:true})
+ const action=$('#teamContact')||$('#contact')
+ action.focus({preventScroll:true})
  if($('#studySites').getBoundingClientRect().top<0)$('#studySites').scrollIntoView({block:'center'})
 }
 function moveStudySite(direction){
@@ -522,9 +523,11 @@ function sitePanel(s){
  const l=selected(s),sites=ordered(s),nearby=rotateOptions(s),index=nearby.indexOf(l)
  return `<div class="locationHead"><h2>Study site</h2>
  ${nearby.length>1?`<div class="siteArrows"><button aria-label="Previous site" onclick="moveStudySite(-1)">‹</button><span>${index+1} / ${nearby.length}</span><button aria-label="Next site" onclick="moveStudySite(1)">›</button></div>`:''}</div>
+ ${history.state?.forumRegion && !nearby.some(x=>x.state===history.state.forumRegion)?'<p role="status">No matching site is currently listed in your selected state. Showing another location.</p>':''}
  <div aria-live="polite" aria-atomic="true"><div class="siteIdentity">${hospitalImage(l)}<div><b>${esc(siteLabel(l))}</b><div>${unnamedSite(l)?'':esc([l.city,l.state].filter(Boolean).join(', '))} ${namedLocation(l)?distanceBadge(l):''}</div>${siteSource(l)}</div></div></div>
- ${listingDates(s,l)}<div class="openingNote">${verifiedSite(s,l)?'Ask the team if this site has places available.':isANZ(s.id)?'Ask the team which locations have places.':'Ask Eva to check local availability.'}</div>
- <div class="applyDock"><button class="primary" id="contact" onclick="enquiry('${s.id}')">${verifiedSite(s,l)?'Contact study team':'Request status'} →</button>
+ ${listingDates(s,l)}<div class="openingNote">${verifiedSite(s,l)?'Ask the team if this site has places available.':isANZ(s.id)?'Ask the team which locations have places.':l.review.available?'Ask the team about places or get an update from Eva.':'Ask Eva for a status update before making travel plans.'}</div>
+ <div class="applyDock">${!verifiedSite(s,l)&&!isANZ(s.id)&&l.review.available?`<button class="primary" id="teamContact" onclick="enquiry('${s.id}',true)">Contact study team →</button>`:''}
+ <button class="primary" id="contact" onclick="enquiry('${s.id}')">${verifiedSite(s,l)?'Contact study team':'Request status'} →</button>
  <small id="contactHint"></small></div>
  ${window.contactPlan?.(s,l)||""}
  ${sites.length>1?`<details id="sites"><summary>All Australian sites (${sites.length})</summary>
@@ -566,7 +569,7 @@ function requestStatus(s,place){
  <div role="alert" style="color:#971742"></div>
  <button type="submit" class="primary" style="width:100%">Submit request →</button>
  </form>
- <a class="official" href="${url(study)}#contacts-and-locations" target="_blank" rel="noreferrer">View registry contacts ↗</a></div>`)
+ ${selected(s).review.available?`<button class="help" onclick="enquiry('${study}',true)">Contact the study team instead →</button>`:''}</div>`)
  const form=$('#statusRequest'),button=form.querySelector('button'),error=form.querySelector('[role=alert]')
  form.onsubmit=async event=>{
   event.preventDefault()
@@ -588,19 +591,19 @@ function requestStatus(s,place){
     <strong>${esc(place)}</strong><p>Eva will email you when the site responds.</p>
     <button class="primary" onclick="modal.close()">Back to study</button></div>`)
   }catch(status){
-   error.textContent=status===400?'Check your email address and try again.':status===422?'This location has changed. Use the registry contacts below.':status===429?'Please try again later.':'We couldn’t confirm your request. Please try again.'
+   error.textContent=status===400?'Check your email address and try again.':status===422?'This location has changed. Check the study site again.':status===429?'Please try again later.':'We couldn’t confirm your request. Please try again.'
    button.disabled=false
    button.textContent='Try again →'
   }finally{clearTimeout(timer)}
  }
 }
-function enquiry(id){
+function enquiry(id,direct=false){
  if(isANZ(id))return popup(`<h2>Contact the study team</h2><p>Open the ANZCTR record and look under Contacts. Ask whether your location is taking participants and quote ${id}.</p>${official(id,'Open ANZCTR contacts ↗')}`)
  const s=findStudy(id)
  if(!s)return
  const site=selected(s)
  const place=unnamedSite(site)?siteLabel(site):[siteLabel(site),siteLabel(site).includes(site.city)?'':site.city,site.state].filter(Boolean).join(', ')
- if(!verifiedSite(s,site))return requestStatus(s,place)
+ if(!verifiedSite(s,site)&&(!direct||!site.review.available))return requestStatus(s,place)
  evaJourney('open')
  const result=checkResults(s)
  const topics=result.rows.filter(r=>!result.matches.includes(r)).map(r=>r[1])
@@ -608,16 +611,21 @@ function enquiry(id){
  const message=`Hello, I’m interested in study ${id} at ${place}. Is the breast cancer group open here? ${ask}${s.takeaways?.ask||'Could you tell me how often I would need to visit?'}${accessFor(s)?" "+localQuestion(s):""} How can I apply and do I need a referral?`
  popup(`<div class="enquiry"><div class="kicker">Study ${id}</div><h2>Contact the study team</h2>
  <strong>${esc(place)}</strong>
- <p>Ask if this hospital has places open. Contacting the team doesn’t sign you up.</p>
+ <p>Ask if this site is taking participants. Email drafts exclude your questionnaire answers.</p>
  <div id="info" role="status"></div>
- <a class="official" href="${url(id)}#contacts-and-locations" target="_blank" rel="noopener noreferrer">View official contacts →</a>
+ <button class="help" id="copyStudy">Copy study ID</button>
  <details><summary>What to ask</summary><p>${esc(message)}</p><button class="pill" id="copyMessage">Copy enquiry</button></details></div>`)
+ $('#copyStudy').onclick=async e=>{
+  const button=e.currentTarget
+  try{await navigator.clipboard.writeText(id);button.textContent='Study ID copied'}
+  catch{button.textContent=id}
+ }
  $('#copyMessage').onclick=async e=>{
  const button=e.currentTarget
  try{await navigator.clipboard.writeText(message);button.textContent='Copied ✓'}
  catch{const range=document.createRange();range.selectNodeContents(button.previousElementSibling);getSelection().removeAllRanges();getSelection().addRange(range);button.textContent='Text selected · Copy to use'}
  }
- contacts(id)
+ contacts(id,`Hello, I’m interested in study ${id} at ${place}. Is this site accepting participants? Could you tell me who to contact and whether I need a referral?`)
 }
 const monthNames='January February March April May June July August September October November December'.split(' ')
 function recruitmentTiming(s,compact=false){
@@ -822,6 +830,11 @@ function openTrial(id){
  $('#toast').textContent=''
  const s=findStudy(id)
  if(!s)return back()
+ const preferred=history.state?.forumRegion
+ if(preferred && !isFixed(s)){
+  const site=ordered(s).find(l=>namedLocation(l)&&l.state===preferred)
+  if(site){chosen.set(id,site);fixedSites.set(id,site)}
+ }
  if(cityEntry?.id===id){
   const [name,city,zip]=cityEntry.site
   const site=s.sites.find(l=>l.name===name&&l.city===city&&l.zip===zip)
@@ -836,7 +849,7 @@ function openTrial(id){
  <div class="studyTitle vista"><h1>${medicalText(s.name)}</h1><span class="vistaArt" aria-hidden="true">${studyIllustration(s.art||0,s.type==='General research')}</span></div>
  <div class="studyJumps">
  <button onclick="jumpToStudyPart('check')">${icon('check',17)}<span>Study check</span></button>
- <button onclick="jumpToStudyPart('studySites')">${icon('pin',17)}<span>Study site</span></button>
+ <button onclick="jumpToStudyPart('studySites')">${icon('pin',17)}<span>Site &amp; contact</span></button>
  </div>
  <div class="layout">
  <div class="intro">
@@ -855,8 +868,9 @@ function updateContact(s){
  const site=selected(s)
  const direct=verifiedSite(s,site)
  const label=isANZ(s.id)?'Find study contacts':direct?'Contact study team':'Request status'
- contact.setAttribute('aria-label',label+' at '+siteLabel(site))
- contact.textContent=label+' →'
+ const action=label+(!direct&&!isANZ(s.id)?' from Eva':'')
+ contact.setAttribute('aria-label',action+' at '+siteLabel(site))
+ contact.textContent=action+(direct||isANZ(s.id)?' →':'')
  contact.onclick=()=>enquiry(s.id)
  $("#contactHint").textContent=direct&&failed?"Ask about the requirement above.":""
 }

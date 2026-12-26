@@ -173,7 +173,7 @@ function studyPanel(p, category) {
   const heading = general ? 'Explore Australian trials' : 'Trials on this topic';
   panel.innerHTML = `<summary>${ic('search')}<span>${heading}</span></summary>
     <div class="studyContent">
-      <label>Study topic<select><option value="">Choose a topic</option>${trialTopics.map(([name],i) => `<option value="${i}">${name}</option>`).join('')}</select></label>
+      <label>Study topic<select><option value="">All topics</option>${trialTopics.map(([name],i) => `<option value="${i}">${name}</option>`).join('')}</select></label>
       <label class="studyRegion">Location<select><option value="">All Australia</option>${['ACT','NSW','NT','QLD','SA','TAS','VIC','WA'].map(state => `<option>${state}</option>`).join('')}</select></label>
       <div class="studyHits" aria-live="polite"></div>
       <a class="studyAll" href="/trials.html">Browse all trials →</a>
@@ -198,8 +198,7 @@ function studyPanel(p, category) {
   }
   async function show() {
     const ticket = ++request;
-    const filters = select.value === 'topic' ? topics : [trialTopics[select.value]];
-    if (!select.value) { hits.textContent = region.value ? 'Choose a study topic above.' : ''; return; }
+    const filters = select.value === 'topic' ? topics : select.value ? [trialTopics[select.value]] : [];
     hits.textContent = 'Finding studies…';
     try {
       const studies = await (directory ||= loadDirectory());
@@ -210,29 +209,57 @@ function studyPanel(p, category) {
         filters.every(([label,pattern]) => pattern.test(['Radiation','Fertility'].includes(label) ? s.name + ' ' + s.what : s.who)))
         .sort((a,b) => b.updated.localeCompare(a.updated));
       const card = s => {
-        const states = [...new Set(s.locations.filter(named).map(l => l.state))];
-        return `<a class="studyHit" href="/trial.html?id=${s.id}&amp;from=community"><strong>${esc(s.name)}</strong><small>${esc(s.who)}</small><small>${esc(states.join(' · '))} · View study →</small></a>`;
+        const sites = s.locations.filter(named);
+        const states = [...new Set(sites.map(l => l.state))];
+        const place = sites.length === 1
+          ? [sites[0].city, sites[0].state].filter(Boolean).join(', ')
+          : region.value ? region.value + ' · ' + sites.length + ' sites'
+          : states.join(' · ');
+        return `<a class="studyHit" href="/trial.html?id=${s.id}&amp;from=community"><strong>${esc(s.name)}</strong><small>${esc(s.who)}</small><small>${esc(place)} · View study →</small></a>`;
       };
-      hits.innerHTML = list.length ? `<small>Topic matches only. Check eligibility and available places with the study team.</small>${list.slice(0,3).map(card).join('')}${list.length > 3 ? `<details><summary>Show ${list.length-3} more</summary>${list.slice(3).map(card).join('')}</details>` : ''}` : '<small>No close matches in this list. Try a different topic or location, or browse all trials.</small>';
+      hits.innerHTML = list.length ? `<small>Check eligibility and available places with the study team.</small>${list.slice(0,3).map(card).join('')}${list.length > 3 ? `<details><summary>Show ${list.length-3} more</summary>${list.slice(3).map(card).join('')}</details>` : ''}` : '<small>No close matches in this list. Try a different topic or location.</small>' + (region.value ? '<button type="button" class="txt" data-anywhere>Search all Australia</button>' : '');
+      if (restore) {
+        const target = [...hits.querySelectorAll('.studyHit')].find(a => new URL(a.href).searchParams.get('id') === restore);
+        restore = null;
+        if (target) {
+          const more = target.closest('.studyHits details');
+          if (more) more.open = true;
+          target.focus({preventScroll:true});
+          target.scrollIntoView({block:'center'});
+        }
+      }
     } catch {
       directory = null;
       if (ticket === request) hits.textContent = 'Related studies are unavailable right now.';
     }
   }
-  region.onchange = select.onchange = show;
+  const previous = history.state?.trialPanel;
+  let restore = previous?.id;
+  if (previous) {
+    const {trialPanel, ...rest} = history.state;
+    history.replaceState(rest, '');
+    select.value = previous.topic;
+    region.value = previous.region;
+  }
+  region.onchange = select.onchange = () => { restore = null; show(); };
+  hits.onclick = e => {
+    if (e.target.closest('[data-anywhere]')) { region.value = ''; region.onchange(); }
+  };
   panel.ontoggle = () => { if (panel.open && !request) show(); };
   panel.addEventListener('click', e => {
     const link = e.target.closest('.studyHit');
     if (!link || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button) return;
-    try { sessionStorage.setItem('eva.study.entry', JSON.stringify([new URL(link.href).searchParams.get('id'),Date.now(),!!p])); } catch {}
+    const id = new URL(link.href).searchParams.get('id');
+    history.replaceState({...history.state, trialPanel:{id, topic:select.value, region:region.value}}, '');
+    try { sessionStorage.setItem('eva.study.entry', JSON.stringify([id,Date.now(),!!p,region.value])); } catch {}
   });
   const placePanel = () => {
     if (p && matchMedia('(min-width:1081px)').matches) $('#rail').prepend(panel);
     else (p ? M.querySelector('article.card') : M.querySelector('.feedHead')).after(panel);
   };
   placePanel();
+  panel.open = !!previous || (p && !general && matchMedia('(min-width:1081px)').matches);
   if (p) {
-    panel.open = !general && matchMedia('(min-width:1081px)').matches;
     const mq = matchMedia('(min-width:1081px)');
     stopStudyResize?.();
     mq.addEventListener('change',placePanel);
