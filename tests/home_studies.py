@@ -35,6 +35,13 @@ with sync_playwright() as p:
   assert 'NCT07173751' not in ids(),ids()
   expect(ticks()).to_have_count(2)
   assert t.evaluate('document.documentElement.scrollWidth<=innerWidth')
+  # Side by side, every part of a card starts at the same height as its neighbours.
+  if width==1440:
+   for kind in (0,1):
+    t.evaluate(f"answers[4]=-1;homeType={kind};refreshHome()")
+    for part in ['h3','.placeLine','.verifiedLine','.whatLine','.whoLine','a[data-trial]']:
+     tops=t.evaluate("p=>[...homeRoot.querySelectorAll('#cards article')].map(a=>a.querySelector(p)).filter(Boolean).map(e=>Math.round(e.getBoundingClientRect().top-e.closest('article').getBoundingClientRect().top))",part)
+     assert tops and max(tops)-min(tops)<=1,(kind,part,tops)
   assert not errors,errors
   print(width,'passed')
  b.close()

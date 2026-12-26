@@ -157,11 +157,12 @@ function refreshHome(){
    return el
   }
   add('h3',s.name)
-  if(accessFor(s))add('small',visitLabel(accessFor(s)))
+  if(accessFor(s))add('small',visitLabel(accessFor(s))).className='visitLine'
   const locationRow=fact('small','pin','')
+  locationRow.classList.add('placeLine')
   if(proven.length)add('small','').outerHTML='<small class="verifiedLine">'+seal(true)+'<span>Verified with the site</span></small>'
-  fact('p','flask',s.takeaways?.what||s.shortPlan)
-  fact('p','people','Who it’s for · '+audience(s).replace(/[.]+$/,'')+'.')
+  fact('p','flask',cardPlan(s)).classList.add('whatLine')
+  fact('p','people','Who it’s for · '+audience(s).replace(/[.]+$/,'')+'.').classList.add('whoLine')
   const link=add('a','View study →')
   link.dataset.trial=s.id
   const currentSite=homeLocations(box,locationRow,sites,link,s.id,position)
