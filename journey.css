@@ -181,7 +181,7 @@ body.home header nav button[hidden],body #evaFooter button[hidden]{display:none!
 #evaFooter .footLinks h3{font-weight:650;color:#ffbccb}
 #evaFooter .footLinks a{overflow-wrap:anywhere}
 
-/* Keep every hospital in the same one-line slot as sites rotate. */
+/* Keep every hospital in the same slot as sites rotate. */
 body .trial :is(.copy,.shortInfo) .locationStrip{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0;min-height:44px;margin:0 0 10px}
 body .trial :is(.copy,.shortInfo) .local.siteSlide{min-width:0;align-items:center;gap:8px;line-height:1.35;font-size:.9375rem}
 body .trial :is(.copy,.shortInfo) .local.siteSlide .hospitalThumb{margin:0;width:34px;border-radius:8px}
@@ -351,8 +351,6 @@ body .navigator .visitPanel>a{border-top:1px solid var(--edge);padding-bottom:4p
 @media(max-width:380px){body .navigator #studySites .locationHead h2{font-size:21px}#studySites .siteArrows{gap:4px}}
 
 /* A changed badge must not move the next card during rotation. */
-body .trial .copy .sources>.listing+span{flex-basis:100%}
-body .trial .copy .sources>.listing{min-height:34px;align-items:center}
 body .navigator .patientOverview{padding:clamp(18px,3vw,28px);overflow-wrap:anywhere}
 body .patientOverview h2{margin:0 0 12px}
 body .patientOverview h3{font-size:18px;line-height:1.35;margin:22px 0 8px}
@@ -412,17 +410,24 @@ body #saveSearch:disabled{opacity:.6}
  body>header:has(.finderNav) .logo{font-size:26px}
  body>header nav.siteNav.finderNav>a.quizCta{padding:0 7px}
 }
-/* Keep the listing status attached to the title when the hospital changes. */
-.trial .titleBlock{display:flex;align-items:flex-start;gap:6px;min-width:0;flex:1}
-.trial .titleBlock h3{min-width:0;flex:0 1 auto;overflow-wrap:anywhere}
-.trial .titleBlock .listing{flex:none;margin:-6px -6px -6px 0}
-.trial .titleBlock .statusTick{width:36px;height:36px;padding:0;background:transparent;color:#64606a;border-radius:50%}
-.trial .titleBlock .confirmed .statusTick{color:#086742}
-.trial .titleBlock .statusTick:is(:hover,:focus-visible){background:#f4efed}
-.trial .titleBlock .statusTick:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+/* Verification sits beside each hospital, not the study title. */
+.trial .titleBlock{display:flex;min-width:0;flex:1}
+.trial .titleBlock h3{min-width:0;overflow-wrap:anywhere}
+.siteLine .listing,.anzArea .listing,.siteIdentity .listing{flex:none;align-self:center;vertical-align:middle;margin:-9px -5px}
+body :is(.siteLine,.anzArea,.siteIdentity) .statusTick{width:36px;height:36px;min-height:0;padding:0;background:none;color:#64606a;border-radius:50%}
+body :is(.siteLine,.anzArea,.siteIdentity) .confirmed .statusTick,.siteSeal{color:#086742}
+.siteSeal svg{width:15px;vertical-align:-4px}
+.tickTip{white-space:normal}
+.statusTick svg{color:inherit!important;margin:0!important}
+.tickTip :is(strong,span,time){color:inherit!important;overflow:visible}
+body :is(.siteLine,.anzArea,.siteIdentity) .confirmed .statusTick:hover{background:none;color:#055e38}
+.trial .siteStack .siteLine{flex-wrap:wrap}
+.trial .siteStack .siteLine strong{max-width:calc(100% - 28px)}
+.trial .siteStack .sitePlace{flex-basis:100%;font-size:.875rem}
+.trial .siteStack .sitePlace::before{content:none}
 @media(pointer:coarse){
- .trial .titleBlock .listing{margin:-10px -10px -10px 0}
- .trial .titleBlock .statusTick{width:44px;height:44px}
+ .siteLine .listing,.anzArea .listing,.siteIdentity .listing{margin:-13px -9px}
+ body :is(.siteLine,.anzArea,.siteIdentity) .statusTick{width:44px;height:44px}
 }
 .trial .cardExtras{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
 body .cards .trial .copy .studyHeading{margin:0 0 4px}
@@ -642,3 +647,14 @@ body .enquiry #info .copyAddress{min-height:44px;font-size:15px;text-decoration:
 body button.watchSummary{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:48px;margin:0 0 12px;padding:12px 16px;border-radius:14px;background:#edf7f1;color:#12573c;font-weight:650;text-align:left}
 body .contactPlan select{display:block;width:100%;max-width:100%;min-width:0;min-height:44px;font-size:16px;padding:8px;border-radius:12px;background:white;border:1px solid #cfbdc5;color:var(--ink)}
 body .contactPlan button.help{min-height:44px}
+
+/* When this hospital confirmed the study. */
+body .siteTip[popover]{width:min(290px,calc(100vw - 24px));padding:14px 16px;background:#fff;color:#392132;border:1px solid #e6dbe2;border-radius:14px;box-shadow:0 10px 30px #39213226;font-size:.875rem;line-height:1.45}
+.siteTip strong{display:flex;align-items:center;gap:7px;margin:0 0 6px;color:#64606a!important;font-size:.9375rem;font-weight:650}
+.confirmed .siteTip strong{color:#086742!important}
+.siteTip strong svg{flex:none;color:inherit!important}
+.siteTip .tipSite{display:block;margin-bottom:9px;font-weight:600}
+.siteTip .tipRow{display:flex;justify-content:space-between;gap:14px;padding-top:7px;margin-top:7px;border-top:1px solid #f0e8ed}
+.siteTip .tipRow>span{color:#6b5a66!important}
+.siteTip .tipRow time{font-weight:600;text-align:right}
+.siteTip a{color:#8f2350}

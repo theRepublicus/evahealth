@@ -79,23 +79,41 @@ function about(){popup(`<h2>Data &amp; privacy</h2>
  <p>Eva uses ANZCTR and ClinicalTrials.gov to find Australian breast cancer studies. Where available, we also check hospital listings, Australian trial directories and study team updates. Your answers aren’t sent with these requests. <a href="/sources/">How Eva checks sources</a>.</p>
  <p>Eva checks selected requirements only. Ask the team if the breast cancer group is open at your hospital.</p>
  <details><summary>How studies are listed</summary>
- <p>New treatments covers trials of therapies or combinations. General research includes scans, support, dose changes and studies awaiting review. A tick confirms that a specific hospital participates in that trial. Ask the study team about current openings.</p>
+ <p>New treatments covers trials of therapies or combinations. General research includes scans, support, dose changes and studies awaiting review. A green tick beside a hospital means the study was confirmed at that location. Hover over or tap it to see when it was confirmed. A grey tick means confirmation is pending. Ask the study team about current openings.</p>
  <p>Distances are straight-line estimates using <a href="https://www.geonames.org/" target="_blank" rel="noreferrer">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) and registry locations. Actual travel may be longer.</p>
  <a href="https://clinicaltrials.gov/about-site/terms-conditions" target="_blank" rel="noopener">Registry terms</a></details><p>${esc(statusText)}</p>`)}
-// Site-confirmed Kinghorn study listings. Availability is separate.
-const limIds=new Set(["NCT06784193|The Kinghorn Cancer Centre|Darlinghurst|2010","NCT07173751|St Vincent's Hospital - The Kinghorn Cancer Centre|Darlinghurst|2010","NCT04947189|Kinghorn Cancer Centre|Darlinghurst|2010","NCT06926920|St. Vincent's Hospital - Kinghorn Cancer Center|Darlinghurst|2010"])
+// Locations confirmed directly with Eva. Each entry records when the
+// study was confirmed at that hospital. Availability is separate.
+const siteChecks={
+ "NCT04889924|GenesisCare Norwest|Sydney|2153":'2026-12-26',
+ "NCT07527819|Icon Cancer Centre|Hobart|7000":'2026-12-26',
+ "NCT06784193|The Kinghorn Cancer Centre|Darlinghurst|2010":'2026-12-24',
+ "NCT07173751|St Vincent's Hospital - The Kinghorn Cancer Centre|Darlinghurst|2010":'2026-12-24',
+ "NCT04947189|Kinghorn Cancer Centre|Darlinghurst|2010":'2026-12-24',
+ "NCT06926920|St. Vincent's Hospital - Kinghorn Cancer Center|Darlinghurst|2010":'2026-12-24'
+}
+const checkDate=at=>new Date(at).toLocaleDateString('en-AU',{day:'numeric',month:'short',year:'numeric',timeZone:'Australia/Sydney'})
+function siteCheck(s,l){
+ const r=l?.review
+ if(!r||!r.available)return null
+ if(r.confirmed)return r.at
+ return siteChecks[[s.id,l.name,l.city,l.zip].join('|')]||null
+}
 let limOnly=!!opened.verified
 function seal(verified){
  return `<svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.8" stroke="currentColor" stroke-width="1.5" fill="${verified?'currentColor':'none'}"/><path d="m5.9 10.1 2.7 2.7 5.6-5.6" fill="none" stroke="${verified?'white':'currentColor'}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>`
 }
-function listingBadge(id,site,onCard=true){
- const study=findStudy(id)
- if(!site||!verifiedSite(study,site))return ''
- const label='Verified location'
- const note=siteLabel(site)+' · '+site.city+' has confirmed participation in this study. Ask the team about current places.'
- const ref='tip-'+id+'-'+study.sites.indexOf(site)+(onCard?'-card':'-detail')
- return `<span class="listing confirmed" style="flex:none;vertical-align:middle;white-space:normal"><button style="padding:3px;min-width:28px;min-height:28px" class="statusTick" aria-label="${label} · ${esc(siteLabel(site))}" aria-describedby="${ref}" aria-expanded="false" onclick="toggleTip(this)">${seal(true)}${onCard?'':label}</button>
- <span popover="manual" class="tickTip" id="${ref}"><strong>${label}</strong>${esc(note)}</span></span>`
+// Verification belongs to a study at one hospital, never to the study itself.
+function locationTick(s,l,place='card'){
+ const check=siteCheck(s,l),r=l?.review
+ const closed=r&&!r.available
+ const label=check?'Verified with the site':closed?r.label:'Not yet verified with the site'
+ const note=check?`<span class="tipRow"><span>Confirmed on</span><time>${checkDate(check)}</time></span>`
+  :closed?`<span>${esc(r.note)}</span>`
+  :'<span>No one at this site has confirmed this study with Eva yet.</span>'+(isANZ(s.id)?'':`<a href="https://clinicaltrials.gov/study/${s.id}" target="_blank" rel="noreferrer">View registry listing</a>`)
+ const id=`tip-${place}-${s.id}-${s.sites.indexOf(l)}`
+ return `<span class="listing ${check?'confirmed':''}"><button type="button" class="statusTick" aria-label="${esc(label)}" aria-describedby="${id}" aria-expanded="false" onclick="toggleTip(this)">${seal(!!check)}</button>
+ <span popover="manual" class="tickTip siteTip" id="${id}"><strong>${seal(!!check)}<span>${esc(label)}</span></strong>${unnamedSite(l)?'':`<span class="tipSite">${esc(siteLabel(l))}</span>`}${note}</span></span>`
 }
 function positionTip(tip){
  const rect=tip.previousElementSibling.getBoundingClientRect()
@@ -481,7 +499,7 @@ function filterPanel(){
  ${searchable('answer4','Postcode',originCode(),'Any postcode')}
  ${field('answer5','Travel distance',answers[5]??'',originCode()?[['','Anywhere'],...quiz[5][1].slice(0,4).map((n,i)=>[i,n])]:[['','Select a postcode first']],!originCode())}
  <div class="kicker">Trial options</div>
- ${field('listingVerification','Location verification',limOnly?'only':'',[['','All locations'],['only',`Verified locations only`]])}
+ ${field('listingVerification','Location verification',limOnly?'only':'',[['','All locations'],['only','Verified locations only']])}
  <small>Other hospitals may also offer these trials.</small>
  ${field('accessOnly','Visit type',accessOnly?'only':'',visits)}
  <small>Some visits may still require travel.</small>

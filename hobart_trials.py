@@ -4,7 +4,7 @@ import json,re
 site='/hospitals/icon-cancer-centre-hobart/'
 records=[
  ('NCT06909032','PUMA','Five radiotherapy visits after breast surgery',
-  'Icon lists recruitment as open','Icon includes Hobart among its locations. The older registry record still says recruitment has yet to start. Ask the team about places before travelling.',
+  'Icon lists recruitment as open','The Hobart team confirmed participation on 26 December 2026. The older registry record still says recruitment has yet to start. Ask the team about places before travelling.',
   'The study compares two doses of radiation to the part of the breast where the tumour was removed. Both groups have five treatments. Researchers ask how treatment affects quality of life.',
   'People aged 50 or over after surgery for a small, hormone receptor-positive, HER2-negative ductal breast cancer or DCIS. Tumour grade, lymph nodes and surgical margins also matter.',
   'Is my pathology report suitable for the five-treatment study?', 'radiation radiotherapy partial breast irradiation DCIS VMAT'),
@@ -28,7 +28,7 @@ def publish(root,pages,known):
         graph={'@context':'https://schema.org','@type':'MedicalWebPage','name':heading,'description':desc,'url':url,'mainEntity':{'@type':'MedicalStudy','identifier':id,'name':name}}
         meta=f'<title>{full}</title><meta name="description" content="{desc}"><link rel="canonical" href="{url}"><meta property="og:title" content="{full}"><meta property="og:url" content="{url}"><script type="application/ld+json">{json.dumps(graph)}</script>'
         phone='tel:0362402600'
-        source='<a href="https://iconcancercentre.com.au/research/find-a-trial/puma/">Icon’s PUMA listing ↗</a>' if name=='PUMA' else 'Site participation confirmed by the Hobart team'
+        source='<a href="https://iconcancercentre.com.au/research/find-a-trial/puma/">Icon’s PUMA listing ↗</a> · Verified with the site · 26 December 2026' if name=='PUMA' else 'Verified with the site · 26 December 2026'
         body=f"""<main><a href="{site}">← Icon Cancer Centre Hobart</a><h1>{heading}</h1>
         <div class="studyLabel">{status}</div><p>{note}</p>
         <div class="studyLinks"><a class="cta" href="{phone}">Call Icon Hobart · 03 6240 2600</a></div>

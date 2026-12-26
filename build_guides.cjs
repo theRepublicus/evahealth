@@ -7,7 +7,7 @@ const revision=require('crypto').createHash('sha256').update(notesData).digest('
 fs.writeFileSync(prod?'public/study-notes.json':'study-notes.json',notesData)
 const patient=read('patient.js')
 const publishedIds=prod?JSON.parse(read('public/studies.json')).studies.map(s=>s.id):[]
-const shared=['const publishedIds='+JSON.stringify(publishedIds)+';',`const fetchNotes=()=>retrieve('./../../study-notes.json?v=${revision}')`,read('registry.js'),patient.slice(patient.indexOf('const localSites='),patient.indexOf('// Wikimedia Commons')),read('real.js').match(/const limIds=.*/)[0],patient.slice(patient.indexOf('function verifiedSite'),patient.indexOf('function verifiedFirst')),read(fs.existsSync('illustrations.js')?'illustrations.js':'demo.js').split('// A single illustration family')[1].split('\n').slice(1).join('\n'),read('guide-model.js')].join('\n')
+const shared=['const publishedIds='+JSON.stringify(publishedIds)+';',`const fetchNotes=()=>retrieve('./../../study-notes.json?v=${revision}')`,read('registry.js'),patient.slice(patient.indexOf('const localSites='),patient.indexOf('// Wikimedia Commons')),read('real.js').slice(read('real.js').indexOf('const siteChecks='),read('real.js').indexOf('let limOnly=')),patient.slice(patient.indexOf('function verifiedSite'),patient.indexOf('function verifiedFirst')),read(fs.existsSync('illustrations.js')?'illustrations.js':'demo.js').split('// A single illustration family')[1].split('\n').slice(1).join('\n'),read('guide-model.js')].join('\n')
 const {safe,guideCard,guideStudies,studyIllustration}=new Function(shared+';return {safe,guideCard,guideStudies,studyIllustration}')()
 const logo=read('finder.template.html').match(/class="logo"[^>]+>(<svg.*?<\/svg>)/)[1]
 const path=t=>'/guides/'+t.slug+'/'

@@ -32,8 +32,11 @@ with sync_playwright() as p:
    if touch:btn.tap()
    else:btn.hover()
    expect(tip).to_be_visible()
-   expect(tip.locator('strong')).to_have_text('Verified location')
-   assert btn.get_attribute('aria-label').startswith('Verified location · ')
+   expect(tip.locator('strong')).to_have_css('color','rgb(8, 103, 66)')
+   assert badge.locator('xpath=..').locator('[title]').count()==0
+   colour=btn.locator('svg').evaluate("e=>getComputedStyle(e).color.match(/\\d+/g).map(Number)")
+   assert colour[1]>colour[0] and colour[1]>colour[2],colour
+   expect(tip.locator('strong')).to_have_text(btn.get_attribute('aria-label'))
    rect=tip.bounding_box()
    assert 0<=rect['x'] and rect['x']+rect['width']<=width
    if touch:btn.tap()
@@ -45,6 +48,22 @@ with sync_playwright() as p:
     page.keyboard.press('Escape')
     expect(tip).to_be_hidden()
     btn.blur()
+  expect(page.locator('.titleBlock .listing')).to_have_count(0)
+  # Four studies confirmed at Kinghorn. Their other hospitals stay pending.
+  for id in ['NCT07173751','NCT04947189','NCT06926920','NCT06784193']:
+   rows=page.evaluate("id=>{const s=findStudy(id);return s.sites.map(l=>[l.name,verifiedSite(s,l)])}",id)
+   assert all(ok==('Kinghorn' in name) for name,ok in rows),rows
+   assert any(ok for name,ok in rows)
+  page.goto(f'http://127.0.0.1:{server.server_port}/trial.html?id=NCT07173751')
+  page.wait_for_selector('#contact')
+  page.evaluate("chooseSite(focused,findStudy(focused).sites.findIndex(l=>/Kinghorn/.test(l.name)))")
+  expect(page.locator('.siteIdentity .listing.confirmed')).to_be_visible()
+  expect(page.locator('.siteIdentity .tickTip')).to_contain_text('Confirmed on')
+  expect(page.locator('.siteIdentity .tickTip')).to_contain_text('24 Dec 2026')
+  page.evaluate("chooseSite(focused,findStudy(focused).sites.findIndex(l=>!/Kinghorn/.test(l.name)))")
+  expect(page.locator('.siteIdentity .listing:not(.confirmed)')).to_be_visible()
+  confirmed=page.evaluate("()=>all.flatMap(s=>s.sites.filter(l=>verifiedSite(s,l)).map(l=>s.id+' '+siteCheck(s,l))).sort()")
+  assert 'NCT04889924 2026-12-26' in confirmed and 'NCT07527819 2026-12-26' in confirmed and len(confirmed)==6,confirmed
   assert not errors,errors
   print(width,'passed')
  browser.close()

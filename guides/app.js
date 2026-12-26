@@ -43,6 +43,10 @@ async function refreshRegistry(){
 }
 
 const localSites={
+ "NCT07527819|Icon Cancer Centre|Hobart|7000": {
+  label:'Icon Cancer Centre Hobart',participation:'2026-12-26',
+  url:'https://iconcancercentre.com.au/research/find-a-trial/fertile/'
+ },
  "NCT05417516|GenesisCare St Andrew's|Adelaide|5000": {
   "label": "GenesisCare St Andrew’s · 337 South Terrace",
   "photo": "gc13",
@@ -149,9 +153,10 @@ function applySiteSources(s){
  // Keep every registry row addressable. The search excludes unavailable sites.
  s.sites.sort((a,b)=>Number(b.review.available)-Number(a.review.available)||Number(unnamedSite(a))-Number(unnamedSite(b)))
 }
-function siteSource(l){
- const r=l.review
- return '<div style="font-weight:600;color:'+(r.confirmed&&r.available?'#11634c':r.available?'#46384a':'#885200')+'">'+esc(r.label)+'</div><div>'+esc(r.note)+'</div>'+
+function siteSource(s,l){
+ const r=l.review,check=!r.confirmed&&siteCheck(s,l)
+ if(check&&l.local?.participation)return '<div><span>Verified with the site</span> · <time>'+checkDate(check)+'</time> · <a href="'+esc(l.local.url)+'" rel="noreferrer" target="_blank">Icon listing ↗</a></div>'
+ return '<div style="font-weight:600;color:'+(r.confirmed&&r.available?'#11634c':r.available?'#46384a':'#885200')+'">'+esc(r.label)+'</div><div>'+(check?'<span>Verified with the site</span> · <time>'+checkDate(check)+'</time>':esc(r.note))+'</div>'+
  (l.local?'<a href="'+esc(l.local.url)+'" target="_blank" rel="noopener noreferrer">Site source ↗</a>':'')
 }
 function unnamedSite(l){
@@ -162,9 +167,24 @@ function siteLabel(l){
  return l.local?.label||l.name.trim()||'Study site'
 }
 
-const limIds=new Set(['NCT07173751','NCT04947189','NCT06926920','NCT06784193'])
+const siteChecks={
+ "NCT04889924|GenesisCare Norwest|Sydney|2153":'2026-12-26',
+ "NCT07527819|Icon Cancer Centre|Hobart|7000":'2026-12-26',
+ "NCT06784193|The Kinghorn Cancer Centre|Darlinghurst|2010":'2026-12-24',
+ "NCT07173751|St Vincent's Hospital - The Kinghorn Cancer Centre|Darlinghurst|2010":'2026-12-24',
+ "NCT04947189|Kinghorn Cancer Centre|Darlinghurst|2010":'2026-12-24',
+ "NCT06926920|St. Vincent's Hospital - Kinghorn Cancer Center|Darlinghurst|2010":'2026-12-24'
+}
+const checkDate=at=>new Date(at).toLocaleDateString('en-AU',{day:'numeric',month:'short',year:'numeric',timeZone:'Australia/Sydney'})
+function siteCheck(s,l){
+ const r=l?.review
+ if(!r||!r.available)return null
+ if(r.confirmed)return r.at
+ return siteChecks[[s.id,l.name,l.city,l.zip].join('|')]||null
+}
+
 function verifiedSite(s,l){
- return l.review?.available!==false&&(l.review?.confirmed||limIds.has(s.id)&&/Kinghorn/i.test(l.name))
+ return !!siteCheck(s,l)
 }
 
 function studyIllustration(index,research=false){

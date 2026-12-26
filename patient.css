@@ -27,8 +27,6 @@ body .trial .who,.who{color:var(--muted);font-size:14px;margin-bottom:16px}
 .cardBottom{margin:16px 0 12px}
 body .cardBottom .primary{width:auto;margin:0;flex:1;padding:12px 10px;font-size:16px}
 .sources{color:var(--muted);font-size:13px;justify-content:flex-start;flex-wrap:wrap}
-body .sources .statusTick{min-height:30px}
-body .sources .tickTip{max-width:min(270px,72vw)}
 .navline{flex-wrap:wrap;margin-bottom:22px}
 .layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(320px,1fr);gap:20px;align-items:start}
 .station{grid-row:1/4;grid-column:2;min-width:0}
@@ -128,8 +126,6 @@ body .filterPanel .primary{margin:10px 0 0;justify-content:center}
 body .local{color:#454654}
 body .local svg{color:#646678}
 body .distance{color:#414465;background:#edeef8}
-body .confirmed .statusTick{background:#eeedfc;color:#4a4195}
-body .confirmed .statusTick:hover{background:#e1defa;color:#363174}
 .fit.context{background:#f5f5f9;color:#505167}
 .fit.context>span{font-size:18px;line-height:1.1}
 body .trial .copy .save{width:44px;height:44px}
@@ -150,7 +146,6 @@ body .trial .local{overflow-wrap:anywhere}
  .searchRow input{width:100%;font-size:16px}
  .summaryRow{gap:0 10px}
  body .summaryRow #near,#resultTotal{font-size:14px}
- body .sources .statusTick{min-height:34px;min-width:34px}
 }
 @media(max-width:740px){
  .mobileTitle{display:block;margin-bottom:4px}
@@ -254,8 +249,6 @@ body .tickTip:popover-open{display:block}
 .detailMeta,.accountActions,.benefits>div,.accountForm .rememberChoice,.accountForm fieldset label{display:flex;align-items:center;gap:10px}
 .detailMeta,.accountActions{flex-wrap:wrap}
 .detailMeta{justify-content:space-between;gap:4px}
-.detailMeta .statusTick{font-size:12px}
-.detailMeta .listing{z-index:3}
 .accountHero{position:relative;overflow:hidden;isolation:isolate;margin:16px 0 22px;background:linear-gradient(112deg,#23192f 15%,#452341 65%,#7e315b);border-radius:25px;padding:clamp(20px,4vw,38px);color:white}
 body .accountHero h2{color:white;font-size:clamp(25px,3vw,36px);margin:9px 0;letter-spacing:-.04em;overflow-wrap:anywhere;max-width:75%}
 .accountHero p{max-width:min(530px,70%);margin:8px 0 20px;color:#f4eaf5;font-size:16px}
@@ -294,8 +287,6 @@ body .trial .local{gap:11px;align-items:center}
 body .trial .copy h3{margin:4px 0 14px;width:100%;max-width:none;padding-right:0}
 body .saveAction{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:45px;margin:0;padding:10px 14px;font-size:15px;white-space:nowrap}
 body .saveAction[aria-pressed=true]{color:#9d1d4c;background:#fff0f4}
-body .confirmed .statusTick{background:#e4f5ec;color:#086742}
-body .confirmed .statusTick:hover{background:#d4f0df;color:#055e38}
 .station .sources{margin:10px 0}
 .fitBody{flex:1;min-width:0}
 .scorePanel{font-size:14px;line-height:1.4;color:#155e48;position:relative}

@@ -383,33 +383,45 @@ form[data-f=join]>small{display:block;text-align:center;margin-top:6px}
 #evaMember details{margin:8px 0 0}
 
 #top{background:linear-gradient(105deg,#fff1e8 45%,#ffe1de);position:relative}
-#top .evaMast{justify-content:space-between;padding:0 2.6%;min-height:82px}
-#top .finderNav{display:flex;align-items:center;gap:12px;font:600 16px var(--sys)}
-#top .finderNav>a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;text-decoration:none;white-space:nowrap;color:var(--ink);border-radius:24px}
+.resourceMenu{display:flex;justify-content:center;margin:16px auto}
+.resourceMenu #evaBrowse .evDesktop .evPanel{top:auto;bottom:100%}
+/* Same measurements as the homepage header in landing.css and journey.css. */
+#top .evaMast{justify-content:space-between;padding:0 6%;min-height:82px}
+#top .evaMast .logo svg{width:35px}
+#top .finderNav{display:flex;align-items:center;gap:8px;font:600 16px var(--sys)}
+#top .finderNav>a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;text-decoration:none;white-space:nowrap;color:var(--ink);border-radius:24px}
 #top .finderNav>a:hover{background:#fff9}
 #top .finderNav>a.quizCta{background:var(--berry);color:white;padding-inline:22px}
 #top .finderNav>a.quizCta:hover{background:var(--wine)}
+#top .finderNav .evaLang summary{min-width:40px}
 #top #forumActions{min-height:0;padding:9px 3%;background:var(--bg);border-bottom:1px solid var(--line);justify-content:center}
 #forumActions:empty{display:none}
 #forumActions #find{margin:0;max-width:640px}
 #forumActions #find input{border-color:var(--line)}
-@media(max-width:760px){
- #top .evaMast{min-height:68px;gap:3px}
+@media(max-width:780px){
+ #top .evaMast{padding:0 4%;gap:4px}
+ #top .evaMast .logo{font-size:32px;gap:4px}
+ #top .evaMast .logo svg{display:block;width:28px;height:28px}
  #top .finderNav{gap:2px;font-size:14px}
- #top .finderNav>a{padding-inline:6px}
- #top .finderNav>a.quizCta{padding-inline:11px}
+ #top .finderNav>a{padding-inline:8px}
+ #top .finderNav>a.quizCta{padding-inline:13px}
 }
+@media(max-width:750px){#top .evaMast{min-height:68px}}
+@media(max-width:630px){#top .finderNav .evaLang summary{min-width:32px}}
 @media(max-width:435px){
- #top .logo{font-size:28px}
- #top .logo svg{display:none}
  #top .finderNav{font-size:13px}
- #top .finderNav>a{padding-inline:4px}
- #top .finderNav>a.quizCta{padding-inline:7px}
+ #top .finderNav>a{padding-inline:5px}
+ #top .finderNav>a.quizCta{padding-inline:10px}
 }
+@media(max-width:390px){#top .finderNav .evaLang summary{min-width:34px}}
 @media(max-width:370px){
- #top .finderNav{font-size:12px;gap:0}
- #top .logo{font-size:24px}
- #top .evaMast{padding-inline:2%}
+ #top .evaMast .logo svg{display:none}
+ #top .finderNav>a{padding-inline:4px}
+}
+@media(max-width:340px){
+ #top .evaMast{padding:0 2.5%}
+ #top .evaMast .logo{font-size:26px}
+ #top .finderNav>a.quizCta{padding-inline:7px}
 }
 /* Generated homepage footer */
 body #evaFooter{display:block;width:100%;max-width:none;padding:0;background:#381c34;color:#fffaf5;text-align:left;margin:0;font:400 16px/1.5 var(--sys),Arial,sans-serif}

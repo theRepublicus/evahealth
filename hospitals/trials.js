@@ -43,6 +43,10 @@ async function refreshRegistry(){
 }
 
 const localSites={
+ "NCT07527819|Icon Cancer Centre|Hobart|7000": {
+  label:'Icon Cancer Centre Hobart',participation:'2026-12-26',
+  url:'https://iconcancercentre.com.au/research/find-a-trial/fertile/'
+ },
  "NCT05417516|GenesisCare St Andrew's|Adelaide|5000": {
   "label": "GenesisCare St Andrew’s · 337 South Terrace",
   "photo": "gc13",
@@ -149,9 +153,10 @@ function applySiteSources(s){
  // Keep every registry row addressable. The search excludes unavailable sites.
  s.sites.sort((a,b)=>Number(b.review.available)-Number(a.review.available)||Number(unnamedSite(a))-Number(unnamedSite(b)))
 }
-function siteSource(l){
- const r=l.review
- return '<div style="font-weight:600;color:'+(r.confirmed&&r.available?'#11634c':r.available?'#46384a':'#885200')+'">'+esc(r.label)+'</div><div>'+esc(r.note)+'</div>'+
+function siteSource(s,l){
+ const r=l.review,check=!r.confirmed&&siteCheck(s,l)
+ if(check&&l.local?.participation)return '<div><span>Verified with the site</span> · <time>'+checkDate(check)+'</time> · <a href="'+esc(l.local.url)+'" rel="noreferrer" target="_blank">Icon listing ↗</a></div>'
+ return '<div style="font-weight:600;color:'+(r.confirmed&&r.available?'#11634c':r.available?'#46384a':'#885200')+'">'+esc(r.label)+'</div><div>'+(check?'<span>Verified with the site</span> · <time>'+checkDate(check)+'</time>':esc(r.note))+'</div>'+
  (l.local?'<a href="'+esc(l.local.url)+'" target="_blank" rel="noopener noreferrer">Site source ↗</a>':'')
 }
 function unnamedSite(l){
@@ -162,9 +167,24 @@ function siteLabel(l){
  return l.local?.label||l.name.trim()||'Study site'
 }
 
-const limIds=new Set(['NCT07173751','NCT04947189','NCT06926920','NCT06784193'])
+const siteChecks={
+ "NCT04889924|GenesisCare Norwest|Sydney|2153":'2026-12-26',
+ "NCT07527819|Icon Cancer Centre|Hobart|7000":'2026-12-26',
+ "NCT06784193|The Kinghorn Cancer Centre|Darlinghurst|2010":'2026-12-24',
+ "NCT07173751|St Vincent's Hospital - The Kinghorn Cancer Centre|Darlinghurst|2010":'2026-12-24',
+ "NCT04947189|Kinghorn Cancer Centre|Darlinghurst|2010":'2026-12-24',
+ "NCT06926920|St. Vincent's Hospital - Kinghorn Cancer Center|Darlinghurst|2010":'2026-12-24'
+}
+const checkDate=at=>new Date(at).toLocaleDateString('en-AU',{day:'numeric',month:'short',year:'numeric',timeZone:'Australia/Sydney'})
+function siteCheck(s,l){
+ const r=l?.review
+ if(!r||!r.available)return null
+ if(r.confirmed)return r.at
+ return siteChecks[[s.id,l.name,l.city,l.zip].join('|')]||null
+}
+
 function verifiedSite(s,l){
- return l.review?.available!==false&&(l.review?.confirmed||limIds.has(s.id)&&/Kinghorn/i.test(l.name))
+ return !!siteCheck(s,l)
 }
 
 function studyIllustration(index,research=false){
@@ -247,7 +267,7 @@ const hospitalPhotos=[
 function hospitalImage(l,deferPhoto=false){
  if(unnamedSite(l))return `<span class="locationPin" aria-hidden="true">${icon('pin',22)}</span>`
  const key=(l.name+' '+l.city).toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()
- const photo=l.local?[null,l.local.photo]:/moorabbin|east melbourne|mount kuring gai|mount druitt/.test(key)?null:hospitalPhotos.find(([pattern])=>pattern.test(key))
+ const photo=l.local?.photo?[null,l.local.photo]:/moorabbin|east melbourne|mount kuring gai|mount druitt/.test(key)?null:hospitalPhotos.find(([pattern])=>pattern.test(key))
  return `<span class="hospitalThumb" aria-hidden="true"><svg viewBox="0 0 64 52" fill="none"><path fill="#d1e1f6" d="M0 0h64v52H0z"/><circle cx="51" cy="11" r="6" fill="#fff3c9"/><path fill="#7589ac" d="M6 23h52v23H6z"/><path fill="#fff" d="M20 10h24v36H20z"/><path stroke="#be3563" stroke-width="3" d="M32 14v10m-5-5h10"/><path stroke="#badef5" stroke-width="4" stroke-dasharray="5 3" d="M9 30h48M9 37h48"/><path fill="#455478" d="M27 38h10v9H27z"/><path stroke="#8296ab" stroke-width="2" d="M0 47h64"/></svg>${photo?`<img loading="lazy" alt="" ${deferPhoto?'data-src':'src'}="/fast/thumb-${photo[1]}.webp" onerror="this.remove()">`:''}</span>`
 }
 
@@ -370,7 +390,7 @@ function cityLinks(groups,prefix,exclude){
  return areas.filter(a=>a.slug!==exclude).map(a=>`<a href="${prefix}${a.slug}/">${a.name} <small>${totalText(groups[a.slug].length)}</small></a>`).join('')
 }
 
-const sitePages=["The Kinghorn Cancer Centre","Liverpool Hospital","Macquarie University Clinical Trials Unit","Westmead Hospital","Blacktown Hospital","Royal North Shore Hospital","Chris O’Brien Lifehouse","Concord Repatriation General Hospital","Macquarie University","UNSW Sydney, St Vincent's Hospital Sydney","Mater Hospital Sydney","Sydney Adventist Hospital","Crown Princess Mary Cancer Centre Westmead Hospital","St Vincent’s Hospital Sydney","Macquarie University Health","Scientia Clinical Research","GenesisCare St Leonards","GenesisCare Frenchs Forest","St George Private Hospital","South Western Sydney Local Health District","Southside Cancer Centre","Nepean Hospital","Blacktown Mount Druitt Hospital","St George Hospital","Prince of Wales Hospital","GenesisCare Darlinghurst","GenesisCare Hurstville","GenesisCare Mater Hospital","Westmead Breast Cancer Institute","GenesisCare North Shore","GenesisCare Norwest","Macarthur Cancer Therapy Centre, Campbelltown Hospital","Macquarie University-MQ Health Clinical Trials Unit","Macquarie University Hospital","Mind Medicine Australia Clinic","Neurocentrix","Ramsay Northside Clinic","Paratus Clinical Research Melbourne","Eastern Health","Peter MacCallum Cancer Centre","Monash Health","Maroondah Hospital","Box Hill Hospital","Peninsula & South Eastern Haematology and Oncology Group","Frankston Hospital","Monash Medical Centre – Moorabbin","Royal Melbourne Hospital","Olivia Newton John Cancer Centre","The Alfred","Cabrini Hospital - Malvern","St Vincent’s Hospital Melbourne","Monash Medical Centre","Western Health-Sunshine & Footscray Hospitals","Austin Health","Sunshine Hospital","Victorian Breast & Oncology Care (VBOC)","Melbourne Theranostic Innovation Center","Icon Cancer Centre Chermside","Mater Misericordiae Ltd, South Brisbane","Princess Alexandra Hospital","The Prince Charles Hospital","Mater Cancer Care Centre","ICON Cancer Centre Wesley","Icon Cancer Centre South Brisbane","Mater Hospital","Royal Brisbane and Women’s Hospital","Empax Centre","Sir Charles Gairdner Hospital","Breast Cancer Research Centre WA","St John of God Subiaco Hospital","Fiona Stanley Hospital","Linear Clinical Research","One Clinical Research","Bentley Health Service","Royal Perth Hospital","GenesisCare Wembley","GenesisCare Fiona Stanley Hospital","GenesisCare Hollywood","GenesisCare St John of God Hospital Murdoch","GenesisCare St John of God Hospital","Icon Cancer Centre Hollywood","Southern Oncology Clinical Research Unit (SOCRU)","Lyell McEwin Hospital","HPS Pharmacies - Adelaide","Flinders Medical Centre","Cancer Research SA","Icon Cancer Centre Adelaide","Icon Cancer Centre Kurralta Park","GenesisCare St Andrew’s · 337 South Terrace","GenesisCare St Andrew’s · 321 South Terrace","GenesisCare Bedford Park","The Queen Elizabeth Hospital","Icon Cancer Centre Hobart","Royal Hobart Hospital","John Flynn Private Hospital","Tasman Health Care","Tasman Oncology Research","GenesisCare Southport","GenesisCare Tugun","Gold Coast University Hospital","Icon Cancer Centre Southport","Calvary Mater Newcastle","Lake Macquarie Private Hospital","Wollongong Hospital","Sunshine Coast University Private Hospital","Barwon Health","Icon Cancer Centre Townsville","Townsville University Hospital","Cairns Hospital","Ballarat Health Services","Ballarat Base Hospital","Ballarat Oncology & Haematology Clinical Research Fund","Bendigo Cancer Centre","Bendigo Health","GenesisCare Bundaberg","GenesisCare Hervey Bay","Coffs Harbour Health Campus","Port Macquarie Base Hospital","Orange Health Services","Southern Highlands Private Hospital","Tweed Valley Hospital","Goulburn Valley Health","Latrobe Regional Health"]
+const sitePages=["The Kinghorn Cancer Centre","Liverpool Hospital","Macquarie University Clinical Trials Unit","Westmead Hospital","GenesisCare Norwest","GenesisCare Mater Hospital","GenesisCare North Shore","GenesisCare Frenchs Forest","Blacktown Hospital","Royal North Shore Hospital","Chris O’Brien Lifehouse","Concord Repatriation General Hospital","Macquarie University","UNSW Sydney, St Vincent's Hospital Sydney","Mater Hospital Sydney","Sydney Adventist Hospital","Crown Princess Mary Cancer Centre Westmead Hospital","St Vincent’s Hospital Sydney","Macquarie University Health","Scientia Clinical Research","GenesisCare St Leonards","St George Private Hospital","South Western Sydney Local Health District","Southside Cancer Centre","Nepean Hospital","Blacktown Mount Druitt Hospital","St George Hospital","Prince of Wales Hospital","GenesisCare Darlinghurst","GenesisCare Hurstville","Westmead Breast Cancer Institute","Macarthur Cancer Therapy Centre, Campbelltown Hospital","Macquarie University-MQ Health Clinical Trials Unit","Macquarie University Hospital","Mind Medicine Australia Clinic","Neurocentrix","Ramsay Northside Clinic","Paratus Clinical Research Melbourne","Eastern Health","Peter MacCallum Cancer Centre","Monash Health","Maroondah Hospital","Box Hill Hospital","Peninsula & South Eastern Haematology and Oncology Group","Frankston Hospital","Monash Medical Centre – Moorabbin","Royal Melbourne Hospital","Olivia Newton John Cancer Centre","The Alfred","Cabrini Hospital - Malvern","St Vincent’s Hospital Melbourne","Monash Medical Centre","Western Health-Sunshine & Footscray Hospitals","Austin Health","Sunshine Hospital","Victorian Breast & Oncology Care (VBOC)","Melbourne Theranostic Innovation Center","Icon Cancer Centre Chermside","Mater Misericordiae Ltd, South Brisbane","Princess Alexandra Hospital","The Prince Charles Hospital","Mater Cancer Care Centre","ICON Cancer Centre Wesley","Icon Cancer Centre South Brisbane","Mater Hospital","Royal Brisbane and Women’s Hospital","Empax Centre","Sir Charles Gairdner Hospital","Breast Cancer Research Centre WA","St John of God Subiaco Hospital","Fiona Stanley Hospital","Linear Clinical Research","One Clinical Research","Bentley Health Service","Royal Perth Hospital","GenesisCare Wembley","GenesisCare Fiona Stanley Hospital","GenesisCare Hollywood","GenesisCare St John of God Hospital Murdoch","GenesisCare St John of God Hospital","Icon Cancer Centre Hollywood","Southern Oncology Clinical Research Unit (SOCRU)","Lyell McEwin Hospital","HPS Pharmacies - Adelaide","Flinders Medical Centre","Cancer Research SA","Icon Cancer Centre Adelaide","Icon Cancer Centre Kurralta Park","GenesisCare St Andrew’s · 337 South Terrace","GenesisCare St Andrew’s · 321 South Terrace","GenesisCare Bedford Park","The Queen Elizabeth Hospital","Icon Cancer Centre Hobart","Royal Hobart Hospital","John Flynn Private Hospital","Tasman Health Care","Tasman Oncology Research","GenesisCare Southport","GenesisCare Tugun","Gold Coast University Hospital","Icon Cancer Centre Southport","Calvary Mater Newcastle","Lake Macquarie Private Hospital","Wollongong Hospital","Sunshine Coast University Private Hospital","Barwon Health","Icon Cancer Centre Townsville","Townsville University Hospital","Cairns Hospital","Ballarat Health Services","Ballarat Base Hospital","Ballarat Oncology & Haematology Clinical Research Fund","Bendigo Cancer Centre","Bendigo Health","GenesisCare Bundaberg","GenesisCare Hervey Bay","Coffs Harbour Health Campus","Port Macquarie Base Hospital","Orange Health Services","Southern Highlands Private Hospital","Tweed Valley Hospital","Goulburn Valley Health","Latrobe Regional Health"]
 function contactData(raw){
  const result={}
  for(const {protocolSection:p} of raw){

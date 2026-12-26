@@ -40,7 +40,8 @@ with sync_playwright() as p:
   assert page.evaluate("document.querySelector('#appliedFilters').getBoundingClientRect().bottom<=document.querySelector('.resultBar').getBoundingClientRect().top+1")
   for layout in ['.cards','.studyList']:
    card=page.locator(layout+' .trial').first
-   expect(card.locator('.titleBlock .listing')).to_be_visible()
+   expect(card.locator('.titleBlock .listing')).to_have_count(0)
+   expect(card.locator('.siteSlide.active .listing')).to_be_visible()
    expect(card).not_to_contain_text('Snapshot ·')
    expect(card).not_to_contain_text('Started ·')
    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')

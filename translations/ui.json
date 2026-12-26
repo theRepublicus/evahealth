@@ -4843,5 +4843,55 @@
   "通过邮件接收地区更新",
   "透過電郵接收地區更新",
   "Recibir novedades regionales por correo"
+ ],
+ "Verified with the site": [
+  "已与医院核实",
+  "已與醫院核實",
+  "Verificado con el centro"
+ ],
+ "Not yet verified with the site": [
+  "尚未与医院核实",
+  "尚未與醫院核實",
+  "Aún sin verificar con el centro"
+ ],
+ "Confirmed on": [
+  "确认日期：",
+  "確認日期：",
+  "Confirmado el"
+ ],
+ "Site coordinator": [
+  "医院协调员",
+  "醫院協調員",
+  "Coordinación del centro"
+ ],
+ "No one at this site has confirmed this study with Eva yet.": [
+  "该医院尚未向 Eva 确认此研究。",
+  "該醫院尚未向 Eva 確認此研究。",
+  "Nadie de este centro ha confirmado aún este estudio con Eva."
+ ],
+ "Location verification": [
+  "地点核实",
+  "地點核實",
+  "Verificación del centro"
+ ],
+ "All locations": [
+  "所有地点",
+  "所有地點",
+  "Todos los centros"
+ ],
+ "Verified locations only": [
+  "仅限已核实地点",
+  "僅限已核實地點",
+  "Solo centros verificados"
+ ],
+ "Verified locations first": [
+  "已核实地点优先",
+  "已核實地點優先",
+  "Centros verificados primero"
+ ],
+ "Verified locations": [
+  "已核实地点",
+  "已核實地點",
+  "Centros verificados"
  ]
 }

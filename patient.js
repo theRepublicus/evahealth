@@ -220,10 +220,10 @@ function applySiteSources(s){
  // Keep every registry row addressable. The search excludes unavailable sites.
  s.sites.sort((a,b)=>Number(b.review.available)-Number(a.review.available)||Number(unnamedSite(a))-Number(unnamedSite(b)))
 }
-function siteSource(l){
- const r=l.review
- if(l.local?.participation&&!r.confirmed&&r.available)return '<div>Ask about current places · <a href="'+esc(l.local.url)+'" rel="noreferrer" target="_blank">Icon listing ↗</a></div>'
- return '<div style="font-weight:600;color:'+(r.confirmed&&r.available?'#11634c':r.available?'#46384a':'#885200')+'">'+esc(r.label)+'</div><div>'+esc(r.note)+'</div>'+
+function siteSource(s,l){
+ const r=l.review,check=!r.confirmed&&siteCheck(s,l)
+ if(check&&l.local?.participation)return '<div><span>Verified with the site</span> · <time>'+checkDate(check)+'</time> · <a href="'+esc(l.local.url)+'" rel="noreferrer" target="_blank">Icon listing ↗</a></div>'
+ return '<div style="font-weight:600;color:'+(r.confirmed&&r.available?'#11634c':r.available?'#46384a':'#885200')+'">'+esc(r.label)+'</div><div>'+(check?'<span>Verified with the site</span> · <time>'+checkDate(check)+'</time>':esc(r.note))+'</div>'+
  (l.local?'<a href="'+esc(l.local.url)+'" target="_blank" rel="noopener noreferrer">Site source ↗</a>':'')
 }
 function unnamedSite(l){
@@ -344,9 +344,7 @@ function studyHeading(s,heading){
  return `<div class="studyHeading">${studyIllustration(s.art||0,s.type==='General research')}${heading}</div>`
 }
 function verifiedSite(s,l){
- if(!l||l.review?.available===false)return false
- const key=[s.id,l.name,l.city,l.zip].join('|')
- return !!(l.review?.confirmed||localSites[key]?.participation||limIds.has(key))
+ return !!siteCheck(s,l)
 }
 function verifiedFirst(a,b){
  const has=s=>searchSites(s,cardSites(s),book?'':term).some(l=>verifiedSite(s,l))
@@ -372,7 +370,7 @@ function namedLocation(l){
 }
 function hospitalLine(s,l){
  const place=cardCity(l)+', '+l.state
- return `<span class="siteLine" title="${esc(siteLabel(l)+' · '+place)}"><strong>${esc(cardSiteName(l))}</strong>${listingBadge(s.id,l,true)}<span class="sitePlace">${esc(place)}</span></span>`
+ return `<span class="siteLine"><strong>${esc(cardSiteName(l))}</strong>${locationTick(s,l)}<span class="sitePlace">${esc(place)}</span></span>`
 }
 // Reserve single-site and explicitly selected hospitals before distributing the others.
 function renderCards(rows){
@@ -386,7 +384,9 @@ function renderCards(rows){
   const lastSite=recent.find(x=>x.id===s.id)?.site
   const preferred=sites.find(l=>l.key===lastSite)||sites.find(l=>l===chosen.get(s.id))
   if(originCode()&&sortBy!=='site')sites.sort((a,b)=>siteKm(a)-siteKm(b))
-  const first=(book&&preferred)||(sorted||originCode()?sites[0]:preferred||(sites.length===1?sites[0]:null))
+  // Verified first should open on the hospital that was verified.
+  const proven=sites.find(l=>verifiedSite(s,l))
+  const first=(book&&preferred)||(sorted||originCode()?sites[0]:preferred||proven||(sites.length===1?sites[0]:null))
   if(first)reserve(first)
   return {s,sites,first}
  })
@@ -399,7 +399,7 @@ function renderCards(rows){
  }).join('')
 }
 function locationStrip(s,sites,first,index){
- if(!first&&isANZ(s.id))return '<p class="anzArea">'+esc([...new Set(s.sites.map(l=>l.state).filter(Boolean))].join(', ')||'Australia')+' · Confirm location</p>'
+ if(!first&&isANZ(s.id))return '<p class="anzArea">'+esc([...new Set(s.sites.map(l=>l.state).filter(Boolean))].join(', ')||'Australia')+' · Confirm location '+locationTick(s)+'</p>'
  if(!first)return ''
  if(listLayout&&!book){
   const label=l=>hospitalLine(s,l)+distanceBadge(l)
@@ -430,19 +430,18 @@ function advanceSite(strip){
  const site=study.sites[Number(next.dataset.site)]
  const distance=strip.closest('.trial').querySelector('.distance')
  if(distance)distance.outerHTML=distanceBadge(site)
-
  const action=strip.closest('.savedStudy')?.querySelector('.siteAction')
  if(action)action.innerHTML=savedContact(study,site)
 }
 setInterval(()=>{
  if(document.hidden||modal.open||motionPreference.matches||mode!=='list'||book||originCode()||sortBy==='near'||sortBy==='site')return
  document.querySelectorAll('.locationStrip:has(.nextLocation)').forEach(strip=>{
-  if(strip.closest('.trial').matches(':hover,:has(:focus-visible)')||strip.querySelector('.siteSlide:focus-within'))return
+  if(strip.closest('.trial').matches(':hover,:has(:focus-visible)')||strip.querySelector('.siteSlide:focus-within,[aria-expanded=true]'))return
   const rect=strip.getBoundingClientRect()
   if(rect.bottom>0&&rect.top<innerHeight)advanceSite(strip)
  })
 },5500)
-function listingTitle(s,first){
+function listingTitle(s){
  return `<div class="titleBlock"><h3 class="trialTitle"><button class="openTitle" aria-label="View study · ${esc(s.name)}" onclick="openTrial('${s.id}')"></button>${medicalText(s.name,true)}</h3></div>`
 }
 function matchLine(s){
@@ -477,7 +476,7 @@ function trialEmailLink(s){
 }
 function studyRow(s,sites,first,index){
  return `<article class="trial scanRow" data-study="${s.id}">
- <div class="rowMain">${listingTitle(s,first)}
+ <div class="rowMain">${listingTitle(s)}
  ${locationStrip(s,sites,first,index)}
  ${matchLine(s)}<div class="rowMeta">${visitBadge(s)}<details class="rowSummary"><summary>Study summary</summary>
  ${cardBrief(s)}${involvement(s)}</details>${trialEmailLink(s)}</div></div>
@@ -504,7 +503,7 @@ function savedStudy(s,sites,first,index){
  const visits=accessFor(s)
  return `<article class="trial savedStudy" data-study="${s.id}">
  <div class="shortInfo">
- <div class="shortTitle">${studyHeading(s,listingTitle(s,first))}<button class="unSave" aria-label="Remove from saved trials" onclick="toggle('${s.id}')">${heart(s.id)}</button></div>
+ <div class="shortTitle">${studyHeading(s,listingTitle(s))}<button class="unSave" aria-label="Remove from saved trials" onclick="toggle('${s.id}')">${heart(s.id)}</button></div>
  <div class="cardPlace">${locationStrip(s,sites,first,index)}${first&&originCode()?distanceBadge(first):''}</div>
  ${cardBrief(s)}</div>
  <div class="shortCheck">${savedChecks(s)}
@@ -521,7 +520,7 @@ function card(s,sites,first,index){
  if(book&&section==='saved')return savedStudy(s,sites,first,index)
  const actions=`<div class="cardBottom"><button class="primary" onclick="openTrial('${s.id}')">View study →</button>${saveAction(s)}</div>`
  return `<article class="trial" data-study="${s.id}"><div class="copy">
- ${studyHeading(s,listingTitle(s,first))}
+ ${studyHeading(s,listingTitle(s))}
  <div class="cardPlace">${locationStrip(s,sites,first,index)}${first&&originCode()?distanceBadge(first):''}</div>
  <div class="cardBody">${cardBrief(s)}${matchLine(s)}</div>
  <div class="cardExtras">${visitBadge(s)}
@@ -534,7 +533,7 @@ function listingDates(s,l){
  const anz=isANZ(s.id),snapshot=anz?anzFeed?.asOf:stamp
  const flag=evaFreshness(snapshot,s.updated,anz)
  const item=(label,d)=>'<span>'+label+'</span> '+(d?'<time datetime="'+esc(d)+'">'+esc(date(d))+'</time>':'—')
- const response=l.review.confirmed?l.review.at:null
+ const response=siteCheck(s,l)?.at||(l.review.confirmed?l.review.at:null)
  return '<div class="recordDates" style="font-size:14px;line-height:1.55;margin:10px 0">'+
  item(anz?'ANZCTR export':'Registry checked',snapshot)+
  (!anz?' · '+item('Study updated',s.updated):'')+
@@ -546,7 +545,7 @@ function sitePanel(s){
  return `<div class="locationHead"><h2>Study site</h2>
  ${nearby.length>1?`<div class="siteArrows"><button aria-label="Previous site" onclick="moveStudySite(-1)">‹</button><span>${index+1} / ${nearby.length}</span><button aria-label="Next site" onclick="moveStudySite(1)">›</button></div>`:''}</div>
  ${history.state?.forumRegion && !nearby.some(x=>x.state===history.state.forumRegion)?'<p role="status">No matching site is currently listed in your selected state. Showing another location.</p>':''}
- <div aria-live="polite" aria-atomic="true"><div class="siteIdentity">${hospitalImage(l)}<div><b>${esc(siteLabel(l))}</b> ${listingBadge(s.id,l,false)}<div>${unnamedSite(l)?'':esc([l.city,l.state].filter(Boolean).join(', '))} ${namedLocation(l)?distanceBadge(l):''}</div>${siteSource(l)}</div></div></div>
+ <div aria-live="polite" aria-atomic="true"><div class="siteIdentity">${hospitalImage(l)}<div><b>${esc(siteLabel(l))} ${locationTick(s,l,'site')}</b><div>${unnamedSite(l)?'':esc([l.city,l.state].filter(Boolean).join(', '))} ${namedLocation(l)?distanceBadge(l):''}</div>${siteSource(s,l)}</div></div></div>
  ${listingDates(s,l)}<div class="openingNote">${verifiedSite(s,l)?'Ask the team if this site has places available.':isANZ(s.id)?'Ask the team which locations have places.':l.review.available?'Ask the team about places or get an update from Eva.':'Ask Eva for a status update before making travel plans.'}</div>
  <div class="applyDock">${!verifiedSite(s,l)&&!isANZ(s.id)&&l.review.available?`<button class="primary" id="teamContact" onclick="enquiry('${s.id}',true)">Contact study team →</button>`:''}
  <button class="primary" id="contact" onclick="enquiry('${s.id}')">${verifiedSite(s,l)?'Contact study team':'Request status'} →</button>
@@ -557,7 +556,7 @@ function sitePanel(s){
  <button class="help" id="trialAlert" onclick="watchTrial('${s.id}')">${watches().some(w=>w.query.trial===s.id)?'Manage trial alert':'Track in browser'}</button></div></details>
  ${sites.length>1?`<details id="sites"><summary>All Australian sites (${sites.length})</summary>
  ${nearby.length<sites.length?'<p>Includes sites outside your filters.</p>':''}
- ${sites.map(x=>`<button class="siteSelect" style="background:${x===l?'#f7e9ef':'#f6f5f8'};color:#392132" aria-pressed="${x===l}" onclick="chooseSite('${s.id}',${s.sites.indexOf(x)})">${hospitalImage(x)}<span>${x===l?'Selected · ':''}${esc(siteText(x))}<small style="display:block;font-weight:400">${verifiedSite(s,x)?'✓ Verified location · ':''}${esc(x.review.label)}${unnamedSite(x)?' · Hospital name unconfirmed':''}</small></span></button>`).join('')}</details>`:''}
+ ${sites.map(x=>`<button class="siteSelect" style="background:${x===l?'#f7e9ef':'#f6f5f8'};color:#392132" aria-pressed="${x===l}" onclick="chooseSite('${s.id}',${s.sites.indexOf(x)})">${hospitalImage(x)}<span>${x===l?'Selected · ':''}${esc(siteText(x))}<small style="display:block;font-weight:400">${verifiedSite(s,x)?'<span class="siteSeal">'+seal(true)+' <span>Verified with the site</span></span> · ':''}${esc(x.review.label)}${unnamedSite(x)?' · Hospital name unconfirmed':''}</small></span></button>`).join('')}</details>`:''}
  <div class="sources" id="siteStatus"><span>${s.id}</span></div>`
 }
 // Local handoff only. Never include patient answers or treat drafts as verified.
