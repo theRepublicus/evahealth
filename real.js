@@ -79,29 +79,23 @@ function about(){popup(`<h2>Data &amp; privacy</h2>
  <p>Eva uses ANZCTR and ClinicalTrials.gov to find Australian breast cancer studies. Where available, we also check hospital listings, Australian trial directories and study team updates. Your answers aren’t sent with these requests. <a href="/sources/">How Eva checks sources</a>.</p>
  <p>Eva checks selected requirements only. Ask the team if the breast cancer group is open at your hospital.</p>
  <details><summary>How studies are listed</summary>
- <p>New treatments covers trials of therapies or combinations. General research includes scans, support, dose changes and studies awaiting review. Verified listings have been confirmed with the site. Ask the study team about current openings.</p>
+ <p>New treatments covers trials of therapies or combinations. General research includes scans, support, dose changes and studies awaiting review. A tick confirms that a specific hospital participates in that trial. Ask the study team about current openings.</p>
  <p>Distances are straight-line estimates using <a href="https://www.geonames.org/" target="_blank" rel="noreferrer">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) and registry locations. Actual travel may be longer.</p>
  <a href="https://clinicaltrials.gov/about-site/terms-conditions" target="_blank" rel="noopener">Registry terms</a></details><p>${esc(statusText)}</p>`)}
 // Site-confirmed Kinghorn study listings. Availability is separate.
-const limIds=new Set(['NCT07173751','NCT04947189','NCT06926920','NCT06784193'])
+const limIds=new Set(["NCT06784193|The Kinghorn Cancer Centre|Darlinghurst|2010","NCT07173751|St Vincent's Hospital - The Kinghorn Cancer Centre|Darlinghurst|2010","NCT04947189|Kinghorn Cancer Centre|Darlinghurst|2010","NCT06926920|St. Vincent's Hospital - Kinghorn Cancer Center|Darlinghurst|2010"])
 let limOnly=!!opened.verified
 function seal(verified){
  return `<svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.8" stroke="currentColor" stroke-width="1.5" fill="${verified?'currentColor':'none'}"/><path d="m5.9 10.1 2.7 2.7 5.6-5.6" fill="none" stroke="${verified?'white':'currentColor'}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>`
 }
-function listingBadge(id,displayedSite=null,onCard=!!displayedSite){
- const anz=isANZ(id)
- if(anz&&!onCard)return '<span class="listing">ANZCTR · Site unconfirmed</span>'
+function listingBadge(id,site,onCard=true){
  const study=findStudy(id)
- const site=displayedSite||(!anz&&selected(study))
- const detail=site?.review
- const yes=!anz&&verifiedSite(study,site)
- const status=detail?.confirmed||detail&&!detail.available
- if(status&&!onCard)return '<span class="listing">'+esc(detail.label)+'</span>'
- const label=anz?'ANZCTR · Site unconfirmed':status?detail.label:yes?'Verified listing':'Registry listing'
- const note=anz?'ANZCTR lists this study. The site has not confirmed available places.':status?detail.note:yes?'The Kinghorn Cancer Centre has confirmed this listing. Ask its team about current openings.':'Eva hasn’t confirmed whether this site is recruiting. Select Request status on the study page to ask Eva to check.'
- const link=anz||status||yes?'':'<a href="https://clinicaltrials.gov/study/'+id+'" target="_blank" rel="noreferrer">View registry listing</a>'
- return `<span class="listing ${yes?'confirmed':''}"><button class="statusTick" aria-label="${esc(label)}" aria-describedby="tip-${id}" aria-expanded="false" onclick="toggleTip(this)">${seal(yes)}${onCard?'':esc(label)}</button>
- <span popover="manual" class="tickTip" id="tip-${id}"><strong>${esc(label)}</strong>${esc(note)}${link}</span></span>`
+ if(!site||!verifiedSite(study,site))return ''
+ const label='Verified location'
+ const note=siteLabel(site)+' · '+site.city+' has confirmed participation in this study. Ask the team about current places.'
+ const ref='tip-'+id+'-'+study.sites.indexOf(site)+(onCard?'-card':'-detail')
+ return `<span class="listing confirmed" style="flex:none;vertical-align:middle;white-space:normal"><button style="padding:3px;min-width:28px;min-height:28px" class="statusTick" aria-label="${label} · ${esc(siteLabel(site))}" aria-describedby="${ref}" aria-expanded="false" onclick="toggleTip(this)">${seal(true)}${onCard?'':label}</button>
+ <span popover="manual" class="tickTip" id="${ref}"><strong>${label}</strong>${esc(note)}</span></span>`
 }
 function positionTip(tip){
  const rect=tip.previousElementSibling.getBoundingClientRect()
@@ -225,6 +219,7 @@ function prepare(rows){
  const topic=/triple.negative/i.test(s.title)?'triple-negative breast cancer':/HER2.positive/i.test(s.title)?'HER2-positive breast cancer':/metastatic|advanced/i.test(s.title)?'advanced cancer':'breast cancer'
  const kind=s.phase==='Observational'?'Observational study of ':s.type==='New treatments'?'Treatment study for ':'Research on '
  s.name=isANZ(s.id)?s.name:review?.title||kind+topic
+ if(s.id==='NCT07527819'&&!/^FERTILE\b/i.test(s.name))s.name='FERTILE · '+s.name
  s.blurb=review?.desc||'The registry lists breast cancer among the conditions studied. Open the original study overview for details and ask the team which groups are open.'
  s.shortPlan=review?.card||s.blurb
  if(isANZ(s.id)){
@@ -267,6 +262,10 @@ function searchTrials(value){
  const id=value.trim().toUpperCase()
  const exact=studyId.test(id)&&all.find(s=>s.id===id||s.search.includes(id.toLowerCase()))
  if(exact&&choices.includes(exact.type))return switchCat(choices.indexOf(exact.type))
+ if(id.length>=3&&!book){
+  const matches=pool()
+  if(matches.length&&!matches.some(s=>s.type===choices[category]))category=1-category
+ }
  draw()
 }
 function searchKey(value){
@@ -460,7 +459,7 @@ function siteOptions(){
 }
 function filterPanel(){
  if(editingAnswer!==null){editingAnswer=null;draw()}
- const rows=filtered(),count=matching(radius(),answers,originCode(),true).length
+ const rows=filtered()
  const remoteRows=pool(radius(),answers,originCode(),limOnly,term,true)
  const here=remoteRows.filter(s=>s.type===choices[category]).length
  const options=(items,value)=>items.map(([v,label])=>`<option value="${esc(v)}" ${String(value)===String(v)?'selected':''}>${esc(label)}</option>`).join('')
@@ -482,7 +481,7 @@ function filterPanel(){
  ${searchable('answer4','Postcode',originCode(),'Any postcode')}
  ${field('answer5','Travel distance',answers[5]??'',originCode()?[['','Anywhere'],...quiz[5][1].slice(0,4).map((n,i)=>[i,n])]:[['','Select a postcode first']],!originCode())}
  <div class="kicker">Trial options</div>
- ${field('listingVerification','Listing verification',limOnly?'only':'',[['','All listings'],['only',`Verified listings only (${count})`]])}
+ ${field('listingVerification','Location verification',limOnly?'only':'',[['','All locations'],['only',`Verified locations only`]])}
  <small>Other hospitals may also offer these trials.</small>
  ${field('accessOnly','Visit type',accessOnly?'only':'',visits)}
  <small>Some visits may still require travel.</small>
@@ -564,7 +563,7 @@ function showList(initial=false){
  <div id="appliedFilters"></div>
  <div class="summaryRow resultBar"><span id="resultTotal" tabindex="-1" role="status"></span><div class="viewTools"><label class="sortControl"><span>Sort by</span>
  <select id="resultSort" onchange="changeSort(this.value)">
- <option value="verified">Verified first</option><option value="match">Most checks matched</option><option value="near">Closest hospital</option><option value="site">Site A–Z</option>
+ <option value="verified">Verified locations first</option><option value="match">Most checks matched</option><option value="near">Closest hospital</option><option value="site">Site A–Z</option>
  </select></label><button id="viewSwitch" onclick="toggleLayout()"></button></div></div>`}
  <div id="hits"></div>
  <div class="registryStatus" ${book?'hidden':''}><a href="/anzctr/">All ANZCTR records</a><span id="source" role="status"></span><button onclick="about()">Data &amp; privacy</button></div></section>`
@@ -731,7 +730,7 @@ function draw(inProgress=false){
  watchButton.textContent=watches().some(w=>JSON.stringify(w.query)===JSON.stringify(currentQuery()))?'Search saved →':'Get alerts'
  $('#near').hidden=!!originCode()&&answers[5]>=0
  $('#near').innerHTML=icon('pin',16)+(originCode()?'Set travel distance':'Add postcode')
- $('#activeScope').textContent=[siteFilter,locationFilter,limOnly?'Verified':'',accessOnly?'Remote or local visits':''].filter(Boolean).join(' · ')
+ $('#activeScope').textContent=[siteFilter,locationFilter,limOnly?'Verified locations':'',accessOnly?'Remote or local visits':''].filter(Boolean).join(' · ')
  $('#activeScope').hidden=!$('#activeScope').textContent
  const source=$('#source')
  source.parentElement.dataset.state=checking||!statusText?'loading':live?'live':'offline'
@@ -1063,6 +1062,7 @@ function showSnapshot(fallback){
   all=prepare(fallback.studies);stamp=fallback.asOf
  }
  ready=true
+ if(!book&&/^fertile\b/i.test(term.trim())&&all.some(s=>s.id==="NCT07527819"))category=choices.indexOf(findStudy("NCT07527819").type)
  statusText='Saved data from '+date(stamp)+' · Checking for updates…'
 }
 let checking=false

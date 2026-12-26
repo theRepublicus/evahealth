@@ -1,0 +1,76 @@
+<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Manage trials · Eva Health</title><link rel="icon" href="/favicon.svg">
+<style>
+@font-face{font-family:Eva;src:url(/fast/fraunces.woff2);font-display:swap}
+*{box-sizing:border-box}body{margin:0;background:#faf8f5;color:#30222b;font:16px/1.5 system-ui}header{background:white;border-bottom:1px solid #e7dfde}header>div,main{width:min(960px,92%);margin:auto}header>div,.row{display:flex;align-items:center;gap:16px;justify-content:space-between;flex-wrap:wrap}header>div{min-height:72px}a{color:#86234a}header a{text-decoration:none;font:30px Eva,Georgia;color:#992853}main{padding:clamp(24px,5vw,64px) 0}h1,h2{font:clamp(30px,4vw,44px)/1.12 Eva,Georgia;margin:10px 0 20px;overflow-wrap:anywhere}h2{font-size:26px}p{margin:8px 0 16px}small,.sub{color:#685965;font-size:14px}label{display:block;font-weight:600;margin:18px 0 6px}input,select,button{font:inherit;min-height:46px;border-radius:12px;padding:10px 15px;border:1px solid #cbbdc3;color:inherit;background:white;max-width:100%}input,select{width:100%}button{cursor:pointer;font-weight:600}button:disabled{opacity:.6;cursor:wait}.primary{background:#932451;color:white;border-color:#932451}.box,article,dialog{background:white;border-radius:22px;border:1px solid #e7dfde;padding:clamp(18px,3vw,32px);color:inherit}.box,dialog{width:min(490px,94%);margin:4vh auto}.box button,dialog .primary{width:100%;margin-top:16px}dialog{margin:auto}dialog::backdrop{background:#25162170}article{margin:12px 0;border-radius:16px;padding:20px;overflow-wrap:anywhere}article>div{flex:1;min-width:min(245px,100%)}article h3{margin:0;font-size:19px}article p{margin:4px 0 10px}b.tag{display:inline-block;font-size:14px;background:#f6efe5;color:#79501c;padding:4px 10px;border-radius:8px}.tag.open{background:#e1f4eb;color:#155d49}.count{border-block:1px solid #ded4d4;padding:16px 0;margin:20px 0}.error{color:#951933;overflow-wrap:anywhere}.check{display:flex;gap:12px;align-items:flex-start;font-weight:400}.check input{width:21px;height:21px;flex:none;min-height:0;accent-color:#932451}#logout:empty{display:none}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #287267}dialog p{overflow-wrap:anywhere}#notice:empty{display:none}
+</style></head><body><header><div><a href="/">✿ eva</a><span>Trial management</span><span id="logout"></span></div></header><main><div id="notice" role="status"></div><div id="app"></div></main><dialog></dialog>
+<script>
+const $=s=>document.querySelector(s),app=$('#app'),modal=$('dialog'),base='https://eva-visit-counts.khalaresearch.chatgpt.site/account/'
+const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const states={open:'Open for recruitment',waitlist:'Waitlist only',paused:'Paused',closed:'Closed to recruitment',removed:'No longer participating'}
+let token='',data,slug=new URLSearchParams(location.search).get('site')||''
+async function api(action,d={}){
+ const res=await fetch(base+action,{method:'POST',credentials:'omit',headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify(d)})
+ const r=await res.json()
+ if(!res.ok){if(res.status===401){modal.close();login()}throw Error(r.error||'Please try again.')}
+ return r
+}
+function form(root,fn){
+ const f=root.querySelector('form')
+ f.onsubmit=async e=>{
+  e.preventDefault()
+  const button=f.querySelector('.primary')
+  button.disabled=true
+  try{await fn(new FormData(f))}catch(err){(f.isConnected?f.querySelector('.error'):$('#notice')).textContent=err.message}
+  finally{button.disabled=false}
+ }
+}
+function login(){
+ token='';data=null;$('#logout').innerHTML=''
+ app.innerHTML='<form class="box"><small>Hospital teams</small><h1>Manage your trials</h1><p>Use the work email registered with Eva to update recruitment at your centre.</p><label for="email">Work email</label><input type="email" id="email" autocomplete="email" name="email" required><p role="alert" class="error"></p><button class="primary">Send sign-in code</button></form>'
+ form(app,async f=>{
+  const email=f.get('email').trim(),{challenge}=await api('request',{email})
+  app.innerHTML='<form class="box"><h1>Check your email</h1><p>Enter the six-digit code sent to '+esc(email)+'. It expires in 10 minutes.</p><label for="code">Sign-in code</label><input id="code" name="code" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]{6}" required><p class="error" role="alert"></p><button class="primary">Continue</button><button type="button" id="again">Use another email or resend</button></form>'
+  $('#again').onclick=login;$('#code').focus()
+  form(app,async f=>{
+   token=(await api('verify',{challenge,code:f.get('code')})).token
+   try{render(await api('facility',{slug}))}catch(e){login();throw e}
+  })
+ })
+}
+function render(d){
+ data=d;slug=d.slug
+ $('#logout').innerHTML='<button>Sign out</button>'
+ $('#logout button').onclick=()=>{api('facility-exit').catch(()=>{});login();$('#notice').textContent=''}
+ app.innerHTML='<small>My centre</small>'+(d.centres.length>1?'<select aria-label="Centre" id="centre">'+d.centres.map(c=>'<option value="'+esc(c.id)+'" '+(c.id===slug?'selected':'')+'>'+esc(c.name)+'</option>').join('')+'</select>':'')+
+ '<div class="row"><h1>'+esc(d.name)+'</h1><button id="add" class="primary">+ Add trial</button></div><div class="row count"><strong>'+d.rows.length+' trials</strong><span>'+d.rows.filter(r=>!r.status||r.due).length+' need confirmation</span><a href="/facilities/public.html?site='+encodeURIComponent(slug)+'">Public view ↗</a></div>'+
+ d.rows.map((r,i)=>'<article class="row"><div><small>'+r.id+'</small><h3>'+esc(r.acronym||r.title)+'</h3>'+(r.acronym?'<p>'+esc(r.title)+'</p>':'')+'<b class="tag '+(r.due?'':r.status)+'">'+esc(states[r.status]||r.baseline||'Unconfirmed')+'</b> <small>'+(r.at?(r.due?'Review due · ':'Updated ')+new Date(r.at).toLocaleDateString('en-AU'):'Awaiting your confirmation')+'</small></div><button data-edit="'+i+'">Review status</button></article>').join('')
+ $('#add').onclick=add
+ if($('#centre'))$('#centre').onchange=async e=>{try{render(await api('facility',{slug:e.target.value}))}catch(err){e.target.value=slug;$('#notice').textContent=err.message}}
+ app.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>edit(d.rows[b.dataset.edit]))
+}
+function popup(body,button,fn){
+ modal.innerHTML='<form>'+body+'<p class="error" role="alert"></p><button class="primary">'+button+'</button><button type="button" style="margin-top:10px;width:100%" id="cancel">Cancel</button></form>'
+ $('#cancel').onclick=()=>modal.close()
+ form(modal,fn)
+ if(!modal.open)modal.showModal()
+ modal.querySelector('input,select').focus()
+}
+function add(){
+ popup('<h2>Add a trial</h2><p>Look up a ClinicalTrials.gov record before adding it to '+esc(data.name)+'.</p><label for="nct">NCT code or study URL</label><input id="nct" name="nct" placeholder="NCT07527819" required>', 'Preview trial',async f=>{
+  const id=f.get('nct').trim().toUpperCase().match(/^(?:HTTPS?:\/\/(?:WWW\.)?CLINICALTRIALS\.GOV\/(?:STUDY|CT2\/SHOW)\/)?(NCT\d{8})\/?(?:[?#].*)?$/)?.[1]
+  if(!id)throw Error('Enter NCT followed by eight digits.')
+  const res=await api('facility',{slug,op:'preview',id})
+  if(modal.open&&$('#nct'))edit(res.existing||res.trial,!!res.existing)
+ })
+}
+function edit(r,duplicate=false){
+ const fresh=!!r.overall
+ popup('<small>'+r.id+'</small><h2>'+esc(r.acronym||r.title)+'</h2>'+(r.acronym?'<p>'+esc(r.title)+'</p>':'')+(duplicate?'<b>Already listed at your centre</b>':'')+
+ (fresh?'<p>'+esc(r.sponsor)+' · '+esc(r.overall.replaceAll('_',' '))+' worldwide</p><p>'+esc(r.conditions.join(', '))+'</p><p>Registry sites in '+esc(data.city)+': '+esc(r.sites.join(', ')||'None listed. Confirm participation before publishing.')+'</p>':'')+
+ '<label for="status">Recruitment at '+esc(data.name)+'</label><select id="status" name="status" required><option value="">Select status</option>'+Object.entries(states).map(([k,v])=>'<option value="'+k+'" '+(r.status===k?'selected':'')+'>'+v+'</option>').join('')+'</select><label class="check"><input type="checkbox" required>I confirm this status for my centre. It will be visible to the public.</label>',fresh?'Publish at this centre':'Publish status',async f=>{
+  const updated=await api('facility',{slug,id:r.id,at:r.at||0,op:'save',title:r.title,overall:r.overall,status:f.get('status'),confirm:true})
+  modal.close();render(updated);$('#notice').textContent=r.id+' updated at '+updated.name+'.';window.scrollTo(0,0)
+ })
+}
+login()
+</script></body></html>

@@ -19,7 +19,7 @@ function currentQuery(){
 }
 function watchName(q){
  if(q.trial)return findStudy(q.trial)?.name||q.trial
- return [choices[q.category],q.term,q.siteFilter,q.locationFilter,q.answers[4]>0?q.answers[4]:'',Number.isFinite(distances[q.answers[5]])?distances[q.answers[5]]+' km':'',q.accessOnly?'Remote or local':'',q.limOnly?'Verified only':'',Object.keys(q.answers).some(i=>i!=4&&i!=5)?'Health answers':''].filter(Boolean).join(' · ')
+ return [choices[q.category],q.term,q.siteFilter,q.locationFilter,q.answers[4]>0?q.answers[4]:'',Number.isFinite(distances[q.answers[5]])?distances[q.answers[5]]+' km':'',q.accessOnly?'Remote or local':'',q.limOnly?'Verified locations only':'',Object.keys(q.answers).some(i=>i!=4&&i!=5)?'Health answers':''].filter(Boolean).join(' · ')
 }
 function watchSnapshot(q){
  const code=typeof q.answers[4]==='string'?q.answers[4]:''
@@ -32,7 +32,7 @@ function watchSnapshot(q){
    (!code||siteKm(l,code)<=km)&&(!(code||q.locationFilter||q.siteFilter)||(!unnamedSite(l)&&cardCity(l)&&l.state)||(isANZ(s.id)&&!q.siteFilter)))
   const bySite={}
   for(const l of sites){
-   if(q.limOnly&&!verifiedSite(s,l)&&!l.review.confirmed)continue
+   if(q.limOnly&&!verifiedSite(s,l))continue
    bySite[l.key]=l.review.confirmed?(l.review.available?'open':'closed'):l.review.available?'listed':'disputed'
   }
   if(Object.keys(bySite).length)matches[s.id]=bySite

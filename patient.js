@@ -110,6 +110,10 @@ function selected(s){
 }
 // Match the complete registry identity. Preserve the sponsor's facility name for contact lookups.
 const localSites={
+ "NCT07527819|Icon Cancer Centre|Hobart|7000": {
+  label:'Icon Cancer Centre Hobart',participation:'2026-12-26',
+  url:'https://iconcancercentre.com.au/research/find-a-trial/fertile/'
+ },
  "NCT05417516|GenesisCare St Andrew's|Adelaide|5000": {
   "label": "GenesisCare St Andrew’s · 337 South Terrace",
   "photo": "gc13",
@@ -218,6 +222,7 @@ function applySiteSources(s){
 }
 function siteSource(l){
  const r=l.review
+ if(l.local?.participation&&!r.confirmed&&r.available)return '<div>Ask about current places · <a href="'+esc(l.local.url)+'" rel="noreferrer" target="_blank">Icon listing ↗</a></div>'
  return '<div style="font-weight:600;color:'+(r.confirmed&&r.available?'#11634c':r.available?'#46384a':'#885200')+'">'+esc(r.label)+'</div><div>'+esc(r.note)+'</div>'+
  (l.local?'<a href="'+esc(l.local.url)+'" target="_blank" rel="noopener noreferrer">Site source ↗</a>':'')
 }
@@ -260,7 +265,7 @@ const hospitalPhotos=[
 function hospitalImage(l,deferPhoto=false){
  if(unnamedSite(l))return `<span class="locationPin" aria-hidden="true">${icon('pin',22)}</span>`
  const key=(l.name+' '+l.city).toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()
- const photo=l.local?[null,l.local.photo]:/moorabbin|east melbourne|mount kuring gai|mount druitt/.test(key)?null:hospitalPhotos.find(([pattern])=>pattern.test(key))
+ const photo=l.local?.photo?[null,l.local.photo]:/moorabbin|east melbourne|mount kuring gai|mount druitt/.test(key)?null:hospitalPhotos.find(([pattern])=>pattern.test(key))
  return `<span class="hospitalThumb" aria-hidden="true"><svg viewBox="0 0 64 52" fill="none"><path fill="#d1e1f6" d="M0 0h64v52H0z"/><circle cx="51" cy="11" r="6" fill="#fff3c9"/><path fill="#7589ac" d="M6 23h52v23H6z"/><path fill="#fff" d="M20 10h24v36H20z"/><path stroke="#be3563" stroke-width="3" d="M32 14v10m-5-5h10"/><path stroke="#badef5" stroke-width="4" stroke-dasharray="5 3" d="M9 30h48M9 37h48"/><path fill="#455478" d="M27 38h10v9H27z"/><path stroke="#8296ab" stroke-width="2" d="M0 47h64"/></svg>${photo?`<img loading="lazy" alt="" ${deferPhoto?'data-src':'src'}="/fast/thumb-${photo[1]}.webp" onerror="this.remove()">`:''}</span>`
 }
 function siteText(l){return [siteLabel(l),...(unnamedSite(l)?[]:[l.city,l.state]),originCode()&&namedLocation(l)?kmLabel(siteKm(l)):''].filter(Boolean).join(' · ')}
@@ -339,10 +344,13 @@ function studyHeading(s,heading){
  return `<div class="studyHeading">${studyIllustration(s.art||0,s.type==='General research')}${heading}</div>`
 }
 function verifiedSite(s,l){
- return l.review?.available!==false&&(l.review?.confirmed||limIds.has(s.id)&&/Kinghorn/i.test(l.name))
+ if(!l||l.review?.available===false)return false
+ const key=[s.id,l.name,l.city,l.zip].join('|')
+ return !!(l.review?.confirmed||localSites[key]?.participation||limIds.has(key))
 }
 function verifiedFirst(a,b){
- return Number(cardSites(b).some(l=>verifiedSite(b,l)))-Number(cardSites(a).some(l=>verifiedSite(a,l)))
+ const has=s=>searchSites(s,cardSites(s),book?'':term).some(l=>verifiedSite(s,l))
+ return Number(has(b))-Number(has(a))
 }
 function visibleSite(s){
  const row=document.querySelector(`[data-rotation="${s.id}"] .siteSlide.active`)
@@ -362,9 +370,9 @@ function cardCity(l){
 function namedLocation(l){
  return !unnamedSite(l)&&l.review.available&&cardCity(l)&&l.state
 }
-function hospitalLine(l){
+function hospitalLine(s,l){
  const place=cardCity(l)+', '+l.state
- return `<span class="siteLine" title="${esc(siteLabel(l)+' · '+place)}"><strong>${esc(cardSiteName(l))}</strong><span class="sitePlace">${esc(place)}</span></span>`
+ return `<span class="siteLine" title="${esc(siteLabel(l)+' · '+place)}"><strong>${esc(cardSiteName(l))}</strong>${listingBadge(s.id,l,true)}<span class="sitePlace">${esc(place)}</span></span>`
 }
 // Reserve single-site and explicitly selected hospitals before distributing the others.
 function renderCards(rows){
@@ -384,7 +392,7 @@ function renderCards(rows){
  })
  return cards.map(({s,sites,first},index)=>{
   if(!first&&sites.length){
-   first=sites.slice().sort((a,b)=>count(a)-count(b)||Number(verifiedSite(s,b))-Number(verifiedSite(s,a))||cardSiteName(a).length-cardSiteName(b).length)[0]
+   first=sites.slice().sort((a,b)=>Number(verifiedSite(s,b))-Number(verifiedSite(s,a))||count(a)-count(b)||cardSiteName(a).length-cardSiteName(b).length)[0]
    reserve(first)
   }
   return card(s,sites,first,index)
@@ -394,7 +402,7 @@ function locationStrip(s,sites,first,index){
  if(!first&&isANZ(s.id))return '<p class="anzArea">'+esc([...new Set(s.sites.map(l=>l.state).filter(Boolean))].join(', ')||'Australia')+' · Confirm location</p>'
  if(!first)return ''
  if(listLayout&&!book){
-  const label=l=>hospitalLine(l)+distanceBadge(l)
+  const label=l=>hospitalLine(s,l)+distanceBadge(l)
   return `<div class="rowSite" data-rotation="${s.id}"><span class="siteSlide active" data-site="${s.sites.indexOf(first)}">${label(first)}</span>
   ${sites.length>1?`<details><summary>+${sites.length-1} more</summary>${sites.filter(l=>l!==first).map(l=>`<p>${label(l)}</p>`).join('')}</details>`:''}</div>`
  }
@@ -405,7 +413,7 @@ function locationStrip(s,sites,first,index){
   rest.push(...rest.splice(0,offset))
  }
  const slides=[first,...rest].map((l,i)=>`<div class="local siteSlide${i?'':' active'}" data-site="${s.sites.indexOf(l)}">
- ${hospitalImage(l,i>0)}${hospitalLine(l)}</div>`).join('')
+ ${hospitalImage(l,i>0)}${hospitalLine(s,l)}</div>`).join('')
  return `<div class="locationStrip" data-rotation="${s.id}"><div class="siteStack">${slides}</div>
  ${rest.length?`<button class="nextLocation" type="button" aria-label="Show next trial location" onclick="advanceSite(this.closest('.locationStrip'))">${icon('next',18)}</button>`:''}</div>`
 }
@@ -418,11 +426,11 @@ function advanceSite(strip){
  if(photo){photo.src=photo.dataset.src;delete photo.dataset.src}
  next.classList.add('active')
  const study=findStudy(strip.dataset.rotation)
- const badge=strip.closest('.trial').querySelector('.titleBlock .listing')
+ dismissTips()
  const site=study.sites[Number(next.dataset.site)]
  const distance=strip.closest('.trial').querySelector('.distance')
  if(distance)distance.outerHTML=distanceBadge(site)
- badge.outerHTML=listingBadge(study.id,site)
+
  const action=strip.closest('.savedStudy')?.querySelector('.siteAction')
  if(action)action.innerHTML=savedContact(study,site)
 }
@@ -435,7 +443,7 @@ setInterval(()=>{
  })
 },5500)
 function listingTitle(s,first){
- return `<div class="titleBlock"><h3 class="trialTitle"><button class="openTitle" aria-label="View study · ${esc(s.name)}" onclick="openTrial('${s.id}')"></button>${medicalText(s.name,true)}</h3>${first||isANZ(s.id)?listingBadge(s.id,first,true):''}</div>`
+ return `<div class="titleBlock"><h3 class="trialTitle"><button class="openTitle" aria-label="View study · ${esc(s.name)}" onclick="openTrial('${s.id}')"></button>${medicalText(s.name,true)}</h3></div>`
 }
 function matchLine(s){
  const {matches,failed,rows}=checkResults(s)
@@ -530,7 +538,7 @@ function listingDates(s,l){
  return '<div class="recordDates" style="font-size:14px;line-height:1.55;margin:10px 0">'+
  item(anz?'ANZCTR export':'Registry checked',snapshot)+
  (!anz?' · '+item('Study updated',s.updated):'')+
- '<br>'+(response?'<span>Site response</span> '+new Date(response).toLocaleDateString('en-AU',{timeZone:'Australia/Sydney'}):'<span>No current coordinator confirmation</span>')+
+ '<br>'+(response?'<span>Site response</span> '+new Date(response).toLocaleDateString('en-AU',{timeZone:'Australia/Sydney'}):l.local?.participation?'Location confirmed · '+esc(date(l.local.participation)):verifiedSite(s,l)?'Location confirmed by site team':'<span>No current coordinator confirmation</span>')+
  (flag?'<br><strong>'+flag+'</strong> · <span>Confirm before travelling</span>':'')+'</div>'
 }
 function sitePanel(s){
@@ -538,7 +546,7 @@ function sitePanel(s){
  return `<div class="locationHead"><h2>Study site</h2>
  ${nearby.length>1?`<div class="siteArrows"><button aria-label="Previous site" onclick="moveStudySite(-1)">‹</button><span>${index+1} / ${nearby.length}</span><button aria-label="Next site" onclick="moveStudySite(1)">›</button></div>`:''}</div>
  ${history.state?.forumRegion && !nearby.some(x=>x.state===history.state.forumRegion)?'<p role="status">No matching site is currently listed in your selected state. Showing another location.</p>':''}
- <div aria-live="polite" aria-atomic="true"><div class="siteIdentity">${hospitalImage(l)}<div><b>${esc(siteLabel(l))}</b><div>${unnamedSite(l)?'':esc([l.city,l.state].filter(Boolean).join(', '))} ${namedLocation(l)?distanceBadge(l):''}</div>${siteSource(l)}</div></div></div>
+ <div aria-live="polite" aria-atomic="true"><div class="siteIdentity">${hospitalImage(l)}<div><b>${esc(siteLabel(l))}</b> ${listingBadge(s.id,l,false)}<div>${unnamedSite(l)?'':esc([l.city,l.state].filter(Boolean).join(', '))} ${namedLocation(l)?distanceBadge(l):''}</div>${siteSource(l)}</div></div></div>
  ${listingDates(s,l)}<div class="openingNote">${verifiedSite(s,l)?'Ask the team if this site has places available.':isANZ(s.id)?'Ask the team which locations have places.':l.review.available?'Ask the team about places or get an update from Eva.':'Ask Eva for a status update before making travel plans.'}</div>
  <div class="applyDock">${!verifiedSite(s,l)&&!isANZ(s.id)&&l.review.available?`<button class="primary" id="teamContact" onclick="enquiry('${s.id}',true)">Contact study team →</button>`:''}
  <button class="primary" id="contact" onclick="enquiry('${s.id}')">${verifiedSite(s,l)?'Contact study team':'Request status'} →</button>
@@ -549,8 +557,8 @@ function sitePanel(s){
  <button class="help" id="trialAlert" onclick="watchTrial('${s.id}')">${watches().some(w=>w.query.trial===s.id)?'Manage trial alert':'Track in browser'}</button></div></details>
  ${sites.length>1?`<details id="sites"><summary>All Australian sites (${sites.length})</summary>
  ${nearby.length<sites.length?'<p>Includes sites outside your filters.</p>':''}
- ${sites.map(x=>`<button class="siteSelect" style="background:${x===l?'#f7e9ef':'#f6f5f8'};color:#392132" aria-pressed="${x===l}" onclick="chooseSite('${s.id}',${s.sites.indexOf(x)})">${hospitalImage(x)}<span>${x===l?'Selected · ':''}${esc(siteText(x))}<small style="display:block;font-weight:400">${esc(x.review.label)}${unnamedSite(x)?' · Hospital name unconfirmed':''}</small></span></button>`).join('')}</details>`:''}
- <div class="sources" id="siteStatus">${listingBadge(s.id)}<span>${s.id}</span></div>`
+ ${sites.map(x=>`<button class="siteSelect" style="background:${x===l?'#f7e9ef':'#f6f5f8'};color:#392132" aria-pressed="${x===l}" onclick="chooseSite('${s.id}',${s.sites.indexOf(x)})">${hospitalImage(x)}<span>${x===l?'Selected · ':''}${esc(siteText(x))}<small style="display:block;font-weight:400">${verifiedSite(s,x)?'✓ Verified location · ':''}${esc(x.review.label)}${unnamedSite(x)?' · Hospital name unconfirmed':''}</small></span></button>`).join('')}</details>`:''}
+ <div class="sources" id="siteStatus"><span>${s.id}</span></div>`
 }
 // Local handoff only. Never include patient answers or treat drafts as verified.
 function siteReview(id){

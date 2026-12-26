@@ -14,6 +14,8 @@ records=[
   'Premenopausal women aged 35 or older with hormone receptor-positive, HER2-negative invasive breast cancer. The study has a 12-week window after surgery. Other criteria apply.',
   'Is Hobart accepting patients, and am I still within the time window after surgery?', 'hormone therapy genomic test chemotherapy Prosigna')]
 def publish(root,pages,known):
+    import shutil
+    shutil.copytree("facilities",root/"facilities",dirs_exist_ok=True)
     rows=[]
     template=next((root/'studies').glob('nct*/index.html')).read_text()
     for id,name,title,status,note,what,who,ask,terms in records:
@@ -58,3 +60,6 @@ def publish(root,pages,known):
     for name in ['index','finder','trials','trial']:
         file=root/(name+'.html')
         file.write_text(file.read_text().replace('</head>','<script>'+script.replace('/*records*/[]',json.dumps(rows,ensure_ascii=False))+'</script></head>',1))
+    for route in ['studies','studies/tas',site.strip('/'),'cities/hobart',*[r['path'].strip('/') for r in rows],'index.html','finder.html','trial.html','trials.html']:
+        file=root/route if route.endswith('.html') else root/route/'index.html'
+        file.write_text(file.read_text().replace('</body>','<script defer src="/facilities/live.js"></script></body>',1))
