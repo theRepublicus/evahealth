@@ -43,15 +43,17 @@
   const rows=audit.rows.concat(locations).map(r=>{
    const review=!r.anz&&latest.get(r.key),age=review?(now-review.at)/day:Infinity
    const stale=evaFreshness(r.anz?anz.asOf:audit.asOf,r.updated,r.anz)
-   return {...r,stale,review,due:age>=14,current:age<30,expired:!!review&&age>=30,conflict:r.conflict&&age>=30,unnamed:r.unidentified}
+   const current=age<30
+   return {...r,stale,review,open:current&&review.status==='open',other:current&&review.status!=='open',due:age>=14,current,expired:!!review&&age>=30,conflict:r.conflict&&age>=30,unnamed:r.unidentified}
   }).sort((a,b)=>b.conflict-a.conflict||b.unnamed-a.unnamed||b.due-a.due||a.site.localeCompare(b.site))
   function draw(){
    const q=$('input').value.toLowerCase(),f=$('#filter').value,pool=f==='held'?held:rows
    const shown=pool.filter(r=>(f==='all'||r[f])&&[r.site,r.study,r.states].join(' ').toLowerCase().includes(q))
    const count=k=>rows.filter(r=>r[k]).length
    $('#stats').textContent=f==='held'?(catalogue?shown.length+' of '+held.length+' registrations labelled recruiting outside the finder · Check before adding · '+date(catalogue.asOf):'Catalogue unavailable'):
-    shown.length+' of '+rows.length+' locations · '+(feed?rows.filter(r=>r.current&&r.review.status==='open').length+' confirmed open · '+count('current')+' recent responses · '+count('expired')+' expired · '+(rows.length-count('current')-count('expired'))+' without confirmation':'Confirmation feed unavailable')+' · '+count('unnamed')+' unnamed · '+count('geography')+' state checks · '+count('conflict')+' conflicts · ClinicalTrials.gov '+date(audit.asOf)+' · ANZCTR '+(anz?date(anz.asOf):'unavailable')
+    shown.length+' of '+rows.length+' locations · '+(feed?count('open')+' confirmed open · '+count('other')+' other recent response'+(count('other')===1?'':'s')+' · '+count('expired')+' expired · '+(rows.length-count('current')-count('expired'))+' without confirmation':'Confirmation feed unavailable')+' · '+count('unnamed')+' unnamed · '+count('geography')+' state checks · '+count('conflict')+' conflicts · ClinicalTrials.gov '+date(audit.asOf)+' · ANZCTR '+(anz?date(anz.asOf):'unavailable')
    if(f!=='held')$('#stats').textContent+=' · '+new Set(rows.filter(r=>r.stale).map(r=>r.study)).size+' studies flagged (snapshot over 7 days or study update over 90 days, missing or invalid date). Does not imply closure.'
+   if(f!=='held'&&!anz)$('#stats').textContent='ANZCTR locations unavailable. Counts cover ClinicalTrials.gov only. '+$('#stats').textContent
    const list=$('section');list.replaceChildren()
    for(const r of shown){
     const item=add(list,'article'),a=add(item,'div'),b=add(item,'div')
@@ -68,7 +70,7 @@
     if(r.anz)add(a,'a','Check ANZCTR record ↗').href='https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?ACTRN='+encodeURIComponent(r.study)
     if(r.conflict&&r.study==='NCT07085767')add(a,'small','Heidelberg listed recruiting in registry ('+r.updated+'). Victorian directory listed Austin as closed on 10 July 2026. Keep unavailable pending site confirmation.')
     add(a,'a','View trial →').href='/trial.html?id='+r.study
-    add(b,'b',r.conflict?'Conflicting reports':!feed?'Status unavailable':r.due?'Review due':'Up to date')
+    add(b,'b',r.current?({open:'Confirmed open',closed:'Closed to recruitment',paused:'Recruitment paused',waitlist:'Waitlist only',removed:'No longer participating'})[r.review.status]+(r.due?' · Review due':''):r.conflict?'Conflicting reports':!feed?'Status unavailable':r.due?'Review due':'Up to date')
     add(b,'small',r.review?'Last response · '+r.review.status+' · '+date(r.review.at)+' · Due '+date(r.review.at+14*day):feed?'No coordinator confirmation':'Try again later')
     if(r.conflict)add(b,'a','Local source ↗').href=r.source
    }
