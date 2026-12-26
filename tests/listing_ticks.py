@@ -20,8 +20,10 @@ with sync_playwright() as p:
   page.on('pageerror',lambda e:errors.append(str(e)))
   page.goto(f'http://127.0.0.1:{server.server_port}/trials.html')
   page.wait_for_selector('#saveSearch:enabled')
-  for selector in ['.listing.confirmed','.listing:not(.confirmed)']:
-   badge=page.locator('.titleBlock '+selector).first
+  for query in ['FERTILE','NCT07173751']:
+   page.fill('#query',query)
+   expect(page.locator('.titleBlock .listing')).to_have_count(0)
+   badge=page.locator('.siteSlide.active .listing.confirmed').first
    btn=badge.locator('.statusTick')
    tip=badge.locator('.tickTip')
    expect(btn).to_have_text('')
@@ -30,7 +32,8 @@ with sync_playwright() as p:
    if touch:btn.tap()
    else:btn.hover()
    expect(tip).to_be_visible()
-   expect(tip.locator('strong')).to_have_text(btn.get_attribute('aria-label'))
+   expect(tip.locator('strong')).to_have_text('Verified location')
+   assert btn.get_attribute('aria-label').startswith('Verified location · ')
    rect=tip.bounding_box()
    assert 0<=rect['x'] and rect['x']+rect['width']<=width
    if touch:btn.tap()
