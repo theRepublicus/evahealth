@@ -4988,5 +4988,45 @@
   "医院确认正在招募患者。请向研究团队确认目前是否有名额。",
   "醫院確認正在招募患者。請向研究團隊確認目前是否有名額。",
   "El hospital confirmó que está incorporando pacientes. Pregunta al equipo si hay plazas."
+ ],
+ "Who can take part": [
+  "谁可以参加",
+  "誰可以參加",
+  "Quién puede participar"
+ ],
+ "Who can join": [
+  "谁可以参加",
+  "誰可以參加",
+  "Quién puede participar"
+ ],
+ "May be able to join": [
+  "可能可以参加",
+  "可能可以參加",
+  "Podrían participar"
+ ],
+ "May not be able to join": [
+  "可能无法参加",
+  "可能無法參加",
+  "Quizá no puedan participar"
+ ],
+ "See all criteria on the official registry ↗": [
+  "在官方登记平台查看全部条件（英文）↗",
+  "在官方登記平台查看全部條件（英文）↗",
+  "Ver todos los criterios en el registro oficial (en inglés) ↗"
+ ],
+ "Compared with your answers": [
+  "与您的回答对照",
+  "與您的回答對照",
+  "Comparación con tus respuestas"
+ ],
+ "Compare with my situation": [
+  "与我的情况对照",
+  "與我的情況對照",
+  "Comparar con mi situación"
+ ],
+ "Answer the rest": [
+  "继续回答",
+  "繼續回答",
+  "Responder el resto"
  ]
 }

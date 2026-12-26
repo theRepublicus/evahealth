@@ -46,11 +46,11 @@ with sync_playwright() as p:
    study=card.get_attribute('data-study')
    titleText=card.locator('.trialTitle').inner_text()
    card.locator('.cardBottom .primary').click()
-   expect(page.locator('.patientOverview h2')).to_have_text({'es':'Resumen del estudio','zh':'研究概览','zh-hant':'研究概覽'}[path])
+   expect(page.locator('.patientOverview h2').first).to_have_text({'es':'Resumen del estudio','zh':'研究概览','zh-hant':'研究概覽'}[path])
    assert study in page.url
    expect(page.locator('.studyTitle h1')).to_have_text(titleText,use_inner_text=True)
    choose('en')
-   expect(page.locator('.patientOverview h2')).to_have_text('Study overview')
+   expect(page.locator('.patientOverview h2').first).to_have_text('Study overview')
    assert study in page.url and not errors,errors
    print(width,path,'passed')
   page.goto(base+'/community/')

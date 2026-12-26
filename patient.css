@@ -180,12 +180,10 @@ body .navigator #contact{margin:0 0 5px;min-height:48px;background:var(--accent)
 .matches .outside{background:#fff1e2;color:#793c12}
 .matches li>span{font-weight:700}
 .matches li small{color:inherit;font-size:13px}
-.checkNext{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:3px 12px;width:100%;margin:15px 0 12px;border:1px solid #af2459;background:linear-gradient(115deg,#b7205d,#941649);color:white;border-radius:16px;min-height:52px;padding:12px;font-size:17px;font-weight:650;box-shadow:0 0 0 3px #fce5ef,0 4px 15px #b7205d33}
-.checkNext span{font-size:14px;font-weight:500;color:#fff3f8}
-.checkNext:hover{background:#921345}
+.checkNext{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:3px 12px;width:100%;margin:15px 0 4px;border:1px solid #d9aebd;background:white;color:var(--accent);min-height:48px;padding:10px 16px;font-size:16px;font-weight:650}
+.checkNext span{font-size:14px;font-weight:500;color:var(--muted)}
+.checkNext:hover{background:#fceef1}
 .checkNext:focus-visible{outline:3px solid #50294f;outline-offset:4px}
-@media(prefers-reduced-motion:no-preference){.checkNext{animation:checkGlow 2s ease-in-out 2}}
-@keyframes checkGlow{50%{box-shadow:0 0 0 5px #fbddea,0 3px 22px #c8216866}}
 .checkFoot,.navigator .unknown{font-size:14px;color:var(--muted)}
 .checkFoot{margin-top:10px}
 .checkFoot button.help{font-size:14px;text-decoration:underline;display:block}

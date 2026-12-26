@@ -723,15 +723,18 @@ function patientOverview(s){
  const groups=brief?.include||[a?s.inclusion:s.takeaways?.who,tests(s).find(t=>t[0]===0)?.[2]].filter(Boolean)
  const excluded=brief?.exclude||(s.exclusion?[s.exclusion]:[])
  const list=items=>items.length?'<ul>'+items.map(item=>'<li>'+medicalText(item)+'</li>').join('')+'</ul>':'<p>Check the current registry record with the study team.</p>'
- return `<section class="sheet patientOverview"><h2>Study overview</h2>
+ return `<div class="patientOverview"><section class="sheet"><h2>Study overview</h2>
  <p>${medicalText(summary)}</p>
- <h3>Who may be able to join</h3>${list(groups)}
- <h3>What may rule someone out</h3>${list(excluded)}
- <p class="criteriaNote">These are selected criteria. The study team checks the full list and any exceptions.</p>
  <details><summary>Study record</summary><div class="recordMeta">${esc(s.sponsor)} · ${esc(s.phase)}<br>
  ${a?'ANZCTR · Registered '+date(s.updated)+' · Exported '+date(anzFeed.asOf):'ClinicalTrials.gov · Updated '+date(s.updated)}
  <br>${s.id}
- ${a?'<br><a href="/sources/">How Eva summarises ANZCTR records</a>':''}</div></details></section>`
+ ${a?'<br><a href="/sources/">How Eva summarises ANZCTR records</a>':''}</div></details></section>
+ <section class="sheet" id="takePart" tabindex="-1"><h2>Who can take part</h2>
+ <h3>May be able to join</h3>${list(groups)}
+ <h3>May not be able to join</h3>${list(excluded)}
+ <p class="criteriaNote">These are selected criteria. The study team checks the full list and any exceptions.</p>
+ <a class="allCriteria" href="${url(s.id)}" target="_blank" rel="noreferrer">See all criteria on the official registry ↗</a>
+ <div id="check" tabindex="-1" aria-live="polite"></div></section></div>`
 }
 const patientTerms=[
  [/sacituzumab govitecan|sacituzumab tirumotecan/i,'Targeted cancer medicine','This medicine attaches to a protein called TROP2 on cells and delivers a cancer drug. It can affect healthy cells too.'],
@@ -903,13 +906,12 @@ function openTrial(id){
  <div class="navline"><button class="help" onclick="history.back()">← ${history.state?.forumSource==='conversation'?'Back to conversation':history.state?.forumSource==='category'?'Back to category':book?'My trials':history.state?.fromHome?'Home':'Results'}</button>${saveAction(s,true)}</div>
  <div class="studyTitle vista"><h1>${medicalText(s.name)}</h1><span class="vistaArt" aria-hidden="true">${studyIllustration(s.art||0,s.type==='General research')}</span></div>
  <div class="studyJumps">
- <button onclick="jumpToStudyPart('check')">${icon('check',17)}<span>Study check</span></button>
+ <button onclick="jumpToStudyPart('takePart')">${icon('people',17)}<span>Who can join</span></button>
  <button onclick="jumpToStudyPart('studySites')">${icon('pin',17)}<span>Site &amp; contact</span></button>
  </div>
  <div class="layout">
  <div class="intro">
  <div id="answerContext"></div>${patientOverview(s)}${studyDiscussion(s)}</div>
- <section class="sheet" id="check" tabindex="-1" aria-live="polite"></section>
  <aside class="station"><div class="sheet" id="studySites" tabindex="-1">${sitePanel(s)}</div>
  ${visitPanel(s)}</aside>
  </div></section>`
@@ -941,7 +943,7 @@ function showCriteria(s,{rows,matches,failed,conditional}){
  }).join('')
  panel.innerHTML=`
  ${window.criteriaPrompt?.(s,failed[0]||conditional[0]||rows.find(([i])=>answers[i]===-1))||''}
- ${rows.length?`<ul>${items}</ul><button type="button" class="help" onclick="review('${s.id}')">Review or add answers →</button>`:'<p>No criteria are available for automatic comparison.</p>'}
+ ${rows.length?`<ul>${items}</ul><button type="button" class="help" onclick="review('${s.id}')">Review or add answers →</button>`:''}
  ${s.conditionalAge?'<p>Your team will also check previous treatment, disease progression, organ function and the requirements for each study group.</p>':''}
  <p>The study team checks the full rules before you can join.</p>`
 }
@@ -963,10 +965,12 @@ function updateCheck(s){
  updateContact(s)
  const context=$('#answerContext')
  if(context)context.innerHTML=answerContext(result)
- $('#check').innerHTML=`<h2>Check your answers</h2>
+ const started=missing.length<rows.length
+ // Before any answers, the comparison is an optional step. It never repeats the criteria above.
+ $('#check').innerHTML=rows.length?`${started?'<h3>Compared with your answers</h3>':''}
  ${failed.length?'<p class="outside">Some requirements differ from your answers. Ask the study team if you can join.</p>':matches.length?scorePanel(result):''}
- ${missing.length&&!failed.length?`<button class="checkNext" onclick="refine('${s.id}')">${missing.length===rows.length?'Start check':'Continue check'} <span>${missing.length} ${missing.length===1?'question':'questions'} →</span></button>`:''}
- ${rows.length&&missing.length===rows.length?'<details><summary>See all requirements</summary><section id="eligibilitySummary"></section></details>':'<section id="eligibilitySummary"></section>'}`
+ ${started?'<section id="eligibilitySummary"></section>':''}
+ ${missing.length&&!failed.length?`<button class="checkNext" onclick="refine('${s.id}')">${started?'Answer the rest':'Compare with my situation'} <span>${missing.length} ${missing.length===1?'question':'questions'} →</span></button>`:''}`:''
  showCriteria(s,result)
 }
 function revealResults(previous=[]){

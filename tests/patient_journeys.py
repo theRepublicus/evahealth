@@ -34,7 +34,7 @@ with sync_playwright() as w:
         p.keyboard.press('Enter')
         expect(p.locator('#studySites')).to_be_visible()
         if width<=950:
-            for i,target in enumerate(['#check','#studySites']):
+            for i,target in enumerate(['#takePart','#studySites']):
                 p.locator('.studyJumps button').nth(i).click()
                 expect(p.locator(target)).to_be_focused()
                 expect(p.locator(target)).to_be_in_viewport()
