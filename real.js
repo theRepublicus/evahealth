@@ -1022,6 +1022,22 @@ function showSnapshot(fallback){
  statusText='Saved data from '+date(stamp)+' · Checking for updates…'
 }
 let checking=false
+function openLinkedTrial(id){
+  // A forum referral should go back to the original page in one step.
+  let source=history.state?.forumSource
+  if(new URLSearchParams(location.search).get('from')==='community'){
+   try{
+    const entry=JSON.parse(sessionStorage.getItem('eva.study.entry'))
+    sessionStorage.removeItem('eva.study.entry')
+    if(entry?.[0]===id && Date.now()-entry[1]<60000)source=entry[2]?'conversation':'category'
+   }catch{}
+  }
+  if(source){
+   history.replaceState({study:id,forumSource:source},'',trialUrl(id))
+   mode='detail';focused=id
+  }else history.replaceState(null,'',pageOf.trials)
+  openTrial(id)
+ }
 async function load(){
  if(checking)return
  checking=true
@@ -1046,7 +1062,7 @@ async function load(){
  draw()
  const requested=place().id
  const linked=anzFeed?.held.find(a=>a.id===requested&&a.reason==='cross-registration')?.match||requested
- if(mode==='list'&&findStudy(linked)){category=choices.indexOf(findStudy(linked).type);history.replaceState(null,'',pageOf.trials);openTrial(linked)}
+ if(mode==='list'&&findStudy(linked)){category=choices.indexOf(findStudy(linked).type);openLinkedTrial(linked)}
  // Give the cached results a paint before any registry traffic or parsing.
  if(ready&&!document.hidden)await new Promise(resolve=>{
   const timeout=setTimeout(resolve,350)
@@ -1121,7 +1137,7 @@ load().then(()=>{
  const requested=place().id
  const id=anzFeed?.held.find(a=>a.id===requested&&a.reason==='cross-registration')?.match||requested
  if(mode!=='list'||!id)return
- if(findStudy(id)){history.replaceState(null,'',pageOf.trials);openTrial(id)}
+ if(findStudy(id))openLinkedTrial(id)
  else unavailableStudy(id)
 })
 

@@ -318,6 +318,21 @@ article.card>.acts>.more{position:absolute;right:10px;top:16px;bottom:auto}
  .memberFilters button{font-size:.9rem;gap:4px}
  .memberFeed{margin-top:22px}
 }
+.studyPanel{margin:14px 0;background:var(--soft);border:1px solid var(--line);border-radius:16px}
+#rail>.studyPanel{margin:0 0 22px}
+.studyPanel summary{display:flex;align-items:center;gap:10px;cursor:pointer;min-height:48px;color:var(--link);font-weight:650;padding:10px 16px;list-style:none}
+.studyPanel summary::-webkit-details-marker{display:none}
+.studyPanel summary:after{content:'+';margin-left:auto;font-size:1.2rem}
+.studyPanel[open]>summary:after,.studyHits details[open]>summary:after{content:'−'}
+.studyContent{padding:0 16px 6px}
+.studyContent label{font-size:.9rem;margin:0 0 12px}
+.studyContent select{width:100%;min-width:0;max-width:100%;font-size:1rem;padding-left:8px}
+.studyHit,.studyAll{display:block;padding:12px 0;text-decoration:none;color:var(--link);line-height:1.4;font-size:.95rem}
+.studyHit{border-top:1px solid var(--line);margin-top:8px;color:var(--ink)}
+.studyHit small{display:block;margin-top:5px;font-size:.875rem}
+.studyHit small:last-child,.studyAll{color:var(--link);font-weight:600}
+.studyHit:hover strong,.studyAll:hover{text-decoration:underline}
+.studyHits summary{padding-inline:0}
 /* Generated homepage footer */
 body #evaFooter{display:block;width:100%;max-width:none;padding:0;background:#381c34;color:#fffaf5;text-align:left;margin:0;font:400 16px/1.5 var(--sys),Arial,sans-serif}
 #evaFooter .closing{display:none;background:linear-gradient(112deg,#fff1e8 15%,#ffe0de 100%);color:#381c34;text-align:center;padding:clamp(46px,5vw,80px) 5%}

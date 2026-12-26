@@ -140,6 +140,106 @@ async function home() {
   });
   return 'Breast cancer forums';
 }
+// Match public discussion topics locally. Never send text or alter questionnaire answers.
+const trialTopics = [
+  ['Triple-negative', /\b(?:tnbc|triple[ -]?negative)\b/i],
+  ['HER2-positive', /\bher[ -]?2(?:[ -]?(?:positive|pos)\b|\+)/i],
+  ['HER2-negative', /\bher[ -]?2[ -]?(?:negative|neg)\b/i],
+  ['HER2-low', /\bher[ -]?2[ -]?low\b/i],
+  ['Early breast cancer', /\bearly[ -](?:stage\b|(?:invasive )?breast cancer)/i],
+  ['Metastatic', /\b(?:metastatic|stage (?:4|iv)|(?:has|have) spread|mbc)\b/i],
+  ['BRCA', /\bbrca[12]?\b/i],
+  ['PIK3CA', /\bpik3ca\b/i],
+  ['Fertility', /\bfertility\b/i],
+  ['Radiation', /\b(?:radiotherapy|radiation)\b/i]
+];
+function discussionTopics(text) {
+  const matches = trialTopics.filter(([,pattern]) => pattern.test(text));
+  // Do not choose a subtype when a discussion compares several.
+  if (matches.filter(t => trialTopics.indexOf(t) < 4).length > 1 ||
+      matches.includes(trialTopics[4]) && matches.includes(trialTopics[5])) return [];
+  return matches;
+}
+let stopStudyResize;
+const topicDefaults = {spread: 'Metastatic', new: 'Early breast cancer'};
+function studyPanel(p, category) {
+  if (p && (p.gone || Safety.flags([p.title,p.body].join(' ')).length)) return;
+  const text = p ? [p.title,p.body].join(' ').replace(/[‐‑–]/g, '-') : '';
+  const topics = p ? discussionTopics(text) : trialTopics.filter(([name]) => name === topicDefaults[category]);
+  const general = !topics.length;
+  if (general && (p ? !/\b(?:trials?|research studies|clinical studies|her[ -]?2)\b/i.test(text) && p.space !== 'trials' : category !== 'trials')) return;
+  const panel = document.createElement('details');
+  panel.className = 'studyPanel';
+  const heading = general ? 'Explore Australian trials' : 'Trials on this topic';
+  panel.innerHTML = `<summary>${ic('search')}<span>${heading}</span></summary>
+    <div class="studyContent">
+      <label>Study topic<select><option value="">Choose a topic</option>${trialTopics.map(([name],i) => `<option value="${i}">${name}</option>`).join('')}</select></label>
+      <label class="studyRegion">Location<select><option value="">All Australia</option>${['ACT','NSW','NT','QLD','SA','TAS','VIC','WA'].map(state => `<option>${state}</option>`).join('')}</select></label>
+      <div class="studyHits" aria-live="polite"></div>
+      <a class="studyAll" href="/trials.html">Browse all trials →</a>
+    </div>`;
+  const select = panel.querySelector('select'), hits = panel.querySelector('.studyHits');
+  if (topics.length) {
+    const opt = document.createElement('option');
+    opt.textContent = topics.map(t => t[0]).join(' · ');
+    opt.value = 'topic';
+    if (topics.length > 1) select.prepend(opt);
+    select.value = topics.length > 1 ? 'topic' : String(trialTopics.indexOf(topics[0]));
+  }
+  const region = panel.querySelector('.studyRegion select');
+  let request = 0, directory;
+  async function loadDirectory() {
+    const res = await fetch('/studies.json', {credentials:'omit',referrerPolicy:'no-referrer'});
+    if (!res.ok) throw Error();
+    const data = await res.json();
+    const age = Date.now() - Date.parse(data.asOf);
+    if (!Number.isFinite(age) || age > 7 * 86400000) throw Error();
+    return data.studies;
+  }
+  async function show() {
+    const ticket = ++request;
+    const filters = select.value === 'topic' ? topics : [trialTopics[select.value]];
+    if (!select.value) { hits.textContent = region.value ? 'Choose a study topic above.' : ''; return; }
+    hits.textContent = 'Finding studies…';
+    try {
+      const studies = await (directory ||= loadDirectory());
+      if (ticket !== request || !panel.isConnected) return;
+      const named = l => l.hospital && l.state && (!region.value || l.state === region.value);
+      const list = studies.filter(s => /^NCT\d{8}$/.test(s.id) &&
+        s.locations.some(named) &&
+        filters.every(([label,pattern]) => pattern.test(['Radiation','Fertility'].includes(label) ? s.name + ' ' + s.what : s.who)))
+        .sort((a,b) => b.updated.localeCompare(a.updated));
+      const card = s => {
+        const states = [...new Set(s.locations.filter(named).map(l => l.state))];
+        return `<a class="studyHit" href="/trial.html?id=${s.id}&amp;from=community"><strong>${esc(s.name)}</strong><small>${esc(s.who)}</small><small>${esc(states.join(' · '))} · View study →</small></a>`;
+      };
+      hits.innerHTML = list.length ? `<small>Topic matches only. Check eligibility and available places with the study team.</small>${list.slice(0,3).map(card).join('')}${list.length > 3 ? `<details><summary>Show ${list.length-3} more</summary>${list.slice(3).map(card).join('')}</details>` : ''}` : '<small>No close matches in this list. Try a different topic or location, or browse all trials.</small>';
+    } catch {
+      directory = null;
+      if (ticket === request) hits.textContent = 'Related studies are unavailable right now.';
+    }
+  }
+  region.onchange = select.onchange = show;
+  panel.ontoggle = () => { if (panel.open && !request) show(); };
+  panel.addEventListener('click', e => {
+    const link = e.target.closest('.studyHit');
+    if (!link || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button) return;
+    try { sessionStorage.setItem('eva.study.entry', JSON.stringify([new URL(link.href).searchParams.get('id'),Date.now(),!!p])); } catch {}
+  });
+  const placePanel = () => {
+    if (p && matchMedia('(min-width:1081px)').matches) $('#rail').prepend(panel);
+    else (p ? M.querySelector('article.card') : M.querySelector('.feedHead')).after(panel);
+  };
+  placePanel();
+  if (p) {
+    panel.open = !general && matchMedia('(min-width:1081px)').matches;
+    const mq = matchMedia('(min-width:1081px)');
+    stopStudyResize?.();
+    mq.addEventListener('change',placePanel);
+    stopStudyResize = () => mq.removeEventListener('change',placePanel);
+  }
+}
+
 function feedHeader(s) {
   const topics = info.spaces.map(x => `<option value="${x.id}"${s?.id === x.id ? ' selected' : ''}>${esc(x.name)}</option>`).join('');
   return `<div class="crumb"><a href="/community/">All categories</a></div><div class="feedHead"><h1>${s ? esc(s.name) : 'Breast cancer conversations'}</h1>
@@ -162,6 +262,7 @@ async function feed(sp) {
   if (topic) topic.onchange = () => go(topic.value ? '/s/' + topic.value : '/conversations');
   const more = n => { $('#more').innerHTML = n ? '<br><button>Show more</button>' : ''; const b = $('#more button'); if (b) b.onclick = async () => { b.disabled = true; try { const x = await get(n); const had = $('#list').children.length; $('#list').insertAdjacentHTML('beforeend', x.items.map(p => row(p, sp)).join('')); $('#list').children[had]?.querySelector('h3 a').focus(); more(x.next); } catch (e) { b.disabled = false; toast(e.message); } }; }; more(d.next);
   $('#rail').innerHTML = s ? starters(sp, d.items) : '';
+  if (s) studyPanel(null, sp);
   afterPaint(visit, () => {
     if (sort !== 'unanswered') call('feed?sort=unanswered&space=' + (sp || '')).then(un => {
       if (seq === visit) $('#rail').insertAdjacentHTML('afterbegin', helpful('Waiting for a reply', un.items.filter(x => !d.items.some(y => y.id === x.id)).slice(0, 3)));
@@ -231,6 +332,7 @@ async function thread(id) {
   cur = await call('thread/' + encodeURIComponent(id)); order = 'old'; const p = cur, notes = note ? Safety.card(note) : ''; note = ''; const d = draft.get(id), s = space(p.space);
   M.innerHTML = `<div class="crumb"><a href="/community/">All categories</a><span aria-hidden="true">/</span><a href="/community/s/${p.space}">${esc(s.name)}</a></div><article class="card"><h1>${esc(p.title)}</h1>${by(p)}${p.body ? `<div class="body">${esc(p.body)}</div>` : ''}${urgent(p)}${acts(p, true)}</article>${notes}${best(p)}<div class="hd" id="rh" tabindex="-1"><h2>${p.replies.length ? plural(p.replies.length, 'reply') : 'No replies yet'}</h2><div class="acts rt">${p.replies.some(isNew) ? '<button class="txt" data-jump>Jump to new</button>' : p.replies.length > 10 ? '<button class="txt" data-latest>Jump to latest</button>' : ''}${p.replies.length > 2 ? '<label class="ord">Sort <select id="ord"><option value="old">Oldest first</option><option value="top">Most helpful</option></select></label>' : ''}${me ? `<button data-follow aria-pressed="${p.following}">${ic('bell')}<span>${p.following ? 'Following' : 'Follow'}</span></button>` : ''}</div></div><div id="reps"></div>${p.gone ? '<p class="note jn">The author deleted this post, so it is closed to new replies. Other people\'s replies are still here.</p>' : me ? `<form id="reply" class="card" data-f="replies"><div id="qt"></div><label><span id="rl">Add a reply</span><textarea name="body" required minlength="2" maxlength="4000" placeholder="Share what helped you, or just say you're here">${esc(d.body || '')}</textarea></label><p class="err" role="alert"></p><div class="hd"><small>Anyone can read this. <span class="left"></span></small><button class="go">Post reply</button></div></form><button id="say" data-write>${ic('reply')}Add a reply</button>` : `<div id="reply" tabindex="-1" class="card jn"><h2>Been through something similar?</h2><p>Join to reply. No email or real name needed.</p><div class="acts"><a class="btn go" href="/community/join">Join the community</a><a class="btn txt" href="/community/signin">Sign in</a></div></div>`}`;
   const ppl = [...new Map([p, ...p.replies].filter(x => !x.gone).map(x => [x.name, x])).values()]; $('#rail').innerHTML = `<section class="nophone"><h2>In this conversation</h2><div class="ppl">${ppl.slice(0, 12).map(x => `<a href="/community/?u=${encodeURIComponent(x.name)}">${av(x.name, '', x.look)}<span>${esc(x.name)}<small>${esc((x.host ? 'Automated host' : x.role) || 'Member')}</small></span></a>`).join('')}</div></section>` + helpful('More in ' + esc(s.name), p.related); replies(); if ($('#ord')) $('#ord').onchange = e => { order = e.target.value; replies(); }; if (me && d.quote) quote(d.quote); watch?.disconnect(); if ($('#reply')) { watch = new IntersectionObserver(([e]) => document.body.classList.toggle('replying', e.isIntersecting)); watch.observe($('#reply')); const top = $('main article.card>.acts'); if (top) { seen?.disconnect(); seen = new IntersectionObserver(([e]) => document.body.classList.toggle('opening', e.isIntersecting || e.boundingClientRect.top > 0)); seen.observe(top); } } if (p.seen) refresh();
+  studyPanel(p);
   const hash = location.hash;
   const hits = p.replies.filter(r => hash === '#r-' + r.id || hash === '#' + r.id.slice(0,8));
   const selected = hits.length === 1 ? replyHash(hits[0].id) : hash;
@@ -370,6 +472,7 @@ async function route(first) {
   if (/^\/(join|signin)$/.test(here())) { if (/^\/(t\/|new)/.test(last)) back = last; } else { pend = null; back = ''; } last = currentRoute();
   $('#toast').classList.remove('on');
   const n = ++seq, x = here(), [, a, b] = x.split('/'); cur = null;
+  stopStudyResize?.(); stopStudyResize = null;
   if (first !== true) refresh().catch(() => {}); chrome(x, a === 's' ? b : ''); $('#rail').innerHTML = '';
   document.body.classList.toggle('directory', !a || a === 'spaces' || a === 'home');
   const own = Object.hasOwn(V, a); if (!own || a === 'inbox') M.innerHTML = '<div class="sk"></div>'.repeat(4);

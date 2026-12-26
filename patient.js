@@ -832,7 +832,7 @@ function openTrial(id){
  else if(id!==focused)history.replaceState({study:id,fromHome:history.state?.fromHome},'',trialUrl(id))
  mode='detail';focused=id;updateSaved()
  main.innerHTML=`<section class="wide navigator">
- <div class="navline"><button class="help" onclick="history.back()">← ${book?'My trials':history.state?.fromHome?'Home':'Results'}</button>${saveAction(s,true)}</div>
+ <div class="navline"><button class="help" onclick="history.back()">← ${history.state?.forumSource==='conversation'?'Back to conversation':history.state?.forumSource==='category'?'Back to category':book?'My trials':history.state?.fromHome?'Home':'Results'}</button>${saveAction(s,true)}</div>
  <div class="studyTitle vista"><h1>${medicalText(s.name)}</h1><span class="vistaArt" aria-hidden="true">${studyIllustration(s.art||0,s.type==='General research')}</span></div>
  <div class="studyJumps">
  <button onclick="jumpToStudyPart('check')">${icon('check',17)}<span>Study check</span></button>
