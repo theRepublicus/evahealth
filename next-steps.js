@@ -96,13 +96,13 @@ function profilePlan(){
   <small>${esc(s?.name||key.split('|')[0])}</small><small><span>Contacted</span> · ${planDate(day)}</small></button>
   <button class="help" onclick="storeFollow(this.parentElement.dataset.follow,null)">Remove follow-up</button></div>`
  }).join('')}
- ${unfinished?`<div class="planRow"><button onclick="openTrial('${unfinished.id}');jumpToStudyPart('check')"><strong>Review unanswered questions →</strong>${esc(unfinished.name)}</button></div>`:''}</section>`
+ ${unfinished?`<div class="planRow"><button onclick="openTrial('${unfinished.id}');document.getElementById('check').focus()"><strong>Review unanswered questions →</strong>${esc(unfinished.name)}</button></div>`:''}</section>`
 }
 function criteriaPrompt(s,row){
  if(!row)return ''
- const [i,label]=row
+ const [i,label,requirement]=row
  return `<div class="nextPlan"><strong>Ask your study team</strong>
- <p>${esc(label)}</p>
+ <p>${esc(label)} · ${esc(requirement)}</p>
  <p>How does this requirement apply to me?</p>
  <button class="help" onclick="refine('${s.id}',${i})">Review my answer →</button></div>`
 }

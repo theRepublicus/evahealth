@@ -326,6 +326,11 @@ function checkResults(s){
  const failed=scored.filter(([i,,,ok])=>!ok(answers[i]))
  return {rows,scored,matches,failed,conditional}
 }
+function scorePanel({rows,matches}){
+ const remaining=rows.length-matches.length
+ const review=remaining?`<span>To confirm</span> ${remaining}`:'<span>Study team review needed</span>'
+ return `<div class="scorePanel"><strong><span>Checks matched</span> ${matches.length}/${rows.length}</strong> · ${review}</div>`
+}
 function saveAction(s,detail=false){
  const on=saved.has(s.id)
  return `<button ${detail?'id="heart"':''} class="pill saveAction" aria-pressed="${on}" onclick="toggle('${s.id}')">${heart(s.id)}${on?' Saved':' Save'}</button>`
@@ -701,11 +706,14 @@ function patientOverview(s){
  const a=isANZ(s.id)
  const brief=eligibilityBriefs[s.id]?.date===s.updated?eligibilityBriefs[s.id]:null
  const summary=brief?.overview||s.overview||s.takeaways?.detail||s.takeaways?.what||s.title
+ const groups=brief?.include||[a?s.inclusion:s.takeaways?.who,tests(s).find(t=>t[0]===0)?.[2]].filter(Boolean)
+ const excluded=brief?.exclude||(s.exclusion?[s.exclusion]:[])
+ const list=items=>items.length?'<ul>'+items.map(item=>'<li>'+medicalText(item)+'</li>').join('')+'</ul>':'<p>Check the current registry record with the study team.</p>'
  return `<section class="sheet patientOverview"><h2>Study overview</h2>
  <p>${medicalText(summary)}</p>
- <details id="check" tabindex="-1">
- <summary><span><strong>Eligibility</strong><span id="checkStatus" aria-live="polite"></span></span></summary>
- <div id="checkBody"></div></details>
+ <h3>Who may be able to join</h3>${list(groups)}
+ <h3>What may rule someone out</h3>${list(excluded)}
+ <p class="criteriaNote">These are selected criteria. The study team checks the full list and any exceptions.</p>
  <details><summary>Study record</summary><div class="recordMeta">${esc(s.sponsor)} · ${esc(s.phase)}<br>
  ${a?'ANZCTR · Registered '+date(s.updated)+' · Exported '+date(anzFeed.asOf):'ClinicalTrials.gov · Updated '+date(s.updated)}
  <br>${s.id}
@@ -863,7 +871,6 @@ async function fullRecord(s){
 }
 function jumpToStudyPart(id){
  const panel=document.getElementById(id)
- if(id==='check')panel.open=true
  panel.focus({preventScroll:true})
  panel.scrollIntoView({block:'start'})
 }
@@ -885,7 +892,6 @@ function openTrial(id){
  }
  if(mode==='list'){const shown=visibleSite(s);if(shown&&!isFixed(s))chosen.set(id,shown);scrollAt=scrollY;history.pushState({study:id,book},'',trialUrl(id))}
  else if(id!==focused)history.replaceState({study:id,fromHome:history.state?.fromHome},'',trialUrl(id))
- const keepOpen=mode==='detail'&&focused===id&&$('#check')?.open
  mode='detail';focused=id;updateSaved()
  main.innerHTML=`<section class="wide navigator">
  <div class="navline"><button class="help" onclick="history.back()">← ${history.state?.forumSource==='conversation'?'Back to conversation':history.state?.forumSource==='category'?'Back to category':book?'My trials':history.state?.fromHome?'Home':'Results'}</button>${saveAction(s,true)}</div>
@@ -896,11 +902,12 @@ function openTrial(id){
  </div>
  <div class="layout">
  <div class="intro">
- ${patientOverview(s)}${studyDiscussion(s)}</div>
+ <div id="answerContext"></div>${patientOverview(s)}${studyDiscussion(s)}</div>
+ <section class="sheet" id="check" tabindex="-1" aria-live="polite"></section>
  <aside class="station"><div class="sheet" id="studySites" tabindex="-1">${sitePanel(s)}</div>
  ${visitPanel(s)}<button class="help" onclick="copyTrialLink('${id}')">Copy link</button></aside>
  </div></section>`
- updateCheck(s);if(keepOpen)$('#check').open=true;loadStudyThreads();scrollTo(0,0)
+ updateCheck(s);loadStudyThreads();scrollTo(0,0)
  rememberStudy(id);evaCount('t');evaJourney('view')
  const heading=main.querySelector("h1");heading.tabIndex=-1;heading.focus({preventScroll:true})
 }
@@ -916,57 +923,46 @@ function updateContact(s){
  contact.onclick=()=>enquiry(s.id)
  $("#contactHint").textContent=direct&&failed?"Ask about the requirement above.":""
 }
-// Preserve reviewed clinical prose. Suppress a structured value only if the
-// same fact is already given, including both bounds of a closed age range.
-function eligibilityFacts(s){
- const brief=eligibilityBriefs[s.id]?.date===s.updated?eligibilityBriefs[s.id]:null
- const unique=items=>[...new Set(items.filter(Boolean))]
- const groups=unique(brief?.include||[isANZ(s.id)?s.inclusion:s.takeaways?.who])
- const excluded=unique(brief?.exclude||[s.exclusion])
- const normal=text=>text.toLowerCase().replace(/[–—]/g,'-').replace(/\s+/g,' ').trim().replace(/[.]$/,'')
- const included=groups.map(normal)
- const covered=([i,,rule])=>{
-  if(included.includes(normal(rule)))return true
-  if(i!==0||s.conditionalAge)return false
-  const [lo,hi]=s.age
-  if(lo==null)return false
-  const pattern=hi==null?'(?:aged? )?'+lo+'(?: years)? or older':'aged? '+lo+' *- *'+hi
-  return included.some(line=>new RegExp('\\b'+pattern+'\\b').test(line))
- }
- return {groups,excluded,covered}
-}
-function updateCheck(s){
- const {rows,failed,matches,conditional}=checkResults(s)
- const {groups,excluded,covered}=eligibilityFacts(s)
- const missing=rows.filter(([i])=>!(i in answers))
- const concerns=failed.length?failed:conditional
- const panel=$('#check')
- updateContact(s)
- panel.classList.toggle('needsCheck',!!concerns.length)
- const fields=concerns.slice(0,2).map(([i,label])=>'<span>'+esc(i===1?'Stage':label)+'</span>').join(', ')
- const warning=failed.length?`<span>${failed.length}</span> <span>${failed.length===1?'answer differs':'answers differ'}</span>`:'<span>Check with the study team</span>'
- $('#checkStatus').innerHTML=concerns.length?warning+' · '+fields+(concerns.length>2?' +'+(concerns.length-2):''):
-  matches.length?`<span>Checks matched</span> ${matches.length}/${rows.length}`:''
- const list=(title,items,part)=>items.length?`<h3>${title}</h3><ul data-criteria-part="${part}">${items.map(text=>'<li>'+medicalText(text)+'</li>').join('')}</ul>`:''
+function showCriteria(s,{rows,matches,failed,conditional}){
+ const panel=$('#eligibilitySummary')
+ if(!panel)return
  const items=rows.map(row=>{
   const [i,label,requirement]=row
-  const conflict=failed.includes(row),met=matches.includes(row),shown=covered(row)
-  if(shown&&!(i in answers))return ''
+  const conflict=failed.includes(row), met=matches.includes(row)
   const state=conflict?'Check with the study team':met?'Matches':conditional.includes(row)||answers[i]===-1?'Ask the team':'Unanswered'
+  const value=i in answers?esc(answerName(i)):'No answer yet'
   return `<li><div><strong>${esc(label)}</strong><span class="criteriaState ${conflict?'warn':met?'ok':''}">${state}</span></div>
-   ${shown?'':`<span>Study · ${esc(requirement)}</span>`}${i in answers?`<span>You · ${esc(answerName(i))}</span>`:''}</li>`
+   <span>Study · ${esc(requirement)}</span>${i in answers?`<span>You · ${value}</span>`:''}</li>`
  }).join('')
- $('#checkBody').innerHTML=`
- ${list('Who may be able to join',groups,1)}
- ${list('What may rule someone out',excluded,2)}
- ${missing.length&&!failed.length?`<button class="checkNext" onclick="refine('${s.id}')">${missing.length===rows.length?'Start check':'Continue check'} <span>${missing.length} ${missing.length===1?'question':'questions'} →</span></button>`:''}
- <section id="eligibilitySummary">
- ${items?'<ul>'+items+'</ul>':''}
+ panel.innerHTML=`
  ${window.criteriaPrompt?.(s,failed[0]||conditional[0]||rows.find(([i])=>answers[i]===-1))||''}
- ${rows.length?(missing.length!==rows.length?`<button type="button" class="help" onclick="review('${s.id}')">Review or add answers →</button>`:''):'<p>No criteria are available for automatic comparison.</p>'}
+ ${rows.length?`<ul>${items}</ul><button type="button" class="help" onclick="review('${s.id}')">Review or add answers →</button>`:'<p>No criteria are available for automatic comparison.</p>'}
  ${s.conditionalAge?'<p>Your team will also check previous treatment, disease progression, organ function and the requirements for each study group.</p>':''}
- </section>
- <p class="criteriaNote">These are selected criteria. The study team checks the full list and any exceptions.</p>`
+ <p>The study team checks the full rules before you can join.</p>`
+}
+// Show the evidence for a direct arrival without treating a forum topic as a clinical answer.
+function answerContext({matches,failed,conditional}){
+ const concerns=[...failed,...conditional]
+ const fields=concerns.length?concerns:matches.slice().sort(([a],[b])=>Number(a===0)-Number(b===0))
+ if(!fields.length)return ''
+ const label=concerns.length?'Check with the study team':'From your answers'
+ const names=fields.slice(0,2).map(([i,name,requirement])=>
+  `<span><b>${esc(i===1?'Stage':name)}</b> · <span>${esc(answerName(i))}</span><br><span>Study</span> · <span>${esc(requirement)}</span></span>`)
+ return `<button type="button" class="answerLink ${concerns.length?'needsCheck':''}" onclick="jumpToStudyPart('check')">
+ <strong>${label}</strong>${names.join('')}<u>Review study checks</u></button>`
+}
+function updateCheck(s){
+ const result=checkResults(s)
+ const {rows,failed,matches}=result
+ const missing=rows.filter(([i])=>!(i in answers))
+ updateContact(s)
+ const context=$('#answerContext')
+ if(context)context.innerHTML=answerContext(result)
+ $('#check').innerHTML=`<h2>Check your answers</h2>
+ ${failed.length?'<p class="outside">Some requirements differ from your answers. Ask the study team if you can join.</p>':matches.length?scorePanel(result):''}
+ ${missing.length&&!failed.length?`<button class="checkNext" onclick="refine('${s.id}')">${missing.length===rows.length?'Start check':'Continue check'} <span>${missing.length} ${missing.length===1?'question':'questions'} →</span></button>`:''}
+ ${rows.length&&missing.length===rows.length?'<details><summary>See all requirements</summary><section id="eligibilitySummary"></section></details>':'<section id="eligibilitySummary"></section>'}`
+ showCriteria(s,result)
 }
 function revealResults(previous=[]){
  const cards=Array.from(document.querySelectorAll('#hits [data-study]'))

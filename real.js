@@ -1067,7 +1067,6 @@ function showSnapshot(fallback){
 }
 let checking=false
 function openLinkedTrial(id){
-  const requestedCheck=new URLSearchParams(location.search).get('check')==='1'
   // A forum referral should go back to the original page in one step.
   let source=history.state?.forumSource, regionCode=history.state?.forumRegion
   if(new URLSearchParams(location.search).get('from')==='community'){
@@ -1085,7 +1084,6 @@ function openLinkedTrial(id){
    mode='detail';focused=id
   }else history.replaceState(null,'',pageOf.trials)
   openTrial(id)
-  if(requestedCheck&&$('#check'))jumpToStudyPart('check')
  }
 async function load(){
  if(checking)return
