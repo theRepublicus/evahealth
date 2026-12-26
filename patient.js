@@ -239,12 +239,15 @@ function applySiteSources(s){
 // One status box per site. It always says whether the site has verified the study.
 function siteStatus(s,l){
  const r=l.review,check=siteCheck(s,l),listing=check&&!r.confirmed&&l.local?.participation
+ // The hospital group's own page for this study, when it names this hospital.
+ const source=hospitalPages[s.id]?.find(p=>p[2].includes([l.name,l.city,l.zip].join('|')))?.[1]||l.local?.url
+ const sourceName=/iconcancercentre/.test(source)?'Icon listing':/genesiscare/.test(source)?'GenesisCare listing':'Site source'
  const extra=unnamedSite(l)?'Hospital name unconfirmed':/^Source checked/.test(r.note)?r.note:''
  const line=check?`${seal(true)}<span><span>Verified with the site</span> · <time>${checkDate(check)}</time></span>`
   :r.available?`<span><span>Not yet verified with the site</span>${extra?' · <span>'+esc(extra)+'</span>':''}</span>`
   :`<span>${esc(r.note)}</span>`
  return `<div class="siteStatus${check?' verified':r.available?'':' unavailable'}">${listing?'':`<strong>${esc(r.label)}</strong>`}<div class="siteCheck">${line}</div>
- ${l.local?.url?`<a href="${esc(l.local.url)}" target="_blank" rel="noopener noreferrer">${listing?'Icon listing':'Site source'} ↗</a>`:''}</div>`
+ ${source?`<a href="${esc(source)}" target="_blank" rel="noopener noreferrer"><span>${sourceName}</span> ↗</a>`:''}</div>`
 }
 function unnamedSite(l){
  return !l.local&&(!l.name.trim()||/^(?:research facility|research site|study site|clinical trial site|.+ (?:investigative|recruiting|trial) site)$/i.test(l.name.trim()))
@@ -716,22 +719,61 @@ async function loadStudyThreads(){
   if(box.isConnected)box.innerHTML='<a href="/community/s/trials">Browse trial discussions</a>'
  }
 }
+// Each study loads its own guide, so the finder stays small.
+const studyGuides={}
+async function loadGuide(s){
+ if(studyGuides[s.id])return
+ let guide=null
+ try{
+  const res=await fetch('/study-guides/'+s.id.toLowerCase()+'.json',{signal:AbortSignal.timeout(8000)})
+  if(res.ok)guide=studyGuides[s.id]=await res.json()
+ }catch(e){}
+ if(mode!=='detail'||focused!==s.id||!$('#guideOverview'))return
+ // Without a guide, show the short registry summary.
+ $('#guideOverview').innerHTML=guideOverview(s,guide)
+ $('#guideCriteria').innerHTML=guideCriteria(s,guide)
+}
+const guideLoading='<p role="status">Loading the study summary</p>'
+// Explain each medical term once in a list, not every time it appears.
+function guideList(items){
+ const known=new Set
+ return items.length?'<ul>'+items.map(item=>'<li>'+medicalText(item,false,known)+'</li>').join('')+'</ul>':'<p>Check the current registry record with the study team.</p>'
+}
+function guideFacts(s,g){
+ const phase=/phase/i.test(s.phase)&&s.phase
+ const aim=/1.*2/.test(phase)?'Tests doses and early results':/1/.test(phase)?'Tests safety and doses':/2/.test(phase)?'Checks if the treatment works':/3/.test(phase)?'Compares with current treatment':''
+ const rows=[['Study phase',phase,aim],
+  ['Treatment group',g.chance===null?'Ask how groups are decided':g.chance?'Decided by chance':phase&&'Not decided by chance',g.placebo?'Some people receive a placebo':g.chance?'No placebo':''],
+  ['People planned',g.people&&g.people.toLocaleString('en-AU')],['Length',g.length]]
+ return '<dl class="guideFacts">'+rows.filter(r=>r[1]).map(([k,v,note])=>`<div><dt>${k}</dt><dd><span>${esc(v)}</span>${note?`<small>${note}</small>`:''}</dd></div>`).join('')+'</dl>'
+}
+function officialListings(s){
+ const link=(href,label)=>`<li><a href="${esc(href)}" target="_blank" rel="noopener noreferrer"><span>${label}</span> ↗</a></li>`
+ return '<h3>Official listings</h3><ul class="officialListings">'+link(url(s.id),isANZ(s.id)?'ANZCTR record':'ClinicalTrials.gov record')+(hospitalPages[s.id]||[]).map(([group,href])=>link(href,group+' listing')).join('')+'</ul>'
+}
+function guideOverview(s,g){
+ if(!g)return '<p>'+medicalText(s.overview||s.takeaways?.detail||s.takeaways?.what||s.title)+'</p>'+officialListings(s)
+ return `<p>${medicalText(g.overview)}</p>
+ ${g.date===s.updated?'':'<p class="criteriaNote">The registry changed this record after we wrote this summary. Check the official listing for new details.</p>'}
+ ${guideFacts(s,g)}
+ <h3>What happens if you join</h3>${guideList(g.steps)}
+ ${officialListings(s)}`
+}
+function guideCriteria(s,g){
+ const include=g?.include||[isANZ(s.id)?s.inclusion:s.takeaways?.who,tests(s).find(t=>t[0]===0)?.[2]].filter(Boolean)
+ const exclude=g?.exclude||(s.exclusion?[s.exclusion]:[])
+ return `<h3>May be able to join</h3>${guideList(include)}<h3>May not be able to join</h3>${guideList(exclude)}`
+}
 function patientOverview(s){
- const a=isANZ(s.id)
- const brief=eligibilityBriefs[s.id]?.date===s.updated?eligibilityBriefs[s.id]:null
- const summary=brief?.overview||s.overview||s.takeaways?.detail||s.takeaways?.what||s.title
- const groups=brief?.include||[a?s.inclusion:s.takeaways?.who,tests(s).find(t=>t[0]===0)?.[2]].filter(Boolean)
- const excluded=brief?.exclude||(s.exclusion?[s.exclusion]:[])
- const list=items=>items.length?'<ul>'+items.map(item=>'<li>'+medicalText(item)+'</li>').join('')+'</ul>':'<p>Check the current registry record with the study team.</p>'
+ const a=isANZ(s.id),g=studyGuides[s.id]
  return `<div class="patientOverview"><section class="sheet"><h2>Study overview</h2>
- <p>${medicalText(summary)}</p>
+ <div id="guideOverview">${g?guideOverview(s,g):guideLoading}</div>
  <details><summary>Study record</summary><div class="recordMeta">${esc(s.sponsor)} · ${esc(s.phase)}<br>
  ${a?'ANZCTR · Registered '+date(s.updated)+' · Exported '+date(anzFeed.asOf):'ClinicalTrials.gov · Updated '+date(s.updated)}
  <br>${s.id}
  ${a?'<br><a href="/sources/">How Eva summarises ANZCTR records</a>':''}</div></details></section>
  <section class="sheet" id="takePart" tabindex="-1"><h2>Who can take part</h2>
- <h3>May be able to join</h3>${list(groups)}
- <h3>May not be able to join</h3>${list(excluded)}
+ <div id="guideCriteria">${g?guideCriteria(s,g):guideLoading}</div>
  <p class="criteriaNote">These are selected criteria. The study team checks the full list and any exceptions.</p>
  <a class="allCriteria" href="${url(s.id)}" target="_blank" rel="noreferrer">See all criteria on the official registry ↗</a>
  <div id="check" tabindex="-1" aria-live="polite"></div></section></div>`
@@ -789,12 +831,14 @@ const patientTerms=[
 ]
 const termPattern=new RegExp('\\b(?:'+patientTerms.map(([re])=>'('+re.source+')').join('|')+')\\b','gi')
 let definitionId=0
-function medicalText(value,listing=false){
+function medicalText(value,listing=false,known=null){
  const text=String(value??'')
  let result='',end=0
  for(const match of text.matchAll(termPattern)){
   const index=match.slice(1).findIndex(group=>group!==undefined)
   const [,title,meaning]=patientTerms[index],id='definition-'+(++definitionId)
+  if(known?.has(title))continue
+  known?.add(title)
   const word=listing
    ? `<span class="medicalWord" aria-describedby="${id}">${esc(match[0])}</span>`
    : `<button type="button" class="medicalWord" aria-describedby="${id}" aria-expanded="false">${esc(match[0])}</button>`
@@ -915,7 +959,7 @@ function openTrial(id){
  <aside class="station"><div class="sheet" id="studySites" tabindex="-1">${sitePanel(s)}</div>
  ${visitPanel(s)}</aside>
  </div></section>`
- updateCheck(s);loadStudyThreads();scrollTo(0,0)
+ updateCheck(s);loadGuide(s);loadStudyThreads();scrollTo(0,0)
  rememberStudy(id);evaCount('t');evaJourney('view')
  const heading=main.querySelector("h1");heading.tabIndex=-1;heading.focus({preventScroll:true})
 }

@@ -99,6 +99,10 @@ def related(s):
  return sorted(candidates,key=lambda t:(-score(t),t['id']))[:3]
 
 access=json.loads(Path('access.json').read_text())
+guides=json.loads(Path('study-guides.json').read_text())
+(root/'study-guides').mkdir()
+for key,guide in guides.items():write('/study-guides/'+key.lower()+'.json',json.dumps(guide,ensure_ascii=False,separators=(',',':')))
+def points(items):return '<ul>'+''.join('<li>'+e(x)+'</li>' for x in items)+'</ul>'
 for s in rows:
  n=s['id']
  record=access.get(n,{})
@@ -109,9 +113,13 @@ for s in rows:
    travel+=f' <a href="{e(satellite["source"])}">{e(satellite["name"])} · Satellite of {e(satellite["primary"])}</a>'
  assert re.fullmatch('NCT[0-9]{8}',n)
  s['url']=base+url(s)
+ guide=guides.get(n)
+ about='<h2>What’s involved</h2><p>'+e(s["participation"])+'</p>'
+ if guide and guide['date']==s['updated']:
+  about='<h2>Study overview</h2><p>'+e(guide['overview'])+'</p><h2>What happens if you join</h2>'+points(guide['steps'])+'<h2>Who can take part</h2><h3>May be able to join</h3>'+points(guide['include'])+'<h3>May not be able to join</h3>'+points(guide['exclude'])+'<p class="recordNote">These are selected criteria. The study team checks the full list and any exceptions.</p>'
  body=f'''<div class="studyLabel">{s["category"]}</div><p class="studyIntro">{e(s["what"])}</p><aside class="audience"><h2>Who it’s for</h2><p>{e(s["who"].rstrip("."))}.</p><small>The study team makes the final decision.</small></aside>
  <div class="studyLinks"><a class="cta" href="/trial.html?id={n}">Could I join? →</a><a href="#locations">View locations ↓</a></div>
- <h2>What’s involved</h2><p>{e(s["participation"])}</p>
+ {about}
  {('<h2>Visit options</h2><p>'+travel+'</p>') if travel else ''}
  <h2 id="locations">Australian locations</h2><p class="recordNote">Registry snapshot · {pretty}. Check local status in the <a href="/trial.html?id={n}">trial finder</a> before travelling.</p><ul>'''
  for l in sorted(s['locations'],key=lambda l:(l['state'],l['city'])):

@@ -6,7 +6,9 @@
 
 Run `npm ci --ignore-scripts` to install the pinned forum minifier, then `python3 build_finder.py` from the repository root with Python 3.10+ and Node 20+. This stages the complete site in a temporary directory and checks crawl paths and metadata before copying the result back. Review the diff before publishing. Keep CNAME and .nojekyll. The finder and coordinator redirect stay outside the search index.
 
-Run `node refresh.cjs` before a registry snapshot update. Check changed records against review.json and audit facility aliases and image credits. Public site pages refresh study listings and contacts in the browser. Newly named facilities and changes to static SEO content need a rebuild. Review retired routes for redirects when removing them from the sitemap.
+Run `node refresh.cjs` before a registry snapshot update. Check changed records against review.json and audit facility aliases and image credits. The same command then runs hospital-sources.cjs, which reads every trial page on the Icon and GenesisCare websites and compares it with Eva. It reports new, removed and changed listings, hospitals named on one side only, and breast cancer trials Eva does not show. Run `node hospital-sources.cjs` to do this check alone. If a website cannot be read, the last good copy stays and the command ends with an error. A listing on a hospital website adds a link. It never adds a green tick, which needs confirmation from the site.
+
+study-guides.json holds the plain-language overview, steps and criteria for each study. Each entry has the registry date it was written from. The refresh lists guides that need rechecking. Until then the study page says the record has changed. Run tests/study_guides.py before publishing. Public site pages refresh study listings and contacts in the browser. Newly named facilities and changes to static SEO content need a rebuild. Review retired routes for redirects when removing them from the sitemap.
 
 ## Performance
 

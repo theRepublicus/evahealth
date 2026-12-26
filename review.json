@@ -105,18 +105,18 @@
  },
  "NCT05735080": {
   "date": "2026-04-01",
-  "title": "New tablet for advanced breast cancer after CDK4/6 treatment",
+  "title": "New medicine for advanced breast cancer after CDK4/6 treatment",
   "desc": "This first study in people tests doses of INX-315, a tablet designed to block a protein that helps cancer cells divide.",
   "rule": "LM-h",
   "breastOnly": false,
-  "card": "Testing doses of INX-315, a tablet designed to slow cancer cell growth.",
+  "card": "Testing doses of INX-315, a medicine designed to slow cancer cell growth.",
   "takeaways": {
    "goal": "Can a tablet called INX-315 slow cancer cell growth?",
    "who": "Advanced hormone-sensitive, HER2-negative breast cancer that grew after a CDK4/6 inhibitor",
    "detail": "This is the first study of INX-315 in people. The team studies how much of the tablet people can tolerate.",
-   "ask": "Does earlier treatment with a CDK4/6 inhibitor after surgery count?",
-   "participation": "One part tests INX-315 tablets on their own at different doses. The team reviews how your cancer responded to earlier medicines.",
-   "what": "Researchers test an experimental tablet called INX-315 that aims to slow cancer cell growth."
+   "ask": "Which group is open, and what would I take with INX-315?",
+   "participation": "Some groups take INX-315 by mouth on its own. Others take it with fulvestrant, or with abemaciclib and fulvestrant.",
+   "what": "Researchers test an experimental medicine called INX-315 that aims to slow cancer cell growth."
   },
   "checks": [
    [
@@ -149,7 +149,7 @@
  },
  "NCT05867251": {
   "date": "2026-09-28",
-  "title": "New tablet for advanced hormone-sensitive breast cancer",
+  "title": "New medicine for advanced hormone-sensitive breast cancer",
   "desc": "People with advanced cancer receive different doses of AVZO-021. Researchers track side effects and look for signs that tumours shrink.",
   "rule": "",
   "breastOnly": false,
@@ -159,8 +159,8 @@
    "who": "Advanced hormone-sensitive, HER2-negative breast cancer and some other cancers",
    "detail": "The team tests different doses of AVZO-021 and looks for signs that tumours shrink.",
    "ask": "How will my dose be chosen?",
-   "participation": "In the dose-finding part, participants take AVZO-021 by mouth once a day in 28-day cycles.",
-   "what": "Researchers test different doses of an experimental tablet called AVZO-021."
+   "participation": "Some groups take AVZO-021 by mouth on its own. Others take it with hormone treatment, a CDK4/6 inhibitor or sacituzumab govitecan.",
+   "what": "Researchers test AVZO-021 on its own and with other breast cancer medicines."
   },
   "checks": [
    [
@@ -302,13 +302,13 @@
   "desc": "After surgery for early breast cancer, researchers are checking whether MRI scans can identify people at low risk of the cancer returning without radiation.",
   "rule": "E",
   "breastOnly": true,
-  "card": "An MRI before surgery may help identify who can skip radiation after surgery.",
+  "card": "Testing if MRI before surgery can show who may safely skip radiation.",
   "takeaways": {
    "goal": "Can an MRI before surgery identify who might skip radiation afterwards?",
    "who": "Early invasive breast cancer that is ER-positive, HER2-positive or both",
    "detail": "The team studies cancer returning in the same breast after surgery without radiation. Follow-up lasts up to ten years.",
    "ask": "Which MRI findings would allow me to skip radiation in this study?",
-   "participation": "The team reviews an MRI taken before surgery and your surgery results. If you can join, you skip radiation and have check-ups to see if cancer comes back in the same breast.",
+   "participation": "The team reviews an MRI taken before surgery and your surgery results. If both show a low risk, you may skip radiation. Otherwise you have standard treatment. Everyone has check-ups.",
    "what": "Can an MRI scan before surgery show who might safely skip radiation afterwards?"
   },
   "checks": [
@@ -355,7 +355,7 @@
   "card": "Two medicines alongside chemotherapy for cancer that has spread. Study groups differ.",
   "takeaways": {
    "goal": "How well do two medicines work alongside chemotherapy?",
-   "who": "Breast cancer with androgen receptors, including a group for triple-negative disease",
+   "who": "Breast cancer that has spread. The second part needs triple-negative cancer with androgen receptors",
    "detail": "The combination includes docetaxel chemotherapy, seviteronel and dexamethasone.",
    "ask": "Has my tumour been tested for androgen receptors?",
    "participation": "In the first part, participants take seviteronel tablets daily with dexamethasone in 28-day cycles alongside docetaxel chemotherapy.",
@@ -498,7 +498,7 @@
    "who": "Breast cancer that has spread and other advanced solid tumours",
    "detail": "The breast cancer group includes people who have run out of standard options or could not tolerate them.",
    "ask": "Which previous treatment records should I bring?",
-   "participation": "In the dose-finding part, groups receive increasing doses of BG-75202 alone. The team checks how the body handles it and whether tumours change.",
+   "participation": "In the dose-finding part, groups receive increasing doses of BG-75202, alone or with another medicine. The team checks how the body handles it and whether tumours change.",
    "what": "Researchers test how the body handles the experimental medicine BG-75202 and how tumours respond."
   },
   "checks": [
@@ -588,12 +588,12 @@
   "desc": "This study checks how well people with HER2-negative cancer tolerate HRS-6209 with other medicines and whether their cancer responds.",
   "rule": "",
   "breastOnly": true,
-  "card": "Testing HRS-6209 with other medicines for HER2-negative breast cancer.",
+  "card": "Testing HRS-6209 with fulvestrant for HER2-negative breast cancer.",
   "takeaways": {
    "goal": "How well do people tolerate HRS-6209 with other medicines?",
    "who": "Hormone-sensitive, HER2-negative cancer",
    "detail": "Researchers check how the body processes HRS-6209 as well as looking for a tumour response.",
-   "ask": "Which other medicines would I take with HRS-6209?",
+   "ask": "How often would I visit, and how long would treatment last?",
    "participation": "You would take HRS-6209 capsules and receive fulvestrant injections. The team would look for side effects and measure how your cancer responds.",
    "what": "Researchers test the experimental medicine HRS-6209 with fulvestrant injections."
   },
@@ -638,7 +638,7 @@
    "who": "Advanced cancers with the HER2 protein",
    "detail": "IKS014 uses an antibody to carry a drug to cells. Researchers check safety and look for tumour shrinkage.",
    "ask": "Which HER2 levels are accepted for my study group?",
-   "participation": "One study group receives IKS014 through a vein on the first day of each three-week cycle. Researchers monitor side effects and tumour changes.",
+   "participation": "Every group receives IKS014 through a vein on the first day of each three-week cycle. Researchers monitor side effects and tumour changes.",
    "what": "Researchers test an experimental medicine called IKS014 that delivers a drug to cells carrying HER2."
   },
   "checks": [
@@ -902,7 +902,7 @@
    "goal": "Can images track tumour movement during radiation therapy?",
    "who": "People already due to have radiation therapy, including for breast cancer",
    "detail": "The team uses images collected during routine care to track the tumour and nearby organs.",
-   "ask": "Would the extra imaging add time to my usual radiation appointments?",
+   "ask": "Would taking part change my usual radiation appointments?",
    "participation": "Researchers use images collected as part of your normal radiation treatment. They are developing a way to track movement without placing markers in the body.",
    "what": "Researchers use scans to track how tumours and nearby organs move during radiation treatment."
   },
@@ -939,7 +939,7 @@
    "who": "Triple-negative breast cancer that remained after treatment before surgery",
    "detail": "The aim is to find out whether the new combination lowers the chance of cancer returning.",
    "ask": "How soon after surgery would treatment start?",
-   "participation": "One group has sacituzumab tirumotecan every two weeks and pembrolizumab every six weeks for 24 weeks. The other receives treatment chosen by the doctor.",
+   "participation": "One group has sacituzumab tirumotecan every two weeks and pembrolizumab every six weeks for 24 weeks. The other has pembrolizumab, with or without capecitabine.",
    "random": true,
    "what": "Researchers test a targeted drug with immunotherapy after surgery to see if cancer returns less often."
   },
@@ -984,8 +984,8 @@
    "who": "Advanced cancers including breast, lung and prostate cancer",
    "detail": "One part tests increasing doses of PF-07248144 on its own to learn how the body handles it.",
    "ask": "Which part is currently enrolling people with breast cancer?",
-   "participation": "One part tests PF-07248144 on its own. Researchers compare doses across groups and measure how the body processes the medicine.",
-   "what": "Researchers test how the body handles different doses of the experimental medicine PF-07248144."
+   "participation": "Some groups take PF-07248144 on its own. Others take it with hormone treatment, such as fulvestrant, or other medicines.",
+   "what": "Researchers test different doses of PF-07248144, alone or with hormone treatment and other medicines."
   },
   "checks": [
    [
@@ -1075,10 +1075,10 @@
   "desc": "Researchers are testing a targeted medicine for high-risk early breast cancer, including triple-negative cancer and some cancers with low levels of hormone receptors.",
   "rule": "EL-",
   "breastOnly": true,
-  "card": "Testing a targeted medicine for higher-risk early breast cancer, including triple-negative disease.",
+  "card": "Testing a targeted medicine before surgery for high-risk triple-negative or low-ER breast cancer.",
   "takeaways": {
    "goal": "Could sacituzumab tirumotecan help treat higher-risk early breast cancer?",
-   "who": "Early breast cancer with a high risk of returning, including certain triple-negative cancers",
+   "who": "High-risk early breast cancer that is triple-negative, or HER2-negative with low hormone receptors (1% to 10%)",
    "detail": "The study is for people who have not started treatment for this cancer. Tumour size and lymph node findings matter.",
    "ask": "Do my tumour size and lymph node results meet the study definition of high risk?",
    "participation": "In one group, the first 12 weeks include sacituzumab tirumotecan every two weeks and pembrolizumab every three weeks through a vein. The other group starts with chemotherapy and immunotherapy.",
@@ -1211,11 +1211,11 @@
   "card": "Following recovery, breast appearance and wellbeing after surgery.",
   "takeaways": {
    "goal": "How does breast surgery affect long-term wellbeing?",
-   "who": "People having breast surgery, including for invasive cancer or DCIS",
+   "who": "Women having breast surgery for invasive cancer or DCIS who could keep the breast",
    "detail": "Researchers follow changes in breast appearance and quality of life alongside cancer outcomes.",
    "ask": "How will I report how I feel about the surgery results?",
    "participation": "The team follows your recovery and asks how you feel about the result of surgery. Researchers also track changes in breast appearance and cancer outcomes.",
-   "what": "Researchers track recovery, breast appearance and quality of life after surgery."
+   "what": "Researchers track recovery, breast appearance and quality of life after surgery, and test a tool to help plan it."
   },
   "checks": [
    [
@@ -1299,10 +1299,10 @@
   "card": "Comparing surgery with radiation when cancer remains in the lymph nodes.",
   "takeaways": {
    "goal": "Can radiation replace surgery to remove more lymph nodes under the arm?",
-   "who": "Cancer remaining in a small number of underarm lymph nodes after chemotherapy",
+   "who": "A small amount of cancer left in underarm lymph nodes after chemotherapy or hormone treatment",
    "detail": "The team uses scans and lymph node results to decide who can join.",
    "ask": "How many nodes contained cancer after my treatment?",
-   "participation": "After chemotherapy, one group receives radiation to lymph node areas without further underarm node removal. The other group has surgery to remove more nodes.",
+   "participation": "After treatment before surgery, one group has radiation to lymph node areas without further node removal. The other has surgery to remove more nodes, plus radiation to nearby areas.",
    "random": true,
    "what": "Researchers compare radiation with surgery to treat lymph nodes under the arm."
   },
@@ -1335,14 +1335,14 @@
   "desc": "Researchers test increasing doses of Sapu003 with the hormone medicine exemestane. They check for side effects in people with certain advanced cancers.",
   "rule": "LM-h",
   "breastOnly": false,
-  "card": "Testing doses of Sapu003 alongside the hormone treatment exemestane.",
+  "card": "Testing doses of Sapu003, a drip form of everolimus. The breast cancer group also takes exemestane.",
   "takeaways": {
    "goal": "What dose of Sapu003 can people tolerate with hormone treatment?",
    "who": "Several advanced cancers, including a group for postmenopausal women with hormone-sensitive, HER2-negative breast cancer",
    "detail": "Researchers increase the dose of Sapu003 across groups while giving the hormone medicine exemestane.",
    "ask": "Which test or medical history confirms menopause for this study?",
    "participation": "In the breast cancer group you would have a 30-minute drip once a week and take exemestane tablets each day in 28-day cycles.",
-   "what": "Researchers test an experimental medicine called Sapu003 given by drip alongside hormone treatment."
+   "what": "Researchers test Sapu003, a form of the medicine everolimus given by drip."
   },
   "checks": [
    [
@@ -1384,7 +1384,7 @@
    "goal": "How much of an injected radioactive substance reaches a tumour?",
    "who": "People with triple-negative breast cancer that is getting worse and has spread or cannot be removed by surgery",
    "detail": "The team gives a small radioactive injection before scanning to see how much reaches the tumour.",
-   "ask": "Will I need a test for a protein called CA IX before the scan?",
+   "ask": "What would the scan involve, and would I need a test for a protein called CA IX?",
    "participation": "One group receives a single dose of the scanning substance on day one. Researchers measure how much reaches the tumour and check for side effects.",
    "what": "Part E uses a scan to see how much of an injected tracer reaches a tumour. This part does not test a cancer treatment."
   },
@@ -1614,10 +1614,10 @@
   "card": "Testing a virus designed to attack cancer cells when previous treatment has not worked.",
   "takeaways": {
    "goal": "Can a specially designed virus attack cancer cells?",
-   "who": "Adults with advanced solid tumours, including breast cancer, after standard treatment stops working or when none is available",
+   "who": "Adults with advanced solid tumours after standard treatment stops working. Ask if your breast cancer type can join",
    "detail": "The study uses a virus designed to attack cancer cells. The team first needs to check earlier treatments.",
    "ask": "Are there precautions for close contact with others after treatment?",
-   "participation": "You would receive the study virus through a vein on the first day of a 28-day treatment cycle. The team would monitor how your body responds.",
+   "participation": "You would receive the study virus once, through a vein. The team would monitor how your body responds.",
    "what": "Researchers test an experimental virus designed to attack cancer cells."
   },
   "checks": [
@@ -1748,18 +1748,18 @@
  },
  "NCT07623369": {
   "date": "2026-08-21",
-  "title": "First test of a new medicine for advanced cancer",
+  "title": "New medicine for advanced solid tumours",
   "desc": "Researchers are giving HH160 to people with advanced cancer for the first time to learn about side effects and look for signs it works.",
   "rule": "",
   "breastOnly": false,
-  "card": "First human study of HH160 for advanced cancer, alone or with other treatments.",
+  "card": "An early study of HH160 for advanced cancer. A later part may add chemotherapy.",
   "takeaways": {
    "goal": "What happens when people receive HH160 for the first time?",
    "who": "Adults aged 18–75 with certain advanced cancers, including triple-negative breast cancer",
    "detail": "The team expects treatment and follow-up to each last about six to twelve months.",
-   "ask": "Which other medicines would I take with HH160?",
-   "participation": "The first groups receive different doses of HH160. The next steps depend on which study part you join and whether other medicines are included.",
-   "what": "Researchers test the experimental medicine HH160 in people for the first time."
+   "ask": "Would I have chemotherapy with HH160?",
+   "participation": "The first groups receive different doses of HH160. A later part may add chemotherapy.",
+   "what": "Researchers test different doses of the experimental medicine HH160."
   },
   "checks": [
    [
@@ -1796,7 +1796,7 @@
   "desc": "This study looks at whether cells from a donor can be used to treat advanced cancers. The treatment is called SL-28.",
   "rule": "",
   "breastOnly": false,
-  "card": "Testing whether cells from a donor can treat advanced cancers.",
+  "card": "Checking the safety of a donor cell treatment for advanced cancers.",
   "takeaways": {
    "goal": "Can a donor cell treatment called SL-28 help treat advanced cancer?",
    "who": "Advanced cancers including breast cancer and melanoma",
@@ -1840,10 +1840,10 @@
   "desc": "Researchers are testing gedatolisib with two other medicines as a first treatment for advanced hormone-sensitive, HER2-negative breast cancer.",
   "rule": "LM-h",
   "breastOnly": true,
-  "card": "Gedatolisib plus two other medicines as a first treatment for advanced hormone-sensitive cancer.",
+  "card": "Gedatolisib plus two other medicines as a first treatment for advanced HR-positive cancer.",
   "takeaways": {
    "goal": "Can a three-drug combination help as a first treatment for advanced disease?",
-   "who": "Advanced hormone-sensitive, HER2-negative breast cancer",
+   "who": "Advanced hormone receptor-positive, HER2-negative breast cancer, whether or not it resists hormone treatment",
    "detail": "The three-drug group receives gedatolisib, palbociclib and hormone therapy. Chance decides the group.",
    "ask": "What would I receive in the other group?",
    "participation": "Your previous response to hormone treatment helps determine which groups you can enter. You and the team would know which treatment you receive.",
@@ -1881,14 +1881,14 @@
  },
  "NCT05696626": {
   "date": "2026-11-13",
-  "title": "Hormone treatment for advanced cancer that has grown",
+  "title": "Hormone treatment for advanced breast cancer with an ESR1 change",
   "desc": "People who have already taken ribociclib or palbociclib may be able to join. The team compares two hormone treatments given with abemaciclib.",
   "rule": "LM-h",
   "breastOnly": true,
   "card": "Comparing two hormone treatments after ribociclib or palbociclib.",
   "takeaways": {
    "goal": "Which hormone medicine works better alongside abemaciclib?",
-   "who": "Advanced ER-positive cancer that grew during earlier hormone treatment",
+   "who": "Advanced ER-positive, HER2-negative breast cancer with an ESR1 gene change that grew during earlier hormone treatment",
    "detail": "Both groups take abemaciclib. One group receives fulvestrant injections and the other takes lasofoxifene.",
    "ask": "Do my previous medicines include the required combination?",
    "participation": "You would take abemaciclib with either lasofoxifene or fulvestrant. The team checks whether your cancer grew while taking an aromatase inhibitor with ribociclib or palbociclib.",
@@ -1937,13 +1937,13 @@
   "desc": "The breast cancer group includes people with advanced hormone-sensitive, HER2-negative disease. Researchers test ECI830 alone or with two other medicines.",
   "rule": "LM-h",
   "breastOnly": false,
-  "card": "Testing doses in people with advanced hormone-sensitive, HER2-negative breast cancer.",
+  "card": "Testing doses of ECI830 for advanced hormone-sensitive, HER2-negative breast cancer.",
   "takeaways": {
    "goal": "How well do people tolerate ECI830 alone or in combination?",
    "who": "Advanced hormone-sensitive, HER2-negative breast cancer",
    "detail": "One group requires the cancer to have grown during or after hormone therapy with a CDK4/6 inhibitor.",
    "ask": "Does the timing of my last treatment fit this group?",
-   "participation": "One part tests ECI830 on its own or with ribociclib and fulvestrant. Researchers use the results to decide which doses to study further.",
+   "participation": "The first part tests ECI830 on its own or with ribociclib and fulvestrant. In the second part, chance decides your group. One group does not receive ECI830.",
    "what": "Researchers test the experimental medicine ECI830 alone or with other medicines."
   },
   "previousDate": "2026-08-27",
@@ -1978,14 +1978,14 @@
  },
  "NCT07524855": {
   "date": "2026-12-18",
-  "title": "New medicine for advanced breast cancer",
+  "title": "New medicine for advanced ER-positive breast cancer",
   "desc": "Researchers give different doses of JNJ-101684362 to find out which people can tolerate and which to study further.",
   "rule": "LM",
   "breastOnly": true,
-  "card": "Comparing doses of JNJ-101684362 for breast cancer that has spread.",
+  "card": "Comparing doses of JNJ-101684362 for advanced ER-positive, HER2-negative breast cancer.",
   "takeaways": {
    "goal": "What dose of JNJ-101684362 can people tolerate?",
-   "who": "Locally advanced breast cancer or breast cancer that has spread",
+   "who": "Advanced ER-positive, HER2-negative breast cancer in women who are past menopause or having ovarian suppression",
    "detail": "The study checks menopausal status. Some participants may need medicine to stop the ovaries producing hormones.",
    "ask": "Would I need treatment to suppress my ovaries?",
    "participation": "Early groups receive JNJ-101684362 on its own to find a dose. Later groups receive the dose chosen from the first part.",
@@ -2022,17 +2022,17 @@
  },
  "NCT07174336": {
   "date": "2026-12-04",
-  "title": "New drug combination for advanced cancer with a PIK3CA change",
+  "title": "New drug combination for advanced breast cancer with a PIK3CA change",
   "desc": "Researchers are testing tersolisib with other treatments for people whose advanced breast cancer has this gene change.",
   "rule": "LM-h",
   "breastOnly": true,
   "card": "Testing tersolisib combinations for advanced breast cancer with a PIK3CA gene change.",
   "takeaways": {
    "goal": "Does adding tersolisib help as a first treatment for advanced disease?",
-   "who": "Advanced hormone-sensitive, HER2-negative breast cancer with a PIK3CA change",
+   "who": "Advanced hormone receptor-positive, HER2-negative breast cancer with a PIK3CA change",
    "detail": "The study looks at first treatment for advanced disease. Earlier medicines may affect whether you can join.",
    "ask": "Would my previous hormone treatment affect which group I can join?",
-   "participation": "You would take tersolisib or a look-alike treatment with no active drug (placebo) by mouth alongside a growth-blocking medicine and hormone treatment. The hormone treatment could be a tablet or injection.",
+   "participation": "In part one, everyone takes one of two tersolisib doses. In part two, you take tersolisib or a look-alike with no active drug (placebo). Both include a growth-blocking medicine and hormone treatment.",
    "random": true,
    "what": "Researchers test the experimental medicine tersolisib alongside other breast cancer medicines."
   },
@@ -2132,9 +2132,9 @@
   "card": "Testing doses of BMS-986340 alone or with another treatment.",
   "takeaways": {
    "goal": "How much BMS-986340 can people tolerate?",
-   "who": "People with advanced solid tumours, including triple-negative breast cancer",
+   "who": "People with certain advanced solid tumours. The registry lists triple-negative breast cancer",
    "detail": "Some groups receive BMS-986340 alone. Other groups add nivolumab, docetaxel or pumitamig.",
-   "ask": "Is the breast cancer group testing the drug alone or with another medicine?",
+   "ask": "Is there a group open for triple-negative breast cancer?",
    "participation": "Different groups receive different medicines. The team checks side effects to help decide which doses are suitable for more research.",
    "random": true,
    "what": "Researchers test doses of the experimental medicine BMS-986340 alone or with other treatments."
@@ -2177,7 +2177,7 @@
  },
  "NCT05072314": {
   "date": "2026-11-12",
-  "title": "Pain relief during breast surgery",
+  "title": "Preventing lasting pain after breast surgery",
   "desc": "Researchers are testing whether giving the numbing medicine lidocaine through a vein can reduce long-term pain after surgery, including breast surgery.",
   "rule": "",
   "breastOnly": false,
@@ -2187,7 +2187,7 @@
    "who": "People having surgery including a mastectomy or removal of a breast lump",
    "detail": "The study tests lidocaine given through a vein during surgery and looks at pain that lasts afterwards.",
    "ask": "How will the team measure pain after I leave hospital?",
-   "participation": "You would receive either lidocaine or salt water through a vein during and after surgery. The researchers then check for lasting pain.",
+   "participation": "You would receive either lidocaine or salt water through a vein during surgery. If you stay in hospital, it may continue under the skin for up to 24 hours. Researchers then check for lasting pain.",
    "random": true,
    "what": "Researchers test whether lidocaine given through a vein around the time of surgery reduces lasting pain."
   },
@@ -2281,7 +2281,7 @@
    "goal": "Which dose of inavolisib works best with fulvestrant?",
    "who": "Advanced ER-positive, HER2-negative breast cancer with a PIK3CA change",
    "detail": "The cancer must have grown during or after hormone therapy combined with a CDK4/6 inhibitor.",
-   "ask": "Do my scans show the change needed to enter this study?",
+   "ask": "Does my gene test show the PIK3CA change needed for this study?",
    "participation": "Both groups take inavolisib tablets and receive fulvestrant injections into a muscle. Your team would review your previous treatment and tumour test results.",
    "random": true,
    "what": "Researchers compare two doses of inavolisib. Both groups also receive fulvestrant."
@@ -2332,7 +2332,7 @@
  },
  "NCT06380751": {
   "date": "2026-12-21",
-  "title": "Targeted treatment for inherited forms of advanced breast cancer",
+  "title": "Targeted treatment for advanced breast cancer with an inherited gene change",
   "desc": "For advanced hormone-sensitive cancer with changes in BRCA1, BRCA2 or PALB2, researchers compare a new drug combination with an established treatment.",
   "rule": "LM-h",
   "breastOnly": true,
@@ -2467,7 +2467,7 @@
    "goal": "Can two forms of DWJ155 help locate tumours and deliver radiation to them?",
    "who": "Advanced cancers including a group for HER2-positive breast cancer",
    "detail": "One group requires at least two earlier courses of drug treatment for advanced breast cancer.",
-   "ask": "Does my treatment history meet the requirement for the dose-testing group?",
+   "ask": "If my cancer is HER2-positive, have I had enough earlier treatment to join?",
    "participation": "The team uses one form of DWJ155 for imaging. A second form is being studied as a treatment. Researchers measure radiation exposure and check for side effects.",
    "what": "Researchers test two forms of DWJ155, one for scans and one to deliver radiation to tumours."
   },
@@ -2503,10 +2503,10 @@
   "card": "Comparing medicines for breast cancer that has spread or cannot be removed by surgery.",
   "takeaways": {
    "goal": "Which drug combinations slow tumour growth and what side effects do they cause?",
-   "who": "Breast cancer that has spread or cannot be removed with surgery",
+   "who": "HR-positive, HER2-negative breast cancer that has spread or cannot be removed. Groups for other types have closed",
    "detail": "The team needs to be able to measure at least one area of cancer on a scan.",
    "ask": "Which of my tumours can the team measure to track a response?",
-   "participation": "The study has several treatment groups. Your cancer subtype and previous treatment help determine which medicines the team can offer.",
+   "participation": "The study has several treatment groups. Groups for triple-negative and HER2-positive cancer have closed. Your gene test and previous treatment help determine which medicines the team can offer.",
    "random": true,
    "what": "Researchers compare several drug combinations to see how they affect tumour growth and side effects."
   },
@@ -2545,13 +2545,13 @@
   "desc": "Researchers are testing two radioactive substances in people with advanced cancer to see how clearly scans show tumours and what side effects occur.",
   "rule": "LM",
   "breastOnly": false,
-  "card": "Comparing how clearly two scanning substances show advanced cancer.",
+  "card": "Checking the safety of two scanning substances for advanced cancer.",
   "takeaways": {
    "goal": "How clearly do two new scanning substances show cancer?",
    "who": "People with advanced breast or prostate cancer",
    "detail": "The study looks at how clearly two radioactive substances show tumours and what side effects they cause.",
    "ask": "Would I receive both scanning substances on the same day?",
-   "participation": "The study includes PET imaging and another scan called SPECT/CT. These show where the substances travel and help estimate radiation exposure.",
+   "participation": "You have a PET scan first. If it shows the target on your tumours, you may have a second scan called SPECT/CT. The scans help estimate radiation exposure.",
    "what": "Researchers test how clearly two radioactive substances show tumours on scans."
   },
   "checks": [
@@ -2690,7 +2690,7 @@
    "who": "ER-positive, HER2-negative breast cancer that has spread",
    "detail": "The combinations share one hormone medicine, elacestrant. The second drug varies by study group.",
    "ask": "Which medicine would I take with elacestrant?",
-   "participation": "You would take elacestrant with another cancer medicine. One combination includes alpelisib. The team checks which combination fits your test results.",
+   "participation": "You would take elacestrant with another cancer medicine. The team checks which combination fits your test results and earlier treatment.",
    "what": "Researchers test several medicines in combination with the hormone treatment elacestrant."
   },
   "checks": [
@@ -2741,7 +2741,7 @@
    "who": "Advanced ER-positive, HER2-negative breast cancer",
    "detail": "Some groups receive GDC-4198 alone. Others test a combination with the hormone treatment giredestrant.",
    "ask": "Which combination is being offered at my site?",
-   "participation": "Some groups take oral medicines daily. One part compares GDC-4198 with abemaciclib, both alongside giredestrant.",
+   "participation": "All the study medicines are taken by mouth. One part compares GDC-4198 with abemaciclib, both alongside giredestrant.",
    "random": true,
    "what": "Researchers test the experimental medicine GDC-4198 alone or with hormone therapy."
   },
@@ -2790,7 +2790,7 @@
   "card": "Tracking DWJ155 in the body and checking how clearly it shows cancer on scans.",
   "takeaways": {
    "goal": "Where does the scanning substance DWJ155 travel in the body?",
-   "who": "People with advanced cancer, including hormone-sensitive, HER2-negative and triple-negative breast cancer",
+   "who": "People with advanced cancer, including hormone-sensitive, HER2-positive and triple-negative breast cancer",
    "detail": "Researchers follow DWJ155 through the body to see how clearly it shows tumours on scans.",
    "ask": "Will the scan affect the timing of my regular treatment?",
    "participation": "You would receive the scanning substance once. The team uses imaging to see where it travels and checks for side effects.",
@@ -2836,7 +2836,7 @@
    "who": "Several advanced cancers, including triple-negative breast cancer",
    "detail": "The drug carries radiation to cells with a target called PD-L1. Researchers test different doses.",
    "ask": "What radiation precautions would I need at home?",
-   "participation": "Study groups receive different amounts of a radioactive drug called lutetium-177 RAD204 every six weeks.",
+   "participation": "You first have a low dose and a scan. If it shows the target on your tumours, you may receive lutetium-177 RAD204 every six weeks. Groups receive different amounts.",
    "what": "Researchers test a radioactive medicine that targets a protein called PD-L1."
   },
   "checks": [
@@ -2877,14 +2877,14 @@
  },
  "NCT05866458": {
   "date": "2026-11-25",
-  "title": "Radiation after a lumpectomy",
+  "title": "Skipping radiation after a lumpectomy",
   "desc": "Researchers follow women having a breast lump removed when there are no clinical signs of cancer in nearby lymph nodes. They study outcomes without radiation.",
   "rule": "EL",
   "breastOnly": true,
-  "card": "Following women having a lump removed with no clinical signs of nearby lymph node involvement.",
+  "card": "Can women with no invasive cancer left after chemotherapy skip radiation?",
   "takeaways": {
    "goal": "Can some women skip radiation after a breast lump is removed?",
-   "who": "Women having a lump removed with no signs of cancer in nearby lymph nodes",
+   "who": "Women having a lump removed after chemotherapy, with no invasive cancer left and no lymph node involvement",
    "detail": "After chemotherapy and surgery, tests must show no invasive cancer left in the breast or nearby lymph nodes.",
    "ask": "What happens if surgery finds cancer in a lymph node?",
    "participation": "The team checks your response to chemotherapy and the results of surgery. If you can join, you have check-ups after surgery without radiation.",
@@ -2934,10 +2934,10 @@
   "card": "Comparing side effects and tumour control across several treatment combinations.",
   "takeaways": {
    "goal": "Which combinations control cancer and what side effects do they cause?",
-   "who": "Breast cancer that fits one of several treatment groups",
+   "who": "ER-positive breast cancer that has spread or cannot be removed. Open groups have specific gene change rules",
    "detail": "Requirements vary by group. One includes ER-positive, HER2-negative cancer for which hormone therapy is recommended.",
-   "ask": "Which groups are open for my breast cancer subtype?",
-   "participation": "Your tumour markers and previous medicines help determine which group you could enter. Some groups have already closed.",
+   "ask": "Which groups are open, and do my gene test results fit?",
+   "participation": "Some groups have closed. Open groups need particular gene changes, such as PIK3CA. Your test results and earlier medicines decide which group you could enter.",
    "random": true,
    "what": "Researchers compare several combinations of breast cancer medicines."
   },
@@ -2975,7 +2975,7 @@
    "who": "Advanced cancers including triple-negative and hormone-sensitive, HER2-negative breast cancer",
    "detail": "Some groups receive ABBV-400 alone and others receive a combination. Researchers track changes in tumours.",
    "ask": "Which study group could I join based on my test results?",
-   "participation": "You would receive ABBV-400 through a vein. Regular hospital or clinic visits include blood tests, questionnaires and checks for side effects.",
+   "participation": "The breast cancer groups receive ABBV-400 alone, through a vein. Regular hospital or clinic visits include blood tests, questionnaires and checks for side effects.",
    "what": "Researchers test the experimental medicine ABBV-400 alone or with other drugs."
   },
   "checks": [
@@ -3006,13 +3006,13 @@
   "desc": "In adults with advanced cancer, researchers measure levels of BMS-986507 in the body, check side effects and look for changes in tumours.",
   "rule": "",
   "breastOnly": false,
-  "card": "Measuring BMS-986507 levels and side effects in adults with advanced cancer.",
+  "card": "Testing BMS-986507. The triple-negative breast cancer group also receives pumitamig.",
   "takeaways": {
    "goal": "How does the body respond to BMS-986507?",
-   "who": "Several advanced cancers, including a group for triple-negative breast cancer",
+   "who": "Certain advanced lung cancers and triple-negative breast cancer",
    "detail": "The team checks the latest tumour sample for the triple-negative group and measures drug levels during treatment.",
    "ask": "Can I use the results from my most recent biopsy?",
-   "participation": "The team reviews a recent tumour sample to identify the appropriate group. The medicines given with BMS-986507 depend on the part of the study.",
+   "participation": "The triple-negative breast cancer group receives BMS-986507 with pumitamig. The team reviews a recent tumour sample.",
    "random": true,
    "what": "Researchers test the experimental medicine BMS-986507 in different treatment groups."
   },
@@ -3047,18 +3047,18 @@
  },
  "NCT06242470": {
   "date": "2026-10-28",
-  "title": "New medicine for breast cancer that has returned",
+  "title": "New medicine for advanced solid tumours",
   "desc": "Researchers are studying how the body responds to MGC026, including side effects and early signs of whether it controls tumour growth.",
   "rule": "",
   "breastOnly": false,
   "card": "Checking side effects of MGC026 and early signs of tumour control.",
   "takeaways": {
    "goal": "Does MGC026 show early signs of controlling tumour growth?",
-   "who": "Several cancers including breast cancer that has come back",
+   "who": "Several advanced cancers, including breast cancer, that have spread or cannot be removed with surgery",
    "detail": "Some groups also receive pembrolizumab every three weeks. The treatment depends on the study group.",
    "ask": "Is my site offering MGC026 alone or with pembrolizumab?",
-   "participation": "One group receives MGC026 through a vein every three weeks. Other groups test combinations, so your schedule depends on the group.",
-   "what": "Researchers test an experimental medicine called MGC026 alone or with other medicines."
+   "participation": "One group receives MGC026 through a vein every three weeks. Other groups also receive pembrolizumab, so your schedule depends on the group.",
+   "what": "Researchers test an experimental medicine called MGC026 alone or with pembrolizumab."
   },
   "checks": [
    [
@@ -3126,13 +3126,13 @@
   "desc": "When surgery shows cancer remains after initial treatment, this study compares a drug plus immunotherapy with the doctor’s choice of treatment.",
   "rule": "EL-",
   "breastOnly": true,
-  "card": "A medicine plus immunotherapy compared with the doctor’s choice when cancer remains at surgery.",
+  "card": "Adding a targeted medicine to immunotherapy when cancer remains at surgery.",
   "takeaways": {
-   "goal": "Can adding immunotherapy to a targeted medicine reduce the risk of cancer returning?",
+   "goal": "Can adding a targeted medicine to immunotherapy reduce the risk of cancer returning?",
    "who": "Triple-negative breast cancer still present after initial treatment and surgery",
    "detail": "The study tests sacituzumab govitecan plus pembrolizumab against treatment chosen by the doctor.",
    "ask": "Does my pathology report show how much invasive cancer was left? Is that enough to join?",
-   "participation": "In the combination group, you would have medicines through a vein on days 1 and 8 of each three-week cycle. The study plans eight cycles. The comparison group receives treatment chosen by the doctor.",
+   "participation": "One group has sacituzumab govitecan and pembrolizumab through a vein over eight three-week cycles. The other has pembrolizumab, with or without capecitabine.",
    "random": true,
    "what": "Researchers test sacituzumab govitecan with immunotherapy after surgery."
   },
@@ -3214,7 +3214,7 @@
    "who": "PD-L1-positive triple-negative cancer that has returned and cannot be removed, or has spread",
    "detail": "One option includes chemotherapy and pembrolizumab. Other groups receive Dato-DXd with or without durvalumab.",
    "ask": "Which PD-L1 test and score does the study require?",
-   "participation": "One group receives Dato-DXd alone, another receives it with durvalumab, and the third receives chemotherapy with pembrolizumab.",
+   "participation": "One group receives Dato-DXd with durvalumab and another receives chemotherapy with pembrolizumab. A third group, in some countries, receives Dato-DXd alone.",
    "random": true,
    "what": "Researchers compare a targeted medicine, with or without immunotherapy, against chemotherapy plus immunotherapy."
   },
@@ -3311,7 +3311,7 @@
    "who": "Hormone-sensitive, HER2-negative breast cancer that has spread",
    "detail": "Some groups require earlier hormone therapy and a CDK4/6 inhibitor, a medicine that slows cell growth.",
    "ask": "Which group fits my previous treatments?",
-   "participation": "Groups receive different doses of BGB-21447. One combination includes the hormone treatment fulvestrant. Your earlier medicines affect which part you can enter.",
+   "participation": "Every breast cancer group receives BGB-21447 with the hormone treatment fulvestrant, at different doses. Your earlier medicines affect which part you can enter.",
    "what": "Researchers test different doses of the experimental medicine BGB-21447 alongside hormone therapy."
   },
   "checks": [
@@ -3352,7 +3352,7 @@
   "card": "Checking side effects of K-1728 alone or with other medicines for advanced cancer.",
   "takeaways": {
    "goal": "What side effects does K-1728 cause in people?",
-   "who": "People with advanced cancers, including breast cancer, with a specific PIK3CA gene change",
+   "who": "People with advanced solid cancers and a PIK3CA gene change. Ask if your breast cancer type can join",
    "detail": "This first study in people tests K-1728 alone and in combination. The team measures how the body processes it.",
    "ask": "Is my hospital testing K-1728 alone or in combination?",
    "participation": "One group takes K-1728 by mouth on its own. Other groups test combinations with additional medicines.",

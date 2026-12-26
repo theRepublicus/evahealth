@@ -1,0 +1,1549 @@
+{
+ "asOf": "2026-12-26",
+ "failed": [],
+ "listings": [
+  {
+   "group": "Icon",
+   "url": "https://iconcancercentre.com.au/research/find-a-trial/c4551002/",
+   "name": "C4551002",
+   "title": "A Study to Learn About the Study Medicine Called PF-07248144 in Combination With Fulvestrant in People With HR-positive, HER2-negative Advanced or Metastatic Breast Cancer Who Progressed After a Prior Line of Treatment.",
+   "status": "Open for recruitment",
+   "locations": [
+    "Adelaide"
+   ],
+   "ids": [
+    "NCT07062965"
+   ],
+   "open": true,
+   "study": "NCT07062965",
+   "sites": []
+  },
+  {
+   "group": "Icon",
+   "url": "https://iconcancercentre.com.au/research/find-a-trial/fertile/",
+   "name": "FERTILE",
+   "title": "The FERTILE Study: Evaluating ovarian toxicity outcomes following immunotherapy in patients with Triple-Negative Breast Cancer (TNBC)",
+   "status": "Open for recruitment",
+   "locations": [
+    "Hobart"
+   ],
+   "ids": [],
+   "open": true,
+   "study": "NCT07527819",
+   "sites": [
+    "Icon Cancer Centre|Hobart|7000"
+   ]
+  },
+  {
+   "group": "Icon",
+   "url": "https://iconcancercentre.com.au/research/find-a-trial/lumi-bc-001/",
+   "name": "LUMI-BC-001",
+   "title": "Safety and Biodistribution of [68Ga]Ga DOTA-5G in Subjects With Metastatic Breast Cancer (BC)",
+   "status": "Open for recruitment",
+   "locations": [
+    "Hollywood"
+   ],
+   "ids": [
+    "NCT07915297"
+   ],
+   "open": true
+  },
+  {
+   "group": "Icon",
+   "url": "https://iconcancercentre.com.au/research/find-a-trial/puma/",
+   "name": "PUMA",
+   "title": "Accelerated Partial Breast Irradiation Using External Beam Volumetric Modulated Arc Therapy (VMAT): a Randomised Non-inferiority Trial of 30 Gy Versus 26 Gy in Five Fractions Investigating Patient-reported Outcomes",
+   "status": "Open for recruitment",
+   "locations": [
+    "Windsor Gardens",
+    "Hobart",
+    "Mulgrave",
+    "Wahroonga",
+    "Toowoomba",
+    "Gold Coast University Hospital"
+   ],
+   "ids": [
+    "NCT06909032"
+   ],
+   "open": true,
+   "study": "NCT06909032",
+   "sites": [
+    "Icon Cancer Centre|Hobart|7000",
+    "Icon Cancer Centre Wahroonga|Wahroonga|2076",
+    "Icon Cancer Centre Windsor Gardens|Windsor Gardens|5087",
+    "Icon Cancer Centre Toowoomba|Toowoomba|4350",
+    "Icon Cancer Centre Mulgrave|Mulgrave|3170"
+   ]
+  },
+  {
+   "group": "Icon",
+   "url": "https://iconcancercentre.com.au/research/find-a-trial/viktoria-1-celc-g-301/",
+   "name": "VIKTORIA-1 / CELC-G-301",
+   "title": "Gedatolisib Plus Fulvestrant With or Without Palbociclib vs Standard-of-Care for the Treatment of Patients With Advanced or Metastatic HR+/ HER2- Breast Cancer",
+   "status": "Recruitment completed",
+   "locations": [
+    "Southport"
+   ],
+   "ids": [
+    "NCT05501886"
+   ],
+   "open": false
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/3bp-fo-004-001",
+   "name": "3BP-FO-004-001",
+   "title": "A Phase 1, Multicentre, Open-label, Non-randomized Study to Investigate Safety and Tolerability, Pharmacokinetics, Dosimetry, and Preliminary Activity of 177Lu-FO-004 & Safety and Tolerability of 68Ga-3BP-3940 in Patients with Advanced Solid Tumours.",
+   "status": "",
+   "open": true,
+   "locations": [
+    "St John of God Hospital, Murdoch 6150"
+   ],
+   "ids": [
+    "ACTRN12625000361404"
+   ],
+   "disease": "Basket"
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/3bp-nta-476-177lu",
+   "name": "3BP - NTA-476 177Lu",
+   "title": "A Phase 0, Single-centre, Open-label, Non-randomized Imaging Study to\r\nInvestigate the Safety and Dosimetry of 177Lu-NTA-476 in Prostate Cancer Patients",
+   "status": "Ongoing",
+   "open": true,
+   "locations": [
+    "St John of God Hospital, Murdoch 6150"
+   ],
+   "ids": [
+    "ACTRN12625001028493"
+   ],
+   "disease": "Prostate"
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/7465-cl-0209",
+   "name": "7465-CL-0209",
+   "title": "An Open-label, Single-Arm, Phase 2 Study to Evaluate Enfortumab Vedotin plus Pembrolizumab for Bladder Preservation in Participants with Muscle-invasive Bladder Cancer",
+   "status": "",
+   "open": true,
+   "locations": [
+    "St Leonards (North Shore Health Hub) 2065"
+   ],
+   "ids": [
+    "NCT07475806"
+   ],
+   "disease": "Genitourinary (GU)"
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/A9-0600-01",
+   "name": "A9-0600-01",
+   "title": "A Phase 1-1b Study to Evaluate the Safety, Efficacy, and Dosimetry of [68Ga]Ga-A9-6217, [177Lu]Lu-A9-0631, and [225Ac]Ac-A9-0643 in Participants with GRPR+ Tumors.",
+   "status": "",
+   "open": true,
+   "locations": [
+    "St John of God Hospital, Murdoch 6150",
+    "St Leonards (North Shore Health Hub) 2065"
+   ],
+   "ids": [
+    "NCT07661641"
+   ],
+   "disease": "Basket",
+   "study": "NCT07661641",
+   "sites": []
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/aaa617-lu-prostate",
+   "name": "AAA617-Lu-Prostate",
+   "title": "An International, Prospective, Open-label, Multi-center, Randomized Phase III Study comparing lutetium (177Lu) vipivotide tetraxetan (AAA617) versus Observation to delay castration or disease recurrence in adult male patients with prostate-specific membrane antigen (PSMA) positive Oligometastatic Prostate Cancer (OMPC) \r\n",
+   "status": "",
+   "open": true,
+   "locations": [
+    "Cabrini Hospital, Malvern 3144"
+   ],
+   "ids": [
+    "NCT05939414"
+   ],
+   "disease": "Prostate"
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/ablative-2",
+   "name": "ABLATIVE-2",
+   "title": "Single-dose preoperative partial breast irradiation in low-risk breast cancer patients.",
+   "status": "Ongoing",
+   "open": true,
+   "locations": [
+    "Hollywood Private Hospital, Nedlands 6009",
+    "North Sydney (Mater Hospital) 2060"
+   ],
+   "ids": [
+    "NCT05350722"
+   ],
+   "disease": "Breast"
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/act319-101",
+   "name": "ACT319-101",
+   "title": "Phase 1/2a study of [177Lu] Lu-ACT319 in patients with advanced FAP expressing pancreatic ductal adenocarcinoma (PDAC) and other solid tumours.",
+   "status": "",
+   "open": true,
+   "locations": [
+    "Fiona Stanley Hospital (Murdoch) 6150",
+    "St Leonards (North Shore Health Hub) 2065"
+   ],
+   "ids": [
+    "NCT07941362"
+   ],
+   "disease": "Basket"
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/actfirst",
+   "name": "ACTfirst",
+   "title": "A phase III, open-label, multi-center, randomized study comparing AAA817 plus ARPI versus standard of care in adult participants with PSMA-positive metastatic castration resistant prostate cancer.",
+   "status": "",
+   "open": true,
+   "locations": [
+    "St John of God Hospital, Murdoch 6150",
+    "South Terrace (Radiation Oncology) 5000",
+    "Cabrini Hospital, Malvern 3144"
+   ],
+   "ids": [
+    "NCT06855277"
+   ],
+   "disease": "Prostate"
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/adarnat",
+   "name": "ADARNAT",
+   "title": "Axillary Lymph Node Dissection Versus Axillary Radiotherapy in Breast Cancer Patients With Positive Sentinel Node After Neoadjuvant Therapy: A Multicenter Randomized Study",
+   "status": "Ongoing",
+   "open": true,
+   "locations": [
+    "Campbelltown 2560",
+    "Hurstville (Waratah Private Hospital) 2220",
+    "North Sydney (Mater Hospital) 2060",
+    "Bella Vista (Norwest) 2153"
+   ],
+   "ids": [
+    "NCT04889924"
+   ],
+   "disease": "Breast",
+   "study": "NCT04889924",
+   "sites": [
+    "GenesisCare Mater|Sydney|2060",
+    "GenesisCare Norwest|Sydney|2153"
+   ]
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/aemd-2022-06",
+   "name": "AEMD 2022-06",
+   "title": "AETHLON -- Safety, Feasibility and Dose-Finding Study of Aethlon Hemopurifier in Patients with Solid Tumors who have stable or progressive disease while on a treatment that includes Pembrolizumab or Nivolumab",
+   "status": "",
+   "open": true,
+   "locations": [
+    "St Leonards (North Shore Health Hub) 2065"
+   ],
+   "ids": [
+    "ACTRN12624000732583"
+   ],
+   "disease": "Basket"
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/amg-193-20230223",
+   "name": "AMG 193 20230223",
+   "title": "A Phase 1b Study Evaluating the Safety, Tolerability, Pharmacokinetics, and Efficacy of AMG 193 in Combination With other Therapies in Subjects With Advanced Gastrointestinal, Biliary Tract, or Pancreatic Cancers With Homozygous MTAP-deletion \r\n",
+   "status": "",
+   "open": true,
+   "locations": [
+    "St Leonards (North Shore Health Hub) 2065"
+   ],
+   "ids": [
+    "NCT06360354"
+   ],
+   "disease": "Pancreatic cancer"
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/astute1",
+   "name": "ASTuTE",
+   "title": "Evaluating how ArteraAI, a multimodal AI test analysing prostate tumour samples, impacts shared decision making and ADT use for intermediate-risk prostate cancer.",
+   "status": "",
+   "open": true,
+   "locations": [],
+   "ids": [
+    "ACTRN12623000713695"
+   ],
+   "disease": "Prostate Cancer"
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/atnm-400-001",
+   "name": "ATNM-400-001",
+   "title": "Phase 1, trial of a novel HER3 antibody targeted radiotherapy in patients with metastatic castrate-resistant prostate cancer.",
+   "status": "",
+   "open": true,
+   "locations": [
+    "St John of God Hospital, Murdoch 6150",
+    "South Terrace (Radiation Oncology) 5000"
+   ],
+   "ids": [
+    "ACTRN12625001362482"
+   ],
+   "disease": "Prostate"
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/barrigel-pprt-0423-0001",
+   "name": "Barrigel PPRT 0423-0001",
+   "title": "Randomised Trial of Barrigel® to increase distance between the prostate and rectum to DECREASE 19.06 rectal dose in patients receiving definitive radiation therapy for localised prostate cancer",
+   "status": "",
+   "open": true,
+   "locations": [
+    "Fitzroy, St Vincent's Public Hospital 3065",
+    "Ringwood Private Hospital 3135"
+   ],
+   "ids": [
+    "NCT06496256"
+   ],
+   "disease": "Prostate Cancer"
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/beigene-bgb-11417-203",
+   "name": "Beigene BGB-11417-203",
+   "title": "An Open-Label, Multicenter Phase 2 Study to Evaluate the Efficacy and Safety of BCL2 Inhibitor BGB-11417 in Patients With Relapsed/Refractory Waldenström’s Macroglobulinemia",
+   "status": "Ongoing",
+   "open": true,
+   "locations": [
+    "St Leonards (North Shore Health Hub) 2065"
+   ],
+   "ids": [
+    "NCT05952037"
+   ],
+   "disease": "Waldenström’s Macroglobulinemia"
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/bg-75098-101",
+   "name": "BG-75098-101",
+   "title": "A phase 1a/1b, Open-Label Study Evaluating the Safety, Tolerability, Pharmacokinetics, Pharmacodynamics, and Preliminary Antitumor Activity of BG-75098 Alone and in Combination With Other Agents in Patients With Advanced Solid Tumors.",
+   "status": "Ongoing",
+   "open": true,
+   "locations": [
+    "St Leonards (North Shore Health Hub) 2065"
+   ],
+   "ids": [
+    "NCT07226349"
+   ],
+   "disease": "Basket"
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/bgb-11417-108",
+   "name": "BGB-11417-108",
+   "title": "A Phase 1/2 Open-label Study to Investigate the Safety of Sonrotoclax Ramp-up Schedule(s) in Adult Patients With Hematological Malignancies",
+   "status": "Ongoing",
+   "open": true,
+   "locations": [
+    "South Terrace (Radiation Oncology) 5000"
+   ],
+   "ids": [
+    "NCT06697184"
+   ],
+   "disease": "Basket"
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/bgb-11417-302",
+   "name": "BGB-11417-302",
+   "title": "Phase 3 Randomized Double-Blind Multicenter Study of Sonrotoclax Plus Zanubrutinib Versus Placebo Plus Zanubrutinib in Patients with Relapsed/Refractory Mantle Cell Lymphoma.",
+   "status": "Ongoing",
+   "open": true,
+   "locations": [
+    "St Leonards (North Shore Health Hub) 2065"
+   ],
+   "ids": [
+    "NCT06742996"
+   ],
+   "disease": "Lymphoma"
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/bgb-11417-303",
+   "name": "BGB-11417-303",
+   "title": "A Phase 3 Randomized, Open-Label, Multicenter Study of Sonrotoclax Plus Anti-CD20 Antibody Therapies Versus Venetoclax Plus Rituximab in Patients With Relapsed/Refractory Chronic Lymphocytic Leukemia/Small Lymphocytic Lymphoma",
+   "status": "Ongoing",
+   "open": true,
+   "locations": [
+    "St Leonards (North Shore Health Hub) 2065"
+   ],
+   "ids": [
+    "NCT06943872"
+   ],
+   "disease": "Lymphoma"
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/bgb-11417-304",
+   "name": "BGB-11417-304",
+   "title": "A Phase 3, Open-Label, Randomized Study of Sonrotoclax (BGB-11417) Plus Zanubrutinib (BGB-3111) Compared with Venetoclax Plus Acalabrutinib in Patient with Previously Untreated Chronic Lymphocytic Leukaemia",
+   "status": "",
+   "open": true,
+   "locations": [
+    "St Leonards (North Shore Health Hub) 2065"
+   ],
+   "ids": [
+    "NCT07277231"
+   ],
+   "disease": "Leukaemia"
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/bgb-43395-101",
+   "name": "BGB-43395-101",
+   "title": "A Phase 1a/1b Study Investigating the Safety, Tolerability, Pharmacokinetics, Pharmacodynamics, and Preliminary Antitumor Activity of the CDK4 Inhibitor BGB-43395, Alone or as Part of Combination Therapies in Patients With Metastatic HR+/HER2- Breast Cancer and Other Advanced Solid Tumours",
+   "status": "",
+   "open": true,
+   "locations": [
+    "South Terrace (Radiation Oncology) 5000"
+   ],
+   "ids": [
+    "NCT06120283"
+   ],
+   "disease": "Breast cancer",
+   "study": "NCT06120283",
+   "sites": [
+    "Genesiscare St Andrews|Adelaide|SA 5000"
+   ]
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/bluestar-endo-01",
+   "name": "BlueStar Endo 01",
+   "title": "A Phase III, Randomized, Open-Label, Multicenter, Global Study of Puxitatug Samrotecan (AZD8205) Monotherapy versus Treatment of Physician’s Choice in Participants with B7-H4-Positive Advanced/Metastatic Endometrial Cancer Who Progressed After Platinum and Anti-PD-1/Anti-PD-L1 Therapy",
+   "status": "Ongoing",
+   "open": true,
+   "locations": [
+    "St Leonards (North Shore Health Hub) 2065"
+   ],
+   "ids": [],
+   "disease": "Endometrial"
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/bnt323-01-fern-ec-01",
+   "name": "BNT323-01 (Fern-EC-01)",
+   "title": "A Phase III, randomized, multi-site, open-label trial of BNT323/DB-1303 versus investigator’s choice of chemotherapy in previously treated patients with HER2- expressing recurrent endometrial cancer",
+   "status": "",
+   "open": true,
+   "locations": [
+    "South Terrace (Medical Oncology & Haematology) 5000"
+   ],
+   "ids": [
+    "NCT06340568"
+   ],
+   "disease": "Endometrial cancer"
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/bnt327-05-rosetta-breast-01",
+   "name": "BNT327-05 (ROSETTA Breast-01)",
+   "title": "A Phase III, multisite, randomized, double-blind trial of BNT327 in combination\r\nwith chemotherapy versus placebo with chemotherapy in patients with previously\r\nuntreated locally recurrent inoperable or metastatic TNBC whose tumor PD-L1\r\nstatus is considered negative",
+   "status": "",
+   "open": true,
+   "locations": [
+    "South Terrace (Medical Oncology & Haematology) 5000"
+   ],
+   "ids": [
+    "NCT07173751"
+   ],
+   "disease": "Breast cancer",
+   "study": "NCT07173751",
+   "sites": [
+    "GenesisCare St Andrew's Precinct|Adelaide|50000"
+   ]
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/btp-662011",
+   "name": "BTP-662011",
+   "title": "A Phase I/II Clinical Study to Evaluate the Safety, Tolerability, Pharmacokinetics, and Efficacy of BPI-572270 in patients with advanced Solid Tumors harboring specific mutations in RAS.",
+   "status": "",
+   "open": true,
+   "locations": [
+    "St Leonards (North Shore Health Hub) 2065"
+   ],
+   "ids": [
+    "NCT07435038"
+   ],
+   "disease": "Basket"
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/ca224-1093",
+   "name": "CA224-1093",
+   "title": "A Phase 3, Randomized, open-label Study of Nivolumab + Relatlimab Fixed-dose Combination with Chemotherapy Versus Pembrolizumab with Chemotherapy as First-line Treatment for Participants with Non-squamous (NSQ), Stage IV or Recurrent Non-small Cell Lung Cancer and with Tumor Cell PD-L1 expression of 1% to 49%.",
+   "status": "Ongoing",
+   "open": true,
+   "locations": [
+    "St Leonards (North Shore Health Hub) 2065"
+   ],
+   "ids": [
+    "NCT06561386"
+   ],
+   "disease": "Non-small cell lung cancer (NSCLC)"
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/ca240-0029",
+   "name": "CA240-0029",
+   "title": "A Randomized Phase 2/3 Study of BMS-986504 in Combination with Pembrolizumab and Chemotherapy Versus Placebo Plus Pembrolizumab and Chemotherapy in First-line Metastatic Non-small Cell Lung Cancer Participants with Homozygous MTAP Deletion.",
+   "status": "",
+   "open": true,
+   "locations": [
+    "St Leonards (North Shore Health Hub) 2065"
+   ],
+   "ids": [
+    "NCT07063745"
+   ],
+   "disease": "Lung"
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/ca240-00301",
+   "name": "CA240-0030",
+   "title": "A Randomized, Phase 2/3 Study Comparing BMS-986504 Combined with Gemcitabine and Nabpaclitaxel versus Gemcitabine and Nab-paclitaxel in Participants with Untreated Metastatic Pancreatic Ductal Adenocarcinoma (PDAC) Harboring Homozygous MTAP Deletion..",
+   "status": "Ongoing",
+   "open": true,
+   "locations": [
+    "St Leonards (North Shore Health Hub) 2065"
+   ],
+   "ids": [
+    "NCT07076121"
+   ],
+   "disease": "Pancreatic"
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/ca244-0012",
+   "name": "CA244-0012",
+   "title": "Randomised, open-label, phase 2/3 trial of izalontamab brengitecan versus platinum-based chemotherapy for metastatic urothelial cancer in participants on or after an immunotherapy-based treatment",
+   "status": "Ongoing",
+   "open": true,
+   "locations": [
+    "St Leonards (North Shore Health Hub) 2065"
+   ],
+   "ids": [
+    "NCT07106762"
+   ],
+   "disease": "Urothelial"
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/ca266-00031",
+   "name": "CA266-0003",
+   "title": "A Randomized Phase 2/3 Study of BMS-986545 (BNT327) in combination with Chemotherapy Versus Bevacizumab in combination with Chemotherapy in Participants with Previously Untreated Unresectable, Recurrent, or Metastatic Colorectal Cancer.",
+   "status": "Ongoing",
+   "open": true,
+   "locations": [
+    "St Leonards (North Shore Health Hub) 2065"
+   ],
+   "ids": [
+    "NCT07221357"
+   ],
+   "disease": "Colorectal"
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/ca266-0008",
+   "name": "CA266-0008",
+   "title": "A phase 1/2 study of BMS-986545/BNT-327 in combination with ipilimumab or cabozantinib in participants with previously untreated advanced RCC.",
+   "status": "",
+   "open": true,
+   "locations": [
+    "St Leonards (North Shore Health Hub) 2065"
+   ],
+   "ids": [
+    "NCT07293351"
+   ],
+   "disease": "Kidney"
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/camo959a12103",
+   "name": "CAMO959A12103",
+   "title": "A Phase Ib/II, open-label, multi-center study of the DDRi AMO959 with Lu-PSMA-617 in adults with PSMA positive metastatic castration resistant prostate cancer.",
+   "status": "Ongoing",
+   "open": true,
+   "locations": [
+    "Cabrini Hospital, Malvern 3144",
+    "St John of God Hospital, Murdoch 6150"
+   ],
+   "ids": [
+    "NCT07226986"
+   ],
+   "disease": "Prostate"
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/concise",
+   "name": "CONCISE",
+   "title": "The CONCISE trial: Condensed Chemoradiotherapy Schedule for Glioblastoma.\r\n\r\n ",
+   "status": "",
+   "open": true,
+   "locations": [
+    "Fiona Stanley Hospital (Murdoch) 6150",
+    "Frankston Public Surgical Centre 3199"
+   ],
+   "ids": [
+    "ACTRN12626000036314"
+   ],
+   "disease": "Brain"
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/daro-lipid",
+   "name": "DARO-LIPID",
+   "title": "Randomised Phase 2 study of sphingosine kinase inhibitor (opaganib) in addition to darolutamide in people with poor prognostic metastatic castration resistant prostate cancer (mCRPC) based on a companion circulating lipid biomarker, PCPro.",
+   "status": "",
+   "open": true,
+   "locations": [
+    "St Leonards (North Shore Health Hub) 2065"
+   ],
+   "ids": [
+    "ACTRN12624001458527"
+   ],
+   "disease": "Prostate"
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/db-1311-201",
+   "name": "DB-1311-201",
+   "title": "A Phase II, Multicenter, Open-Label Trial of DB-1311 in combination with\r\nBNT327 or DB-1305 in Participants with Advanced/Metastatic Solid Tumors.",
+   "status": "",
+   "open": true,
+   "locations": [
+    "St Leonards (North Shore Health Hub) 2065"
+   ],
+   "ids": [
+    "NCT06953089"
+   ],
+   "disease": "Basket"
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/db-1311-o-1001",
+   "name": "DB-1311-O-1001",
+   "title": "A Phase 1/2a, Multicenter, Open-Label, First-in-Human Study to Assess the Safety, Tolerability, Pharmacokinetics and Preliminary Antitumor Activity of DB-1311 in Subjects with Advanced/Metastatic Solid Tumors.",
+   "status": "",
+   "open": true,
+   "locations": [
+    "South Terrace (Medical Oncology & Haematology) 5000"
+   ],
+   "ids": [
+    "NCT05914116"
+   ],
+   "disease": "Basket"
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/destiny-gastric-05",
+   "name": "Destiny-Gastric 05",
+   "title": "A Multicenter, Randomized, Open-Label, Phase 3 Trial of Trastuzumab Deruxtecan (Enhertu®) Plus Chemotherapy Plus or Minus Pembrolizumab versus Chemotherapy Plus Trastuzumab Plus or Minus Pembrolizumab as First-line Treatment in Subjects with Unresectable, Locally Advanced or Metastatic HER2-positive Gastric or Gastroesophageal Junction (GEJ) Cancer",
+   "status": "Ongoing",
+   "open": true,
+   "locations": [
+    "St Leonards (North Shore Health Hub) 2065"
+   ],
+   "ids": [
+    "NCT06731478"
+   ],
+   "disease": "Gastric"
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/destiny-ovarian01",
+   "name": "DESTINY-Ovarian01",
+   "title": "Phase 3, Open-label, Multicenter, Randomized Trial of Trastuzumab Deruxtecan with Bevacizumab Versus Bevacizumab Monotherapy as First‑line Maintenance Therapy in HER2‑Expressing Ovarian Cancer",
+   "status": "Ongoing",
+   "open": true,
+   "locations": [
+    "St Leonards (North Shore Health Hub) 2065",
+    "South Terrace (Radiation Oncology) 5000"
+   ],
+   "ids": [
+    "NCT06819007"
+   ],
+   "disease": "Ovarian"
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/dulce",
+   "name": "DULCE",
+   "title": "A parallel-group, 2-arm, Phase 2, multisite, stratified, double-blind, randomised, study to investigate the safety and effectiveness of doxycycline or placebo in conjunction with standard of care in adults with metastatic adenocarcinoma of the lung undergoing targeted anti-cancer therapy.",
+   "status": "",
+   "open": true,
+   "locations": [
+    "St Leonards (North Shore Health Hub) 2065"
+   ],
+   "ids": [
+    "ACTRN12625000697482"
+   ],
+   "disease": "Lung"
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/embold-prostate-302",
+   "name": "EMBOLD Prostate-302",
+   "title": "A Phase 3 Randomized Study to Evaluate the Safety and Efficacy of risvutatug rezetecan, a B7-H3 Antibody Drug Conjugate (ADC) in Participants with Metastatic Castration-resistant Prostate Cancer.\r\n ",
+   "status": "",
+   "open": true,
+   "locations": [
+    "South Terrace (Medical Oncology & Haematology) 5000"
+   ],
+   "ids": [
+    "NCT07802704"
+   ],
+   "disease": "Prostate"
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/fl-020-001",
+   "name": "FL-020-001",
+   "title": "A First-in-human, Phase 1 Dose Escalation and Expansion Study evaluating the Safety, Tolerability and Anti-tumor Activity of [ 225Ac]Ac-FL-020, an anti-PSMA Radioconjugate (RDC), in Patients with Metastatic Castration Resistant Prostate Cancer (mCRPC) \r\n",
+   "status": "",
+   "open": true,
+   "locations": [
+    "St John of God Hospital, Murdoch 6150"
+   ],
+   "ids": [
+    "NCT06492122"
+   ],
+   "disease": "Prostate"
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/foenix-btc",
+   "name": "FOENIX-BTC",
+   "title": "A Phase 3, Randomized-Controlled, Open-Label, Multi- Regional, International Study of Futibatinib (TAS-120) and Zimberelimab (AB122) in Combination with Gemcitabine plus Cisplatin versus Durvalumab or Pembrolizumab in Combination with Gemcitabine plus Cisplatin for Patients with First-Line Advanced Biliary Tract Cancers.\r\n",
+   "status": "",
+   "open": true,
+   "locations": [
+    "St Leonards (North Shore Health Hub) 2065"
+   ],
+   "ids": [
+    "NCT07710885"
+   ],
+   "disease": "Gastric"
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/forager-2",
+   "name": "Forager-2",
+   "title": "A Phase 3, Randomized, Double-blind, Placebo-controlled Study Evaluating the Efficacy and Safety of Vepugratinib Combined with Enfortumab Vedotin and Pembrolizumab in Adults with Untreated Locally Advanced or Metastatic Urothelial Carcinoma with an FGFR3 Genetic Alteration (JZVD)",
+   "status": "",
+   "open": true,
+   "locations": [
+    "Campbelltown 2560"
+   ],
+   "ids": [
+    "NCT07218380"
+   ],
+   "disease": "Genitourinary (GU)"
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/furmo-006",
+   "name": "FURMO-006",
+   "title": "A Study to Evaluate the Efficacy and Safety of Firmonertinib Compared With Osimertinib as First-Line Treatment in Participants Who Have Locally Advanced or Metastatic Non-Small-Cell Lung Cancer With Epidermal Growth Factor Receptor P-Loop and Alpha C-Helix Compressing (PACC) Mutations",
+   "status": "",
+   "open": true,
+   "locations": [
+    "St Leonards (North Shore Health Hub) 2065"
+   ],
+   "ids": [
+    "NCT07185997"
+   ],
+   "disease": "Non-small cell lung cancer (NSCLC)"
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/gct1158-08",
+   "name": "GCT1158-08",
+   "title": "A Randomized, Open label, Phase 3 Trial of Petosemtamab in Combination With \r\nmFOLFOX6 or FOLFIRI versus Cetuximab in Combination With mFOLFOX6 or \r\nFOLFIRI as First-line Treatment in Participants with RAS and BRAF Wild-type,\r\nUnresectable or Metastatic, Left-sided Colorectal Cancer\r\n",
+   "status": "Ongoing",
+   "open": true,
+   "locations": [
+    "South Terrace (Medical Oncology & Haematology) 5000"
+   ],
+   "ids": [
+    "NCT07702032"
+   ],
+   "disease": "Gastrointestinal (GI)"
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/geni-airspace",
+   "name": "GenI-AIRSPACE",
+   "title": "Genomically informed active surveillance in intermediate risk prostate cancer.",
+   "status": "Ongoing",
+   "open": true,
+   "locations": [
+    "Newcastle (Lake Macquarie Private Hospital) 2290"
+   ],
+   "ids": [
+    "ACTRN12624000905561"
+   ],
+   "disease": "Genitourinary"
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/gsp-402-301-shr-a1811-315-ext",
+   "name": "GSP 402-301 (SHR-A1811-315_Ext)",
+   "title": "An open-label, randomized, multicentre phase III clinical trial of SHR-A1811 versus investigator-selected chemotherapy for platinum-resistant relapsed epithelial ovarian, fallopian tube, or primary peritoneal cancer.",
+   "status": "",
+   "open": true,
+   "locations": [
+    "Campbelltown 2560"
+   ],
+   "ids": [
+    "NCT06828354"
+   ],
+   "disease": "Ovarian"
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/hlx22-gc-301",
+   "name": "HLX22-GC-301",
+   "title": "A Phase III Clinical Study of HLX22 in Combination with Trastuzumab and Chemotherapy for the Treatment of Gastroesophageal Junction and Gastric Cancer.",
+   "status": "Ongoing",
+   "open": true,
+   "locations": [
+    "Campbelltown 2560"
+   ],
+   "ids": [
+    "NCT06532006"
+   ],
+   "disease": "Gastric"
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/hlx48-fih101",
+   "name": "HLX48-FIH101",
+   "title": "Phase I: An open-label study to evaluate safety, tolerability, PK, PD and\r\nearly signs of clinical efficacy of HLX48 (Anti-EGFRxcMET Bis ADC)\r\nin advanced or metastatic solid tumors.\r\n",
+   "status": "",
+   "open": true,
+   "locations": [
+    "St Leonards (North Shore Health Hub) 2065"
+   ],
+   "ids": [
+    "NCT07473726"
+   ],
+   "disease": "Basket"
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/hm06-19-26-margaret",
+   "name": "HM06-19-26 (MARGARET)",
+   "title": "Phase I/II Study of the Selective RET Inhibitor TAS0953/HM06 in\r\nPatients with Advanced Solid Tumors with RET gene abnormalities",
+   "status": "",
+   "open": true,
+   "locations": [
+    "St Leonards (North Shore Health Hub) 2065"
+   ],
+   "ids": [
+    "NCT04683250"
+   ],
+   "disease": "Basket"
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/hrs-6209-205",
+   "name": "HRS-6209-205",
+   "title": "An Open-Label, Multi-Center Phase II Clinical Study Evaluating the Safety, Tolerability, Pharmacokinetics, and Preliminary Efficacy of HRS-6209 in Combination with Fulvestrant or Letrozole in Patients with HR-Positive/HER2-Negative Advanced Unresectable or Metastatic Breast Cancer",
+   "status": "",
+   "open": true,
+   "locations": [
+    "St Leonards (North Shore Health Hub) 2065"
+   ],
+   "ids": [
+    "NCT07358377"
+   ],
+   "disease": "Breast",
+   "study": "NCT07358377",
+   "sites": [
+    "GenesisCare St Leonards|Sydney|2068"
+   ]
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/ideate-pantumor02",
+   "name": "Ideate-Pantumor02",
+   "title": "A phase 2 pan tumour, open label study to evaluate the efficacy and safety of Ifinatamab Deruxtecan (I-DXD) in subjects with recurrent or metastatic solid tumours.",
+   "status": "Ongoing",
+   "open": true,
+   "locations": [
+    "St Leonards (North Shore Health Hub) 2065"
+   ],
+   "ids": [
+    "NCT06330064"
+   ],
+   "disease": "Basket - Metastic"
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/konquer-101-tbbo11818-101",
+   "name": "KONQUER-101 (TBBO11818-101)",
+   "title": "Site Selection: A Phase 1a\\1b Open-Label Study of BBO-11818 Monotherapy and in Combination with Standard of Care Agents in Subjects with Advanced KRAS Mutant Cancers",
+   "status": "",
+   "open": true,
+   "locations": [
+    "St Leonards (North Shore Health Hub) 2065"
+   ],
+   "ids": [
+    "NCT06917079"
+   ],
+   "disease": "Basket"
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/liger-crc1",
+   "name": "LiGeR-CRC1",
+   "title": "A Randomized, Open label, Phase 3 Trial of Petosemtamab in Combination With\r\nmFOLFOX6 or FOLFIRI versus Cetuximab in Combination With mFOLFOX6 or\r\nFOLFIRI as First-line Treatment in Participants with RAS and BRAF Wild-type,\r\nUnresectable or Metastatic, Left-sided Colorectal Cancer.",
+   "status": "",
+   "open": true,
+   "locations": [
+    "South Terrace (Medical Oncology & Haematology) 5000",
+    "Campbelltown 2560"
+   ],
+   "ids": [
+    "NCT07702032"
+   ],
+   "disease": "Colorectal"
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/loxo-fg3",
+   "name": "LOXO-FG3",
+   "title": "An Open-Label, Multicenter Study of LOXO-435 (LY3866288) in Advanced Solid Tumor Malignancies with FGFR3 Alterations.",
+   "status": "",
+   "open": true,
+   "locations": [
+    "St Leonards (North Shore Health Hub) 2065"
+   ],
+   "ids": [
+    "NCT05614739"
+   ],
+   "disease": "Solid tumours"
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/luteon-tlx250-302",
+   "name": "Luteon TLX250-302",
+   "title": "A Phase 3, Randomized, Multi-Center, Open-Label Study to Compare 177Lu-TLX250 (177Lu-DOTA-girentuximab) with the Investigator’s Choice of a Single Agent Therapy in Participants With Carbonic Anhydrase 9 (CAIX) Expressing,\r\nAdvanced Relapsed or Recurrent Clear Cell Renal Cell Carcinoma (ccRCC).\r\n",
+   "status": "",
+   "open": true,
+   "locations": [
+    "St John of God Hospital, Murdoch 6150"
+   ],
+   "ids": [
+    "NCT07197580"
+   ],
+   "disease": "Kidney"
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/mapkeeper301",
+   "name": "MAPKeeper301",
+   "title": "A Phase 3 Randomized, Open-Label Study of Atebimetinib in Combination with the Modified Gemcitabine and nab-Paclitaxel Regimen Versus the Standard Gemcitabine and nab-Paclitaxel Regimen for the Treatment of Patients with Metastatic Pancreatic Ductal Adenocarcinoma Cancer",
+   "status": "",
+   "open": true,
+   "locations": [
+    "Campbelltown 2560"
+   ],
+   "ids": [
+    "NCT07562152"
+   ],
+   "disease": "Pancreatic"
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/men2501-01",
+   "name": "MEN2501-01",
+   "title": "A Phase 1, First-in-Human Study of MEN2501, a KIF18A Inhibitor, in Participants with platinum-resistant Ovarian Cancer.",
+   "status": "Ongoing",
+   "open": true,
+   "locations": [
+    "Campbelltown 2560"
+   ],
+   "ids": [
+    "NCT07226427"
+   ],
+   "disease": "Ovarian"
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/mk-1084-007-kandlelit-007",
+   "name": "MK-1084-007 / KANDLELIT-007",
+   "title": "MK1084 in combination with Subcutaneous Pembrolizumab with berahyaluronidase alfa (MK3475A) versus Pembrolizumab in Combination With Pemetrexed/Platinum (Carboplatin or Cisplatin) Chemotherapy as First-line Treatment of Participants With KRAS G12C-Mutant, Advanced or Metastatic Nonsquamous NSCLC",
+   "status": "",
+   "open": true,
+   "locations": [
+    "Campbelltown 2560"
+   ],
+   "ids": [
+    "NCT07190248"
+   ],
+   "disease": "Non-small cell lung cancer (NSCLC)"
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/mountaintap-30",
+   "name": "MountainTAP-30",
+   "title": "A Randomized, Phase 2/3 Study Comparing BMS-986504 Combined with Gemcitabine and Nabpaclitaxel versus Gemcitabine and Nab-paclitaxel in Participants with Untreated Metastatic Pancreatic Ductal Adenocarcinoma (PDAC) Harboring Homozygous MTAP Deletion.",
+   "status": "",
+   "open": true,
+   "locations": [
+    "St Leonards (North Shore Health Hub) 2065"
+   ],
+   "ids": [
+    "NCT07076121"
+   ],
+   "disease": "Pancreatic"
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/mountaintap-9",
+   "name": "MountainTAP-9",
+   "title": "A Phase 2 Trial of BMS-986504 in Participants with Advanced and or Metastatic Non-Small Cell Lung Cancer with Homozygous MTAP Deletion After Progression on Prior Therapies.",
+   "status": "",
+   "open": true,
+   "locations": [
+    "Campbelltown 2560"
+   ],
+   "ids": [
+    "NCT06855771"
+   ],
+   "disease": "Non-small cell lung cancer (NSCLC)"
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/ms9140001_0002",
+   "name": "MS9140001_0002",
+   "title": "A randomized, open-label, 3-arm Phase III study of precemtabart tocentecan as single agent or in combination with bevacizumab compared to trifluridine/tipiracil plus bevacizumab in participants with previously treated metastatic colorectal cancer (PROCEADE-CRC-03).",
+   "status": "",
+   "open": true,
+   "locations": [
+    "St Leonards (North Shore Health Hub) 2065"
+   ],
+   "ids": [
+    "NCT07549412"
+   ],
+   "disease": "Colorectal"
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/nvl-330-01",
+   "name": "NVL-330-01",
+   "title": "A Phase 1a/1b Study of the Selective Tyrosine Kinase Inhibitor NVL-330 in Patients with Advanced or Metastatic HER2-altered NSCLC (HEROEX-1)",
+   "status": "Ongoing",
+   "open": true,
+   "locations": [
+    "St Leonards (North Shore Health Hub) 2065"
+   ],
+   "ids": [
+    "NCT06521554"
+   ],
+   "disease": "Non-small cell lung cancer (NSCLC)"
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/oceanic",
+   "name": "OCEANiC",
+   "title": "A study on the effect of Osimertinib, with or without Adjuvant Chemotherapy, Guided by Tumour Next Generation Sequencing (NGS) Co-mutation Status and circulating tumour DNA (ctDNA) Detection on disease-free survival in Patients with Stage IIA-IIIA epidermal growth factor receptor (EGFR)-Mutant Non-Small Cell Lung Cancer Following Complete Surgical Resection",
+   "status": "",
+   "open": true,
+   "locations": [],
+   "ids": [
+    "ACTRN12623000552684"
+   ],
+   "disease": "Lung cancer"
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/origami-5",
+   "name": "OrigAMI-5",
+   "title": "A Phase 3 Open-Label Study of Amivantamab in Addition to Carboplatin and Pembrolizumab, In Comparison with Standard of Care Platinum/Pembrolizumab/5-FU, in Participants with Recurrent/Metastatic Head and Neck Squamous Cell Carcinoma.",
+   "status": "",
+   "open": true,
+   "locations": [
+    "St Leonards (North Shore Health Hub) 2065"
+   ],
+   "ids": [
+    "NCT07276399"
+   ],
+   "disease": "Head and neck"
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/pantumor-01",
+   "name": "PANTUMOR-1",
+   "title": "A Phase II, multicenter, multi-cohort, open-label trial to evaluate the efficacy and safety of oral zongertinib (BI 1810631) for the treatment of selected HER2-mutated or overexpressed/amplified solid tumors",
+   "status": "",
+   "open": true,
+   "locations": [
+    "St Leonards (North Shore Health Hub) 2065"
+   ],
+   "ids": [
+    "NCT06581432"
+   ],
+   "disease": "Basket"
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/prime-2",
+   "name": "PRIME",
+   "title": "Assessing the feasibility of real-time kilovoltage intrafraction monitoring and manual gating for prostate radiotherapy in men with prostate adenocarcinoma.",
+   "status": "",
+   "open": true,
+   "locations": [
+    "Campbelltown 2560"
+   ],
+   "ids": [
+    "ACTRN12625001244493"
+   ],
+   "disease": "Prostate"
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/prospect-oa",
+   "name": "PROSPECT-OA",
+   "title": "A Prospective Registry Evaluating Radiotherapy for Pain Relief in Symptomatic Osteoarthritis",
+   "status": "Ongoing",
+   "open": true,
+   "locations": [
+    "Buderim (Sunshine Coast) 4556",
+    "Hurstville (Waratah Private Hospital) 2220",
+    "Newcastle (Lake Macquarie Private Hospital) 2290",
+    "Ringwood Private Hospital 3135",
+    "South Terrace (Radiation Oncology) 5000",
+    "St John of God Hospital, Murdoch 6150"
+   ],
+   "ids": [
+    "ACTRN12626000053325"
+   ],
+   "disease": "Osteoarthritis"
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/prostact-global-203",
+   "name": "ProstACT-Global-203",
+   "title": "A Multinational, Multicenter, Prospective, Randomized, Controlled, Open-Label, Phase 3 Study of Lutetium (177 Lu) rosopatamab tetraxetan in Combination with Standard of Care Versus Standard of Care Alone in Patients with PSMA Positive Metastatic Castration-Resistant Prostate Cancer Previously after Androgen Receptor Pathway Inhibitor Treatment",
+   "status": "",
+   "open": true,
+   "locations": [
+    "Maitland (Hunter Valley) 2323",
+    "Cabrini Hospital, Malvern 3144",
+    "St John of God Hospital, Murdoch 6150",
+    "North Adelaide (Calvary North Adelaide Hospital) 5006",
+    "Tugun (John Flynn Private Hospital) 4224"
+   ],
+   "ids": [
+    "NCT06520345"
+   ],
+   "disease": "Prostate cancer"
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/rad202",
+   "name": "RAD202",
+   "title": "Phase 0/1 Study of the Safety and Tolerability of 177Lu-RAD202, a Lutetium-177 Radiolabeled Single Domain Antibody Against Human Epidermal Growth Factor Receptor 2 in Solid Tumors.",
+   "status": "Ongoing",
+   "open": true,
+   "locations": [
+    "St John of God Hospital, Murdoch 6150"
+   ],
+   "ids": [
+    "NCT06824155"
+   ],
+   "disease": "Breast"
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/rad204",
+   "name": "RAD204",
+   "title": "Phase 0/1 Study of the Safety and Tolerability of 177Lu-RAD204, a Lutetium -177 Radiolabelled Single Domain Antibody Against Programmed Cell Death-Ligand 1 in Patients with Metastatic Solid Tumours.",
+   "status": "Ongoing",
+   "open": true,
+   "locations": [
+    "St John of God Hospital, Murdoch 6150"
+   ],
+   "ids": [
+    "NCT06305962"
+   ],
+   "disease": "Lung",
+   "study": "NCT06305962",
+   "sites": [
+    "GenesisCare Murdoch|Murdoch|6150"
+   ]
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/rag-01-01",
+   "name": "Rag-01-01",
+   "title": "A phase I, single-arm, open label, multicenter, first-in-human trail to evaluate the safety, tolerability, pharmacokinetics, pharmacodynamics and preliminary efficacy of RAG-01 in patients with non-muscle invasive bladder cancer (NMIBC) who have failed Bacillus Calmette Guerin (BCG) therapy. \r\n",
+   "status": "",
+   "open": true,
+   "locations": [
+    "St Leonards (North Shore Health Hub) 2065"
+   ],
+   "ids": [
+    "NCT06351904"
+   ],
+   "disease": "Bladder cancer"
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/rainfol-03-gct1184-03",
+   "name": "RAINFOL-03 (GCT1184-03",
+   "title": "An Open-Label, Multi-Center Phase II Clinical Study Evaluating the Safety, Tolerability, Pharmacokinetics, and Preliminary Efficacy of HRS-6209 in Combination with Fulvestrant or Letrozole in Patients with HR-Positive/HER2-Negative Advanced Unresectable or Metastatic Breast Cancer",
+   "status": "",
+   "open": true,
+   "locations": [
+    "Campbelltown 2560"
+   ],
+   "ids": [
+    "NCT07166094"
+   ],
+   "disease": "Endometrial"
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/rainfol-05-GCT1184-05",
+   "name": "RAINFOL-05 (GCT1184-05)",
+   "title": "A Phase 2, Open-label, Multicohort Study of Rinatabart Sesutecan (Rina-S) in Participants with Non-Small Cell Lung Cancer",
+   "status": "",
+   "open": true,
+   "locations": [
+    "St Leonards (North Shore Health Hub) 2065",
+    "South Terrace (Radiation Oncology) 5000"
+   ],
+   "ids": [
+    "NCT07288177"
+   ],
+   "disease": "Non-small cell lung cancer (NSCLC)"
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/rainfol-09-gct1184-09",
+   "name": "RAINFOL-09 (GCT1184-09)",
+   "title": "A Phase 2, Multicohort, Open-Label Study of Rina-S in Participants with Advanced Gastrointestinal (GI) Cancers.\r\n ",
+   "status": "",
+   "open": true,
+   "locations": [
+    "St Leonards (North Shore Health Hub) 2065"
+   ],
+   "ids": [
+    "NCT07539311"
+   ],
+   "disease": "Colorectal"
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/rapid-2",
+   "name": "RAPID-2",
+   "title": "A randomized trial of five-fraction partial breast irradiation.",
+   "status": "Ongoing",
+   "open": true,
+   "locations": [
+    "Bundaberg 4670",
+    "Fiona Stanley Hospital (Murdoch) 6150",
+    "Hurstville (Waratah Private Hospital) 2220",
+    "South Terrace (Radiation Oncology) 5000",
+    "Tugun (John Flynn Private Hospital) 4224"
+   ],
+   "ids": [
+    "NCT05417516"
+   ],
+   "disease": "Breast",
+   "study": "NCT05417516",
+   "sites": [
+    "GenesisCare Hurstville|Hurstville|2220",
+    "GenesisCare Bundaberg|Bundaberg|4670",
+    "GenesisCare Tugun|Tugun|4224",
+    "GenesisCare St Andrew's|Adelaide|5000",
+    "GenesisCare Fiona Stanley Hospital|Murdoch|6150"
+   ]
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/rasolute-304-rmc-6236-304",
+   "name": "RASOLUTE-304 (RMC-6236-304)",
+   "title": "A Phase 3 Multicenter, Open-label, Randomized, 2-Arm Study of Adjuvant Daraxonrasib versus Observation Following Curative Intent Therapy in Patients with Resected Pancreatic Ductal Adenocarcinoma (PDAC)",
+   "status": "",
+   "open": true,
+   "locations": [
+    "North Adelaide (Calvary North Adelaide Hospital) 5006"
+   ],
+   "ids": [
+    "NCT07252232"
+   ],
+   "disease": "Gastrointestinal (GI)"
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/rasolute-309",
+   "name": "RASolute 309",
+   "title": "A Phase 3, Randomized, Open-Label Study of Zoldonrasib (RMC-9805) Plus Daraxonrasib (RMC-6236) Versus Gemcitabine and Nab-Paclitaxel as First-Line Treatment in Patients with Metastatic KRAS G12D-Mutated Pancreatic Adenocarcinoma (RASolute 309)",
+   "status": "",
+   "open": true,
+   "locations": [
+    "St Leonards (North Shore Health Hub) 2065"
+   ],
+   "ids": [
+    "NCT07805954"
+   ],
+   "disease": "Gastrointestinal (GI)"
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/rejoice-ovarian-01",
+   "name": "REJOICE-Ovarian01",
+   "title": "A Phase 2/3, Multicenter, Randomized Study of Raludotatug Deruxtecan (R-DXd), a CDH6-directed Antibody-drug Conjugate, in Subjects with Platinum-resistant, High-grade Ovarian, Primary Peritoneal, or Fallopian Tube Cancers",
+   "status": "",
+   "open": true,
+   "locations": [
+    "St Leonards (North Shore Health Hub) 2065",
+    "South Terrace (Radiation Oncology) 5000"
+   ],
+   "ids": [
+    "NCT04879329"
+   ],
+   "disease": "Ovarian cancer"
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/rezilient-4",
+   "name": "REZILIENT 4",
+   "title": "Phase 3 Study of Zipalertinib plus adjuvant chemotherapy in Stage IB-IIIA NSCLC Patients with Uncommon EGFR Mutations Following Complete Tumor Resection (REZILIENT4).",
+   "status": "",
+   "open": true,
+   "locations": [
+    "St Leonards (North Shore Health Hub) 2065"
+   ],
+   "ids": [
+    "NCT07128199"
+   ],
+   "disease": "Non-small cell lung cancer (NSCLC)"
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/REZILIENT2",
+   "name": "REZILIENT2",
+   "title": "The purpose of this study is to evaluate the safety and efficacy of zipalertinib in patients with locally advanced or metastatic NSCLC harboring EGFR ex20ins mutations and other mutations",
+   "status": "",
+   "open": true,
+   "locations": [],
+   "ids": [
+    "NCT05967689"
+   ],
+   "disease": "Lung Cancer"
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/ryz211-001",
+   "name": "RYZ211-001",
+   "title": "A Phase 0 Imaging Study to Assess the Feasibility, Biodistribution, and Dosimetry of a Trophoblast Cell Surface Antigen 2 (TROP2) Binder in Metastatic Urothelial Cancer (UC), Hormone Receptor–Positive (HR+) and Human Epidermal Growth Factor Receptor 2–Negative (HER2–) Breast Cancer, Triple-Negative Breast Cancer (TNBC), and Non-Small-Cell Lung Cancer (NSCLC).",
+   "status": "Ongoing",
+   "open": true,
+   "locations": [
+    "St Leonards (North Shore Health Hub) 2065"
+   ],
+   "ids": [
+    "NCT07671092"
+   ],
+   "disease": "Basket",
+   "study": "NCT07671092",
+   "sites": []
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/ryz512-001",
+   "name": "RYZ512-001",
+   "title": "A Phase 0 Imaging Study to Assess the Feasibility, Biodistribution, and Dosimetry of a Carbonic Anhydrase IX (CAIX) Binder in Subjects with Metastatic Clear Cell Renal Cell Cancer (RCC).",
+   "status": "",
+   "open": true,
+   "locations": [
+    "St Leonards (North Shore Health Hub) 2065",
+    "St John of God Hospital, Murdoch 6150"
+   ],
+   "ids": [
+    "NCT07671417"
+   ],
+   "disease": "Kidney"
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/trevi",
+   "name": "TREVI",
+   "title": "A Randomised, Open-Label, Phase 3 Study of AZD5335 vs. Mirvetuximab Soravtansine in FRα-High and AZD5335 vs. Investigator’s Choice Chemotherapy in FRα-Low Expressing High-Grade Platinum-Resistant Epithelial Ovarian Cancer Patients (TREVI)",
+   "status": "",
+   "open": true,
+   "locations": [
+    "St Leonards (North Shore Health Hub) 2065",
+    "Campbelltown 2560"
+   ],
+   "ids": [
+    "NCT07218809"
+   ],
+   "disease": "Ovarian"
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/tulmistar-01",
+   "name": "Luteon TulmiSTAR-01",
+   "title": "A two-part, Phase 1 dose escalation and expansion followed by a randomized, open-label multicenter, Phase 2 study to assess the safety and efficacy of the combination of tulmimetostat (DZR123) and JSB462 (luxdegalutamide) vs standard of care in patients with progressive metastatic castrate resistant prostate cancer.",
+   "status": "",
+   "open": true,
+   "locations": [
+    "St Leonards (North Shore Health Hub) 2065"
+   ],
+   "ids": [
+    "NCT07206056"
+   ],
+   "disease": "Prostate"
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/tut-cip-002",
+   "name": "TUT-CIP-002",
+   "title": "A Pivotal, Multicenter, Open-label, Randomized Controlled Trial to Evaluate the Effectiveness and Safety of Tutelix™, a Thermoresponsive Hydrogel Spacer for Prostate Radiotherapy.\r\n ",
+   "status": "",
+   "open": true,
+   "locations": [
+    "Ringwood Private Hospital 3135"
+   ],
+   "ids": [
+    "ACTRN12626001131347"
+   ],
+   "disease": "Prostate"
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/ultras",
+   "name": "ULTRAS",
+   "title": "Ultra-high dose radiation for liver metastasis using MR-guided treatment with Stereotactic Ablative Single-fraction (ULTRAS): phase III randomized controlled trial.",
+   "status": "Ongoing",
+   "open": true,
+   "locations": [
+    "Darlinghurst, Centre for Advanced Radiation Oncology 2010",
+    "St John of God Hospital, Murdoch 6150"
+   ],
+   "ids": [
+    "NCT06362395"
+   ],
+   "disease": "Basket (solid tumours)"
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/vbc108-01-01",
+   "name": "VBC108-01-01",
+   "title": "Phase 1/2a open-label clinical trial evaluating VBC108, a CLDN18.2 and CDH17-directed bi-specific antibody drug conjugate, in participants with advanced malignant gastrointestinal tumors.",
+   "status": "",
+   "open": true,
+   "locations": [
+    "St Leonards (North Shore Health Hub) 2065"
+   ],
+   "ids": [
+    "NCT07700160"
+   ],
+   "disease": "Gastric"
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/viktoria-2",
+   "name": "VIKTORIA-2",
+   "title": "VIKTORIA-2 is a Phase 3 clinical trial for people who have HR-positive/HER2-negative (HR+/HER2−) Stage 3 or 4 breast cancer, evaluating gedatolisib.",
+   "status": "Ongoing",
+   "open": true,
+   "locations": [
+    "South Terrace (Medical Oncology & Haematology) 5000"
+   ],
+   "ids": [
+    "NCT06757634"
+   ],
+   "disease": "Breast",
+   "study": "NCT06757634",
+   "sites": [
+    "GenesisCare - St Andrews|Adelaide|5000"
+   ]
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/wombat",
+   "name": "WOMBAT",
+   "title": "Working Out M0 Bipolar Androgen Therapy (WOMBAT) - ANZUP 2201 ",
+   "status": "",
+   "open": true,
+   "locations": [
+    "St Leonards (North Shore Health Hub) 2065"
+   ],
+   "ids": [
+    "ACTRN12624000582550"
+   ],
+   "disease": "Prostate Cancer"
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/xl092-311",
+   "name": "XL092-311",
+   "title": "A phase 2/3, multicentre, randomized open-label study of zanzalintinib VS everolimus in participants with previously treated, unresectable, locally advanced or metastatic neuroendocrine tumours.",
+   "status": "",
+   "open": true,
+   "locations": [
+    "St Leonards (North Shore Health Hub) 2065"
+   ],
+   "ids": [
+    "NCT06943755"
+   ],
+   "disease": "NETS"
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/yf-n01-002",
+   "name": "YF-N01-002",
+   "title": "A Phase I/II Clinical Study Evaluating the Safety, Tolerability, and Efficacy of N-3C01 as Monotherapy and in Combination with PD-(L)1 Monoclonal Antibody in Patients with Advanced Malignant Solid Tumors.",
+   "status": "",
+   "open": true,
+   "locations": [
+    "St Leonards (North Shore Health Hub) 2065"
+   ],
+   "ids": [
+    "NCT07639450"
+   ],
+   "disease": "Basket"
+  },
+  {
+   "group": "GenesisCare",
+   "url": "https://www.genesiscare.com/au/clinical-trials/listings/zolar",
+   "name": "ZOLAR",
+   "title": "An open-label, Phase 1 study to assess safety, tolerability, dosimetry, pharmacokinetics and imaging properties of 89Zr-olaratumab (89ZrTLX300-CDx) in participants with PDGFR alpha positive solid tumours and soft tissue sarcoma",
+   "status": "",
+   "open": true,
+   "locations": [
+    "St John of God Hospital, Murdoch 6150"
+   ],
+   "ids": [
+    "NCT06537596"
+   ],
+   "disease": "Basket"
+  }
+ ]
+}

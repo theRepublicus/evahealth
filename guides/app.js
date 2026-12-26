@@ -1,5 +1,5 @@
 const publishedIds=["NCT06966700","NCT04802759","NCT05417516","NCT06757634","NCT07861932","NCT05866458","NCT07545122","NCT07085767","NCT06618287","NCT07671092","NCT05563220","NCT06790693","NCT04895709","NCT06982521","NCT03424005","NCT04889924","NCT06445738","NCT06172478","NCT06465069","NCT06841354","NCT05123482","NCT07413939","NCT06380751","NCT05696626","NCT07801508","NCT06103864","NCT06084481","NCT06435429","NCT06726148","NCT05872295","NCT06120283","NCT07222267","NCT07661641","NCT07623369","NCT07174336","NCT07368998","NCT05633654","NCT07115043","NCT06393374","NCT07524855","NCT07608848","NCT06401304","NCT06533332","NCT04585750","NCT06784193","NCT07072728","NCT07527819","NCT07341737","NCT06305962","NCT04606446","NCT07100106","NCT07492641","NCT07060807","NCT06756932","NCT07358377","NCT07062965","NCT05706129","NCT07660055","NCT06910657","NCT05592938","NCT05867251","NCT07339176","NCT05216432","NCT06400472","NCT06926075","NCT06242470","NCT07173751","NCT07369505","NCT06827236","NCT05072314","NCT05184790","NCT05735080","NCT04947189","NCT06926920"];
-const fetchNotes=()=>retrieve('./../../study-notes.json?v=b53bdba591bb92ad')
+const fetchNotes=()=>retrieve('./../../study-notes.json?v=0c8bb518e389afb4')
 const apiURL='https://clinicaltrials.gov/api/v2/studies?query.cond=Breast%20Cancer&query.locn=Australia&filter.overallStatus=RECRUITING&pageSize=100&countTotal=true&fields=NCTId,OrgStudyId,SecondaryId,BriefTitle,Condition,OverallStatus,LastUpdatePostDate,LocationFacility,LocationCity,LocationState,LocationZip,LocationCountry,LocationStatus,StudyType,Phase,DesignPrimaryPurpose,MinimumAge,MaximumAge,Sex,EligibilityCriteria,BriefSummary,LeadSponsorName,StartDate,StartDateType'
 const regions={'New South Wales':'NSW',Queensland:'QLD',Victoria:'VIC',Tasmania:'TAS','South Australia':'SA','Western Australia':'WA','Australian Capital Territory':'ACT','Northern Territory':'NT'}
 function region(l){
@@ -170,12 +170,15 @@ function applySiteSources(s){
 // One status box per site. It always says whether the site has verified the study.
 function siteStatus(s,l){
  const r=l.review,check=siteCheck(s,l),listing=check&&!r.confirmed&&l.local?.participation
+ // The hospital group's own page for this study, when it names this hospital.
+ const source=hospitalPages[s.id]?.find(p=>p[2].includes([l.name,l.city,l.zip].join('|')))?.[1]||l.local?.url
+ const sourceName=/iconcancercentre/.test(source)?'Icon listing':/genesiscare/.test(source)?'GenesisCare listing':'Site source'
  const extra=unnamedSite(l)?'Hospital name unconfirmed':/^Source checked/.test(r.note)?r.note:''
  const line=check?`${seal(true)}<span><span>Verified with the site</span> · <time>${checkDate(check)}</time></span>`
   :r.available?`<span><span>Not yet verified with the site</span>${extra?' · <span>'+esc(extra)+'</span>':''}</span>`
   :`<span>${esc(r.note)}</span>`
  return `<div class="siteStatus${check?' verified':r.available?'':' unavailable'}">${listing?'':`<strong>${esc(r.label)}</strong>`}<div class="siteCheck">${line}</div>
- ${l.local?.url?`<a href="${esc(l.local.url)}" target="_blank" rel="noopener noreferrer">${listing?'Icon listing':'Site source'} ↗</a>`:''}</div>`
+ ${source?`<a href="${esc(source)}" target="_blank" rel="noopener noreferrer"><span>${sourceName}</span> ↗</a>`:''}</div>`
 }
 function unnamedSite(l){
  return !l.local&&(!l.name.trim()||/^(?:research facility|research site|study site|clinical trial site|.+ (?:investigative|recruiting|trial) site)$/i.test(l.name.trim()))

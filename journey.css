@@ -354,6 +354,13 @@ body .patientOverview li+li{margin-top:7px}
 body .patientOverview li::marker{color:var(--accent)}
 body .navigator .patientOverview .criteriaNote,body .patientOverview .recordMeta{font-size:14px;line-height:1.55;color:var(--muted);margin-top:16px}
 body .patientOverview #takePart{margin-top:14px}
+body .patientOverview .guideFacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px 20px;margin:18px 0 0;padding:14px 0;border:solid var(--edge);border-width:1px 0}
+body .patientOverview .guideFacts dt{font-size:14px;color:var(--muted)}
+body .patientOverview .guideFacts dd{margin:2px 0 0;font-size:16px;line-height:1.4;font-weight:600}
+body .patientOverview .guideFacts small{display:block;font-size:14px;font-weight:400}
+body .patientOverview .officialListings{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:0 22px}
+body .patientOverview .officialListings li+li{margin-top:0}
+body .patientOverview .officialListings a{display:inline-block;padding:10px 0;font-size:15px;font-weight:600}
 body .patientOverview .allCriteria{display:inline-block;padding:10px 0;font-size:15px;font-weight:600}
 body .patientOverview #check:not(:empty){margin-top:12px;padding-top:8px;border-top:1px solid var(--edge)}
 body .patientOverview #check h3{margin-top:10px}

@@ -12,4 +12,8 @@ load(async url=>JSON.parse(execFileSync('curl',['--retry','2','--max-time','45',
  console.log('Review before publishing',studies.filter(s=>![reviews[s.id]?.date,reviews[s.id]?.previousDate].includes(s.updated)).map(s=>s.id))
  fs.writeFileSync('au.next',JSON.stringify({asOf,source:'ClinicalTrials.gov',studies}))
  fs.renameSync('au.next','au.json')
-})
+ const guides=JSON.parse(fs.readFileSync('study-guides.json'))
+ console.log('Study guides to write or recheck',studies.filter(s=>guides[s.id]?.date!==s.updated).map(s=>s.id))
+ // Every registry scan also reads the hospital groups' own trial pages.
+ return require('./hospital-sources.cjs').check()
+}).then(r=>{if(r.failed.length)process.exitCode=1})

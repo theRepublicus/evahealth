@@ -5028,5 +5028,145 @@
   "继续回答",
   "繼續回答",
   "Responder el resto"
+ ],
+ "Targeted treatment for advanced breast cancer with an inherited gene change": [
+  "携带遗传性基因变异的晚期乳腺癌靶向治疗",
+  "攜帶遺傳性基因變異的晚期乳癌靶向治療",
+  "Terapia dirigida para cáncer de mama avanzado con una alteración genética hereditaria"
+ ],
+ "New drug combination for advanced breast cancer with a PIK3CA change": [
+  "PIK3CA 变异晚期乳腺癌的新药组合",
+  "PIK3CA 變異晚期乳癌的新藥組合",
+  "Nueva combinación para cáncer de mama avanzado con alteración de PIK3CA"
+ ],
+ "New medicine for advanced hormone-sensitive breast cancer": [
+  "激素敏感型晚期乳腺癌新药",
+  "激素敏感型晚期乳癌新藥",
+  "Nuevo fármaco para cáncer de mama avanzado hormonosensible"
+ ],
+ "Hormone treatment for advanced breast cancer with an ESR1 change": [
+  "ESR1 变异晚期乳腺癌的内分泌治疗",
+  "ESR1 變異晚期乳癌的內分泌治療",
+  "Hormonoterapia para cáncer de mama avanzado con alteración de ESR1"
+ ],
+ "Preventing lasting pain after breast surgery": [
+  "预防乳腺手术后的长期疼痛",
+  "預防乳腺手術後的長期疼痛",
+  "Prevenir el dolor persistente tras la cirugía mamaria"
+ ],
+ "Skipping radiation after a lumpectomy": [
+  "肿块切除术后免除放疗",
+  "腫塊切除術後免除放療",
+  "Omitir la radioterapia tras una tumorectomía"
+ ],
+ "What happens if you join": [
+  "参加后会发生什么",
+  "參加後會發生什麼",
+  "Qué ocurre si participa"
+ ],
+ "At a glance": [
+  "概览",
+  "概覽",
+  "De un vistazo"
+ ],
+ "GenesisCare listing": [
+  "GenesisCare 试验页面",
+  "GenesisCare 試驗頁面",
+  "Ficha de GenesisCare"
+ ],
+ "Official listings": [
+  "官方试验页面",
+  "官方試驗頁面",
+  "Fichas oficiales"
+ ],
+ "People planned": [
+  "计划人数",
+  "計劃人數",
+  "Participantes previstos"
+ ],
+ "Length": [
+  "时长",
+  "時長",
+  "Duración"
+ ],
+ "Treatment group": [
+  "治疗分组",
+  "治療分組",
+  "Grupo de tratamiento"
+ ],
+ "Decided by chance": [
+  "随机分组",
+  "隨機分組",
+  "Asignado al azar"
+ ],
+ "Not decided by chance": [
+  "非随机分组",
+  "非隨機分組",
+  "No se asigna al azar"
+ ],
+ "Ask how groups are decided": [
+  "请询问如何分组",
+  "請詢問如何分組",
+  "Pregunte cómo se asignan los grupos"
+ ],
+ "Some people receive a placebo": [
+  "部分参与者接受安慰剂",
+  "部分參與者接受安慰劑",
+  "Algunas personas reciben placebo"
+ ],
+ "No placebo": [
+  "无安慰剂",
+  "無安慰劑",
+  "Sin placebo"
+ ],
+ "Loading the study summary": [
+  "正在加载研究概要",
+  "正在載入研究概要",
+  "Cargando el resumen del estudio"
+ ],
+ "The registry changed this record after we wrote this summary. Check the official listing for new details.": [
+  "我们撰写本概要后，注册记录有更新。请查看官方页面了解最新信息。",
+  "我們撰寫本概要後，註冊記錄有更新。請查看官方頁面了解最新資訊。",
+  "El registro cambió después de que escribiéramos este resumen. Consulte la ficha oficial."
+ ],
+ "Tests safety and doses": [
+  "测试安全性和剂量",
+  "測試安全性和劑量",
+  "Evalúa la seguridad y las dosis"
+ ],
+ "Tests doses and early results": [
+  "测试剂量和早期效果",
+  "測試劑量和早期效果",
+  "Evalúa las dosis y los primeros resultados"
+ ],
+ "Checks if the treatment works": [
+  "检验治疗是否有效",
+  "檢驗治療是否有效",
+  "Comprueba si el tratamiento funciona"
+ ],
+ "Compares with current treatment": [
+  "与现有治疗比较",
+  "與現有治療比較",
+  "Se compara con el tratamiento actual"
+ ],
+ "Study phase": [
+  "试验阶段",
+  "試驗階段",
+  "Fase del estudio"
+ ],
+ "ClinicalTrials.gov record": [
+  "ClinicalTrials.gov 记录",
+  "ClinicalTrials.gov 記錄",
+  "Registro de ClinicalTrials.gov"
+ ],
+ "ANZCTR record": [
+  "ANZCTR 记录",
+  "ANZCTR 記錄",
+  "Registro de ANZCTR"
+ ],
+ "Icon listing": [
+  "Icon 试验页面",
+  "Icon 試驗頁面",
+  "Ficha de Icon"
  ]
 }

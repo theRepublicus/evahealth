@@ -45,7 +45,13 @@ for nct,record in json.loads(read('access.json')).items():
     for site in record['satellites']:
         assert site['primary'] and site['name'] and site['source'].startswith('https://')
         assert re.fullmatch(r'\d{4}',site['postcode'])
-bundle=read('freshness.js')+'\n;const eligibilityBriefs='+json.dumps(json.loads(read('eligibility-briefs.json')),ensure_ascii=False,separators=(',',':'))+';\n'+read('forum-counts.js')+';\nwindow.evaAccess='+read('access.json')+';window.evaSnapshot='+data+';\n'+'\n;\n'.join(read(name) for name in scripts)
+def hospital_pages():
+    # Studies with their own page on a hospital group's website, and the hospitals that page names.
+    pages={}
+    for row in json.loads(read('hospital-sources.json'))['listings']:
+        if row.get('study') and row['open']:pages.setdefault(row['study'],[]).append([row['group'],row['url'],row.get('sites',[])])
+    return pages
+bundle=read('freshness.js')+'\n;const hospitalPages='+json.dumps(hospital_pages(),ensure_ascii=False,separators=(',',':'))+';\n'+read('forum-counts.js')+';\nwindow.evaAccess='+read('access.json')+';window.evaSnapshot='+data+';\n'+'\n;\n'.join(read(name) for name in scripts)
 # Strip comments and formatting while preserving global names used by inline handlers.
 bundle=subprocess.run(['node','node_modules/terser/bin/terser','--mangle','--comments','/^!/'],input=bundle,text=True,capture_output=True,check=True).stdout
 version=hashlib.sha256(bundle.encode()).hexdigest()[:16]

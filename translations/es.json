@@ -1,17 +1,17 @@
 {
   "NCT06966700": {
-    "source": "3c3c5d64afa914ab43b50693e5eb132932189dc2f8fe9fe10770fd12b6c3c792",
+    "source": "25d250bfa4232d97f6c1ee309d20c08ed4d42e0c9160b8e9da03fbfd1de4cdd1",
     "es": [
       "Se estudia el tratamiento dirigido sacituzumab tirumotecán junto con inmunoterapia.",
-      "Cáncer de mama temprano con alto riesgo de recaída, incluidos ciertos tumores triple negativos.",
+      "Cáncer de mama temprano de alto riesgo, triple negativo o HER2 negativo con receptores hormonales bajos (1 % a 10 %).",
       "Metástasis en órganos distantes o afectación extensa de los ganglios (cN3)."
     ]
   },
   "NCT04802759": {
-    "source": "98d8b4e9235ee3c027b19388e630f19299a5643f84193c476de250e88222d162",
+    "source": "e4d8134a8684c306d73e035131d6fcf19484394327b506cb4612b127b2adb877",
     "es": [
       "Se comparan varias combinaciones de medicamentos para el cáncer de mama.",
-      "Cáncer de mama que cumpla los requisitos de alguno de los grupos.",
+      "Cáncer de mama con RE positivos con metástasis o que no se puede extirpar. Los grupos abiertos exigen ciertas alteraciones genéticas.",
       "En algunos grupos, uso previo de los fármacos del estudio o tratamiento experimental reciente. Importan el grupo y las fechas."
     ]
   },
@@ -24,26 +24,26 @@
     ]
   },
   "NCT06757634": {
-    "source": "150b418ce3f1ccc3e2b85e902d7276aab1506c294bfb2b81d0d171e0f30889ec",
+    "source": "9576b441427ab9c587d957341dd872d838c81a0f8f115aa5e8dc72ecf9a315a8",
     "es": [
       "Se estudia una combinación inicial de tres medicamentos que incluye gedatolisib.",
-      "Cáncer de mama avanzado sensible a las hormonas y HER2 negativo.",
+      "Cáncer de mama avanzado con receptores hormonales positivos y HER2 negativo, sea o no resistente al tratamiento hormonal.",
       "Otro cáncer activo, salvo cáncer de piel no melanoma tratado adecuadamente."
     ]
   },
   "NCT07861932": {
-    "source": "66a5669fc92eb4f0e172b585b01107d813d4a6703c678dd122a82a7c86953b22",
+    "source": "de29100b36324e557d7116dbd3fe4f0faadfbcc2aeef69bc273330f372aaba12",
     "es": [
       "Se prueba K-1728 por primera vez en personas.",
-      "Cáncer avanzado, incluido el de mama, con una alteración específica en PIK3CA.",
+      "Tumores sólidos avanzados con una alteración en PIK3CA. Pregunte si su tipo de cáncer de mama puede participar.",
       "Enfermedad activa o sin tratar en el cerebro o la médula espinal, o cardiopatía importante o sin controlar."
     ]
   },
   "NCT05866458": {
-    "source": "7758ca8964bca9b784b1c554c6e036dd6425482533e30169e7319f90fe1f96d0",
+    "source": "dea7dee697637a55e047202243f40acd727247c6e6c041b306186cf1ccd31d12",
     "es": [
       "Se investiga si algunas mujeres pueden prescindir de la radioterapia sin riesgo tras extirpar un bulto de la mama.",
-      "Mujeres que se someten a esa cirugía sin signos de cáncer en los ganglios cercanos.",
+      "Mujeres a quienes se extirpa un bulto tras la quimioterapia, sin cáncer invasivo restante ni ganglios afectados.",
       "Cáncer de mama inflamatorio o que invade la piel o la pared torácica."
     ]
   },
@@ -64,10 +64,10 @@
     ]
   },
   "NCT06618287": {
-    "source": "64a4730139745d122c2626feba37f9b1b4c5082044670872db1e180b84354b60",
+    "source": "e80f35761244b9ff34d9a0f3499548d29bbdc2a243ad466c3a5e54f0c2a38f51",
     "es": [
       "Se estudia el medicamento experimental BMS-986507 en distintos grupos de tratamiento.",
-      "Varios cánceres avanzados, con un grupo para cáncer de mama triple negativo.",
+      "Ciertos cánceres de pulmón avanzados y cáncer de mama triple negativo.",
       "Antecedentes de infecciones graves recurrentes o enfermedad cardíaca grave."
     ]
   },
@@ -96,10 +96,10 @@
     ]
   },
   "NCT04895709": {
-    "source": "3df728205fbe792ffcec9e0123daf96effcb14a9df4c1aa88d125d93432f3cf3",
+    "source": "0735fe280afb7cbbc8e19d826c136f55705b2ec0694c0abecd4e37bf45d525be",
     "es": [
       "Se prueban dosis de BMS-986340 solo o con otros tratamientos.",
-      "Tumores sólidos avanzados, incluido el cáncer de mama triple negativo.",
+      "Ciertos tumores sólidos avanzados. El registro menciona el cáncer de mama triple negativo.",
       "Embarazo, lactancia o metástasis sin tratar en el cerebro o la médula espinal."
     ]
   },
@@ -112,18 +112,18 @@
     ]
   },
   "NCT03424005": {
-    "source": "c1a0cc839a33e888d56d4cd347bfd5e4b3a9684e2fe2e980ea46b18cb74a5a8e",
+    "source": "3606f20a4ae1266762a0d26d3b601d7ee10b56165bc8ea1302593c97701716bb",
     "es": [
       "Se comparan combinaciones de medicamentos y sus efectos sobre el crecimiento del tumor y los efectos secundarios.",
-      "Cáncer de mama con metástasis o que no se puede extirpar.",
+      "Cáncer de mama HR positivo y HER2 negativo con metástasis o que no se puede extirpar. Los grupos para otros tipos están cerrados.",
       "La primera etapa del ensayo excluye ciertas inmunoterapias previas, incluidos los inhibidores de puntos de control inmunitario."
     ]
   },
   "NCT04889924": {
-    "source": "1275b223890678393cb460bd7a822a5c086f054e7ecb80018e85d5ac076f2caa",
+    "source": "f8ead243d708bc9250d31333f7ce013cbd0c44fb0bb0975b56a1d90d5e0c89aa",
     "es": [
       "Se compara la radioterapia con la cirugía para tratar los ganglios de la axila.",
-      "Cáncer que persiste en pocos ganglios axilares tras la quimioterapia.",
+      "Poca cantidad de cáncer en los ganglios de la axila tras quimioterapia o tratamiento hormonal.",
       "Cirugía por cáncer en la misma mama en los últimos 10 años."
     ]
   },
@@ -184,18 +184,18 @@
     ]
   },
   "NCT05696626": {
-    "source": "997544738229f9fb24adbeb616e86d36fbbfbfb1638b1e82ec5e459a17ec84e3",
+    "source": "da50e357060d741c5ca979a84be11a0a8adbc527ba5cf1bc3437af553940e29d",
     "es": [
       "Se comparan dos tratamientos hormonales, ambos con abemaciclib.",
-      "Cáncer avanzado con RE positivos que creció durante un tratamiento hormonal anterior.",
+      "Cáncer de mama avanzado con RE positivos, HER2 negativo y una alteración en ESR1, que creció durante un tratamiento hormonal anterior.",
       "Diseminación por los vasos linfáticos de los pulmones."
     ]
   },
   "NCT07801508": {
-    "source": "1c10f576aecdb41b0723aa729cc70fa8f15cd40b4a64e5e5afc24b418a66849a",
+    "source": "c1af42f712243e9b1a8090e0a2784ecc31065221dcfbd045eaf64ff2fa272f06",
     "es": [
       "Se estudia el recorrido de la sustancia DWJ155 mediante pruebas de imagen.",
-      "Cáncer avanzado, incluido el de mama sensible a las hormonas y HER2 negativo o triple negativo.",
+      "Cáncer avanzado, incluido el de mama sensible a las hormonas, HER2 positivo o triple negativo.",
       "Función renal o recuentos sanguíneos inferiores a los límites del estudio."
     ]
   },
@@ -264,18 +264,18 @@
     ]
   },
   "NCT07623369": {
-    "source": "2fa13586d27ab0d0341d3cc9d470515cfe2bf8915d71a3b42a5487250b85730f",
+    "source": "acc47d49a18c10391bc791b0d777924ea0bdebce8ece5c37aaf26fe3e0744d20",
     "es": [
-      "Se prueba HH160 por primera vez en personas.",
+      "Se prueban distintas dosis de HH160.",
       "Adultos de 18 a 75 años con ciertos cánceres avanzados, incluido el de mama triple negativo.",
       "Enfermedad activa en los tejidos que rodean el cerebro o la médula espinal, o metástasis cerebrales sin tratar o sin controlar."
     ]
   },
   "NCT07174336": {
-    "source": "ebf2ae91e2ba8f5a03d47f3ea94b8491d51cdebdde7dbbfda126c1045b992a69",
+    "source": "e5d6a8fa9e4ace0664b8372789f50b21efab51173e78ffbb2354938e910f2032",
     "es": [
       "Se prueba tersolisib junto con otros medicamentos contra el cáncer de mama.",
-      "Cáncer de mama avanzado sensible a las hormonas y HER2 negativo con una alteración en PIK3CA.",
+      "Cáncer de mama avanzado con receptores hormonales positivos, HER2 negativo y una alteración en PIK3CA.",
       "Diabetes tipo 1 o diabetes tipo 2 con HbA1c del 8 % o superior."
     ]
   },
@@ -312,10 +312,10 @@
     ]
   },
   "NCT07524855": {
-    "source": "58056346fbd470b993d5e269f897dafc1749239f027237cd7ecabbbf57f6fe05",
+    "source": "73100b0dc874761bbe60d7e336a784492629d928bf5fa64f6675e75d6784d756",
     "es": [
       "Se prueban distintas dosis de JNJ-101684362.",
-      "Cáncer de mama localmente avanzado o metastásico.",
+      "Mujeres posmenopáusicas o con supresión ovárica y cáncer de mama avanzado con RE positivos y HER2 negativo.",
       "Cáncer de mama inflamatorio o ciertas metástasis en el cerebro o sus tejidos circundantes. Consultar las excepciones para enfermedad tratada."
     ]
   },
@@ -328,10 +328,10 @@
     ]
   },
   "NCT06401304": {
-    "source": "d506b2cc50a8b5d6c0344fb32eb356bffb09717930d994e440162b8558a45b41",
+    "source": "5e4131346436b69af6deeec9e0f89f70054de1c455465610ad49c2dc5ce719a7",
     "es": [
-      "Se evalúan la recuperación, el aspecto de la mama y la calidad de vida tras la cirugía.",
-      "Personas que se someten a cirugía mamaria, incluso por cáncer invasivo o carcinoma ductal in situ (CDIS).",
+      "Se evalúan la recuperación, el aspecto de la mama y la calidad de vida tras la cirugía, y se prueba una herramienta para planificarla.",
+      "Mujeres que se operan por cáncer invasivo o carcinoma ductal in situ (CDIS) y podrían conservar la mama.",
       "Imposibilidad de recibir tratamiento conservador de la mama o esperanza de vida inferior a seis meses."
     ]
   },
@@ -392,9 +392,9 @@
     ]
   },
   "NCT04606446": {
-    "source": "81972de41a6dea07e6ff8bdc582d6fb628bdd7f0ceba95bb8398c39e32924de7",
+    "source": "bd221c7cdeb98dfea8b8a76d1f50bbd42e2b14644700ec85dadeae21b9e48a84",
     "es": [
-      "Se estudia cómo procesa el organismo distintas dosis de PF-07248144.",
+      "Se prueban distintas dosis de PF-07248144, solo o con tratamiento hormonal y otros medicamentos.",
       "Cánceres avanzados, incluidos los de mama, pulmón y próstata.",
       "Acumulación de líquido en el abdomen que no se puede controlar con tratamiento."
     ]
@@ -464,10 +464,10 @@
     ]
   },
   "NCT06910657": {
-    "source": "ff30449345d9b99fd32ecbce36a6f2bb17964c989030677bb3438129ac32bed5",
+    "source": "399321fd0adff1b8e74895459f88cc4888ab69f4d77bfb01f97fbb5f955267c7",
     "es": [
       "Se prueba un virus experimental diseñado para atacar las células cancerosas.",
-      "Adultos con tumores sólidos avanzados, incluido el cáncer de mama, cuando el tratamiento habitual deja de funcionar o no hay uno disponible.",
+      "Adultos con tumores sólidos avanzados cuando el tratamiento habitual deja de funcionar. Pregunte si su tipo de cáncer de mama puede participar.",
       "Tratamiento previo con un virus dirigido al cáncer o determinadas infecciones o vacunas recientes."
     ]
   },
@@ -480,9 +480,9 @@
     ]
   },
   "NCT05867251": {
-    "source": "26c7b94f506956d71c1605c252ceb7ca38df1f486c5218b577aa35338d29b94c",
+    "source": "a2709cd2629645f468d035797013f2cd7c0695eac7e9f3640d779cb43a180223",
     "es": [
-      "Se prueban distintas dosis del comprimido experimental AVZO-021.",
+      "Se prueba AVZO-021 solo y con otros medicamentos contra el cáncer de mama.",
       "Cáncer de mama avanzado sensible a las hormonas y HER2 negativo y algunos otros cánceres.",
       "Tratamiento reciente con un medicamento experimental o contra el cáncer. El tiempo de espera depende del fármaco."
     ]
@@ -520,10 +520,10 @@
     ]
   },
   "NCT06242470": {
-    "source": "38e74ea1426ce6dc181d7913dfb3d081958e04ddb1675dfc9eb737bdcf36fbbe",
+    "source": "c61f8c08d9d70ed39b9a57e6429970aa48c0c1f3870d49738da0fb10c8b4710a",
     "es": [
-      "Se prueba MGC026 solo o con otros medicamentos.",
-      "Varios cánceres, incluido el cáncer de mama que ha reaparecido.",
+      "Se prueba MGC026 solo o con pembrolizumab.",
+      "Varios cánceres avanzados, incluido el de mama, con metástasis o que no se pueden extirpar.",
       "Problema de salud física o mental que haga inseguro o difícil completar el tratamiento del estudio."
     ]
   },
@@ -536,9 +536,9 @@
     ]
   },
   "NCT07369505": {
-    "source": "8e6d5bd7b767b450e2261dbcffa1fc9539640badc1b3a9e1902f2c3245de9e9b",
+    "source": "1d33188ecfc4959c507d7b856f92f54589cfc681305a799b75fec900408bbed3",
     "es": [
-      "Se estudia Sapu003 por vía intravenosa junto con terapia hormonal.",
+      "Se estudia Sapu003, una forma intravenosa de everolimus.",
       "Varios cánceres avanzados, con un grupo para mujeres posmenopáusicas con cáncer de mama sensible a las hormonas y HER2 negativo.",
       "Ciertos cánceres previos. Los requisitos dependen del tipo de cáncer y del tratamiento recibido."
     ]
@@ -568,18 +568,18 @@
     ]
   },
   "NCT05735080": {
-    "source": "fbf886adf30b0e2ca280c0f2743b7ceaf7a3d4f03769fb8df361e5f3f2da163c",
+    "source": "520a1afe6dfd9aaac6a964762e9d88d607ec18fd524a1dac066e8843e40ebc2d",
     "es": [
-      "Se estudia INX-315, un comprimido experimental diseñado para frenar el crecimiento de las células cancerosas.",
+      "Se estudia INX-315, un medicamento experimental diseñado para frenar el crecimiento de las células cancerosas.",
       "Cáncer de mama avanzado sensible a las hormonas y HER2 negativo que creció tras un inhibidor de CDK4/6.",
       "Uso previo de un inhibidor de CDK2 o de un inhibidor combinado de CDK2, CDK4 y CDK6."
     ]
   },
   "NCT04947189": {
-    "source": "17ac28a6739468c71adabd6e69285095d48b6fe2b72a486990013eddc69cbeaf",
+    "source": "21a1da3fc4486c3281f28b3bdf9dcb323d780ab71ad07f8887b7b42eacc305f4",
     "es": [
       "Se prueba una combinación experimental de seviteronel y dexametasona con quimioterapia.",
-      "Cáncer de mama con receptores de andrógenos, incluido un grupo para enfermedad triple negativa.",
+      "Cáncer de mama con metástasis. La segunda parte exige cáncer triple negativo con receptores de andrógenos.",
       "Dificultad para acudir a las visitas de seguimiento o una afección que altere la absorción del medicamento."
     ]
   },

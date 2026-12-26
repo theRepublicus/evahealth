@@ -1,0 +1,2701 @@
+{
+ "NCT04802759": {
+  "date": "2026-12-01",
+  "overview": "This study tests combinations of medicines for breast cancer that is advanced or has spread. The groups open now are for women with ER-positive, HER2-negative cancer that has a PIK3CA change, and they test different combinations and doses. Researchers want to find out how often tumours shrink and what side effects people have.",
+  "steps": [
+   "You have scans, and tests of tumour tissue or blood for gene changes such as PIK3CA and ESR1",
+   "Your cancer and past treatment decide which part you could enter. The study is randomised, so chance decides treatment groups.",
+   "One open group takes giredestrant and inavolisib by mouth once a day",
+   "Two other open groups take giredestrant and inavolisib plus one of two doses of GDC-4198",
+   "Giredestrant and inavolisib continue until the cancer grows or side effects become too severe"
+  ],
+  "include": [
+   "Women aged 18 or older who have been through menopause",
+   "ER-positive, HER2-negative breast cancer that is locally advanced or has spread, and cannot be cured with surgery or radiation",
+   "A PIK3CA change found in blood or tumour tissue, for the groups open now",
+   "Cancer that grew during or after first or second hormone therapy for advanced disease",
+   "At least 8 weeks of a CDK4/6 inhibitor (such as palbociclib, ribociclib or abemaciclib) before the cancer grew",
+   "At least one tumour that can be measured on scans",
+   "Well enough for daily activities (ECOG 0 or 1)"
+  ],
+  "exclude": [
+   "Earlier chemotherapy for breast cancer that has spread, except capecitabine used on its own",
+   "Earlier treatment with a study medicine, except CDK4/6 inhibitors or fulvestrant. Rules on SERD medicines and PI3K, AKT or mTOR inhibitors differ between groups",
+   "Any history of type 1 diabetes, or type 2 diabetes that needs ongoing medicine",
+   "Brain or spinal cord spread that is untreated, growing or causing symptoms, or any history of leptomeningeal disease (spread to the brain lining)",
+   "Active heart disease or past heart function problems, or certain types of lung inflammation (pneumonitis)",
+   "Active hepatitis B or C, HIV, or long-term bowel disease or diarrhoea"
+  ],
+  "people": 310,
+  "chance": true,
+  "placebo": false,
+  "length": "Treatment until the cancer grows, with checks for up to 6 years"
+ },
+ "NCT05216432": {
+  "date": "2025-09-22",
+  "overview": "This study tests RLY-2608, a medicine taken by mouth, in people with advanced cancers that have a PIK3CA change, including hormone receptor-positive, HER2-negative breast cancer. Some groups take it alone and others add breast cancer medicines. Researchers want to find out which dose people can tolerate, what side effects it causes and early signs of its effect on cancer.",
+  "steps": [
+   "Tumour tissue is collected, from a stored sample or a new biopsy, to check the PIK3CA change",
+   "The study team places you in a group based on your cancer and past treatment. Chance does not decide.",
+   "In the breast cancer groups you take RLY-2608 by mouth and have fulvestrant injections into a muscle",
+   "Some groups also take palbociclib, ribociclib or PF-07220060 by mouth",
+   "Treatment runs in 28-day cycles. Fulvestrant is given on days 1 and 15 of the first cycle, then day 1 of each cycle."
+  ],
+  "include": [
+   "Adults 18 or older, women or men, with a PIK3CA change found in blood or tumour tissue",
+   "Hormone receptor-positive, HER2-negative breast cancer that has spread or cannot be removed, and cannot be cured",
+   "For most breast cancer groups: earlier treatment with at least one CDK4/6 inhibitor and one anti-oestrogen medicine",
+   "For most breast cancer groups: no more than one line of chemotherapy for cancer that has spread",
+   "Before or around menopause: a GnRH agonist (hormone treatment) started at least 4 weeks before the study medicine and continued throughout",
+   "Well enough for daily activities (ECOG 0 or 1)",
+   "One three-medicine group differs: no chemotherapy or CDK4/6 inhibitor yet for advanced cancer, and growth during or within 12 months of early-stage hormone therapy"
+  ],
+  "exclude": [
+   "Earlier treatment with a PI3K-alpha, AKT or mTOR inhibitor, except in two specific study groups",
+   "Earlier treatment with an immune checkpoint inhibitor (a type of immunotherapy)",
+   "Diabetes that needs medicine, or fasting glucose of 140 mg/dL or more together with HbA1c of 7.0% or more",
+   "Past or current interstitial lung disease, or lung inflammation (pneumonitis) that needed treatment",
+   "Cancer in the brain or spinal cord that is causing worsening nerve symptoms",
+   "Certain heart rhythm results on a heart tracing (QTc above 460 msec, with a stricter limit for ribociclib groups)"
+  ],
+  "people": 930,
+  "chance": false,
+  "placebo": false,
+  "length": "Checks every 4 weeks for about 24 months"
+ },
+ "NCT07369505": {
+  "date": "2026-01-27",
+  "overview": "This study tests different doses of Sapu003, a form of everolimus given into a vein, in people with certain advanced cancers. Women with hormone receptor-positive, HER2-negative breast cancer also take exemestane tablets. Researchers want to find the highest dose people can tolerate, what side effects occur and how the body handles the medicine.",
+  "steps": [
+   "You have blood tests in the 7 days before joining, including tests for HIV and hepatitis B and C",
+   "Your cancer type decides your group. Your dose depends on when you join, not on chance.",
+   "The breast cancer group has Sapu003 by drip into a vein for 30 minutes once a week",
+   "The breast cancer group also takes a 25 mg exemestane dose by mouth every day",
+   "Treatment repeats in 28-day cycles. The team watches closely for serious side effects in the first cycle."
+  ],
+  "include": [
+   "Breast cancer group: women 18 or older past menopause (no periods for at least 12 months in a row, with no other medical cause)",
+   "Hormone receptor-positive, HER2-negative breast cancer that is locally advanced or has spread",
+   "Combination hormone therapy that did not work, or cancer that came back within 6 months of adjuvant chemotherapy",
+   "Earlier treatment with a non-steroidal aromatase inhibitor, unless there was a medical reason not to have it",
+   "The record says people must be on stable doses of metformin or a statin. Ask the study team what this means for you",
+   "General fitness score of ECOG 0, 1 or 2",
+   "Blood, kidney and liver test results within the study limits"
+  ],
+  "exclude": [
+   "Active brain metastases. Treated brain metastases are allowed if inactive and off treatment, including steroids, for at least 3 months.",
+   "Another cancer, except some treated skin, cervical or in-situ breast cancers, or solid tumours cured more than 5 years ago",
+   "Chemotherapy, hormone therapy, immunotherapy or radiation in the 30 days before screening. Some chemotherapy needs 42 days.",
+   "Allergy to everolimus or similar medicines",
+   "Significant heart, lung, liver, kidney or other illness, unless the study doctor decides it is not a concern",
+   "Numbness or nerve damage worse than mild (above grade 1), HIV, or hepatitis B or C"
+  ],
+  "people": 27,
+  "chance": false,
+  "placebo": false,
+  "length": ""
+ },
+ "NCT07341737": {
+  "date": "2026-09-15",
+  "overview": "This study tests SL-28, a treatment made from donor immune cells, in people with advanced solid cancers, including breast cancer. Early groups receive different dose levels, and there is no comparison treatment. Researchers want to find out which dose people can tolerate, what side effects occur and whether there are early signs that it acts on cancer.",
+  "steps": [
+   "The study team checks your health, including blood tests, a heart tracing and scans",
+   "Your dose depends on when you join, not on chance. Later groups may have a higher dose.",
+   "SL-28 is given as an injection into a vein, 5 days on and 2 days off, for 12 weeks",
+   "In the first part, you have one dose on day 1, then daily dosing starts from day 8",
+   "The team checks side effects, blood pressure, heart rate, temperature and heart tracings over 12 weeks"
+  ],
+  "include": [
+   "Adults 18 or older with an advanced solid cancer, including breast cancer",
+   "Cancer that cannot be removed with surgery and has come back, spread or is locally advanced",
+   "Standard treatments stopped working, could not be tolerated, or you chose not to have them",
+   "Cancer that can be assessed on scans",
+   "Well enough for daily activities (ECOG 0 or 1). ECOG 2 may be accepted if the study doctor agrees.",
+   "Blood, liver and kidney results within the study limits, and veins suitable for blood tests"
+  ],
+  "exclude": [
+   "Ongoing moderate or worse side effects from earlier treatment, except hair loss, fatigue, nerve symptoms or treated hormone gland problems",
+   "Serious heart failure (NYHA class III or IV), a heart attack in the past 6 months or an unstable heart rhythm",
+   "Steroids or other medicines that lower immunity, if they cannot be stopped at least 14 days before treatment",
+   "Recent cancer treatment: 28 days for immunotherapy or biologics, 21 days for other cancer medicines, surgery or radiation",
+   "Another cancer within 5 years, except specified low-risk cancers",
+   "Pregnancy, breastfeeding, HIV, or hepatitis B or C"
+  ],
+  "people": 60,
+  "chance": false,
+  "placebo": false,
+  "length": "12 weeks of treatment"
+ },
+ "NCT06966700": {
+  "date": "2026-12-14",
+  "overview": "This study tests sacituzumab tirumotecan, a targeted therapy, followed by chemotherapy before surgery for high-risk early breast cancer that is triple-negative, or low hormone receptor-positive and HER2-negative. The comparison group has chemotherapy without it, and both groups have pembrolizumab. Researchers want to find out if less cancer is left at surgery and if people live longer without the cancer returning.",
+  "steps": [
+   "You have a core needle biopsy of the breast tumour, which a central laboratory checks. Chance then decides your group.",
+   "The study group has sacituzumab tirumotecan every 2 weeks and pembrolizumab every 3 weeks for 12 weeks, by drip into a vein",
+   "That group then has pembrolizumab with weekly carboplatin and paclitaxel for 12 weeks",
+   "The comparison group has pembrolizumab with carboplatin and paclitaxel, then with cyclophosphamide and either doxorubicin or epirubicin",
+   "Both groups have surgery 3 to 6 weeks later, optional radiation, then pembrolizumab for up to about 28 weeks. Some have extra treatment."
+  ],
+  "include": [
+   "Adults 18 or older with early breast cancer that has not been treated yet",
+   "Triple-negative cancer, or HER2-negative cancer with low ER (1% to 10% of cells), confirmed by a central laboratory",
+   "Tumour stage T1c with lymph node stage N1 or N2, or tumour stage T2 to T4 with lymph node stage N0 to N2",
+   "Able to provide a core needle biopsy from the breast tumour",
+   "Well enough for daily activities (ECOG 0 or 1)",
+   "Organs working well enough"
+  ],
+  "exclude": [
+   "Cancer that has spread to other parts of the body (stage 4), or lymph node stage N3",
+   "Any earlier treatment for this breast cancer, including surgery, radiation or medicines",
+   "Surgery to remove the whole lump for testing, or to remove or sample underarm lymph nodes, before study treatment",
+   "Earlier treatment with certain immunotherapies (such as anti-PD-1 or anti-PD-L1), or TROP2-targeted antibody-drug conjugates",
+   "Interstitial lung disease or lung inflammation (pneumonitis) now, suspected, or in the past if it needed steroids",
+   "Another cancer that is growing or needed active treatment in the past 5 years"
+  ],
+  "people": 2400,
+  "chance": true,
+  "placebo": false,
+  "length": "Follow-up for up to about 92 months"
+ },
+ "NCT07222267": {
+  "date": "2026-11-12",
+  "overview": "This study tests BG-75202, an experimental medicine that blocks proteins called KAT6A and KAT6B, in people with advanced breast cancer or other advanced solid cancers. Different groups take it alone or with hormone-blocking and other medicines. Researchers want to find out what side effects it causes, which dose to use and whether tumours shrink.",
+  "steps": [
+   "You have health checks, blood tests and scans to measure the cancer",
+   "The study part you join depends on your cancer and past treatment. Chance does not decide.",
+   "Early groups take BG-75202 by mouth, alone or with an oestrogen receptor antagonist given as an injection into a muscle",
+   "Later groups take the chosen dose with that injection, or with a CDK4 inhibitor and an aromatase inhibitor by mouth",
+   "You visit the clinic regularly for treatment, health checks, blood tests, tumour tests and scans"
+  ],
+  "include": [
+   "Adults 18 or older with advanced breast cancer. One part also accepts other advanced solid cancers.",
+   "Part 1A: standard treatments have run out, could not be tolerated or are not available",
+   "Most combination parts: 1 to 3 earlier lines of drug treatment for advanced cancer, with at most one of chemotherapy (some antibody-drug conjugates count)",
+   "Part 2C: no earlier drug treatment for advanced cancer, no earlier CDK4/6 inhibitor, only in regions where these are not available as first treatment",
+   "Women with breast cancer that has spread: past menopause or having treatment to switch off the ovaries",
+   "Cancer that can be measured on scans",
+   "Well enough for daily activities (ECOG 0 or 1)"
+  ],
+  "exclude": [
+   "Earlier treatment with medicines that block or break down KAT6A, KAT6B or KAT7",
+   "Active leptomeningeal disease (cancer in the lining of the brain or spinal cord)",
+   "Brain metastases that are untreated and not controlled",
+   "Another cancer in the 3 years before screening, except some local cancers that were treated and cured"
+  ],
+  "people": 186,
+  "chance": false,
+  "placebo": false,
+  "length": "Up to about 5 years in the study"
+ },
+ "NCT07173751": {
+  "date": "2026-10-30",
+  "overview": "This study tests adding pumitamig to chemotherapy for triple-negative or low-ER, HER2-negative breast cancer that has come back and cannot be removed, or has spread. It is compared with a placebo plus chemotherapy. Researchers want to find out if adding pumitamig helps people live longer, and longer without the cancer growing.",
+  "steps": [
+   "Screening takes up to 28 days and includes a tumour tissue sample and scans",
+   "Chance decides your group, with an equal chance of each. You and the trial doctors will not know which one.",
+   "Everyone has chemotherapy by drip into a vein. The doctor chooses paclitaxel or nab-paclitaxel, gemcitabine plus carboplatin, or eribulin.",
+   "You also have either pumitamig or a placebo (no active drug) by drip into a vein",
+   "Treatment continues until the cancer grows or side effects are too severe. Safety checks last up to 90 days after the last dose."
+  ],
+  "include": [
+   "Adults 18 or older with breast cancer that has come back and cannot be removed, or has spread",
+   "Triple-negative cancer, or HER2-negative cancer with low ER or progesterone receptor (1% to 10%)",
+   "PD-L1-negative cancer, meaning standard immunotherapy plus chemotherapy is not suitable",
+   "At least one tumour that can be measured. The record also says people with only one target tumour cannot join, so ask",
+   "A stored or fresh tumour tissue sample. Bone biopsies, fine needle samples and fluid samples are not accepted.",
+   "Well enough for daily activities (ECOG 0 or 1)"
+  ],
+  "exclude": [
+   "Earlier cancer drug treatment for advanced disease",
+   "Earlier treatment with a combined PD-1 or PD-L1 and VEGF antibody",
+   "Steroids above 10 mg a day of prednisone (or equal) in the 7 days before treatment, with some exceptions",
+   "Pregnancy, breastfeeding, or planning a pregnancy during the trial or within 6 months after the last study dose",
+   "Major organ surgery, serious injury or invasive dental work in the past 28 days, or elective surgery planned during the trial",
+   "An organ transplant, or a stem cell transplant from a donor"
+  ],
+  "people": 558,
+  "chance": true,
+  "placebo": true,
+  "length": "Safety checks for up to 90 days after the last dose, then ongoing follow-up"
+ },
+ "NCT07062965": {
+  "date": "2026-11-20",
+  "overview": "This study tests a tablet called PF-07248144 with fulvestrant injections for hormone receptor-positive, HER2-negative breast cancer that is advanced and has grown after a CDK4/6 inhibitor. It is compared with everolimus plus hormone therapy. Researchers want to find out if the new combination is safe and how long people live without the cancer growing.",
+  "steps": [
+   "You have scans to check the cancer. A tumour tissue result may show gene changes that rule you out.",
+   "Chance decides your group. About half of people have the comparison treatment.",
+   "The study group takes PF-07248144 tablets at home every day and has fulvestrant injections into a muscle at the clinic",
+   "The comparison group takes everolimus tablets every day, plus either exemestane tablets or fulvestrant injections. You discuss which with the study doctor.",
+   "Tablets are taken in 28-day cycles, and the team checks whether the cancer has grown"
+  ],
+  "include": [
+   "Adults aged 18 to 99",
+   "Hormone receptor-positive, HER2-negative breast cancer that is locally advanced or has spread, and cannot be cured with surgery or radiation",
+   "Earlier CDK4/6 inhibitor with hormone therapy, for advanced cancer or as adjuvant treatment (after surgery for early cancer)",
+   "If the CDK4/6 inhibitor was adjuvant: the cancer grew during it or within 12 months of the last dose",
+   "Cancer that can be measured on scans, or cancer only in the bones",
+   "Well enough for daily activities (ECOG 0 or 1)"
+  ],
+  "exclude": [
+   "A PIK3CA, AKT1 or PTEN change found in tumour tissue",
+   "More than two earlier lines of drug treatment for advanced cancer",
+   "Any chemotherapy, including antibody-drug conjugates, for advanced cancer. Chemotherapy for early breast cancer is allowed.",
+   "Kidney, liver or blood count problems",
+   "Any medical or mental health condition that may make joining riskier or unsuitable"
+  ],
+  "people": 400,
+  "chance": true,
+  "placebo": false,
+  "length": "Cancer checks for up to about 2 years"
+ },
+ "NCT07661641": {
+  "date": "2026-09-04",
+  "overview": "This study tests two medicines that carry radiation, called [177Lu]Lu-A9-0631 and [225Ac]Ac-A9-0642, for advanced cancers with a protein called GRPR. This includes hormone receptor-positive, HER2-negative breast cancer. There is no comparison treatment. Researchers want to find out which dose people can tolerate, what side effects occur and how much radiation reaches tumours and organs.",
+  "steps": [
+   "You have a scan (PET/CT or SPECT) to check that your cancer has the GRPR protein",
+   "Study scans use a tracer or a low dose of [177Lu]Lu-A9-0631, given into a vein",
+   "Chance does not decide your treatment. The first part tests increasing doses to find the one to use next.",
+   "You have a study medicine that carries radiation, given into a vein",
+   "The team measures radiation in your body and checks for side effects until 30 days after your last dose"
+  ],
+  "include": [
+   "Adults 18 or older",
+   "Hormone receptor-positive, HER2-negative breast cancer that is locally advanced or has spread. Some other cancers can also join.",
+   "Cancer that has the GRPR protein, confirmed on a PET/CT or SPECT scan",
+   "Cancer that grew on local standard treatments, or those treatments could not be tolerated or are not suitable or available",
+   "At least one tumour that can be measured on scans",
+   "Well enough for daily activities (ECOG 0 or 1)"
+  ],
+  "exclude": [
+   "Cancer treatment within 14 days, or 28 days for checkpoint inhibitors and other antibodies. A shorter gap applies to some medicines.",
+   "Major surgery within 4 weeks of the first planned dose",
+   "Earlier external radiation to more than 25% of the bone marrow",
+   "Pregnancy, breastfeeding, or not willing to use birth control during the study",
+   "Any active infection",
+   "Uncontrolled allergic reactions, or allergy to peptide-based scan or treatment medicines"
+  ],
+  "people": 115,
+  "chance": false,
+  "placebo": false,
+  "length": "Side effect checks until 30 days after the last dose"
+ },
+ "NCT07861932": {
+  "date": "2026-11-17",
+  "overview": "This study tests K-1728 in people for the first time, for advanced solid cancers with a PIK3CA change, alone or with fulvestrant, with or without palbociclib. The registry lists breast cancer among the cancers studied, but the entry rules do not describe a breast cancer group. Ask the study team if your type can join. Researchers want to find out which dose to use and what side effects occur.",
+  "steps": [
+   "The team checks your PIK3CA result, general health and organ function",
+   "You join one of three treatment groups. Chance does not decide which one.",
+   "Everyone takes K-1728 by mouth once a day in 28-day cycles",
+   "Two groups also have fulvestrant injections into a muscle on days 1 and 15 of the first cycle, then day 1 of each cycle",
+   "One of those groups also takes palbociclib by mouth on days 1 to 21 of each cycle"
+  ],
+  "include": [
+   "Adults 18 or older with a solid cancer that is advanced or has spread. The record does not list which cancer types.",
+   "An activating PIK3CA change already found on a test",
+   "Well enough for daily activities (ECOG 0 or 1)",
+   "Organs working well enough"
+  ],
+  "exclude": [
+   "Active or untreated cancer in the brain or spinal cord",
+   "Serious or uncontrolled heart or blood vessel disease",
+   "Another serious or uncontrolled illness",
+   "Pregnancy or breastfeeding",
+   "The study has other rules that the record does not list"
+  ],
+  "people": 110,
+  "chance": false,
+  "placebo": false,
+  "length": "Checks until 30 days after the last dose (up to about 24 months)"
+ },
+ "NCT06618287": {
+  "date": "2026-12-17",
+  "overview": "This study tests BMS-986507 with other cancer medicines in people with advanced triple-negative breast cancer or a type of lung cancer. The breast cancer group has BMS-986507 with pumitamig. Researchers want to find out what side effects the combinations cause, how much medicine is in the body and whether there are early signs of an effect on cancer.",
+  "steps": [
+   "The team checks your most recently tested biopsy or tissue sample to confirm triple-negative breast cancer",
+   "Your cancer type decides your group. Triple-negative breast cancer is Group D.",
+   "The record says the study is randomised, but not what chance decides for Group D. Ask the study team.",
+   "Group D has BMS-986507 and pumitamig, at set doses on set days",
+   "The team checks for side effects for up to 3 years"
+  ],
+  "include": [
+   "Adults 18 or older",
+   "Breast cancer group: triple-negative cancer that is locally advanced, has come back and cannot be removed, or has spread",
+   "Triple-negative result based on the most recently tested biopsy or other tissue sample",
+   "At least one tumour that can be measured on scans",
+   "Well enough for daily activities (ECOG 0 or 1)",
+   "Expected to live at least 3 months from the first dose"
+  ],
+  "exclude": [
+   "A history of serious infections that keep coming back",
+   "A history of severe heart disease",
+   "The study has other rules that the record does not list"
+  ],
+  "people": 696,
+  "chance": null,
+  "placebo": false,
+  "length": "Side effect checks for up to 3 years"
+ },
+ "NCT03424005": {
+  "date": "2026-12-07",
+  "overview": "This study compares medicine combinations for breast cancer that has spread or cannot be removed with surgery. The groups not marked as closed test combinations with inavolisib for hormone receptor-positive, HER2-negative cancer with a PIK3CA change. Researchers want to find out how many tumours shrink and what side effects occur.",
+  "steps": [
+   "You have blood tests, and the team checks a stored tumour sample or takes a new biopsy",
+   "Chance decides which medicine combination you receive. You and your doctor will know which one it is",
+   "In the groups not marked closed, you take inavolisib tablets once a day with other cancer medicines",
+   "Other medicines may include fulvestrant injections, or tablets such as letrozole, abemaciclib or ribociclib. Two groups add metformin or empagliflozin",
+   "Treatment continues until the cancer grows or side effects become too severe"
+  ],
+  "include": [
+   "Breast cancer that has spread, or is locally advanced and cannot be removed with surgery",
+   "For groups not marked closed: hormone receptor-positive, HER2-negative cancer with one or more PIK3CA changes",
+   "Aged 18 or older. Women and men can take part",
+   "At least one tumour that can be measured on a scan",
+   "Well enough for daily activities (ECOG 0 or 1)",
+   "A tumour sample suitable for testing, from storage or a new biopsy",
+   "Blood tests showing your blood counts and organs are working well enough"
+  ],
+  "exclude": [
+   "Triple-negative or HER2-positive cancer: these groups are closed. The HER2-low group is also closed, but ask about the hormone receptor-positive groups",
+   "Earlier treatment with certain immunotherapies, including immune checkpoint inhibitors (Stage 1 rule)",
+   "Cancer spread to the brain that is untreated, growing or causing symptoms, or any past spread to the brain lining",
+   "Significant heart disease, past or current autoimmune disease, or certain types of lung inflammation or scarring",
+   "Another cancer within the past 2 years, unless it had a very low risk of spreading or causing death",
+   "Pregnant, breastfeeding or planning a pregnancy during the study"
+  ],
+  "people": 1132,
+  "chance": true,
+  "placebo": false,
+  "length": ""
+ },
+ "NCT05123482": {
+  "date": "2026-12-03",
+  "overview": "This early study tests AZD8205, an antibody-drug conjugate, in people with advanced solid tumours, including breast cancer. Some groups receive it alone, and others receive it with one or two more cancer medicines. Researchers want to find a suitable dose, learn about side effects and see if tumours respond.",
+  "steps": [
+   "You have scans, heart checks and blood tests to see if the study suits you",
+   "You join a study part. The record lists the study as randomised but does not explain how. Ask how your group is decided",
+   "You receive AZD8205 alone, or with rilvegostomig, saruparib or AZD9574. Some groups receive three medicines",
+   "Early groups test different doses. Later groups look at how tumours respond",
+   "The team tracks side effects from when you agree to join until 30 days after your last dose"
+  ],
+  "include": [
+   "Breast cancer that has spread, or is locally advanced or has returned. The study also covers other cancers",
+   "Earlier standard treatment for your cancer, or your study doctor thinks a trial is your best next option",
+   "Aged 18 or older. Women and men can take part",
+   "At least one tumour that can be measured on a scan",
+   "Well enough for daily activities (ECOG 0 or 1)",
+   "For Sub-Study 4 (AZD8205 with AZD9574): cancer that grew after 1 to 3 treatments for advanced disease"
+  ],
+  "exclude": [
+   "For several combination parts: earlier treatment with a topoisomerase 1 inhibitor, such as trastuzumab deruxtecan or irinotecan",
+   "Cancer spread to the brain, unless treated, stable, without symptoms and not needing steroids (over 10 mg prednisone daily) for at least 4 weeks",
+   "Spinal cord compression, or any past spread to the brain lining",
+   "Current lung inflammation not caused by infection, or past inflammation that needed steroids",
+   "Certain heart problems, including heart failure with symptoms, uncontrolled high blood pressure, or a heart attack within 6 months",
+   "Active infection, including tuberculosis, hepatitis B, hepatitis C or HIV"
+  ],
+  "people": 460,
+  "chance": null,
+  "placebo": false,
+  "length": "Side effects tracked for about 1 year"
+ },
+ "NCT07106632": {
+  "date": "2026-07-31",
+  "overview": "This study tests whether a tumour gene test called Prosigna can guide chemotherapy decisions for premenopausal women aged 35 to 45 with hormone receptor-positive, HER2-negative early breast cancer. Test-guided treatment is compared with standard chemotherapy followed by hormone therapy. Researchers want to find out if it works as well at preventing cancer returning.",
+  "steps": [
+   "You have tests over up to 28 days to check if you can join, and provide a tumour sample",
+   "Chance decides whether you have standard treatment or treatment guided by the Prosigna test",
+   "The standard group has chemotherapy, then hormone therapy",
+   "In the test-guided group, a score above 60 means chemotherapy and hormone therapy. A score of 60 or below means hormone therapy alone",
+   "You have the usual follow-up and complete questionnaires for 5 years, including about quality of life"
+  ],
+  "include": [
+   "Women aged 35 to 45 who have not gone through menopause",
+   "Invasive breast cancer that is HER2-negative and oestrogen receptor-positive (ER in at least 10% of cancer cells)",
+   "One of these must apply: cancer in 1 to 3 lymph nodes, with any tumour size",
+   "Or a tumour of at least 50 mm, with no lymph node cancer or only tiny deposits (2 mm or less)",
+   "Breast and underarm surgery finished no more than 12 weeks before joining",
+   "Well enough to have chemotherapy, in your doctor's opinion, and a tumour sample suitable for the Prosigna test",
+   "Hormone therapy before surgery is allowed if it lasted no more than 8 weeks"
+  ],
+  "exclude": [
+   "Gone through menopause, or had both ovaries removed",
+   "Stage 4 breast cancer",
+   "Already started drug treatment after surgery, such as chemotherapy or hormone therapy",
+   "An earlier invasive cancer, unless treated only with local treatment and cancer-free for at least 10 years",
+   "Pregnant or breastfeeding when joining",
+   "Joined another treatment trial within the past 30 days"
+  ],
+  "people": 3380,
+  "chance": true,
+  "placebo": false,
+  "length": "Questionnaires for 5 years"
+ },
+ "NCT06445738": {
+  "date": "2026-01-15",
+  "overview": "This study tests whether an MRI scan before surgery, together with surgery results, can help select women with early breast cancer to skip radiation. Women who do not meet the rules for skipping it, or prefer not to, have standard treatment. Researchers want to find out how often cancer returns in the same breast.",
+  "steps": [
+   "You have an MRI of your breasts before surgery",
+   "You have breast surgery within 8 weeks of joining or of your MRI, whichever is later",
+   "The team uses your MRI and surgery results to decide your group. Chance does not decide",
+   "If you meet all the rules, you skip radiation. You can still choose to have it",
+   "If you do not meet the rules, you have standard treatment recommended by your care team"
+  ],
+  "include": [
+   "Women aged 50 or older",
+   "Invasive breast cancer that is oestrogen receptor-positive, HER2-positive or both",
+   "One area of cancer in one breast on scans done before joining",
+   "Able to have surgery within 8 weeks of joining or of the MRI, whichever is later",
+   "ECOG score of 0, 1 or 2 for daily activity",
+   "Life expectancy of at least 10 years and able to have follow-up for 10 years",
+   "To skip radiation: total tumour size of 20 mm or less, no lymph node cancer, and other MRI and surgery rules"
+  ],
+  "exclude": [
+   "Triple-negative breast cancer",
+   "Earlier invasive breast cancer or DCIS in either breast, or earlier radiation to the breast or chest",
+   "Planning a mastectomy for this cancer",
+   "Cancer in both breasts, more than one area of cancer in the breast, or cancer that has spread to distant areas",
+   "A known inherited gene change linked to breast cancer, such as BRCA1, BRCA2, PALB2, CHEK2 or ATM",
+   "Unable to have a breast MRI for medical reasons"
+  ],
+  "people": 1400,
+  "chance": false,
+  "placebo": false,
+  "length": "Up to 10 years of follow-up"
+ },
+ "NCT06393374": {
+  "date": "2026-12-14",
+  "overview": "This study tests sacituzumab tirumotecan with pembrolizumab for people with triple-negative breast cancer who still had some cancer at surgery after earlier drug treatment. The combination is compared with pembrolizumab, with or without capecitabine. Researchers want to find out if it lowers the chance of cancer returning.",
+  "steps": [
+   "A central laboratory tests tissue from your surgery. Any planned radiation is finished before you join a group",
+   "Chance decides which treatment group you join. You and your doctor will know which one it is",
+   "One group has sacituzumab tirumotecan every 2 weeks and pembrolizumab every 6 weeks, both by drip into a vein, for 24 weeks",
+   "The other group has pembrolizumab every 6 weeks for 24 weeks. Your doctor may add capecitabine, taken by mouth",
+   "The team follows you to see if cancer returns"
+  ],
+  "include": [
+   "Triple-negative breast cancer, confirmed by the study's central laboratory",
+   "Some cancer still found at surgery after treatment before surgery",
+   "Treatment before surgery with pembrolizumab and chemotherapy, based on the KEYNOTE-522 plan",
+   "All visible cancer in the breast and lymph nodes removed, with no sign it has returned",
+   "Usually assigned to a group within 16 weeks of surgery. In some cases, up to 24 weeks is allowed",
+   "Aged 18 or older and well enough for daily activities (ECOG 0 or 1)",
+   "Able to keep having pembrolizumab after surgery"
+  ],
+  "exclude": [
+   "An inherited BRCA change, if you can have olaparib after surgery and it is approved and available",
+   "Drug treatment for cancer since surgery, such as chemotherapy or immunotherapy. Radiation is allowed",
+   "Earlier treatment with an antibody-drug conjugate that targets TROP2 or contains a topoisomerase 1 inhibitor",
+   "Severe dry eye, severe eyelid disease or certain severe cornea problems, or severe nerve damage (above grade 2)",
+   "Serious heart or stroke-related disease within 6 months, inflammatory bowel disease, or lung inflammation that is current or needed steroids",
+   "Pregnant or breastfeeding"
+  ],
+  "people": 1530,
+  "chance": true,
+  "placebo": false,
+  "length": "24 weeks of treatment"
+ },
+ "NCT06827236": {
+  "date": "2026-11-10",
+  "overview": "This early study tests different doses of two medicines, BNT323 and pumitamig, given together for advanced breast cancer. In one part, the combination is also compared with each medicine alone. Researchers want to find a suitable dose, learn about side effects and see if tumours shrink.",
+  "steps": [
+   "You have a heart scan, tumour scans and a check of your HER2 result",
+   "In Part 1, small groups receive different doses of BNT323 and pumitamig together",
+   "In Part 2 Cohort 1, chance decides if you receive one of two combination treatments, BNT323 alone or pumitamig alone",
+   "In the other Part 2 cohorts, everyone receives both medicines. Chance does not decide",
+   "Both medicines are given by drip into a vein. The team checks side effects until 90 days after your last dose"
+  ],
+  "include": [
+   "Breast cancer that has spread, or is locally advanced and cannot be removed with surgery",
+   "A confirmed HER2 test result. The HER2 or triple-negative type needed depends on the study part",
+   "For Part 1: hormone receptor-positive, HER2-low or HER2-ultralow cancer already treated with chemotherapy",
+   "At least one tumour that can be measured on a scan",
+   "Heart pumping strength (LVEF) of at least 55%, tested within 28 days before joining",
+   "Aged 18 or older. Women and men can take part"
+  ],
+  "exclude": [
+   "Earlier treatment with a topoisomerase 1 inhibitor, including trastuzumab deruxtecan",
+   "Earlier treatment with BNT323, or with a medicine that targets both PD-L1 and VEGF",
+   "Current lung inflammation not caused by infection, or past inflammation that needed steroids",
+   "A blocked small bowel that needed a hospital stay in the 3 months before the first dose",
+   "Uncontrolled fluid around the lungs, heart or in the belly that needed draining within the past 2 weeks",
+   "Steroid medicine above 10 mg a day of prednisone, or equal, within 3 weeks before treatment"
+  ],
+  "people": 380,
+  "chance": true,
+  "placebo": false,
+  "length": "Tumour scans for up to 36 months"
+ },
+ "NCT06242470": {
+  "date": "2026-10-28",
+  "overview": "This first-in-human study tests MGC026, an antibody-drug conjugate that targets B7-H3, in people with advanced solid tumours, including breast cancer. Some groups receive it alone and others receive it with pembrolizumab. Researchers want to learn about side effects and doses, and look for early signs that it acts on tumours.",
+  "steps": [
+   "The team checks a stored tumour sample, or may take a new biopsy if none is available",
+   "You are assigned a group and dose when you join. Chance does not decide",
+   "You receive MGC026 by drip into a vein every 3 weeks. Some groups also receive pembrolizumab every 3 weeks",
+   "You may have up to 35 treatments if side effects are not severe and the cancer does not get worse",
+   "You have blood tests and checks for side effects and cancer growth. Blood and tumour samples are also used for research"
+  ],
+  "include": [
+   "Breast cancer that has spread, or is locally advanced and cannot be removed with surgery. The study also covers other cancers",
+   "Cancer that has returned or has not responded to treatment",
+   "Aged 18 or older. Women and men can take part",
+   "At least one tumour that can be measured on a scan",
+   "Well enough to take part, with suitable blood test results",
+   "Willing to use highly effective birth control until 7 months after stopping MGC026"
+  ],
+  "exclude": [
+   "Earlier treatment that targets B7-H3, or any antibody-drug conjugate with a topoisomerase payload",
+   "Cancer spread to the brain, unless treated, without symptoms, not growing and not under current treatment",
+   "Past spread to the brain lining or spinal cord compression",
+   "Significant heart, lung, stomach or bowel conditions",
+   "Known HIV, or known past or current hepatitis B or C",
+   "Another cancer that needed treatment in the past 2 years, unless it had a low risk of spreading"
+  ],
+  "people": 394,
+  "chance": false,
+  "placebo": false,
+  "length": "Up to 35 treatments"
+ },
+ "NCT06909032": {
+  "date": "2025-04-03",
+  "overview": "This study tests two radiation doses, 30 Gy and 26 Gy, after surgery for women aged 50 or older with a small, early breast cancer or DCIS. Radiation treats only the part of the breast where the cancer was removed. Researchers want to find out if breast-related quality of life is no worse with the higher dose.",
+  "steps": [
+   "You have a planning visit of up to about 60 minutes, including a CT scan",
+   "Chance decides if you receive a total dose of 30 Gy or 26 Gy. You will not be told which",
+   "You have five radiation treatments, once a day, each taking about 15 minutes. Treatment starts within 12 weeks of surgery",
+   "You complete questionnaires about your breast and quality of life",
+   "You have check-ups 8 weeks after radiation, every 6 months for 2 years, then at 3 years. Mammograms and ultrasounds are yearly"
+  ],
+  "include": [
+   "Women aged 50 or older who have had breast-conserving surgery",
+   "Invasive ductal cancer or DCIS no larger than 20 mm",
+   "Grade 1 or 2 cancer",
+   "Oestrogen receptor-positive (at least 10% of cells) and HER2-negative",
+   "No cancer left at the edges of the removed tissue",
+   "No cancer in the underarm lymph nodes, not even single cancer cells. At least one node must be tested if the cancer is invasive",
+   "Surgical clips marking where the tumour was, visible on scans"
+  ],
+  "exclude": [
+   "Triple-negative cancer, invasive lobular cancer, cancer in both breasts or more than one area of invasive cancer",
+   "Chemotherapy or HER2 treatment before or after surgery, or hormone therapy before surgery",
+   "Earlier radiation to the same breast",
+   "A BRCA1, BRCA2 or TP53 change, or a high genetic risk of breast cancer",
+   "Cancer cells found in lymph vessels",
+   "An earlier cancer, unless in remission for more than 5 years. Some skin cancers are allowed"
+  ],
+  "people": 168,
+  "chance": true,
+  "placebo": false,
+  "length": "3 years of follow-up"
+ },
+ "NCT06982521": {
+  "date": "2026-11-05",
+  "overview": "This study tests zovegalisib with fulvestrant for advanced hormone receptor-positive, HER2-negative breast cancer with a PIK3CA change that returned or grew after a CDK4/6 inhibitor. The combination is compared with capivasertib and fulvestrant. Researchers want to find out how long each treatment controls the cancer.",
+  "steps": [
+   "The team checks your PIK3CA result, scans and blood sugar",
+   "Chance decides which treatment group you join. You and your doctor will know which one it is",
+   "One group takes zovegalisib by mouth twice a day, every day",
+   "The other group takes capivasertib by mouth twice a day, on 4 days each week",
+   "Both groups have fulvestrant injections into a muscle on days 1 and 15 of the first 28-day cycle, then day 1 of each cycle"
+  ],
+  "include": [
+   "Hormone receptor-positive, HER2-negative breast cancer that has spread, or is locally advanced and cannot be cured with surgery",
+   "One or more PIK3CA changes known to drive cancer",
+   "Cancer that grew or returned after one line of CDK4/6 inhibitor treatment. Time limits apply if taken for early cancer",
+   "One or two earlier lines of hormone therapy. Time limits apply if taken for early cancer",
+   "Women before or after menopause, and men. Before menopause, a GnRH agonist must start at least 2 weeks before group assignment and continue",
+   "A tumour that can be measured on a scan, or cancer only in the bones that can be assessed",
+   "Well enough for daily activities (ECOG 0 or 1)"
+  ],
+  "exclude": [
+   "Earlier treatment with a CDK2, PIK3, AKT or mTOR inhibitor",
+   "Earlier immunotherapy or an antibody-drug conjugate",
+   "Type 1 diabetes, type 2 diabetes that needs medicine, fasting blood sugar of 7.8 mmol/L or higher, or HbA1c of 7.0% or higher",
+   "Cancer spread to the brain that is uncontrolled or causing symptoms",
+   "Uncontrolled heart disease, heart rhythm risks, or past or current interstitial lung disease",
+   "Certain known AKT or PTEN gene changes, or loss of PTEN, in the cancer"
+  ],
+  "people": 540,
+  "chance": true,
+  "placebo": false,
+  "length": ""
+ },
+ "NCT04895709": {
+  "date": "2026-12-10",
+  "overview": "This first-in-human study tests BMS-986340, alone or with nivolumab, docetaxel or pumitamig, in people with advanced solid tumours. Researchers want to learn about side effects and find suitable doses. The registry lists triple-negative breast cancer among the cancers studied, but the entry rules do not describe a breast cancer group. Ask the study team if your type can join.",
+  "steps": [
+   "You have scans and a new tumour biopsy before treatment starts",
+   "You join a study part. The record lists the study as randomised but does not explain how. Ask how your group is decided",
+   "You receive BMS-986340 alone, or with nivolumab, docetaxel or pumitamig",
+   "You have another tumour biopsy during treatment",
+   "The team checks for side effects for up to 120 weeks"
+  ],
+  "include": [
+   "A solid tumour that is advanced or has spread. Ask whether your type of breast cancer is included",
+   "Cancer that has grown on scans during or after your most recent treatment",
+   "Already had standard treatments, or they are not suitable for you",
+   "At least one tumour that can be measured on a scan and safely reached for biopsy. Bone biopsies are not accepted",
+   "Willing to have a new biopsy before treatment and another during treatment",
+   "Aged 18 or older and well enough for daily activities (ECOG 0 or 1)"
+  ],
+  "exclude": [
+   "Untreated cancer spread to the brain or spinal cord, or spread to the brain lining",
+   "For the docetaxel and pumitamig parts: earlier docetaxel for advanced disease",
+   "Active, known or suspected autoimmune disease",
+   "Past or current interstitial lung disease or lung scarring, or significant heart disease",
+   "Another cancer that needs treatment or was active in the past 2 years",
+   "Pregnant or breastfeeding"
+  ],
+  "people": 1109,
+  "chance": null,
+  "placebo": false,
+  "length": "Side effects tracked for up to 120 weeks"
+ },
+ "NCT06790693": {
+  "date": "2026-12-02",
+  "overview": "This study tests adding inavolisib to letrozole and a CDK4/6 inhibitor as the first treatment for advanced hormone receptor-positive, HER2-negative breast cancer with a PIK3CA change. Inavolisib is compared with a placebo, which has no active medicine. Researchers want to find out if adding it controls the cancer for longer.",
+  "steps": [
+   "You have scans and blood tests, and provide a stored or new tumour sample",
+   "Chance decides if you receive inavolisib or a placebo. You and the study doctor will not know which",
+   "You take inavolisib or the placebo by mouth once a day",
+   "Everyone also takes letrozole by mouth once a day",
+   "Everyone also has a CDK4/6 inhibitor for 21 or 28 days of each 28-day cycle"
+  ],
+  "include": [
+   "Hormone receptor-positive, HER2-negative advanced breast cancer with a PIK3CA change",
+   "Cancer that was already advanced when first found, or that returned after hormone therapy for early cancer",
+   "If it returned: at least 2 years of hormone therapy without cancer growth, then at least 1 year cancer-free after finishing",
+   "At least one tumour that can be measured on a scan",
+   "Well enough for daily activities (ECOG 0 or 1)",
+   "Aged 18 or older. Women and men can take part",
+   "Agree to provide a stored or new tumour sample"
+  ],
+  "exclude": [
+   "Any earlier drug treatment for advanced breast cancer",
+   "Any history of type 1 diabetes, or type 2 diabetes that needs ongoing medicine",
+   "Cancer spread to the brain that is active or untreated, or any past spread to the brain lining",
+   "Metaplastic breast cancer",
+   "Inflammatory bowel disease, active bowel inflammation, lung disease with symptoms, or certain eye inflammation",
+   "Pregnant, breastfeeding or planning a pregnancy during the study or required birth control period"
+  ],
+  "people": 450,
+  "chance": true,
+  "placebo": true,
+  "length": ""
+ },
+ "ACTRN12624000797572": {
+  "date": "2024-06-27",
+  "overview": "This study is testing RECENTRE, a 12-week online recovery program for women in Queensland who have finished intensive treatment for breast or gynaecological cancer. They must have received care at a Mater facility. Everyone gets the program, so there is no comparison group. Researchers want to find out if it is practical, acceptable and safe, and whether quality of life, activity and diet change.",
+  "steps": [
+   "You answer questions about your needs and health at the start, to help choose the topics that matter most to you",
+   "Everyone gets the 12-week online program. It covers exercise, diet, alcohol, weight, smoking, sleep, stress, menopausal symptoms and sexual health",
+   "Content comes daily for weeks 1 to 3, then weekly. You choose what to use, with an average of 1 to 2 hours a week expected",
+   "Women who need more support, including those with advanced cancer, are offered phone or video consultations with trained clinicians",
+   "You complete surveys at the start, at 12 weeks and at 24 weeks"
+  ],
+  "include": [
+   "Women with a confirmed breast or gynaecological cancer, at any stage",
+   "Older than 18 years",
+   "Finished intensive treatment (surgery, chemotherapy, immunotherapy or radiation) more than 4 weeks ago, and no more than 36 months ago",
+   "Ongoing maintenance treatment is allowed, such as hormone therapy, trastuzumab, bisphosphonates or oral chemotherapy, as specified by your treating team",
+   "Live in Queensland and have received care through a Mater hospital or other Mater facility",
+   "Have a stable internet connection and a computer, tablet or smartphone",
+   "Can speak and read English"
+  ],
+  "exclude": [
+   "Having intensive cancer treatment now",
+   "Women who are palliative. Having stage IV cancer does not by itself rule you out, because all stages can join",
+   "Unlikely to be able to complete the program",
+   "Any health reason that means the study team thinks the program would not be safe for you"
+  ],
+  "people": 800,
+  "chance": false,
+  "placebo": false,
+  "length": "12-week program, with surveys up to 24 weeks"
+ },
+ "ACTRN12624000591550": {
+  "date": "2024-05-09",
+  "overview": "This study is testing a six-month text message support program for people who have finished active treatment for early breast cancer. It compares usual care plus the messages with usual care alone. Researchers want to find out if the messages help people be more physically active, and whether they affect diet, quality of life and other health measures.",
+  "steps": [
+   "You complete surveys and wear an activity tracker at the start of the study",
+   "Chance decides your group, with a 50/50 chance of getting the text messages or usual care alone",
+   "The text message group gets usual care plus 4 to 5 messages a week for 6 months. Topics include activity, diet, mental health and side effects",
+   "The usual care group is offered the text message program later, free of charge",
+   "Activity is measured again at 6 months. Surveys are repeated at 6, 12 and 18 months, and at 24 months if funding and time allow"
+  ],
+  "include": [
+   "Diagnosed with early breast cancer, stage 0 to III",
+   "Finished active treatment, including surgery, chemotherapy and/or radiation, within the past 3 years",
+   "Aged 18 years or older, of any gender",
+   "Own a mobile phone",
+   "Had at least 1 appointment at a participating general practice (GP clinic) in the past 24 months"
+  ],
+  "exclude": [
+   "Breast cancer that has spread to distant parts of the body",
+   "Already taking part in a text message study or a study focused on health behaviour",
+   "Not able to wear an activity tracker",
+   "Not able to do physical activity safely",
+   "Not able to eat vegetables for medical reasons"
+  ],
+  "people": 678,
+  "chance": true,
+  "placebo": false,
+  "length": "6 months of text messages, with surveys up to 18 months (24 months if funding and time allow)"
+ },
+ "NCT04585750": {
+  "date": "2026-12-10",
+  "overview": "This study is testing rezatapopt, a medicine taken by mouth, in people with advanced cancer that has a specific gene change called TP53 Y220C. It covers several cancers and has a breast cancer group. There is no comparison group in the part now open. Researchers want to find out if tumours shrink and what side effects occur.",
+  "steps": [
+   "The study team checks that your tumour has the exact TP53 Y220C change and can be measured on scans",
+   "You join the group for your cancer type, such as the breast cancer group. Groups are not decided by chance",
+   "Everyone in the part now open takes 2000 mg of rezatapopt by mouth once a day with food",
+   "The study team follows how the cancer responds, side effects and quality of life",
+   "Earlier parts of the study, including one that added pembrolizumab, are closed to new people"
+  ],
+  "include": [
+   "Breast cancer that is locally advanced or has spread, with a TP53 Y220C gene change. Other solid tumours are also included",
+   "Had at least one earlier cancer treatment, and the cancer has grown or spread since",
+   "Cancer that can be measured on scans",
+   "Aged 18 or older, or 12 to 17 with approval from the Safety Review Committee",
+   "Well enough for daily activities (ECOG 0 or 1)",
+   "Organs working well enough on tests"
+  ],
+  "exclude": [
+   "Cancer treatment within 21 days (or 5 half-lives of the medicine), or radiation within 14 days, of starting the study medicine",
+   "Brain spread, unless it is stable and does not need steroids for symptoms",
+   "Ever had cancer in the lining of the brain (leptomeningeal disease) or pressing on the spinal cord",
+   "A known KRAS gene change (single nucleotide variant), for people with breast cancer",
+   "Heart failure, abnormal heart rhythm or uncontrolled high blood pressure, or a heart attack, unstable angina, stroke or mini-stroke in the past 6 months",
+   "Unable to take medicine by mouth, or a gut condition that may affect how it is absorbed"
+  ],
+  "people": 300,
+  "chance": false,
+  "placebo": false,
+  "length": ""
+ },
+ "ACTRN12626000689370": {
+  "date": "2026-06-10",
+  "overview": "This study is testing a new type of PET scan, using an imaging agent called CDI-DX001, in people with solid tumours who are about to start immunotherapy. It covers many cancers, including breast cancer. There is no comparison group. Researchers want to find out if the scan can show early when immunotherapy is not working.",
+  "steps": [
+   "You have your first study PET scan within 14 days before you start immunotherapy",
+   "For each scan, a radioactive imaging agent is injected into a vein. About 60 minutes later you have a scan lasting about 30 minutes",
+   "You have your second scan 3 to 7 days after the second cycle of immunotherapy",
+   "On each scan day you have a physical exam, a heart tracing (ECG), and blood pressure, heart rate and temperature checks",
+   "Your own oncologist decides your cancer treatment. The study team collects your usual results for up to 12 months"
+  ],
+  "include": [
+   "A confirmed solid tumour, including one that can be removed by surgery, is locally advanced or has spread",
+   "Planned treatment with an immune checkpoint inhibitor (a type of immunotherapy), alone or with chemotherapy and/or radiation",
+   "At least one tumour measuring 2 cm or more. If you are having radiation, one must be outside the treated area",
+   "Aged 18 years or older",
+   "Kidneys working well enough (eGFR above 30)",
+   "If you could become pregnant: negative blood pregnancy test within 7 days before scanning, and highly effective contraception until 24 hours after scan two"
+  ],
+  "exclude": [
+   "Cancer treatment in the past 4 weeks. Radiation is allowed if a measurable tumour is outside the treated area",
+   "Major surgery to all measurable tumour sites in the past 4 weeks. Biopsy is allowed",
+   "Heart failure, or past serious heart disease (NYHA class III or IV)",
+   "Uncontrolled high blood pressure (above 180 systolic or above 100 diastolic)",
+   "An active infection that is not under control",
+   "Pregnant or breastfeeding"
+  ],
+  "people": 100,
+  "chance": false,
+  "placebo": false,
+  "length": "Two study scans, with results collected for up to 12 months"
+ },
+ "NCT06910657": {
+  "date": "2026-08-05",
+  "overview": "This first study in people tests IDOV-Immune, a virus changed in the laboratory and designed to infect and destroy cancer cells, in adults with advanced solid tumours. The registry lists breast cancer among the cancers studied, but the entry rules do not describe a breast cancer group. Ask the study team if your type can join. There is no comparison group. Researchers want to find out what side effects it causes and which dose to study next.",
+  "steps": [
+   "You have tests to check that your cancer can be measured on scans and your organs and bone marrow work well enough",
+   "Everyone receives the study virus. Your dose depends on when you join, as later groups may receive higher doses based on safety results",
+   "You have one dose only, given as a drip into a vein on day 1 of a 28-day cycle",
+   "You have frequent safety checks, including physical exams, laboratory tests, scans and immune system tests"
+  ],
+  "include": [
+   "An advanced solid tumour that has grown despite standard treatment, or for which no standard treatment exists",
+   "Cancer that can be measured on scans",
+   "Aged 18 years or older",
+   "Well enough for daily activities (ECOG 0 or 1)",
+   "At least 28 days since major surgery, immunotherapy or radiation, with exceptions for minor procedures",
+   "Organs and bone marrow working well enough on tests",
+   "If you could become pregnant, a negative pregnancy test, and effective contraception during treatment and for 3 months after"
+  ],
+  "exclude": [
+   "Earlier treatment with a cancer-killing (oncolytic) virus",
+   "A smallpox or monkeypox (mpox) vaccine in the past 10 years, or active or recent vaccinia virus infection",
+   "Active or untreated brain spread, unless stable under the study rules",
+   "Autoimmune disease that is active or causing symptoms and needs whole-body medicine, or a condition needing long-term medicine that lowers immunity",
+   "Serious heart disease, interstitial lung disease, or past lung inflammation (pneumonitis) that needed steroids",
+   "Severe skin disorders, past pancreatitis, a bleeding disorder or a recent serious blood clot"
+  ],
+  "people": 78,
+  "chance": false,
+  "placebo": false,
+  "length": "28-day treatment cycle, with a 90-day safety follow-up period"
+ },
+ "NCT06103864": {
+  "date": "2026-11-20",
+  "overview": "This study is testing Dato-DXd, with or without durvalumab, for people with PD-L1-positive triple-negative breast cancer that has spread, or has come back and cannot be removed. It is compared with chemotherapy plus pembrolizumab. Researchers want to find out if Dato-DXd with durvalumab helps people live longer, or longer without their cancer getting worse.",
+  "steps": [
+   "A tumour sample is tested for PD-L1 at a central study laboratory. A stored sample may be used if it is no more than 3 years old",
+   "Chance decides your group. You and your doctors know which treatment you receive",
+   "One group has Dato-DXd plus durvalumab. The other has pembrolizumab plus chemotherapy: paclitaxel, nab-paclitaxel, or gemcitabine with carboplatin",
+   "In selected countries, a third group has Dato-DXd alone. This group closes after about 75 people",
+   "All medicines are given as a drip into a vein. The team tracks whether the cancer grows and your quality of life"
+  ],
+  "include": [
+   "Triple-negative breast cancer that has spread, or has come back in the same area and cannot be removed or cured",
+   "PD-L1-positive on the study's own laboratory test, with a combined positive score (CPS) of 10 or more",
+   "No chemotherapy or other cancer medicine yet for cancer that has spread or come back and cannot be removed",
+   "If the cancer came back after stage I to III disease, at least 6 months between finishing that treatment and the first recurrence",
+   "Able to have one of the chemotherapy options in the study",
+   "Cancer that can be measured on scans, and bone marrow and organs working well enough",
+   "Aged 18 years or older, and well enough for daily activities (ECOG 0 or 1)"
+  ],
+  "exclude": [
+   "Earlier treatment that targets TROP2, or chemotherapy that targets topoisomerase I, including antibody-drug conjugates",
+   "Brain spread, unless treated, inactive and without symptoms, with no need for steroids or anti-seizure medicine",
+   "Autoimmune or inflammatory disease, now or in the past",
+   "Lung inflammation (ILD or pneumonitis) now, or in the past if it needed steroids, or severely reduced lung function",
+   "Uncontrolled or significant heart disease, or significant disease of the cornea (front of the eye)",
+   "Pregnant, breastfeeding or planning to become pregnant"
+  ],
+  "people": 625,
+  "chance": true,
+  "placebo": false,
+  "length": ""
+ },
+ "NCT06784193": {
+  "date": "2026-11-20",
+  "overview": "This study is testing OP-3136, a medicine that blocks proteins called KAT6A and KAT6B, in people with advanced ER-positive, HER2-negative breast cancer. It also covers some prostate and lung cancers. Some people take it alone, others with fulvestrant or palazestrant. Researchers want to find out what side effects it causes and which dose to use.",
+  "steps": [
+   "The study team checks which part of the study is open and fits your earlier treatment",
+   "The registry lists the study as randomised, so chance may decide your group. It does not say which parts this applies to",
+   "Depending on the part, you have OP-3136 alone, with fulvestrant, or with palazestrant. OP-3136 alone is taken by mouth once a day",
+   "In the first stage, different dose levels are tested. In the second stage, more people receive the doses chosen from stage one",
+   "The study team checks for side effects and measures how the medicine behaves in your body"
+  ],
+  "include": [
+   "ER-positive, HER2-negative breast cancer that is advanced or has spread",
+   "Aged 18 years or older",
+   "Combination parts: cancer grew during or after hormone therapy and a CDK4/6 inhibitor given for advanced disease",
+   "Combination parts: no more than 2 lines of hormone therapy and 1 of chemotherapy or an antibody-drug conjugate for advanced disease",
+   "OP-3136 alone, first stage: cancer cannot be removed or has spread, and life-prolonging treatments do not exist, no longer work or are intolerable",
+   "OP-3136 alone, second stage: up to 3 lines of hormone therapy, one with a CDK4/6 inhibitor, up to 1 of chemotherapy or antibody-drug conjugate"
+  ],
+  "exclude": [
+   "Any earlier treatment with a KAT6A or KAT6B inhibitor",
+   "Cancer in internal organs causing symptoms, with a risk of life-threatening problems in the short term",
+   "Brain spread that is active, causes symptoms, needs steroids, or has not been stable for the last 2 months",
+   "Cancer in the lining of the brain, or pressing on the spinal cord, that needs specific treatment",
+   "A stroke, mini-stroke (TIA) or other blood vessel disease of the brain in the past 6 months",
+   "Significant heart disease or poor heart function in the past 6 months"
+  ],
+  "people": 180,
+  "chance": null,
+  "placebo": false,
+  "length": ""
+ },
+ "NCT07100106": {
+  "date": "2026-12-17",
+  "overview": "This study is testing GDC-4198, alone or with giredestrant, for people with advanced ER-positive, HER2-negative breast cancer that has grown during or after a CDK4/6 inhibitor. One part compares GDC-4198 plus giredestrant with abemaciclib plus giredestrant. Researchers want to find out how safe GDC-4198 is and how long each combination keeps the cancer from growing.",
+  "steps": [
+   "The study has two parts. The first looks at the safety of GDC-4198, alone and with giredestrant",
+   "The second part has three groups. The registry lists the study as randomised, and in this part chance decides which group you join",
+   "Two of these groups have GDC-4198, at a higher or lower dose, plus giredestrant. The third has abemaciclib twice a day plus giredestrant",
+   "All study medicines are taken by mouth, in 28-day cycles. Giredestrant is taken daily",
+   "Treatment continues until the cancer grows, the medicine no longer helps, or side effects are too severe"
+  ],
+  "include": [
+   "ER-positive, HER2-negative breast cancer that is locally advanced or has spread",
+   "Cancer grew during or after an approved CDK4/6 inhibitor and approved hormone therapy, given for locally advanced or metastatic disease",
+   "Cancer that can be assessed on scans, even if it cannot be measured",
+   "Aged 18 years or older",
+   "Well enough for daily activities (ECOG 0 or 1)",
+   "Life expectancy of at least 6 months",
+   "People already benefiting from GDC-4198 in an earlier study (RGT-419B_01-101) may move into this one"
+  ],
+  "exclude": [
+   "More than one line of treatment for locally advanced or metastatic disease",
+   "Chemotherapy for breast cancer that has spread",
+   "Cancer in internal organs causing symptoms, with a short-term risk of life-threatening problems, where chemotherapy would be suitable",
+   "Hormone tablets in the past 7 days, or fulvestrant or a CDK4/6 inhibitor in the past 21 days, before starting study treatment",
+   "A gut condition or surgery that may significantly affect how medicines are absorbed",
+   "Another cancer in the past 3 years, unless the risk of it spreading or causing death is negligible"
+  ],
+  "people": 285,
+  "chance": true,
+  "placebo": false,
+  "length": ""
+ },
+ "NCT07115043": {
+  "date": "2026-12-07",
+  "overview": "This study is testing AZD6750, a medicine given into a vein, in people with certain advanced cancers, including triple-negative breast cancer. People with breast cancer join the part that gives AZD6750 alone, with no comparison group. Researchers want to find out what side effects it causes and which dose to use in later studies.",
+  "steps": [
+   "You provide a stored tumour sample and have tests of your heart, bone marrow, liver and kidneys",
+   "People with triple-negative breast cancer join Module 1. Chance does not decide your treatment",
+   "Everyone in Module 1 has AZD6750 alone, as a drip into a vein. This part tests increasing doses",
+   "The study team checks your safety until 90 days after your last dose",
+   "Another part, Module 2, adds a medicine called rilvegostomig. It is only for people with lung cancer"
+  ],
+  "include": [
+   "Triple-negative breast cancer that is locally advanced or has spread. Some other solid tumours are also included",
+   "Already had adequate standard treatment",
+   "At least one tumour that can be measured on scans",
+   "A stored tumour sample is available",
+   "Aged 18 years or older, and well enough for daily activities (ECOG 0 or 1)",
+   "Body weight of at least 35 kg",
+   "Heart, bone marrow, liver and kidneys working well enough, and a life expectancy of at least 12 weeks"
+  ],
+  "exclude": [
+   "Brain spread, unless treated, stable, without symptoms and not needing ongoing steroids",
+   "Ever had cancer in the lining of the brain, or untreated or symptomatic cancer pressing on the spinal cord",
+   "Autoimmune or inflammatory disease in the past 3 years",
+   "Side effects that made you stop earlier immunotherapy for good, or ongoing grade 2 or higher side effects from past cancer treatment",
+   "Past severe lung inflammation (non-infectious pneumonitis, grade 3 or higher)",
+   "Long-term medicine that lowers immunity, including steroids above 10 mg of prednisone a day or equivalent"
+  ],
+  "people": 120,
+  "chance": false,
+  "placebo": false,
+  "length": "Safety checks until 90 days after the last dose"
+ },
+ "NCT07527819": {
+  "date": "2026-12-08",
+  "overview": "This study follows how the ovaries work in premenopausal women who have chemotherapy with immunotherapy before surgery for early triple-negative breast cancer. No experimental treatment is given and there is no comparison group. Researchers want to learn how these treatments affect hormones, periods and fertility, including how many women have early loss of ovarian function.",
+  "steps": [
+   "Before treatment starts, you complete questionnaires and give a blood sample to measure hormones linked to the ovaries",
+   "You have the standard cancer treatment your own team recommends. The study does not change it",
+   "You give more blood samples and complete questionnaires after treatment",
+   "The study team also collects information about your periods, fertility preservation discussions and reproductive health. Some women may have an ultrasound",
+   "Follow-up continues for up to 24 months after treatment. You will be asked about storing your samples for future research"
+  ],
+  "include": [
+   "Women aged 18 to 42 who have not been through menopause",
+   "Newly diagnosed early triple-negative breast cancer",
+   "Planned to have chemotherapy with a PD-1 or PD-L1 immunotherapy, such as pembrolizumab, before surgery",
+   "Planned to have a GnRH (gonadotrophin releasing hormone) agonist with chemotherapy before surgery",
+   "At least one ovary still in place"
+  ],
+  "exclude": [
+   "Both ovaries removed, or ovarian ablation, such as radiation to both ovaries",
+   "Already had chemotherapy or immunotherapy before registering",
+   "Having or planning hormone therapy after surgery. A GnRH agonist used to protect the ovaries is allowed",
+   "Already through menopause",
+   "A personal, health or travel situation that means the study team thinks joining is not in your best interest"
+  ],
+  "people": 75,
+  "chance": false,
+  "placebo": false,
+  "length": "Up to 24 months of follow-up after treatment"
+ },
+ "NCT06533332": {
+  "date": "2026-05-29",
+  "overview": "This study is testing ERX-315, a new medicine given into a vein, in people with advanced solid tumours, including breast cancer, when standard treatments no longer work or do not exist. It is the first study of this medicine in people. There is no comparison group. Researchers want to find out what side effects it causes and which dose to use.",
+  "steps": [
+   "You have tests to check that your cancer can be measured on scans and that your organs and blood counts are suitable",
+   "Everyone receives ERX-315. Chance does not decide your treatment",
+   "ERX-315 is injected into a vein twice a week, in 21-day cycles",
+   "The study tests increasing doses, so the amount given can differ between people",
+   "The study team checks for side effects and changes in your blood tests"
+  ],
+  "include": [
+   "A confirmed solid tumour, such as breast cancer, that is advanced and cannot be removed, or has spread",
+   "Standard treatments no longer work or do not exist",
+   "Cancer that can be measured on scans",
+   "Aged 18 years or older",
+   "Well enough for daily activities (ECOG 0 or 1)",
+   "Organs and blood counts healthy enough on tests",
+   "Life expectancy of more than 3 months"
+  ],
+  "exclude": [
+   "Cancer medicines that work throughout the body in the 4 weeks before the first dose",
+   "Major surgery in the 4 weeks before the first dose",
+   "Another illness that is not under control",
+   "Known LIPA deficiency, such as Wolman disease or cholesterol ester storage disease"
+  ],
+  "people": 36,
+  "chance": false,
+  "placebo": false,
+  "length": ""
+ },
+ "ACTRN12625000065493": {
+  "date": "2025-01-22",
+  "overview": "This study tests a personalised cancer risk assessment for people having genetic testing because of a personal or family history of cancer. It adds a polygenic score, a measure of inherited risk, to the usual information. Researchers compare it with current care to learn whether it changes how people manage their cancer risk.",
+  "steps": [
+   "You have genetic testing through your clinic as usual, often with a blood sample. With your permission, some of that DNA sample goes to the study",
+   "The first group to enrol gets standard care. The next group gets the personalised assessment. Chance does not decide the group",
+   "Your clinic gives you your results and risk advice, usually around 8 weeks after your sample. The personalised group's advice is based on the personalised assessment",
+   "You fill in online surveys before your results, then 1 month and 12 months after. An interview is optional",
+   "People in the standard care group can choose to receive the personalised assessment after 1 year"
+  ],
+  "include": [
+   "Attending a participating clinic for a cancer risk assessment because of a personal or family history of cancer",
+   "Having clinical genetic testing for genes linked to a higher risk of breast, ovarian, bowel or prostate cancer",
+   "Aged 18 to 74 years, female or male",
+   "Have the internet and a computer, tablet or smartphone, and basic confidence using them"
+  ],
+  "exclude": [
+   "Cannot understand the study information and surveys in English, even when someone reads them aloud",
+   "No DNA sample available at a participating laboratory",
+   "A known major cancer risk that the assessment does not cover, such as bowel polyposis or past mantle radiotherapy",
+   "A serious or life-limiting illness that means advice on managing cancer risk is not clinically appropriate"
+  ],
+  "people": 2000,
+  "chance": false,
+  "placebo": false,
+  "length": "Surveys until 12 months after your results"
+ },
+ "NCT07339176": {
+  "date": "2026-10-21",
+  "overview": "This study tests N17350, an experimental medicine injected straight into tumours, in adults with several types of advanced cancer. One planned group is for triple-negative breast cancer. Everyone receives N17350, with no comparison treatment. Researchers want to learn which dose to use, what side effects it causes and whether tumours shrink or stop growing.",
+  "steps": [
+   "The team checks your health and scans, and whether a tumour can be safely injected. You may need tumour samples before and during treatment",
+   "In part 1, small groups receive different doses. In part 2, groups with certain cancers, including triple-negative breast cancer, receive the chosen dose",
+   "A needle puts N17350 directly into one or more tumours every 2 weeks, for 8 or 12 weeks",
+   "You have regular check-ups, blood tests and scans such as CT or MRI to track side effects and tumour size"
+  ],
+  "include": [
+   "Part 1: advanced solid cancer of any type. Part 2: named cancers only, and the only breast cancer group is triple-negative",
+   "Cancer grew despite standard treatments, or those treatments are not tolerated, not suitable or not available",
+   "At least one tumour that can be measured and one that can be safely injected. Part 2 needs separate tumours for these",
+   "Injected tumours: 10 to 80 mm near the surface (some smaller ones can be combined), or 10 to 50 mm in internal organs",
+   "Aged 18 or older and well enough for daily activities (ECOG 0 or 1)",
+   "Willing to provide tumour samples if safe, or a stored sample taken within the past 2 years"
+  ],
+  "exclude": [
+   "Brain spread that is uncontrolled or unstable. It must be stable for at least 4 weeks, with limits on steroid dose",
+   "Blood-thinning medicines within 14 days before the first dose, or a bleeding disorder",
+   "Autoimmune disease needing whole-body treatment in the past 6 months, or certain severe side effects from past immunotherapy",
+   "Cancer drug treatment within about 2 to 4 weeks before the first dose, depending on the drug, or radiation within 2 weeks",
+   "Another active cancer now or in the past 2 years, except some low-risk cancers",
+   "Pregnancy or breastfeeding, a past solid organ transplant, or alpha-1 antitrypsin deficiency"
+  ],
+  "people": 275,
+  "chance": false,
+  "placebo": false,
+  "length": "Injections for 8 or 12 weeks"
+ },
+ "ACTRN12624001132538": {
+  "date": "2024-09-19",
+  "overview": "This study tests an imaging device, used during breast-conserving surgery, in women with invasive or in situ breast cancer. The surgeon scans the area where the cancer was removed to look for any left behind. Researchers want to find out how accurate and safe the device is, compared with usual surgical checks and laboratory tests of the tissue.",
+  "steps": [
+   "You have a screening visit to check whether you can take part",
+   "You have your planned breast-conserving surgery in the usual way. Everyone in the study has the device used as well",
+   "After removing the main tissue, the surgeon scans it and the space left in your breast with the handheld device",
+   "The surgeon may remove extra tissue if the device suggests it. Removed tissue is tested in the laboratory",
+   "You return for a surgical review and a check for side effects, and complete surveys. There are 3 to 4 visits over 6 months"
+  ],
+  "include": [
+   "Women aged 22 or older",
+   "Invasive or in situ breast cancer confirmed by a needle biopsy",
+   "Suitable for breast-conserving surgery",
+   "Able to attend the study visits and follow-up"
+  ],
+  "exclude": [
+   "Earlier surgery on the same breast, including breast-conserving surgery, mastectomy, reconstruction or implants",
+   "Earlier radiation to the same breast",
+   "Chemotherapy before this surgery, or still having chemotherapy at the time of surgery",
+   "Planned breast-conserving surgery that uses level 2 or higher oncoplastic (reshaping) techniques",
+   "Pregnancy or breastfeeding",
+   "An infection at the surgery site or throughout the body at the time of surgery"
+  ],
+  "people": 110,
+  "chance": false,
+  "placebo": false,
+  "length": "3 to 4 visits over 6 months"
+ },
+ "NCT04606446": {
+  "date": "2026-10-21",
+  "overview": "This study tests PF-07248144, an experimental tablet that blocks a protein called KAT6, mainly in people with advanced ER-positive, HER2-negative breast cancer. It is given alone or with other cancer medicines, depending on the study part. Researchers want to learn which doses people can tolerate and look for early signs that it affects the cancer.",
+  "steps": [
+   "The team checks your scans, heart tracing, blood tests, and the ER and HER2 results from your tumour",
+   "You join one part of the study. Chance does not decide your group",
+   "In some parts you take PF-07248144 tablets alone. Early groups test rising doses, and later groups use a chosen dose",
+   "In other parts you also have fulvestrant, letrozole with palbociclib, PF-07220060 with fulvestrant, or vepdegestrant",
+   "The team tracks side effects and blood test results for up to 24 months"
+  ],
+  "include": [
+   "ER-positive, HER2-negative breast cancer that is locally advanced or has spread. One early part also accepts some lung and prostate cancers",
+   "Most parts: cancer grew after at least 1 line of a CDK4/6 inhibitor and at least 1 line of hormone therapy",
+   "Part 1A (tablet alone): standard treatment has stopped working, is not tolerated or is not available",
+   "At least one tumour that can be measured on scans and has not had radiation",
+   "Women who could become pregnant must agree to medicine that brings on menopause",
+   "Aged 18 or older, and well enough for daily activities (ECOG 0 or 1)",
+   "Kidneys, liver and bone marrow working well enough"
+  ],
+  "exclude": [
+   "Parts 2B, 2D and 2E: more than 3 earlier lines of drug treatment, or more than 1 line of chemotherapy, for advanced disease",
+   "Major surgery, radiation or cancer drug treatment within 3 weeks before joining",
+   "Another active cancer in the past 3 years, except treated basal or squamous cell skin cancer or carcinoma in situ",
+   "Some blood-thinning medicines. Low molecular weight heparin is allowed, and others may be after discussion",
+   "Certain heart tracing (ECG) problems, or gut conditions or surgery that could affect how the tablets are absorbed",
+   "Fluid build-up in the abdomen that cannot be managed, or pregnancy or breastfeeding"
+  ],
+  "people": 320,
+  "chance": false,
+  "placebo": false,
+  "length": "Side effects tracked for up to 24 months"
+ },
+ "NCT05872295": {
+  "date": "2026-09-28",
+  "overview": "This study tests IKS014 in people with advanced cancers that carry the HER2 protein, including HER2-positive and HER2-low breast cancer. IKS014 is an antibody joined to a cell-killing drug. There is no comparison treatment. Researchers want to find a suitable dose, learn about side effects and see whether tumours shrink.",
+  "steps": [
+   "You have checks that include blood tests, scans, an eye examination and a review of your tumour's HER2 result",
+   "In part 1, groups receive increasing doses. In part 2, separate groups for HER2-positive and HER2-low breast cancer receive the chosen dose",
+   "You receive IKS014 through a drip into a vein on day 1 of each 21-day cycle",
+   "Treatment can continue until the cancer grows, side effects become too severe, or you leave for another reason"
+  ],
+  "include": [
+   "HER2-positive (IHC 3+, or IHC 2+ with a positive ISH test) or HER2-low cancer (IHC 1+, or IHC 2+ with a negative ISH test)",
+   "Part 2, HER2-positive breast cancer: advanced or has spread, and treated with at least 2 HER2-directed treatments",
+   "Part 2, HER2-low breast cancer: advanced or has spread, and treated with at least 1 earlier line of therapy",
+   "Hormone receptor-positive breast cancer: already had a CDK4/6 inhibitor, in countries where this is standard treatment",
+   "Aged 18 or older, and well enough for daily activities (ECOG 0 or 1)",
+   "Blood counts, kidney and liver tests within the study limits"
+  ],
+  "exclude": [
+   "Lung inflammation (ILD or pneumonitis) now or suspected, or in the past if it was non-infectious and needed steroids",
+   "Serious lung illness, or an autoimmune or inflammatory condition that has caused significant lung problems",
+   "Significant eye surface problems, such as keratitis or a corneal ulcer. You cannot wear contact lenses during the study",
+   "Cancer in the brain or nervous system, unless treated with surgery or radiation and stable for at least 4 weeks, with limits on steroids",
+   "Significant heart or liver disease",
+   "Another cancer that is active or was found in the past 2 years, with some exceptions such as treated carcinoma in situ"
+  ],
+  "people": 165,
+  "chance": false,
+  "placebo": false,
+  "length": "Treatment can continue until the cancer grows or side effects become too severe"
+ },
+ "NCT06757634": {
+  "date": "2026-10-09",
+  "overview": "This study tests gedatolisib with palbociclib and hormone therapy as the first treatment for advanced hormone receptor-positive, HER2-negative breast cancer. It is compared with ribociclib and hormone therapy. Researchers want to find out how long each treatment keeps the cancer from growing, and what side effects it causes.",
+  "steps": [
+   "The team checks your scans and blood, and uses tumour tissue or a liquid biopsy to test for PIK3CA changes",
+   "If cancer grew during hormone therapy or within 12 months of finishing it, your hormone medicine is fulvestrant injections. Otherwise it is daily letrozole by mouth",
+   "Chance then decides, with equal odds, whether you have gedatolisib and palbociclib, or ribociclib, with that hormone medicine",
+   "Gedatolisib goes through a drip into a vein once a week for 3 weeks, then 1 week off",
+   "Palbociclib or ribociclib is taken by mouth on days 1 to 21 of each 28-day cycle. You will know which treatment you have"
+  ],
+  "include": [
+   "Hormone receptor-positive, HER2-negative breast cancer that is locally advanced or has spread",
+   "Cancer that came back during or after hormone therapy for early breast cancer, or had already spread when first found",
+   "Women before or after menopause, and men, aged 18 or older. Women not yet through menopause also need an LHRH agonist",
+   "Cancer that can be measured on scans. Bone-only cancer is not enough unless part of it is measurable soft tissue",
+   "ECOG score of 0, 1 or 2 (a measure of how well you manage daily activities)",
+   "Tumour tissue or a liquid biopsy available for PIK3CA testing",
+   "If you could become pregnant, a negative pregnancy test, and effective contraception until 2 years after the last dose"
+  ],
+  "exclude": [
+   "Any earlier cancer drug treatment for advanced breast cancer",
+   "Earlier PI3K, AKT or mTOR inhibitor, or a SERD. Fulvestrant for early breast cancer is allowed if taken for less than 6 months",
+   "Cancer that grew during, or within 6 months of stopping, a CDK4/6 inhibitor for early breast cancer. One group needs over 12 months",
+   "Type 1 diabetes, or uncontrolled type 2 diabetes that needs daily insulin",
+   "Spread to the brain or its lining that is active, or known and untreated",
+   "Significant heart or eye conditions, or past lung inflammation or hepatitis caused by a medicine"
+  ],
+  "people": 1180,
+  "chance": true,
+  "placebo": false,
+  "length": ""
+ },
+ "NCT06841354": {
+  "date": "2026-12-22",
+  "overview": "This study tests sacituzumab tirumotecan, alone or with pembrolizumab, for triple-negative breast cancer that has come back and cannot be removed, or has spread. The cancer must have a PD-L1 score (CPS) below 10. It is compared with chemotherapy. Researchers want to find out whether people live longer, or live longer without their cancer growing or spreading.",
+  "steps": [
+   "Chance decides which of three treatment groups you join. You and your doctors will know which one",
+   "Group 1 has sacituzumab tirumotecan through a drip into a vein every 2 weeks",
+   "Group 2 has the same, plus pembrolizumab through a drip every 6 weeks for up to about 2 years",
+   "Group 3 has chemotherapy chosen by the doctor, by drip: paclitaxel, nab-paclitaxel, or gemcitabine with carboplatin",
+   "Before each sacituzumab tirumotecan drip, you have medicines such as antihistamines, paracetamol and a steroid. Steroid mouthwash is also recommended"
+  ],
+  "include": [
+   "Triple-negative breast cancer that has come back and cannot be removed, or has spread, and cannot be treated with the aim of cure",
+   "A tumour PD-L1 score (CPS) below 10",
+   "No drug treatment yet for this advanced cancer",
+   "If treated for early breast cancer, that treatment ended at least 6 months before the cancer first came back",
+   "Suitable for pembrolizumab and for one of the study's chemotherapy options",
+   "Aged 18 or older"
+  ],
+  "exclude": [
+   "A tumour PD-L1 score (CPS) of 10 or higher",
+   "Active spread to the brain or its lining. Treated brain spread may be allowed if scans show it is stable",
+   "Lung inflammation (pneumonitis or ILD) now or suspected, or in the past if it was non-infectious and needed steroids",
+   "Autoimmune disease needing whole-body treatment in the past 2 years, any history of inflammatory bowel disease, or a past transplant",
+   "Nerve damage (peripheral neuropathy) of grade 2 or higher, or severe dry eye or corneal disease",
+   "Cancer that has spread only to the skin, or spread to organs causing symptoms that could soon become life-threatening"
+  ],
+  "people": 1000,
+  "chance": true,
+  "placebo": false,
+  "length": "Treatment continues until the cancer grows or side effects stop it. Pembrolizumab is limited to about 2 years"
+ },
+ "NCT06400472": {
+  "date": "2026-11-04",
+  "overview": "This study tests sofetabart mipitecan (Sofe-M) in people with certain advanced cancers, including triple-negative breast cancer. Sofe-M is an antibody joined to a drug, and it targets cells that carry folate receptor alpha. This is its first study in people. Researchers want to learn which doses are tolerable and whether tumours shrink.",
+  "steps": [
+   "The team checks whether you fit the study rules, including those on heart, lung and eye conditions",
+   "You join a study group that is open to your cancer type. Triple-negative breast cancer is listed for the rising-dose and later expansion groups",
+   "You receive Sofe-M through a drip into a vein. In the rising-dose part, different groups receive different doses",
+   "Some groups also have another medicine: itraconazole, carboplatin, bevacizumab or pembrolizumab. Ask which groups accept breast cancer",
+   "The registry lists the study as randomised but does not say which groups. Ask if chance would decide your group or dose"
+  ],
+  "include": [
+   "Advanced triple-negative breast cancer, the only breast cancer type listed. Other advanced cancers, such as ovarian and lung, are also included",
+   "Triple-negative breast cancer is listed for the rising-dose and expansion parts. The dose-comparison part lists only ovarian and endometrial cancer",
+   "Aged 18 or older, any sex"
+  ],
+  "exclude": [
+   "Uncontrolled spread to the brain or spinal cord, known or suspected, or any past cancer spread to the brain's lining",
+   "Lung inflammation (pneumonitis or interstitial lung disease) now or in the past",
+   "Significant heart disease, or a QTcF of 470 milliseconds or more on a heart tracing",
+   "Disease of the cornea (the front of the eye), or a past corneal transplant",
+   "Serious side effects from earlier treatment that have not settled, or an active uncontrolled infection",
+   "Pregnancy or breastfeeding, or plans to breastfeed during the study or within 30 days of the last dose"
+  ],
+  "people": 575,
+  "chance": null,
+  "placebo": false,
+  "length": ""
+ },
+ "NCT07492641": {
+  "date": "2026-12-08",
+  "overview": "This study tests BGB-43395 with letrozole as the first treatment for advanced hormone receptor-positive, HER2-negative breast cancer. BGB-43395 blocks CDK4, a protein that affects how cells grow. It is compared with abemaciclib, palbociclib or ribociclib, also with letrozole. Researchers want to learn how long people live without their cancer getting worse.",
+  "steps": [
+   "Chance decides which of two groups you join. You and your doctors will know which treatment you have",
+   "One group takes BGB-43395 and letrozole, both by mouth",
+   "The other group takes letrozole plus abemaciclib, palbociclib or ribociclib, all by mouth. The study doctor chooses which one",
+   "You have regular clinic visits for treatment, health checks, blood tests and scans. Taking part may last up to about 7 years"
+  ],
+  "include": [
+   "Hormone receptor-positive, HER2-negative breast cancer that is locally advanced or has spread",
+   "No drug treatment yet for advanced breast cancer",
+   "Aged 18 or older",
+   "Well enough for daily activities (ECOG 0 or 1), and this has been stable",
+   "Organs working well enough on tests"
+  ],
+  "exclude": [
+   "Any earlier cancer drug treatment for advanced or metastatic breast cancer",
+   "Earlier treatment with a medicine that targets only CDK4 or CDK2",
+   "Earlier experimental cancer medicines. SERDs for early breast cancer may be allowed if cancer returned over 12 months after the last hormone therapy",
+   "Active cancer in the lining of the brain, or brain spread that is uncontrolled and untreated"
+  ],
+  "people": 1200,
+  "chance": true,
+  "placebo": false,
+  "length": "Up to about 7 years in the study"
+ },
+ "NCT07801508": {
+  "date": "2026-10-13",
+  "overview": "This study tests DWJ155, a radioactive substance used with a PET scan, in people with advanced breast, lung, stomach or food pipe cancer. It is an imaging test, not a treatment. Everyone has the same scan substance. Researchers want to see where it travels in the body, how well it shows tumours and whether it causes side effects.",
+  "steps": [
+   "You have checks over up to 28 days to see whether you can take part",
+   "On one day, you have a single injection of DWJ155",
+   "You have PET imaging that day. Measurements are taken up to 180 minutes after the injection",
+   "The team follows you for 3 days to check for side effects"
+  ],
+  "include": [
+   "Advanced hormone receptor-positive, HER2-negative breast cancer, advanced HER2-positive breast cancer, or triple-negative breast cancer. Some other cancers are also included",
+   "Hormone receptor-positive, HER2-negative or triple-negative: the study prefers people with no drug treatment yet, or only a first line, current or finished",
+   "HER2-positive: any earlier drug treatment is allowed",
+   "At least one tumour outside the skull that can be measured on scans",
+   "ECOG score of 0, 1 or 2 (a measure of how well you manage daily activities)",
+   "Aged 18 or older"
+  ],
+  "exclude": [
+   "Kidney function (eGFR) below 40",
+   "Low blood counts: haemoglobin below 9 g/dL, platelets below 75 x 10^9/L, or neutrophils below 1.0 x 10^9/L",
+   "Liver not working well enough",
+   "A blockage in the urinary tract, or urinary incontinence",
+   "Pregnancy or breastfeeding"
+  ],
+  "people": 66,
+  "chance": false,
+  "placebo": false,
+  "length": "Up to about 32 days, including checks beforehand"
+ },
+ "NCT07085767": {
+  "date": "2026-12-08",
+  "overview": "This study tests palazestrant with ribociclib as the first treatment for advanced ER-positive, HER2-negative breast cancer. It is compared with letrozole and ribociclib. Researchers want to find out how long each combination keeps the cancer from growing, and what side effects it causes.",
+  "steps": [
+   "Chance decides, with equal odds, which of two groups you join. You and the study doctors will not know which one",
+   "One group takes palazestrant, ribociclib and a placebo that looks like letrozole",
+   "The other group takes letrozole, ribociclib and a placebo that looks like palazestrant",
+   "You take palazestrant or letrozole, plus the placebo, once a day. You take ribociclib once a day for days 1 to 21 of each 28-day cycle",
+   "Men, and women who have not finished menopause, also need a GnRH (or LHRH) agonist"
+  ],
+  "include": [
+   "ER-positive, HER2-negative breast cancer that is locally advanced or has spread, and cannot be treated with the aim of cure",
+   "Cancer that was advanced when first found, or came back more than 12 months after finishing hormone therapy for early breast cancer",
+   "Cancer that can be assessed on scans, including cancer only in the bones",
+   "Adult women before, during or after menopause, and men",
+   "Well enough for daily activities (ECOG 0 or 1)",
+   "Blood counts, liver and kidneys working well enough"
+  ],
+  "exclude": [
+   "Any current or earlier cancer drug treatment for advanced ER-positive, HER2-negative breast cancer",
+   "Cancer that came back while taking hormone therapy for early breast cancer",
+   "Earlier fulvestrant, elacestrant or an experimental hormone therapy at any time",
+   "Spread to the brain, its lining or around the spinal cord that causes symptoms and needs immediate treatment",
+   "Allergy to the study treatments, or a medical reason not to take letrozole or ribociclib"
+  ],
+  "people": 1000,
+  "chance": true,
+  "placebo": true,
+  "length": ""
+ },
+ "ACTRN12618000750280": {
+  "date": "2018-05-04",
+  "overview": "This study tests a 12-week program of computer brain training and aerobic exercise, done by telehealth, for women who have had chemotherapy for stage 1 to 3 breast cancer. It is compared with lifestyle guidance. Researchers want to find out if the program is practical and safe, and if it helps memory and thinking.",
+  "steps": [
+   "You have memory and thinking tests, a fitness walk test, blood tests and questionnaires after chemotherapy. An extra round before chemotherapy is optional",
+   "Chance decides which group you join",
+   "One group does 30 minutes of computer brain training and 30 minutes of aerobic exercise, four times a week for 12 weeks",
+   "The other group has online sessions every two weeks, up to one hour each, with advice on exercise and brain activities",
+   "Tests are repeated after the program. The lifestyle guidance group receives all the training materials when the study is complete"
+  ],
+  "include": [
+   "Women with stage 1, 2 or 3 breast cancer",
+   "Have been treated with chemotherapy",
+   "Aged 21 years or older",
+   "Able to give written consent",
+   "Able to take part in brain training and exercise"
+  ],
+  "exclude": [
+   "Cancer that has spread to the brain",
+   "Also having a neurological condition (affecting the brain or nerves)",
+   "Also having a heart or blood vessel condition",
+   "Also having a psychological condition",
+   "Unable to do the brain training and exercise"
+  ],
+  "people": 40,
+  "chance": true,
+  "placebo": false,
+  "length": "12-week program, with tests before and after"
+ },
+ "NCT06172478": {
+  "date": "2026-11-24",
+  "overview": "This study tests a medicine called HER3-DXd (patritumab deruxtecan) in several advanced cancers. One group is for hormone receptor-positive, HER2-negative breast cancer that has spread. There is no comparison group. Researchers want to find out how often tumours shrink, what side effects occur and how the body handles the medicine.",
+  "steps": [
+   "You give a tumour sample taken before treatment, either stored tissue that meets the rules or a new biopsy",
+   "You have a CT or MRI scan to check for a tumour that can be measured",
+   "Everyone receives HER3-DXd by drip into a vein, once every 3 weeks",
+   "The study team checks how your cancer responds and watches for side effects"
+  ],
+  "include": [
+   "Breast cancer that is HER2-negative (IHC 0, IHC 1+, or IHC 2+ with a negative ISH test)",
+   "Hormone receptor-positive (ER or PgR at least 1%), with HER2 and hormone results from a sample taken after the cancer had spread",
+   "Exactly one line of chemotherapy for breast cancer that has spread",
+   "Cancer that has grown on or after a CDK4/6 inhibitor combined with hormone therapy",
+   "At least one tumour that can be measured on a CT or MRI scan",
+   "Aged 18 years or older",
+   "Well enough for daily activities (ECOG 0 or 1)"
+  ],
+  "exclude": [
+   "Earlier anti-HER3 antibody, or an antibody-drug medicine carrying an exatecan-type drug, such as trastuzumab deruxtecan",
+   "Earlier topoisomerase-1 inhibitor treatment, such as irinotecan, for advanced cancer",
+   "Past, current or suspected interstitial lung disease (ILD), or ILD that scans cannot rule out",
+   "Severe breathing problems caused by lung disease",
+   "Long-term steroids above 10 mg of prednisone a day, or other medicines that suppress the immune system",
+   "Another active cancer in the past 3 years, except some skin, cervical or in situ cancers that were fully treated"
+  ],
+  "people": 890,
+  "chance": false,
+  "placebo": false,
+  "length": ""
+ },
+ "ACTRN12625001151426": {
+  "date": "2025-10-21",
+  "overview": "This study tests high-dose radiation to all known sites of cancer that has spread, for people who cannot have or choose not to have drug treatment. It covers several cancers, including triple-negative breast cancer. There is no comparison group. Researchers want to find out if radiation can slow the cancer, extend life or improve quality of life.",
+  "steps": [
+   "You have a radiation planning visit about 2 weeks before treatment starts",
+   "You have 5 radiation treatments, 2 to 3 times a week over 2 weeks. Up to six cancer sites are treated together",
+   "If more sites need treatment, you have another course after a 4-week break, until all known sites are treated",
+   "You have CT scans, a PET scan or both after treatment to check the effect",
+   "Scans and a quality of life questionnaire are repeated at 12 months, 2 years and 3 years after joining"
+  ],
+  "include": [
+   "Triple-negative breast cancer that has spread, shown on staging scans. Other breast cancer types are not included",
+   "A cancer doctor says drug treatment is not suitable, or you have declined the drug treatment offered",
+   "Cancer sites that can all be treated within safe radiation limits for nearby organs",
+   "Well enough to manage your own care, even if not able to work (ECOG 0 to 2)",
+   "Aged 18 years or older"
+  ],
+  "exclude": [
+   "Breast cancer that is not triple-negative",
+   "Currently having chemotherapy, immunotherapy, hormone therapy, targeted therapy or biologic therapy",
+   "Cancer that has grown during drug treatment, with no further drug treatment available",
+   "Spread to the brain that cannot be treated with surgery or focused radiation",
+   "Earlier radiation that prevents treatment of the current cancer sites, or a past diagnosis of connective tissue disorder",
+   "Pregnancy, or life expectancy of less than 3 months"
+  ],
+  "people": 90,
+  "chance": false,
+  "placebo": false,
+  "length": "At least 2 weeks of treatment, with follow-up to 3 years after joining"
+ },
+ "NCT05706129": {
+  "date": "2026-08-11",
+  "overview": "This study tests a radioactive scanning substance, called [68Ga]Ga-DPI-4452, in several advanced cancers. Part E includes triple-negative breast cancer. It has no comparison group and uses a scan, not a cancer treatment. Researchers want to find out how much of the substance tumours take up. Other study parts test a related treatment in different cancers.",
+  "steps": [
+   "A CT or MRI scan within the 4 weeks before the injection checks for a tumour that has not had radiation",
+   "In Part E, you receive one injection of the scanning substance into a vein on day 1",
+   "You have a PET scan on day 1 to measure how much of the substance reaches each tumour"
+  ],
+  "include": [
+   "Part E: triple-negative breast cancer confirmed by a tissue or cell sample",
+   "Part E: cancer that is getting worse, and has spread or is locally advanced and cannot be removed by surgery",
+   "Part E: any number of earlier treatments",
+   "At least one tumour seen on CT or MRI that has not had radiation",
+   "Aged 18 years or older"
+  ],
+  "exclude": [
+   "Major surgery in the 12 weeks before joining",
+   "Unable to stay in the scanner with your arms raised or by your sides, as the team requires",
+   "Part E: allergy to the scanning substance, its ingredients or scan contrast dye",
+   "Part E: treatment that targets a protein called CA IX in the past 3 months",
+   "Part E: past external radiation to more than 25% of the bone marrow",
+   "Part E: another cancer, unless it meets the exceptions, such as cured with no return within 2 years"
+  ],
+  "people": 270,
+  "chance": false,
+  "placebo": false,
+  "length": "One injection and scan on day 1"
+ },
+ "NCT06435429": {
+  "date": "2026-02-10",
+  "overview": "This study tests zanidatamab with chemotherapy for HER2-positive breast cancer that has spread or cannot be removed, after trastuzumab deruxtecan (T-DXd, Enhertu). It is compared with trastuzumab with chemotherapy. Researchers want to find out which combination keeps the cancer from growing for longer, and what side effects occur.",
+  "steps": [
+   "A central laboratory checks your HER2 result, and you have a heart test and scans",
+   "Chance decides which group you join. You and your doctor will know which one",
+   "One group receives zanidatamab by drip into a vein. The other receives trastuzumab by drip into a vein",
+   "Both groups also have chemotherapy chosen by the doctor: eribulin, vinorelbine or gemcitabine by drip, or capecitabine by mouth",
+   "The study team checks whether the cancer grows, and asks about side effects and physical function"
+  ],
+  "include": [
+   "HER2-positive breast cancer that has spread or cannot be removed by surgery",
+   "Cancer that grew on T-DXd (Enhertu), or T-DXd stopped because of side effects",
+   "2 to 4 lines of HER2 treatment for advanced cancer. Early-stage HER2 treatment counts if cancer returned within 6 months of finishing it",
+   "Cancer that can be measured on scans",
+   "Heart pumping strength (LVEF) of at least 50%",
+   "Aged 18 years or older and well enough for daily activities (ECOG 0 or 1)",
+   "Spread to the brain may be allowed if it has been treated or is inactive"
+  ],
+  "exclude": [
+   "Cancer in the lining around the brain or spinal cord (leptomeningeal disease)",
+   "Uncontrolled or significant heart or blood vessel disease",
+   "Unable to have trastuzumab, or the chemotherapy chosen by the doctor, for medical reasons",
+   "Active hepatitis B or C, or HIV that is not well controlled",
+   "Major surgery or trauma in the 4 weeks before groups are decided",
+   "Pregnant, breastfeeding or planning a pregnancy"
+  ],
+  "people": 550,
+  "chance": true,
+  "placebo": false,
+  "length": ""
+ },
+ "NCT07060807": {
+  "date": "2026-11-03",
+  "overview": "This study tests patritumab deruxtecan for hormone receptor-positive, HER2-negative breast cancer that has spread or cannot be removed, after a CDK4/6 inhibitor with hormone therapy. It is compared with chemotherapy or trastuzumab deruxtecan, chosen by the doctor. Researchers want to find out if people live longer, or live longer without the cancer growing.",
+  "steps": [
+   "A biopsy of the advanced cancer is checked for hormone receptors, HER2 and HER3. A new biopsy, taken after your latest treatment stopped working, is preferred",
+   "Chance decides which group you join. You and your doctor will know which one",
+   "One group receives patritumab deruxtecan by drip into a vein every 3 weeks for about 13 months",
+   "The other group receives the doctor's choice for up to 13 months: paclitaxel, nab-paclitaxel, liposomal doxorubicin or trastuzumab deruxtecan by drip, or capecitabine tablets",
+   "The study team checks whether the cancer grows and how long people live"
+  ],
+  "include": [
+   "Hormone receptor-positive, HER2-negative breast cancer that has spread or cannot be removed by surgery, where treatment does not aim to cure",
+   "Either: cancer grew on a CDK4/6 inhibitor plus hormone therapy, given as the only treatment line for advanced cancer",
+   "Or: cancer returned during hormone therapy plus a CDK4/6 inhibitor after early breast cancer, or within 24 months of the last CDK4/6 dose",
+   "A biopsy taken at or after the diagnosis of advanced cancer",
+   "Cancer that can be measured on scans",
+   "Well enough for daily activities (ECOG 0 or 1)",
+   "Aged 18 years or older"
+  ],
+  "exclude": [
+   "Earlier chemotherapy for advanced breast cancer",
+   "Earlier trastuzumab deruxtecan (T-DXd), another topoisomerase I inhibitor, or an anti-HER3 antibody",
+   "The doctor thinks more hormone-based treatment for advanced cancer is an option",
+   "An inherited BRCA mutation for which a PARP inhibitor is a possible treatment",
+   "Past, current or suspected interstitial lung disease or lung inflammation, low oxygen levels, or a need for oxygen",
+   "Nerve damage in the hands or feet of grade 2 or higher, a significant cornea (eye) problem, or uncontrolled heart disease"
+  ],
+  "people": 1000,
+  "chance": true,
+  "placebo": false,
+  "length": "Up to about 13 months of treatment"
+ },
+ "NCT06120283": {
+  "date": "2026-12-02",
+  "overview": "This study tests a medicine called BGB-43395, which blocks a protein called CDK4. It covers hormone receptor-positive, HER2-negative breast cancer that has spread, and other advanced cancers. Different groups take it alone or with hormone therapy. Researchers want to find out which dose to use, what side effects occur and whether tumours shrink.",
+  "steps": [
+   "The study team places you in a group. Chance does not decide. Rules about earlier treatment differ between groups",
+   "You take BGB-43395 by mouth. Early groups test increasing doses",
+   "Some groups also have hormone therapy: fulvestrant injections into a muscle, or letrozole or elacestrant tablets",
+   "One group taking letrozole also takes a tablet to help prevent diarrhoea",
+   "You have physical checks, heart tracings (ECGs) and laboratory tests to look for side effects"
+  ],
+  "include": [
+   "Hormone receptor-positive, HER2-negative breast cancer that is advanced or has spread. The first part also includes other cancers",
+   "Women with this breast cancer must be past menopause or having treatment to stop the ovaries working",
+   "Letrozole expansion groups: no earlier CDK4/6 inhibitor and no drug treatment for advanced cancer",
+   "Later fulvestrant group: 1 to 2 treatment lines for advanced cancer, including hormone therapy and a CDK4/6 inhibitor where available",
+   "Elacestrant group: at least 1 treatment line for advanced cancer, plus earlier hormone therapy and a CDK4/6 inhibitor",
+   "Well enough for daily activities (ECOG 0 or 1)",
+   "Aged 18 years or older"
+  ],
+  "exclude": [
+   "Cancer in the lining around the brain or spinal cord, or uncontrolled, untreated spread to the brain",
+   "Cancer in internal organs that is causing symptoms",
+   "Uncontrolled diabetes",
+   "Another cancer in the past 3 years, except some local cancers treated to cure them",
+   "Untreated long-term hepatitis B, high hepatitis B virus levels, or active hepatitis C",
+   "An infection needing antibiotic, antifungal or antiviral medicine through the body in the 28 days before treatment"
+  ],
+  "people": 433,
+  "chance": false,
+  "placebo": false,
+  "length": ""
+ },
+ "NCT06465069": {
+  "date": "2026-12-04",
+  "overview": "This study tests LY4052031, a medicine that attaches to a protein called nectin-4 on some cancer cells and delivers a drug to them. It covers several advanced cancers, including triple-negative breast cancer. There is no standard treatment comparison group. Researchers want to find out the best dose, the side effects and whether tumours shrink.",
+  "steps": [
+   "You provide stored tumour tissue, or have a biopsy if local rules allow",
+   "The study team places you in a group. Chance does not decide",
+   "The groups open to triple-negative breast cancer receive LY4052031 on its own, by drip into a vein",
+   "The first group tests increasing doses. A later group studies how tumours respond to the chosen dose",
+   "The study team checks for side effects and measures any change in the cancer"
+  ],
+  "include": [
+   "Triple-negative breast cancer that is advanced or has spread. Several other cancers are also included",
+   "Have had all standard treatments your doctor considers suitable, or no standard treatment is available",
+   "Any number of earlier treatments",
+   "Cancer that can be measured on scans. The first dose group may accept cancer that cannot be measured",
+   "Stored tumour tissue, or a biopsy where allowed",
+   "Well enough for daily activities (ECOG 0 or 1)",
+   "Aged 18 years or older"
+  ],
+  "exclude": [
+   "Known or suspected spread to the brain or spinal cord that is not controlled",
+   "Past lung inflammation (pneumonitis) or interstitial lung disease",
+   "Significant heart disease, certain heart rhythm test results, a recent blood clot or a serious bleeding disorder",
+   "Uncontrolled diabetes or uncontrolled high calcium levels",
+   "Damage or inflammation of the cornea (front of the eye), or a past cornea transplant",
+   "Pregnant or breastfeeding, or planning to breastfeed during the study or within 30 days of the last dose"
+  ],
+  "people": 460,
+  "chance": false,
+  "placebo": false,
+  "length": ""
+ },
+ "NCT05592938": {
+  "date": "2026-07-17",
+  "overview": "This study tests a one-week course of repeat radiation to part of the breast. It is for women with a new or returning cancer in a breast that has already had radiation. There is no comparison group. Researchers want to find out how often serious side effects occur after treatment.",
+  "steps": [
+   "You first have breast-conserving surgery to remove the new or returning cancer, and the wound must heal fully",
+   "Everyone then has radiation to part of the breast, once a day for 5 treatments over 1 week",
+   "Radiation must start within 16 weeks of your last breast surgery, or within 12 weeks of your last chemotherapy cycle",
+   "The study team checks for side effects at planned follow-up visits"
+  ],
+  "include": [
+   "DCIS or invasive cancer that is new or has returned in a breast treated with radiation before",
+   "More than 5 years since that breast radiation finished",
+   "Tumour smaller than 3 cm, with no cancer cells at the edge of the tissue removed",
+   "No sign of cancer in the lymph nodes",
+   "Healed fully from surgery, with no signs of infection",
+   "Women aged 18 to 99 years"
+  ],
+  "exclude": [
+   "Cancer in the lymph nodes, or cancer that has spread to other parts of the body",
+   "Cancer in different quarters of the breast. More than one tumour in the same quarter is allowed",
+   "Lobular cancer only, or a stage T4 tumour",
+   "Cancer in both breasts, now or in the past",
+   "A breast implant or pacemaker on the same side, or moderate or worse late skin damage from earlier radiation",
+   "Pregnant or breastfeeding, or serious heart disease, lung disease, lupus or scleroderma that would prevent radiation"
+  ],
+  "people": 171,
+  "chance": false,
+  "placebo": false,
+  "length": "5 radiation treatments over 1 week"
+ },
+ "NCT06926920": {
+  "date": "2026-01-30",
+  "overview": "This study tests a different dose and schedule of sacituzumab govitecan for triple-negative breast cancer that has spread or cannot be removed by surgery. There is no comparison group. Researchers want to find out what side effects occur, how often tumours shrink and how long people live without the cancer growing.",
+  "steps": [
+   "You have a CT or MRI scan, blood tests and a check of a gene called UGT1A1",
+   "Phase 1 is for people already treated for advanced cancer. Phase 2 is for people not yet treated for advanced cancer",
+   "Everyone receives sacituzumab govitecan into a vein, at a different dose and schedule",
+   "Treatment continues until the cancer grows, side effects are too severe or another study rule for stopping is met",
+   "The study team checks for side effects until 30 days after your last dose"
+  ],
+  "include": [
+   "Triple-negative breast cancer that has spread, or is locally advanced and cannot be removed by surgery",
+   "Phase 1: cancer that returned or did not respond after at least one standard drug treatment for advanced cancer",
+   "Phase 2: no earlier drug treatment through the body for advanced cancer",
+   "Phase 2: PD-L1 negative (CPS below 10), or CPS 10 or higher if you had early-stage immunotherapy or cannot have it",
+   "Cancer that can be measured on a CT or MRI scan",
+   "Well enough for daily activities (ECOG 0 or 1)",
+   "Aged 18 years or older, with suitable blood counts, liver function and kidney function"
+  ],
+  "exclude": [
+   "Earlier treatment with a topoisomerase 1 inhibitor, or an antibody-drug medicine that contains a topoisomerase inhibitor",
+   "Earlier treatment with an antibody-drug medicine that targets Trop-2",
+   "First stage of Phase 1 only: a UGT1A1 gene result that is not 'wild-type' (the usual form)"
+  ],
+  "people": 100,
+  "chance": false,
+  "placebo": false,
+  "length": ""
+ },
+ "NCT07671092": {
+  "date": "2026-10-13",
+  "overview": "This study tests a scanning substance, called RYZ211/212, for people with certain cancers that have spread. These include hormone receptor-positive, HER2-negative breast cancer and triple-negative breast cancer. There is no comparison group. Researchers want to find out where the substance goes in the body and how much radiation organs and tumours receive.",
+  "steps": [
+   "The study site checks your biopsy result and any extra rules for joining",
+   "Everyone has imaging with the scanning substance. This study tests imaging, not a cancer treatment",
+   "Researchers measure how much of the substance reaches tumours and organs such as the liver, kidneys and thyroid",
+   "They also work out how much radiation your body receives from it"
+  ],
+  "include": [
+   "Breast cancer that has spread and is hormone receptor-positive and HER2-negative, or triple-negative",
+   "Cancer confirmed by a biopsy",
+   "Aged 18 years or older",
+   "The study also covers bladder and urinary tract cancer (urothelial) and non-small-cell lung cancer that has spread"
+  ],
+  "exclude": [
+   "Pregnant or breastfeeding"
+  ],
+  "people": 40,
+  "chance": false,
+  "placebo": false,
+  "length": ""
+ },
+ "NCT07358377": {
+  "date": "2026-08-11",
+  "overview": "This study tests HRS-6209 capsules together with a fulvestrant injection for hormone receptor-positive, HER2-negative cancer, including advanced breast cancer. There is no comparison group. Researchers want to find out what side effects occur, how the body handles HRS-6209 and how the cancer responds.",
+  "steps": [
+   "The study team checks that your bone marrow, liver and other main organs are working well enough",
+   "Everyone takes HRS-6209 capsules twice a day for 4 weeks",
+   "You also have a single dose of fulvestrant by injection",
+   "The study team checks for side effects and looks at how your cancer responds"
+  ],
+  "include": [
+   "Hormone receptor-positive, HER2-negative solid tumour. The main safety results are for breast cancer that has spread or cannot be removed by surgery",
+   "Bone marrow, liver and other main organs working well enough",
+   "Aged 18 years or older",
+   "Able to understand the study steps and possible side effects"
+  ],
+  "exclude": [
+   "Earlier treatment with fulvestrant",
+   "Active cancer spread in the brain",
+   "Plans to have any other cancer treatment during the study",
+   "Severe or poorly controlled heart disease, or severe long-term lung, liver or kidney disease",
+   "Significant problems with the lining of the uterus, such as overgrowth or abnormal bleeding",
+   "Pregnant, breastfeeding or planning a pregnancy during the study"
+  ],
+  "people": 15,
+  "chance": false,
+  "placebo": false,
+  "length": "4 weeks of capsules and one fulvestrant dose"
+ },
+ "ACTRN12623001168640": {
+  "date": "2023-11-10",
+  "overview": "This study tests a 16-week exercise program with weekly one-on-one support from a physiotherapist, for adults having treatment for newly diagnosed breast cancer. It is compared with usual care, which includes exercise education and a phone call every 4 weeks. Researchers want to find out how the program affects quality of life.",
+  "steps": [
+   "You fill in quality of life questionnaires and have strength, walking and body composition tests",
+   "Chance decides whether you join the exercise program group or the usual care group",
+   "Exercise group: a personal plan and weekly telehealth calls with a physiotherapist for 16 weeks. You can exercise at home or in physiotherapy gym sessions",
+   "Usual care group: one 30-minute exercise education session, a pamphlet about local exercise groups, and a 30-minute phone call every 4 weeks",
+   "Both groups have checks at 8 weeks, 16 weeks and 1 year"
+  ],
+  "include": [
+   "Adults with newly diagnosed breast cancer",
+   "Your planned treatment includes chemotherapy, hormone therapy or both. Chemotherapy can be before or after surgery",
+   "Women and men can take part, with no upper age limit",
+   "You can use the internet or a phone app"
+  ],
+  "exclude": [
+   "You have another health condition that makes exercise unsafe, as judged by your treating specialist",
+   "You cannot use the internet or a phone app",
+   "You live in supported residential care",
+   "You have problems with memory or thinking, or cannot speak or read written English"
+  ],
+  "people": 220,
+  "chance": true,
+  "placebo": false,
+  "length": "16-week program, with a final check at 1 year"
+ },
+ "ACTRN12625000203459": {
+  "date": "2025-02-20",
+  "overview": "This study tests an experimental treatment called E-EDV-D682/GC for people with advanced cancers that carry a marker called EGFR, including triple-negative breast cancer. It pairs packaged chemotherapy with a second product designed to boost the immune system. There is no comparison group. Researchers want to find out if it is safe and how tumours respond.",
+  "steps": [
+   "Screening takes about two weeks and includes checking your tumour or blood for EGFR",
+   "Everyone receives both products into a vein over 10 seconds. Chance does not decide your treatment",
+   "Each round is 7 weeks of treatment visits, then a treatment-free week with scans. Visits are weekly after the first round. Ask how often first-round visits happen",
+   "Treatment may continue until you or the study doctor decide to stop, for example because of serious side effects or cancer growth",
+   "You have a safety check 30 to 35 days after treatment, then follow-up every 3 months"
+  ],
+  "include": [
+   "Advanced triple-negative breast cancer. The study also covers other cancers, such as lung, bowel and pancreatic cancer",
+   "Your cancer tests positive for EGFR on a tumour sample or blood test (liquid biopsy)",
+   "Your cancer has grown after one or two earlier treatments, or other standard treatments are not suitable",
+   "Your cancer can be measured on scans",
+   "Well enough for daily activities (ECOG 0 or 1), with a life expectancy of at least 3 months",
+   "Heart pumping strength (LVEF) of at least 50%, and blood, kidney and liver tests that meet study limits",
+   "Aged 18 years or older"
+  ],
+  "exclude": [
+   "You have significant fluid around the heart or lungs, or in the abdomen",
+   "You have unstable diabetes or cannot take corticosteroids",
+   "You have uncontrolled heart disease or high blood pressure, heart failure with symptoms, or an irregular heartbeat needing medicine",
+   "You have HIV, hepatitis B or C, a history of long-term active hepatitis, or cirrhosis",
+   "You had radiation, major surgery or another experimental treatment in the 28 days before the first dose",
+   "You are pregnant or breastfeeding, or had another main cancer within 2 years (some skin and early cervical cancers are allowed)"
+  ],
+  "people": 160,
+  "chance": false,
+  "placebo": false,
+  "length": "About 4 to 5 months for screening, treatment and safety check, then follow-up every 3 months"
+ },
+ "NCT04947189": {
+  "date": "2026-11-18",
+  "overview": "This study tests two medicines, seviteronel and dexamethasone, together with docetaxel chemotherapy for breast cancer that has spread. Everyone receives all three medicines, so there is no comparison group. Researchers want to find the right dose, check side effects and, in Part 2, see how triple-negative cancers with androgen receptors respond.",
+  "steps": [
+   "You have scans and blood tests, and the team checks that a tumour sample is available for androgen receptor testing",
+   "Everyone receives the same three medicines. The study is done in two parts, and chance does not decide your treatment",
+   "You take seviteronel tablets and dexamethasone once a day, and have docetaxel through a drip into a vein every 3 weeks",
+   "Part 1 looks for the right seviteronel dose. Part 2 uses the dose chosen in Part 1",
+   "You have scans every 2 treatment cycles until the cancer grows, and health checks every 8 weeks, continuing long term"
+  ],
+  "include": [
+   "Advanced or recurrent breast cancer for which docetaxel is considered a suitable treatment",
+   "Part 1: hormone receptor-positive, HER2-positive or triple-negative breast cancer",
+   "Part 2: triple-negative breast cancer that also tests positive for androgen receptors",
+   "At least one tumour that can be measured on scans",
+   "At least 4 weeks since your last treatment, and at least 2 weeks since any radiation",
+   "Well enough for daily activities (ECOG 0 or 1), with a life expectancy of at least 3 months",
+   "Women and men aged 18 years or older"
+  ],
+  "exclude": [
+   "You have brain spread causing symptoms, or cancer in the brain's lining. Treated spread may be allowed if stable for 30 days",
+   "You cannot swallow tablets or have a condition that affects how you absorb medicine",
+   "You have serious liver disease, active hepatitis, HIV or an infection that needs antibiotics",
+   "You have uncontrolled fluid around the lungs or heart, or in the abdomen",
+   "You had major surgery in the 28 days before treatment, or expect to need it during the study",
+   "You are pregnant or breastfeeding, or had another invasive cancer within 2 years, unless it is unlikely to return"
+  ],
+  "people": 65,
+  "chance": false,
+  "placebo": false,
+  "length": ""
+ },
+ "NCT06401304": {
+  "date": "2024-05-06",
+  "overview": "This study follows women having breast-conserving surgery for breast cancer, DCIS or some benign lumps. It looks at a structured way for surgeons and patients to choose the type of operation. Researchers want to learn how different operations affect complications, breast satisfaction, quality of life and cancer returning. Chance does not decide your surgery.",
+  "steps": [
+   "This study observes care. It does not give you a trial medicine or use chance to choose your operation",
+   "Your surgeon uses information from before surgery and a structured assessment to help select a type of breast-conserving operation",
+   "You fill in questionnaires about quality of life, breast satisfaction and chest comfort before surgery, then 6, 12 and 24 months after",
+   "Researchers record complications, any repeat surgery or mastectomy, and whether cancer returns"
+  ],
+  "include": [
+   "Women aged over 18 years",
+   "You have invasive breast cancer, DCIS, an unclear lesion that needs removing, or a benign lesion suitable for breast-conserving surgery",
+   "Breast-conserving surgery is an option for you",
+   "Well enough to look after yourself (ECOG 0, 1 or 2)"
+  ],
+  "exclude": [
+   "Breast-conserving surgery is not suitable for you",
+   "Your life expectancy is less than 6 months",
+   "You cannot understand the study information, give consent or complete the study steps"
+  ],
+  "people": 1200,
+  "chance": false,
+  "placebo": false,
+  "length": "Questionnaires for up to 2 years after surgery"
+ },
+ "NCT06084481": {
+  "date": "2026-10-14",
+  "overview": "This study tests an experimental medicine called ABBV-400 in people with advanced cancers, including triple-negative and hormone receptor-positive, HER2-negative breast cancer. In the breast cancer groups, everyone receives ABBV-400 on its own, with no comparison treatment. Researchers want to find out how tumours respond and what side effects people have.",
+  "steps": [
+   "The team checks your blood results, scans and cancer type, then places you in a study group. Chance does not decide",
+   "Triple-negative and hormone receptor-positive, HER2-negative breast cancers have separate groups. Both receive ABBV-400 alone through a drip into a vein",
+   "Another group, for any advanced solid tumour, receives ABBV-400 with a liquid medicine called itraconazole",
+   "You visit a hospital or clinic regularly for medical checks, blood tests and questionnaires. There may be more visits than with standard care",
+   "Treatment can last up to 3 years, followed by up to 2 years of safety follow-up"
+  ],
+  "include": [
+   "Triple-negative, or hormone receptor-positive and HER2-negative, breast cancer. The study also covers other cancers",
+   "Cancer that is locally advanced or has spread",
+   "At least one tumour that can be measured on scans",
+   "Blood and other laboratory results that meet the study limits",
+   "Women and men aged 18 years or older"
+  ],
+  "exclude": [
+   "You had cancer treatment within 28 days or 5 half-lives of the drug, whichever is shorter. Some short-course radiation for symptoms is allowed",
+   "You have active lung inflammation or scarring, or had it before and needed steroid tablets or injections",
+   "You have spread to the brain or its lining, unless treated, stable for at least 14 days and not needing steroids for swelling",
+   "You have another serious lung illness, an autoimmune condition affecting the lungs, or have had a lung removed",
+   "You have another active cancer, with some exceptions",
+   "You still have significant side effects from earlier cancer treatment"
+  ],
+  "people": 325,
+  "chance": false,
+  "placebo": false,
+  "length": "Up to 3 years of treatment, then up to 2 years of safety follow-up"
+ },
+ "NCT06380751": {
+  "date": "2026-12-21",
+  "overview": "This study tests saruparib, a PARP1 inhibitor taken by mouth, for advanced hormone receptor-positive, HER2-negative breast cancer with an inherited BRCA1, BRCA2 or PALB2 change. It is given with camizestrant or a hormone therapy. The comparison is a CDK4/6 inhibitor with hormone therapy or camizestrant. Researchers want to learn which combination controls cancer for longer.",
+  "steps": [
+   "The team checks your gene test result, a tumour sample, and your general health",
+   "Chance decides which of four groups you join. The groups are not equal in size, and you will know which treatment you receive",
+   "Two groups take saruparib, with either camizestrant by mouth or a hormone therapy chosen by your doctor",
+   "Two groups take a CDK4/6 inhibitor (abemaciclib, ribociclib or palbociclib), with either camizestrant or a hormone therapy chosen by your doctor",
+   "Treatment continues until the cancer grows, side effects become too severe, or you choose to stop"
+  ],
+  "include": [
+   "Hormone receptor-positive, HER2-negative breast cancer",
+   "Cancer that has spread, or locally advanced cancer that cannot be treated with the aim of cure",
+   "A test showing an inherited harmful change in BRCA1, BRCA2 or PALB2",
+   "No drug treatment yet for recurrent or advanced disease, except up to 28 days of hormone therapy",
+   "Women before, during or after menopause, and men, aged 18 years or older",
+   "Well enough for daily activities (ECOG 0 or 1), with no decline over the past 2 weeks",
+   "A tumour tissue sample, and organ and bone marrow tests that meet study limits"
+  ],
+  "exclude": [
+   "You have cancer in the brain or its lining, or pressure on the spinal cord",
+   "Your cancer grew within 1 year of your last CDK4/6 inhibitor, PARP inhibitor, platinum medicine or SERD tablet for early breast cancer",
+   "Your cancer grew within 84 days of your last chemotherapy for early breast cancer",
+   "You have had another main cancer, or have or may have a blood cancer called MDS or AML",
+   "You have certain heart problems, a bleeding tendency, or long-lasting severe low blood counts",
+   "You take medicines that could interact with the study treatment, such as warfarin or phenytoin, or hormones for other conditions"
+  ],
+  "people": 788,
+  "chance": true,
+  "placebo": false,
+  "length": ""
+ },
+ "NCT07660055": {
+  "date": "2026-12-21",
+  "overview": "This study tests two forms of a radioactive medicine called DWJ155 in people with advanced cancers, including several types of breast cancer. One form shows tumours on scans and the other is being tested as a treatment. There is no comparison group. Researchers want to learn about safety, doses and how tumours respond.",
+  "steps": [
+   "Everyone first has a PET scan with CT or MRI, using the imaging form of DWJ155",
+   "The team checks the scan. If you still meet the rules, you receive the treatment form of DWJ155",
+   "In the first part, groups receive different doses to find the recommended dose. In the second part, people receive a recommended dose",
+   "Chance does not decide your group",
+   "You have safety follow-up after your last treatment dose"
+  ],
+  "include": [
+   "Advanced breast cancer that has grown during standard treatment, or you could not tolerate it, and no standard option is suitable",
+   "HER2-positive breast cancer: cancer has grown after at least two earlier drug treatments for advanced disease",
+   "Hormone receptor-positive, HER2-low breast cancer: cancer has grown after earlier treatment for advanced disease",
+   "Second part only: triple-negative (HER2-low or HER2 0), or hormone receptor-positive HER2 0, that has grown after treatment for advanced disease",
+   "Cancer that can be measured on scans",
+   "Women and men aged 18 years or older. The study also covers some lung, stomach and bladder cancers"
+  ],
+  "exclude": [
+   "Your kidney function is too low (creatinine clearance under 60 mL/min)",
+   "You have had treatment with a radioactive medicine before. A recent radioactive scan injection may only mean a wait",
+   "You had radiation in the past 4 weeks, or radiation directed at the lung in the past 6 months",
+   "Your liver tests, lipase or blood counts are outside the study limits, or you had a transfusion in the past 4 weeks",
+   "You have significant heart disease, a serious uncontrolled infection, or urinary blockage or incontinence that cannot be managed",
+   "You are pregnant or breastfeeding, or the scan shows uptake in healthy tissue that raises your risk"
+  ],
+  "people": 156,
+  "chance": false,
+  "placebo": false,
+  "length": ""
+ },
+ "NCT07524855": {
+  "date": "2026-12-18",
+  "overview": "This study tests an experimental medicine taken by mouth, JNJ-101684362, for women with oestrogen receptor-positive, HER2-negative breast cancer that is locally advanced or has spread. Everyone receives the study medicine, so there is no comparison group. Researchers want to find the highest dose people can tolerate, which doses to study further, and the side effects.",
+  "steps": [
+   "You have tests to check your cancer, and may be asked for tumour biopsies before and during treatment if this is suitable",
+   "Everyone takes JNJ-101684362 by mouth once a day. Chance does not decide your treatment",
+   "In Part 1, groups take different doses to find those suitable for more study. In Part 2, people take the chosen doses",
+   "Treatment is given in 28-day cycles, with checks for side effects, blood tests and heart tracings (ECGs)",
+   "Treatment may continue until the cancer grows, side effects become unacceptable, or you leave the study"
+  ],
+  "include": [
+   "Breast cancer that is ER-positive (at least 10% of cells) and HER2-negative on your most recent biopsy",
+   "Cancer that is locally advanced or has spread, and has grown on your most recent treatment",
+   "At least one hormone therapy for cancer that has spread, and a CDK4/6 inhibitor at any stage",
+   "Women (female at birth) aged 18 or older who are past menopause, or having medicine to stop their ovaries working",
+   "Up to two chemotherapy or antibody-drug treatments for advanced cancer, unless the study approves more. One Part 2 group requires more than two",
+   "Well enough for daily activities (ECOG 0 or 1), with a life expectancy of at least 3 months",
+   "Rules on ESR1 gene changes and scan results differ between study parts"
+  ],
+  "exclude": [
+   "You have inflammatory breast cancer or cancer in the lining of the brain",
+   "You have cancer in the brain, unless treated, without symptoms and stable for more than 2 weeks on no or low-dose steroids",
+   "You had cancer treatment within 14 days (28 days for fulvestrant), or major surgery within 28 days",
+   "You had significant heart disease within 6 months, or have uncontrolled heart problems",
+   "You have a bleeding disorder, recent major bleeding, or uncontrolled kidney, pancreas or liver disease",
+   "You are pregnant or breastfeeding, or needed treatment for another cancer within 2 years, with some exceptions"
+  ],
+  "people": 170,
+  "chance": false,
+  "placebo": false,
+  "length": ""
+ },
+ "NCT07623369": {
+  "date": "2026-08-21",
+  "overview": "This study tests an experimental medicine called HH160 in adults with advanced cancers, including triple-negative breast cancer. People receive HH160 alone, or with chemotherapy in a later part. There is no comparison group. Researchers want to learn about side effects, how the body processes HH160, and which dose to use in future studies.",
+  "steps": [
+   "The team checks your cancer type, scans and blood tests. Chance does not decide which study part you join",
+   "HH160 is given through a drip into a vein every 2 or 3 weeks",
+   "First part: groups receive increasing doses, then more people receive the doses found to be tolerable",
+   "Later part: people with selected cancers receive HH160 alone or with chemotherapy",
+   "Treatment and follow-up are each expected to last about 6 to 12 months"
+  ],
+  "include": [
+   "An advanced solid tumour confirmed by a biopsy or cell test. This includes triple-negative breast cancer and many other cancers",
+   "Your cancer meets the rules for the study part that is open. Rules differ between study parts",
+   "At least one tumour that can be measured on scans",
+   "Aged 18 to 75 years",
+   "Well enough for daily activities (ECOG 0 or 1), with a life expectancy of at least 12 weeks",
+   "Organ function tests that meet the study limits"
+  ],
+  "exclude": [
+   "You have active cancer in the lining of the brain or spinal cord, or brain spread that is untreated or uncontrolled",
+   "You have had a severe allergic reaction to an antibody medicine or an ingredient in the study medicine",
+   "You had another cancer in the 3 years before the first dose, except some that were treated and cured",
+   "You have uncontrolled fluid around the lungs or heart, or in the abdomen, that needs frequent draining",
+   "You have a high risk of bleeding, a severe clotting problem, bleeding in the gut, or recent bleeding from the lungs"
+  ],
+  "people": 299,
+  "chance": false,
+  "placebo": false,
+  "length": "About 6 to 12 months of treatment, then about 6 to 12 months of follow-up"
+ },
+ "NCT05633654": {
+  "date": "2026-12-15",
+  "overview": "This study tests sacituzumab govitecan with pembrolizumab, given after surgery, for triple-negative breast cancer that was still present after treatment before surgery. The comparison group receives pembrolizumab, with or without capecitabine chemotherapy tablets. Researchers want to find out if this combination is safe and keeps people free of invasive cancer for longer.",
+  "steps": [
+   "You provide tumour samples from your first biopsy and from surgery, and recover from surgery and any radiation",
+   "Your doctor chooses which comparison treatment would suit you. Chance then decides which of the two groups you join",
+   "Study group: sacituzumab govitecan into a vein on days 1 and 8, and pembrolizumab into a vein on day 1, every 3 weeks",
+   "Comparison group: pembrolizumab into a vein every 3 weeks, alone or with capecitabine tablets twice a day for 14 days of each cycle",
+   "Both groups have up to 8 cycles. Researchers track whether cancer returns for up to 60 months"
+  ],
+  "include": [
+   "Triple-negative breast cancer, defined here as ER and PR of 10% or less, and HER2-negative",
+   "Invasive cancer was still found in the breast or lymph nodes at surgery, after drug treatment given before surgery",
+   "Surgery removed all visible cancer, and you have recovered well enough",
+   "You have had any radiation recommended by your local team, and have recovered from it",
+   "Tumour samples are available from before treatment and from surgery",
+   "Well enough for daily activities (ECOG 0 or 1)",
+   "Adults aged 18 years or older, with organ function tests that meet study limits"
+  ],
+  "exclude": [
+   "You have cancer that has spread to other parts of the body (stage 4), or cancer that has returned since surgery",
+   "You have had an earlier, separate invasive cancer in either breast, or you have an inherited BRCA gene mutation",
+   "You have had a topoisomerase 1 inhibitor, or an antibody-drug medicine that contains one",
+   "You have had a HER2-directed medicine, or certain immune treatments, such as those aimed at CTLA-4, OX-40 or CD137",
+   "You have had more than 4 weeks of hormone therapy, or plan to have it during study treatment",
+   "You had a heart attack or unstable angina within 6 months, serious heart rhythm problems, or an LVEF below 50%"
+  ],
+  "people": 1514,
+  "chance": true,
+  "placebo": false,
+  "length": "Up to 8 three-week treatment cycles, with cancer outcomes tracked for up to 60 months"
+ },
+ "NCT07368998": {
+  "date": "2026-12-02",
+  "overview": "This study compares two doses of inavolisib tablets for advanced hormone receptor-positive, HER2-negative breast cancer with a PIK3CA gene change. Everyone also receives fulvestrant injections. The study is for people whose cancer grew during or after treatment with a CDK4/6 inhibitor and hormone therapy. Researchers want to learn how tumours respond and what side effects each dose causes.",
+  "steps": [
+   "The team checks your earlier treatments, scans and test results for a PIK3CA change that fits the study",
+   "Chance decides whether you receive dose A or dose B of inavolisib. You will know which group you are in",
+   "Both groups take inavolisib tablets and have fulvestrant injections into a muscle",
+   "Researchers check how your cancer responds and any side effects, and ask you to fill in questionnaires"
+  ],
+  "include": [
+   "ER-positive, HER2-negative breast cancer that is locally advanced or has spread",
+   "A test showing at least one PIK3CA change that the study accepts",
+   "Cancer that grew during or after a CDK4/6 inhibitor given with hormone therapy",
+   "No more than one earlier line of drug treatment for advanced disease",
+   "Hormone-based treatment is recommended for you, and chemotherapy is not needed now",
+   "Cancer that can be measured or assessed on scans, and a life expectancy of more than 6 months",
+   "Women and men aged 18 years or older"
+  ],
+  "exclude": [
+   "You have had chemotherapy for advanced disease",
+   "You have had a PI3K, Akt or mTOR inhibitor for advanced disease",
+   "You have ever had type 1 diabetes, or have type 2 diabetes that needs ongoing medicine",
+   "You have metaplastic breast cancer",
+   "You need oxygen every day, or have active lung disease with symptoms, including lung inflammation"
+  ],
+  "people": 80,
+  "chance": true,
+  "placebo": false,
+  "length": ""
+ },
+ "ACTRN12623000657628": {
+  "date": "2023-06-19",
+  "overview": "This study tests adding olaparib, or olaparib plus durvalumab, to paclitaxel chemotherapy before surgery. It is for premenopausal women aged 18 to 45 with ER-positive, HER2-negative early breast cancer at high risk. Researchers want to find out how often each combination leaves no invasive cancer in the breast or lymph nodes at surgery.",
+  "steps": [
+   "The study team checks your blood, heart tracing and a tumour sample from a new or earlier biopsy",
+   "Chance decides which of two groups you join. You and your doctors know which treatment you have",
+   "Group A takes olaparib tablets twice a day and has paclitaxel by drip into a vein once a week, for 12 weeks",
+   "Group B has the same treatment plus durvalumab by drip into a vein every 4 weeks, for 3 doses",
+   "You have surgery within 6 weeks of your last study treatment. Researchers follow outcomes for up to 5 years after surgery"
+  ],
+  "include": [
+   "ER-positive, HER2-negative early breast cancer, diagnosed at age 18 to 45 while premenopausal",
+   "Larger cancer or lymph node involvement: T1c to T2 with cancer in lymph nodes, or T3 to T4c with or without it",
+   "At least 3 cycles of anthracycline chemotherapy already completed before surgery",
+   "High risk: a BRCA1, BRCA2, PALB2, RAD51C or RAD51D gene change, or a grade and age rule",
+   "Grade and age rule: grade 2 or 3 if under 40 at diagnosis, or grade 3 if aged 40 to 45",
+   "Well enough for daily activities (ECOG 0 or 1), with blood, kidney and liver tests within study limits",
+   "Able to start study treatment 2 to 8 weeks after the last anthracycline dose"
+  ],
+  "exclude": [
+   "Invasive cancer in both breasts, inflammatory breast cancer, or cancer that has spread to distant parts of the body",
+   "Earlier treatment with a PARP inhibitor such as olaparib, or with immunotherapy such as durvalumab",
+   "Earlier surgery to remove the main tumour or underarm lymph nodes, or a sentinel node biopsy",
+   "An autoimmune or inflammatory disorder now or in the past, such as rheumatoid arthritis, lupus or Crohn's disease. Some exceptions apply",
+   "Significant heart disease, including a heart attack or stent in the last 6 months",
+   "Being pregnant or breastfeeding, or planning a pregnancy until 6 months after the last study treatment"
+  ],
+  "people": 56,
+  "chance": true,
+  "placebo": false,
+  "length": "12 weeks of treatment before surgery, then up to 5 years of follow-up"
+ },
+ "NCT07072728": {
+  "date": "2026-10-29",
+  "overview": "This study tests psilocybin capsules given with talking therapy for people with cancer who have anxiety and trouble adjusting to their diagnosis. It compares three doses: 25 mg, 10 mg and a very low 1 mg. Researchers want to learn how anxiety changes by week 10 and what side effects occur. The registry lists breast cancer among the cancers studied.",
+  "steps": [
+   "Screening includes an interview, questionnaires, a physical examination, a heart tracing (ECG) and blood tests",
+   "Chance decides whether you receive 25 mg, 10 mg or 1 mg. Neither you nor the study team knows which dose",
+   "You have three preparation sessions with a therapist. Two can be by telehealth",
+   "On day 14 you take one dose of capsules under medical supervision, in a session of about 8 hours. Follow-up therapy sessions come next",
+   "Checks continue to week 10, with a final telehealth visit 3 months later. If symptoms have not responded, you may be offered a second cycle at 25 mg"
+  ],
+  "include": [
+   "A cancer diagnosis, with a life expectancy of at least 6 months in your doctor's opinion",
+   "Aged 18 to 80",
+   "Adjustment disorder and at least moderate anxiety, confirmed by study questionnaires (ADNM-20 at least 47.5, HAM-A at least 18)",
+   "Able to do daily activities or mostly care for yourself (ECOG 0, 1 or 2)",
+   "Low suicide risk, as judged by study questionnaires and a psychiatrist",
+   "Willing not to start new psychiatric medicines or talking therapies from screening to week 10",
+   "Able to communicate well in English and use a smartphone or tablet"
+  ],
+  "exclude": [
+   "Cancer that has spread to the brain, epilepsy or a significant risk of seizures",
+   "Past or current schizophrenia, psychosis or bipolar disorder, or a parent, sibling or child with a psychotic disorder",
+   "Major depression now or in the last 12 months that is separate from the cancer diagnosis",
+   "Taking antipsychotics, MAOI antidepressants, anticonvulsants or mood stabilisers, and unable to stop them for the required time",
+   "Stroke or heart attack in the last year, uncontrolled blood pressure above 140/90, or a significant heart rhythm problem",
+   "Being pregnant or breastfeeding, a body mass index (BMI) below 18 or above 32, or another clinical trial in the last 3 months"
+  ],
+  "people": 87,
+  "chance": true,
+  "placebo": false,
+  "length": "About 10 weeks, plus a follow-up 3 months later. Longer with a second cycle"
+ },
+ "ACTRN12624001432505": {
+  "date": "2024-12-06",
+  "overview": "This study tests using artificial intelligence (AI) to help read screening mammograms for women aged 40 and over in Victoria and South Australia. AI takes the place of one of the two specialist doctors who usually read each mammogram. Researchers want to find out if cancers found between screening visits stay at a similar rate.",
+  "steps": [
+   "You have a screening mammogram through the population breast screening service",
+   "Chance decides how your mammogram is read. You are not told which group you are in",
+   "In one group, a specialist doctor and the AI reader each check the mammogram. A further specialist decides if needed",
+   "In the other group, two specialist doctors read it separately, as happens now. A third decides if they disagree",
+   "Researchers collect results from breast screening records to compare the two groups"
+  ],
+  "include": [
+   "Women aged 40 or over",
+   "Eligible for population breast screening mammograms in Victoria or South Australia"
+  ],
+  "exclude": [
+   "The record lists no exclusion criteria. You must still be eligible for population breast screening"
+  ],
+  "people": 205000,
+  "chance": true,
+  "placebo": false,
+  "length": ""
+ },
+ "NCT05735080": {
+  "date": "2026-04-01",
+  "overview": "This first study in people tests INX-315, a medicine taken by mouth that blocks a protein called CDK2. It includes people with advanced hormone receptor-positive, HER2-negative breast cancer that grew after a CDK4/6 inhibitor, and some other cancers. Researchers want to learn about side effects, suitable doses and any effect on the cancer.",
+  "steps": [
+   "Tests check your blood, kidneys, liver and heart rhythm, and scans measure the cancer",
+   "The study team tells you which part is open. Part B is only for ovarian cancer. Chance does not decide the breast cancer groups",
+   "In Part A, you take INX-315 by mouth at one of several doses, alone or with fulvestrant injections into a muscle",
+   "In Part C, you take INX-315 and abemaciclib by mouth and have fulvestrant injections into a muscle",
+   "The study team watches for side effects, especially during the first 28 days"
+  ],
+  "include": [
+   "Hormone receptor-positive, HER2-negative breast cancer that has spread or is advanced and cannot be removed by surgery",
+   "Cancer that grew after a CDK4/6 inhibitor, whether taken after surgery for early cancer or for advanced disease",
+   "Aged 18 or over",
+   "At least one tumour that scans can measure and that has not had radiation",
+   "Well enough for daily activities (ECOG 0 or 1)",
+   "Blood count, kidney and liver results within study limits, and a negative pregnancy test"
+  ],
+  "exclude": [
+   "Earlier treatment with a CDK2 inhibitor or a combined CDK2/4/6 inhibitor",
+   "Spread to the brain or pressure on the spinal cord with worsening symptoms, or needing steroids within 4 weeks of joining",
+   "Cancer in the lining of the brain, spread through the lung's lymph vessels, or organs failing because of cancer",
+   "Active inflammatory lung disease, uncontrolled heart disease or high blood pressure, or a personal or family history of long QT syndrome",
+   "Another cancer, unless it was a listed low-risk type or was treated with no sign of disease for at least 3 years",
+   "Trouble swallowing or absorbing medicines, including active bowel inflammation or long-term diarrhoea"
+  ],
+  "people": 150,
+  "chance": false,
+  "placebo": false,
+  "length": ""
+ },
+ "NCT06926075": {
+  "date": "2026-03-17",
+  "overview": "This study tests kesonotide, an experimental medicine taken by mouth that acts on a protein called vimentin. It is for people with solid cancers, which can include breast cancer, that are locally advanced or have spread. Researchers want to learn what side effects occur, which doses are suitable and how the body handles the medicine.",
+  "steps": [
+   "Tests include scans, blood tests and a heart tracing (ECG)",
+   "Chance does not decide your group. Early participants join groups that receive increasing doses, from 10 mg to 120 mg",
+   "You take kesonotide by mouth in 21-day treatment cycles",
+   "In the later phase, selected cancer types receive one of two doses, alone or with standard treatment. The record does not say if breast cancer is one of them",
+   "The study team closely checks side effects, blood tests, blood pressure and heart rate, especially in the first 21 days"
+  ],
+  "include": [
+   "A solid cancer, confirmed by laboratory tests, that is locally advanced or has spread",
+   "Aged 18 or over",
+   "Standard treatment has stopped working, or you declined the next one. Any approved options left can be delayed without harm",
+   "Cancer that scans can measure or assess. For breast cancer, spread only to the bones is acceptable",
+   "Well enough for daily activities (ECOG 0 or 1), with a life expectancy of more than 12 weeks",
+   "Blood count, kidney, liver and clotting results within study limits",
+   "In later parts, a raised tumour marker such as CA15.3 may count instead of measurable cancer"
+  ],
+  "exclude": [
+   "Unable to stop anti-inflammatory medicines, steroid tablets or statins before and during the study. Creams applied to the skin are allowed",
+   "More than 2 earlier lines of treatment, for the later parts of the study",
+   "Heart attack or unstable angina in the last 6 months, heart failure with symptoms, or a serious heart rhythm problem needing treatment",
+   "Significant or repeated fluid build-up, such as in the abdomen or around the lungs",
+   "A significant active infection",
+   "Side effects from earlier treatment that are still more than mild, other than hair loss and tiredness"
+  ],
+  "people": 80,
+  "chance": false,
+  "placebo": false,
+  "length": "Treatment continues until the cancer grows, it stops helping or side effects are too severe"
+ },
+ "NCT07174336": {
+  "date": "2026-12-04",
+  "overview": "This study tests adding tersolisib to a CDK4/6 inhibitor and hormone therapy for advanced hormone receptor-positive, HER2-negative breast cancer with a PIK3CA gene change. Part 1 compares two tersolisib doses. Part 2 compares tersolisib with a placebo, a look-alike with no active medicine. Researchers want to find out if tersolisib delays cancer growth.",
+  "steps": [
+   "Tests confirm a PIK3CA change in your tumour or blood. The study team also checks your blood sugar and scans",
+   "Chance decides your group. In Part 1, everyone takes tersolisib by mouth at one of two doses",
+   "In Part 2, you take tersolisib or a placebo by mouth. Neither you nor your study doctor knows which",
+   "Everyone also takes a CDK4/6 inhibitor by mouth and has hormone therapy as tablets or an injection into a muscle",
+   "You can stay in the study as long as treatment is helping and side effects are bearable"
+  ],
+  "include": [
+   "Hormone receptor-positive, HER2-negative or HER2-low breast cancer that has spread, or is advanced and cannot be cured with treatment such as surgery",
+   "A PIK3CA change found in a tumour or blood sample",
+   "Aged 18 or over, before or after menopause. Medicine to switch off the ovaries is needed if not past menopause",
+   "Part 1: no more than 2 earlier drug treatments for advanced disease, with chemotherapy in no more than 1",
+   "Part 2: no earlier drug treatment for advanced disease",
+   "Part 2: if you had a CDK4/6 inhibitor for early cancer, the cancer grew more than 12 months after finishing it",
+   "Cancer that scans can measure, or bone disease that scans can assess"
+  ],
+  "exclude": [
+   "Type 1 diabetes",
+   "Type 2 diabetes with HbA1c of 8% or higher, fasting glucose of 7.7 mmol/L or higher, or needing insulin",
+   "Inflammatory or metaplastic breast cancer",
+   "Spread to the brain or spinal cord that is untreated or active. Treated spread without symptoms may be allowed if stable for 28 days",
+   "Any history of cancer in the lining of the brain (leptomeningeal disease)",
+   "Being pregnant or breastfeeding, or planning a pregnancy during the study or the required time after treatment"
+  ],
+  "people": 800,
+  "chance": true,
+  "placebo": true,
+  "length": "As long as treatment is helping without unbearable side effects"
+ },
+ "NCT06756932": {
+  "date": "2026-09-14",
+  "overview": "This study tests BGB-21447, a medicine taken by mouth that blocks a protein called BCL-2. It is for people with hormone receptor-positive, HER2-negative breast cancer that has spread. Everyone also has fulvestrant, and some take a second study medicine, BGB-43395. Researchers want to learn about side effects, suitable doses and any effect on the cancer.",
+  "steps": [
+   "The study team checks your cancer type, earlier treatments and organ function",
+   "Chance does not decide your group. The study team tells you which part is open",
+   "In Part 1, groups take increasing doses of BGB-21447 by mouth, with fulvestrant injections into a muscle",
+   "Some Part 1 groups also take BGB-43395, a CDK4 inhibitor, by mouth",
+   "In Part 2, you take BGB-21447 at a dose chosen from Part 1, with fulvestrant. A small sub-study looks at taking it with food"
+  ],
+  "include": [
+   "Hormone receptor-positive, HER2-negative breast cancer that has spread",
+   "Part 1: at least 1 earlier line of treatment for advanced disease. Part 2: 1 to 3 earlier lines",
+   "Parts 1 and 2: earlier hormone therapy and a CDK4/6 inhibitor, for early or advanced cancer",
+   "Aged 18 or over",
+   "Women must be past menopause or have medicine to switch off the ovaries, such as goserelin",
+   "Well enough for daily activities (ECOG 0 or 1), and stable",
+   "Organ function within study limits"
+  ],
+  "exclude": [
+   "Earlier treatment with a BCL-2 inhibitor",
+   "For groups that take BGB-43395: earlier treatment that targets only CDK4. This is different from a CDK4/6 inhibitor, which the study requires",
+   "Cancer in the lining of the brain, or spread to the brain that is untreated and uncontrolled",
+   "Another cancer in the last 3 years, except some cancers that were local and treated to cure",
+   "Uncontrolled diabetes, for groups that take BGB-43395",
+   "A history of hepatitis B, or active hepatitis C"
+  ],
+  "people": 120,
+  "chance": false,
+  "placebo": false,
+  "length": ""
+ },
+ "NCT06726148": {
+  "date": "2026-12-21",
+  "overview": "This first study in people tests ECI830, alone or with ribociclib and fulvestrant, for advanced hormone receptor-positive, HER2-negative breast cancer. The first phase also includes some other cancers. The second phase compares combinations with ribociclib plus fulvestrant. Researchers want to learn about side effects, suitable doses and whether the cancer stays controlled for 6 months.",
+  "steps": [
+   "Scans measure the cancer, and tests check your blood, organs and heart",
+   "In Phase 1, you have ECI830 alone, or ECI830 with ribociclib and fulvestrant, at different doses",
+   "In Phase 2, chance decides your group. You and your doctors know which treatment you have",
+   "Phase 2 groups have ribociclib plus fulvestrant, ECI830 plus fulvestrant, or all three medicines",
+   "The study team watches for side effects, especially in the first 28 days, and checks whether the cancer has grown"
+  ],
+  "include": [
+   "Advanced hormone receptor-positive, HER2-negative breast cancer",
+   "Aged 18 or over",
+   "Phase 1: cancer grew during or after hormone therapy with a CDK4/6 inhibitor, plus at least one other drug treatment for spread cancer",
+   "Phase 2: cancer grew on an aromatase inhibitor or tamoxifen with a CDK4/6 inhibitor, given for advanced disease",
+   "Phase 2: no more than 2 lines of hormone therapy",
+   "Cancer that scans can measure, or at least one mainly bone-thinning (lytic) spot in the bones"
+  ],
+  "exclude": [
+   "Earlier treatment with a CDK2 inhibitor at any time",
+   "Spread to the brain or spinal cord that causes symptoms, or needed local treatment or rising steroid doses within the last 2 weeks",
+   "Significant uncontrolled heart disease, or a heart rhythm problem such as long QT syndrome",
+   "For combination groups: cancer in organs causing symptoms, or a ribociclib dose cut or stopped because of side effects",
+   "Current use of hormone replacement therapy (HRT). This is different from hormone therapy that treats breast cancer",
+   "Being pregnant or breastfeeding, or blood and organ test results outside study limits"
+  ],
+  "people": 280,
+  "chance": true,
+  "placebo": false,
+  "length": ""
+ },
+ "NCT05417516": {
+  "date": "2026-12-02",
+  "overview": "This study compares two ways of giving radiation after breast-conserving surgery, for women aged 50 or over with small, early breast cancer and no cancer in the underarm lymph nodes. One treats part of the breast and the other the whole breast. Researchers want to find out if partial treatment controls cancer as well and affects breast appearance less.",
+  "steps": [
+   "You join after breast-conserving surgery, or after chemotherapy if you need it",
+   "A CT planning scan finds the area where the tumour was",
+   "Chance decides whether radiation covers the whole breast or only the area around where the tumour was. You are not told which",
+   "Both groups have 5 radiation treatments, once a day, over 5 to 7 days (up to 8 with a holiday weekend)",
+   "The study team checks each year for 5 years if cancer returns in the breast. You also rate how your breast looks"
+  ],
+  "include": [
+   "Women aged 50 or over with newly diagnosed invasive breast cancer that has not spread",
+   "Breast-conserving surgery with clear margins of at least 1 mm, or no cancer left after repeat surgery",
+   "Tumour no larger than 3 cm",
+   "No cancer in the underarm lymph nodes, shown by a sentinel node biopsy or lymph node surgery",
+   "Some women with one low-risk tumour of 2 cm or less may have nodes checked by examination and ultrasound or biopsy instead"
+  ],
+  "exclude": [
+   "A known BRCA1 or BRCA2 gene change",
+   "Lobular cancer only",
+   "More than one main tumour in different quarters of the same breast",
+   "Invasive cancer in the other breast, now or in the past. DCIS or LCIS in the other breast is allowed",
+   "A DCIS area larger than 3 cm, or extensive DCIS unless the combined size is 3 cm or less",
+   "Another cancer in the last 5 years, other than treated non-melanoma skin cancer or treated in-situ cancer"
+  ],
+  "people": 910,
+  "chance": true,
+  "placebo": false,
+  "length": "5 to 7 days of radiation, then up to 5 years of follow-up"
+ },
+ "NCT07413939": {
+  "date": "2026-12-04",
+  "overview": "This study compares RO7771950, an experimental medicine designed to reach the brain, with tucatinib. It is for people with HER2-positive breast cancer that has spread or cannot be removed by surgery, and who have already had HER2 treatment. Everyone also has trastuzumab and capecitabine. Researchers want to find out which combination controls the cancer longer.",
+  "steps": [
+   "A central laboratory confirms that your cancer is HER2-positive. Tests also check your heart and organ function",
+   "Chance decides your group. You and your doctors know which treatment you have",
+   "Two groups take RO7771950 by mouth twice a day, each at a different dose",
+   "The comparison group takes tucatinib by mouth twice a day",
+   "Everyone also takes capecitabine by mouth twice a day and has trastuzumab by drip into a vein or injection under the skin"
+  ],
+  "include": [
+   "HER2-positive breast cancer that has spread, or is locally advanced and cannot be removed by surgery",
+   "At least one earlier HER2 treatment for advanced disease",
+   "Earlier trastuzumab deruxtecan (T-DXd), trastuzumab emtansine (T-DM1) or similar, for early or advanced cancer, unless not available locally or medically unsuitable",
+   "Cancer with or without spread to the brain, treated or untreated. Spread to the lining of the brain is also allowed",
+   "Aged 18 or over, and well enough for daily activities (ECOG 0 or 1)",
+   "Heart pumping strength (LVEF) of at least 50%",
+   "Cancer that scans can measure, for the first stage only"
+  ],
+  "exclude": [
+   "Earlier treatment with a tyrosine kinase inhibitor (TKI) for advanced disease",
+   "A tyrosine kinase inhibitor for early cancer, unless finished more than 12 months before the cancer became advanced",
+   "Significant heart disease, including heart failure, unstable angina, major rhythm problems or poorly controlled high blood pressure",
+   "Active or untreated hepatitis B or C, or chronic liver disease",
+   "Other cancer treatment at the same time, or an experimental treatment in the last 28 days",
+   "Coumarin-type blood thinner tablets, or medicines or herbal products that strongly affect certain liver enzymes (CYP3A4 or CYP2C8)"
+  ],
+  "people": 650,
+  "chance": true,
+  "placebo": false,
+  "length": ""
+ },
+ "NCT04889924": {
+  "date": "2026-12-04",
+  "overview": "This study compares radiation to the underarm with surgery to remove more underarm lymph nodes. It is for people with breast cancer who still have a small amount of cancer in a sentinel node after treatment given before surgery. Researchers want to find out if radiation controls the cancer as well and causes less arm swelling (lymphoedema).",
+  "steps": [
+   "You first complete treatment before surgery, such as chemotherapy or hormone therapy, then have an ultrasound or MRI of the underarm",
+   "A sentinel lymph node biopsy checks whether cancer remains in the first underarm lymph nodes",
+   "Chance decides your group. You and your doctors know which treatment you have",
+   "One group has radiation to the underarm and nearby lymph node areas, without surgery to remove more nodes",
+   "The other group has surgery to remove more underarm nodes, plus radiation to nearby lymph node areas. Researchers follow outcomes for up to 5 years"
+  ],
+  "include": [
+   "Breast cancer at stage N0 or N1 at diagnosis, meaning no or limited underarm lymph node involvement",
+   "Treatment before surgery: at least 70% of planned chemotherapy, or 6 months of hormone therapy if that was your treatment",
+   "Cancer found in no more than 2 sentinel lymph nodes after that treatment, including very small deposits or single cells",
+   "Underarm lymph nodes responded to treatment, shown by ultrasound or MRI",
+   "Aged 18 or over"
+  ],
+  "exclude": [
+   "More extensive underarm lymph node involvement at diagnosis (stage cN2)",
+   "No cancer left in the lymph nodes after treatment (ypN0)",
+   "Surgery for cancer in the same breast in the last 10 years",
+   "Another cancer in the last 5 years, except squamous cell skin cancer"
+  ],
+  "people": 820,
+  "chance": true,
+  "placebo": false,
+  "length": "Up to 5 years of follow-up"
+ },
+ "ACTRN12624001340527": {
+  "date": "2024-11-05",
+  "overview": "This early study tests paxalisib capsules added to other cancer medicines for women with advanced breast cancer. One group also takes olaparib and the other has pembrolizumab with chemotherapy. Each group compares two paxalisib doses. Researchers want to learn about side effects and how the cancer responds.",
+  "steps": [
+   "You have blood and urine tests, a heart tracing (ECG) and CT or MRI scans before treatment",
+   "Your cancer type and test results fit one of two groups. Chance decides if you take 15 mg or 30 mg of paxalisib daily",
+   "Olaparib group: you take paxalisib capsules once a day and olaparib tablets twice a day, in 28-day cycles",
+   "Pembrolizumab group: you take paxalisib daily, with pembrolizumab and chemotherapy by drip into a vein, in 21-day cycles",
+   "Treatment can last up to 12 months, with scans about every 8 weeks. The study team then checks on you every 6 months"
+  ],
+  "include": [
+   "Women aged 18 or older",
+   "Olaparib group: HER2-negative breast cancer that has spread, an inherited BRCA1 or BRCA2 change, and chemotherapy at any stage in the past",
+   "Pembrolizumab group: triple-negative, PD-L1 positive (CPS 1 or more) breast cancer that has come back, cannot be removed or has spread",
+   "Pembrolizumab group: no earlier pembrolizumab for cancer that has spread, or having it now with chemotherapy and a scan shows stable disease",
+   "At least one tumour that can be measured on scans",
+   "Well enough for daily activities (ECOG 0 or 1)",
+   "Blood, liver and kidney test results within the study limits"
+  ],
+  "exclude": [
+   "Type 1 diabetes, type 2 diabetes that is not controlled (HbA1c above 9.0%), or using insulin",
+   "Recent cancer treatment, such as chemotherapy within 3 weeks, or radiation or antibody treatment within 4 weeks, of starting",
+   "Another cancer, unless it has shown no signs and needed no treatment for at least 2 years. Some skin and early cancers are allowed",
+   "A condition that needs medicine to suppress the immune system, such as rheumatoid arthritis",
+   "Pregnancy or breastfeeding",
+   "Major surgery or another experimental medicine within 28 days before starting"
+  ],
+  "people": 48,
+  "chance": true,
+  "placebo": false,
+  "length": "Up to 12 months of treatment"
+ },
+ "NCT05563220": {
+  "date": "2026-12-11",
+  "overview": "This study tests the hormone treatment elacestrant together with other cancer medicines. It is for people with ER-positive, HER2-negative breast cancer that is advanced or has spread. Different groups take different partner medicines. Researchers want to find the right doses, learn about side effects and see how long the cancer stays under control.",
+  "steps": [
+   "You have scans and blood tests. Some groups also need a gene test on the cancer",
+   "You join a group based on your earlier treatments and test results. Chance does not decide your group",
+   "Everyone takes elacestrant once a day in 28-day cycles",
+   "You also take a second medicine. In the later part this is everolimus, ribociclib, abemaciclib or capivasertib",
+   "The study team checks for side effects and whether the cancer has grown"
+  ],
+  "include": [
+   "ER-positive (at least 10% of cancer cells), HER2-negative breast cancer that is advanced or has spread",
+   "Women at any stage of menopause, and men, aged 18 or older. Men and women not past menopause also need an LHRH hormone medicine",
+   "Scans show the cancer grew during or after your most recent treatment",
+   "Most groups: one or two hormone treatments for advanced disease, including one with a CDK4/6 inhibitor. One abemaciclib group excludes earlier CDK4/6 inhibitors",
+   "Capivasertib group: an ESR1 change, plus a PIK3CA, AKT1 or PTEN change. An earlier CDK4/6 inhibitor is allowed but not required",
+   "At least one tumour that can be measured on scans. Bone-only disease must include a measurable soft tissue part",
+   "Well enough for daily activities (ECOG 0 or 1)"
+  ],
+  "exclude": [
+   "Chemotherapy or an antibody-drug conjugate for advanced disease or cancer that has spread",
+   "Active or new brain spread, or spread to its lining. Treated brain spread may be allowed if stable for at least 4 weeks",
+   "Earlier elacestrant or similar newer hormone medicines for cancer that has spread. Past fulvestrant is allowed, except in the later capivasertib group",
+   "A known inherited BRCA change, if you have not had a PARP inhibitor",
+   "Lung inflammation (pneumonitis or interstitial lung disease) found before starting",
+   "Pregnancy or breastfeeding"
+  ],
+  "people": 370,
+  "chance": false,
+  "placebo": false,
+  "length": ""
+ },
+ "NCT07608848": {
+  "date": "2026-06-10",
+  "overview": "This early study tests two radioactive scanning substances in people with advanced breast or prostate cancer. It is the first time they have been used in people. There is no comparison group. Researchers want to learn whether they are safe, where they travel in the body and how clearly they show tumours.",
+  "steps": [
+   "You have one injection of the first radioactive substance into a vein, then a series of whole-body PET/CT scans",
+   "If the scans show enough of a target called GRPR on your tumours, you may go on to the second part",
+   "In the second part, you have one low dose of a second radioactive substance by slow drip into a vein",
+   "You then have more scans, including SPECT/CT, over several days",
+   "The study team takes blood and urine samples and checks for side effects up to day 43"
+  ],
+  "include": [
+   "Breast cancer that is advanced or has spread, confirmed by a tissue or cell test. The study also covers prostate cancer",
+   "Adults aged 18 or older",
+   "Standard drug treatments for cancer that has spread have all been used",
+   "Signs or scans showing the cancer has grown, recorded within 30 days of signing consent",
+   "At least one tumour of 1 cm or more that shows on usual scans",
+   "Well enough for daily activities (ECOG 0 or 1)",
+   "Able to stay still for up to 60 minutes per scan"
+  ],
+  "exclude": [
+   "Chemotherapy or antibody treatment within 30 days, or radiation within 8 weeks. Some usual hormone treatments for breast cancer are allowed",
+   "Moderate or severe heart failure (NYHA class 3 or 4), or certain heart rhythm problems",
+   "Pregnancy or breastfeeding, or not willing to use highly effective contraception if pregnancy is possible",
+   "Another cancer within the past 3 years, unless it is one of the low-risk types allowed",
+   "Trouble emptying the bladder fully. The study team may consider people with a permanent catheter case by case",
+   "Major surgery within 30 days before the study, or planned in the 43 days after it starts"
+  ],
+  "people": 20,
+  "chance": false,
+  "placebo": false,
+  "length": "Side effects checked up to day 43"
+ },
+ "NCT05867251": {
+  "date": "2026-09-28",
+  "overview": "This study tests AVZO-021, a medicine taken by mouth that blocks a protein called CDK2. It is for people with advanced hormone receptor-positive, HER2-negative breast cancer and some other cancers. Some groups take it alone and others add another cancer treatment. Researchers want to find the right dose, learn about side effects and see if tumours shrink.",
+  "steps": [
+   "The study team checks your cancer type, scans, blood tests and earlier treatments to see which group may fit. Chance does not decide",
+   "You take AVZO-021 by mouth in 28-day cycles. In the dose-finding part, you take it once a day",
+   "In the dose-finding part, later groups take higher doses to help the study team choose a dose",
+   "Combination groups for breast cancer add fulvestrant alone, a CDK4/6 inhibitor with fulvestrant or letrozole, or sacituzumab govitecan",
+   "The study team checks for side effects and uses scans to see how the cancer responds"
+  ],
+  "include": [
+   "Hormone receptor-positive, HER2-negative breast cancer that is locally advanced or has spread. HER2-low may be allowed in combination groups if standard treatment failed",
+   "Some triple-negative breast cancers with extra copies of the CCNE1 gene, when standard treatments no longer work or suit. This applies to AVZO-021 alone",
+   "Combination groups for breast cancer: earlier hormone treatment and a CDK4/6 inhibitor. The later part allows no more than one CDK4/6 inhibitor",
+   "No more than 2 earlier chemotherapy treatments for advanced disease, with some exceptions",
+   "Women or men aged 18 or older, able to swallow capsules or tablets",
+   "At least one tumour that can be measured on scans",
+   "Well enough for daily activities (ECOG 0 or 1)"
+  ],
+  "exclude": [
+   "Any earlier cancer treatment with a CDK2, PKMYT1 or WEE1 inhibitor",
+   "Active spread to the brain or spinal cord, or confirmed spread to their lining",
+   "Other cancer treatment or an experimental medicine within 2 weeks, or 5 half-lives of the drug if shorter, before starting",
+   "For the sacituzumab govitecan group: earlier treatment with a topoisomerase inhibitor",
+   "Unstable heart problems, or an infection or illness that weakens the immune system",
+   "Pregnancy, breastfeeding, or plans to breastfeed within 6 months of the last dose"
+  ],
+  "people": 430,
+  "chance": false,
+  "placebo": false,
+  "length": ""
+ },
+ "NCT05696626": {
+  "date": "2026-11-13",
+  "overview": "This study compares two medicines, lasofoxifene and fulvestrant, each taken with abemaciclib. It is for people with advanced ER-positive, HER2-negative breast cancer that has an ESR1 gene change and grew after hormone treatment with palbociclib or ribociclib. Researchers want to find out which combination keeps the cancer from growing for longer.",
+  "steps": [
+   "You have scans and blood tests, including a check for an ESR1 gene change in your blood or tumour tissue",
+   "Chance decides which of two treatments you have. You and the study team will know which one",
+   "One group takes lasofoxifene by mouth each day, plus abemaciclib by mouth twice a day",
+   "The other group has fulvestrant injections into a muscle on days 1, 15 and 29, then monthly, plus abemaciclib twice a day",
+   "The study team uses scans to check whether the cancer has grown"
+  ],
+  "include": [
+   "ER-positive, HER2-negative breast cancer that is locally advanced or has spread",
+   "At least one ESR1 gene change found in a blood or breast cancer tissue test",
+   "Cancer that grew on an aromatase inhibitor with palbociclib or ribociclib, as the first hormone treatment for cancer that had spread",
+   "The cancer stayed under control for at least 6 months on that combination",
+   "Women before or after menopause, or men, aged 18 or older",
+   "No more than one chemotherapy treatment for cancer that has spread",
+   "Well enough for daily activities (ECOG 0 or 1), with at least one tumour that can be measured on scans"
+  ],
+  "exclude": [
+   "Cancer that grew on abemaciclib, fulvestrant or a similar hormone medicine (SERD)",
+   "Brain spread, unless it causes no symptoms, has been treated, needs no steroids and has been stable for more than 3 months",
+   "Cancer in the lymph vessels of the lungs, or severe lung inflammation (grade 3 or 4) from earlier treatment",
+   "Past deep vein or lung blood clots, unless more than 6 months ago and treated with long-term blood thinners",
+   "Another cancer in the past 5 years, except some skin cancers removed by surgery",
+   "Pregnancy or breastfeeding"
+  ],
+  "people": 600,
+  "chance": true,
+  "placebo": false,
+  "length": ""
+ },
+ "NCT06305962": {
+  "date": "2026-11-02",
+  "overview": "This early study tests 177Lu-RAD204, a radioactive medicine that targets a protein called PD-L1. It is for people with triple-negative breast cancer or several other cancers that are advanced or have spread. There is no comparison group. Researchers want to learn about side effects and find a dose for future studies.",
+  "steps": [
+   "Your tumour is tested for PD-L1 if the result is not known. This can use a stored sample or a new biopsy",
+   "During up to 4 weeks of checks, you have a low dose of the medicine and a SPECT/CT scan",
+   "If the scan shows the medicine reaching your tumour, you may start treatment",
+   "You have a treatment dose every 6 weeks. The study tests increasing doses",
+   "You may have more than one dose if it seems to be helping and your safety checks allow it"
+  ],
+  "include": [
+   "Triple-negative breast cancer that cannot be removed by surgery or has spread. The study also covers other cancers",
+   "Cancer that is PD-L1 positive",
+   "The cancer grew during or after the most recent treatment",
+   "Standard treatment has stopped working, was refused, or none is likely to help",
+   "Adults aged 18 or older with a life expectancy of at least 4 months",
+   "At least one tumour that can be measured on scans and shows up on the study's test scan",
+   "Able to care for yourself and up and about at least half the day (ECOG 0, 1 or 2)"
+  ],
+  "exclude": [
+   "Active brain spread that has not been treated. Treated brain spread must be stable for at least 28 days without steroids",
+   "A past organ transplant",
+   "Another active cancer, except treated early cervical changes or non-melanoma skin cancer",
+   "Stopping an earlier immunotherapy because of a severe immune side effect (grade 3 or higher)",
+   "Cancer treatment, including radiation or herbal therapy, within 28 days before the first dose",
+   "Pregnancy or breastfeeding, significant heart disease, HIV, or active or chronic hepatitis B or C"
+  ],
+  "people": 30,
+  "chance": false,
+  "placebo": false,
+  "length": ""
+ },
+ "ACTRN12624001425583": {
+  "date": "2024-12-05",
+  "overview": "This study tests a new handheld imaging device on breast tissue after it has been removed in surgery. It is for women having breast-conserving surgery or a mastectomy for breast cancer. The images are compared with standard laboratory slides. Researchers want to learn which types of tissue the images show.",
+  "steps": [
+   "You have the breast surgery you and your doctors have already planned",
+   "The removed tissue is collected from the operating theatre and scanned for up to 1 hour after removal. The scan is not done on your body",
+   "The tissue then has its routine laboratory tests",
+   "Researchers match the scan images with the laboratory slides to see which tissue types appear"
+  ],
+  "include": [
+   "Women over 18 years of age",
+   "Invasive or in situ breast cancer confirmed by a tissue test",
+   "Suitable for breast-conserving surgery or a mastectomy, based on a doctor's assessment",
+   "Able to understand the study and give written consent"
+  ],
+  "exclude": [
+   "Breast-conserving surgery planned with more complex reshaping of the breast (level 2 or above oncoplastic techniques)",
+   "Not willing to follow the study requirements"
+  ],
+  "people": 60,
+  "chance": false,
+  "placebo": false,
+  "length": ""
+ },
+ "NCT05072314": {
+  "date": "2026-11-12",
+  "overview": "This study tests whether lidocaine, a local anaesthetic, can help prevent lasting pain after breast cancer surgery. It is for women having a mastectomy or breast-conserving surgery. It is compared with a placebo of salt water (saline). Researchers want to find out if fewer women have moderate or severe pain one year later.",
+  "steps": [
+   "Chance decides if you receive lidocaine or a salt water placebo. You and the study team will not know which one",
+   "After you are asleep for surgery, you receive it into a vein until the operation ends",
+   "After surgery, it continues under the skin for up to 24 hours. If you have day surgery, you skip this part",
+   "The study team follows up on your pain, pain medicine use, mood and quality of life",
+   "One year after surgery, you are asked about any lasting pain"
+  ],
+  "include": [
+   "Female patients aged 18 or older",
+   "Confirmed or suspected primary breast cancer",
+   "Having a mastectomy or breast-conserving surgery, on one or both sides, under general anaesthetic",
+   "Tissue expanders or implants placed in the same operation are allowed",
+   "General health rated 1 to 3 on the scale anaesthetists use (ASA)"
+  ],
+  "exclude": [
+   "Cancer that is known to have spread, surgery for cancer that has come back nearby, or a repeat operation to remove more tissue",
+   "Breast reconstruction with your own tissue, planned now or within one year",
+   "Existing pain at the surgery site, armpit, or chest wall or upper arm on the same side",
+   "Heart failure, some heart rhythm problems, active liver disease, severe kidney failure, past or current epilepsy, or beta blockers in the last 7 days",
+   "Pregnancy or breastfeeding, or an allergy to lidocaine or similar anaesthetics",
+   "Transgender patients, as stated in the record"
+  ],
+  "people": 4300,
+  "chance": true,
+  "placebo": true,
+  "length": "Follow-up to 1 year after surgery"
+ },
+ "NCT05866458": {
+  "date": "2026-11-25",
+  "overview": "This study follows women who do not have radiation after chemotherapy and breast-conserving surgery for early breast cancer. It is for women whose surgery showed no invasive cancer left. Whole breast radiation is the current standard care, and there is no comparison group. Researchers want to learn how often cancer returns in the same breast.",
+  "steps": [
+   "You finish chemotherapy, then have breast-conserving surgery and surgery to check your underarm lymph nodes",
+   "The laboratory checks the removed tissue. You may be able to join if no invasive cancer is left",
+   "If you join, you do not have whole breast radiation, which is the current standard care",
+   "The study team follows you to check if the cancer comes back, and records any further treatment"
+  ],
+  "include": [
+   "Women aged 18 or older with newly diagnosed T1 to T3 breast cancer of any subtype",
+   "No cancer in the lymph nodes at diagnosis, shown by ultrasound, MRI or a needle test",
+   "At least 8 weeks of chemotherapy before surgery. HER2-positive cancer must also have been treated with HER2-targeted medicine",
+   "Breast-conserving surgery that removed the whole tumour area, plus underarm lymph node surgery",
+   "No invasive cancer left in the breast or lymph nodes. DCIS of 1 cm or less may be allowed, depending on grade and margins",
+   "A marker clip placed in the tumour area before or during chemotherapy"
+  ],
+  "exclude": [
+   "Inflammatory breast cancer, or cancer that has grown into the skin or chest wall",
+   "Cancer in more than one quarter (quadrant) of the same breast",
+   "Invasive breast cancer in the past, or in the other breast now",
+   "A BRCA1 or BRCA2 change, or another gene change linked to a higher risk of breast cancer",
+   "ER above 10% with no plan to start hormone treatment",
+   "Single cancer cells or tiny clusters (isolated tumour cells) found in the lymph nodes after surgery"
+  ],
+  "people": 352,
+  "chance": false,
+  "placebo": false,
+  "length": "About 5 years of follow-up"
+ },
+ "NCT05184790": {
+  "date": "2026-05-19",
+  "overview": "This study uses images from routine radiation treatment to teach a computer system to track how tumours and nearby organs move. It is for people having radiation for breast cancer and several other conditions. Researchers want to find out how accurately the system tracks movement without markers. It does not change your treatment.",
+  "steps": [
+   "You have your radiation treatment as already planned",
+   "The study team uses images routinely taken during your care, including your planning CT and cone beam CT scans",
+   "Researchers use the images to train and test the tracking software",
+   "Later in the study, the software may run alongside your treatment. It does not change the treatment"
+  ],
+  "include": [
+   "Due to have radiation for breast cancer at a participating centre. The study also covers other cancers and a heart rhythm problem",
+   "Having a planning CT scan, and a cone beam CT scan for at least one radiation session",
+   "Adults aged 18 or older",
+   "Able to give written consent"
+  ],
+  "exclude": [
+   "Under 18 years of age. This is the only exclusion the record lists"
+  ],
+  "people": 300,
+  "chance": false,
+  "placebo": false,
+  "length": ""
+ },
+ "NCT07545122": {
+  "date": "2026-11-16",
+  "overview": "This early study tests CT-202, an antibody that targets a protein called Nectin-4 and engages immune cells called T cells. It is for people with triple-negative breast cancer, bowel cancer or urinary tract cancer after standard treatment. It compares different doses. Researchers want to learn about side effects and whether tumours shrink.",
+  "steps": [
+   "The study team checks that your cancer is positive for Nectin-4 and can be measured on scans",
+   "The first part tests about 6 dose levels, given every 2 weeks. You start with a smaller first dose, then have full doses",
+   "In the first part, treatment continues until the cancer grows, side effects are too severe, or you or your doctor decide to stop",
+   "The second part compares different doses and schedules. The record says chance is used to place people in groups, but not in which part",
+   "The study team checks for side effects and how the cancer responds"
+  ],
+  "include": [
+   "Triple-negative breast cancer that has come back, cannot be removed by surgery or has spread. The study also covers other cancers",
+   "Cancer that tests positive for Nectin-4",
+   "Standard treatments already received",
+   "At least one tumour that can be measured on scans",
+   "Adults aged 18 or older with a life expectancy of at least 12 weeks",
+   "Able to care for yourself and up and about at least half the day (ECOG 0, 1 or 2)",
+   "Organs working well enough, based on the study team's checks"
+  ],
+  "exclude": [
+   "A history of severe skin side effects or reactions",
+   "A serious active infection that is not controlled",
+   "Any other condition that the study doctor thinks would prevent you taking part",
+   "Taking part in another study of an experimental treatment at the same time"
+  ],
+  "people": 162,
+  "chance": null,
+  "placebo": false,
+  "length": ""
+ }
+}
