@@ -24,7 +24,7 @@ with sync_playwright() as p:
   for id,name,note in [('NCT06909032','PUMA','Icon lists this study as open'),('NCT07106632','OPTIMA Young','The registry does not list it yet')]:
    card=t.locator(f'.trial[data-study="{id}"]')
    expect(card.locator('.trialTitle')).to_contain_text(name)
-   expect(card.locator('.listing.confirmed')).to_have_count(1)
+   expect(card.locator('.listing.confirmed')).to_have_count(2 if name=='PUMA' else 1)
    # The answers screen people out, and a full registry refresh keeps the study.
    assert t.evaluate(f"!bad(findStudy('{id}'),{{0:id=='NCT06909032'?60:40,1:1,2:1,3:0}})".replace('id==',f"'{id}'=="))
    assert t.evaluate(f"!!bad(findStudy('{id}'),{{2:0}})")
@@ -50,8 +50,17 @@ with sync_playwright() as p:
   expect(t.locator('#info a[href*="anzctr.org.au"]')).to_be_visible()
   expect(t.locator('#info a[href^="tel:"]')).to_have_count(0)
   t.keyboard.press('Escape')
+  # Windsor Gardens confirmed it is enrolling, and patients get its own number.
+  t.evaluate("chooseSite('NCT06909032',findStudy('NCT06909032').sites.findIndex(l=>l.city==='Windsor Gardens'))")
+  expect(t.locator('.siteStatus.verified')).to_contain_text('26 Dec 2026')
+  expect(t.locator('.openingNote')).to_contain_text('enrolling patients')
+  t.locator('#contact').click()
+  expect(t.locator('#info a[href="tel:0881643600"]')).to_be_visible()
+  t.keyboard.press('Escape')
+  expect(t.locator('.station')).not_to_contain_text('Estimate travel costs')
+  expect(t.locator('.station')).not_to_contain_text('Copy link')
   # Only a study known to be open can lead the home page.
-  assert t.evaluate("[homeVerified(findStudy('NCT06909032')).length,homeVerified(findStudy('NCT07106632')).length]")==[1,0]
+  assert t.evaluate("[homeVerified(findStudy('NCT06909032')).length,homeVerified(findStudy('NCT07106632')).length]")==[2,0]
   t.goto(base+'/trials.html');t.wait_for_function('ready&&!checking')
   for word,id in [('PUMA','NCT06909032'),('OPTIMA','NCT07106632'),('FERTILE','NCT07527819')]:
    t.fill('#query',word)

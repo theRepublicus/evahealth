@@ -133,6 +133,7 @@ const siteChecks={
  "NCT04889924|GenesisCare Norwest|Sydney|2153":'2026-12-26',
  "NCT07527819|Icon Cancer Centre|Hobart|7000":'2026-12-26',
  "NCT06909032|Icon Cancer Centre|Hobart|7000":'2026-12-26',
+ "NCT06909032|Icon Cancer Centre Windsor Gardens|Windsor Gardens|5087":'2026-12-26',
  "NCT07106632|Icon Cancer Centre|Hobart|7000":'2026-12-26',
  "NCT06784193|The Kinghorn Cancer Centre|Darlinghurst|2010":'2026-12-24',
  "NCT07173751|St Vincent's Hospital - The Kinghorn Cancer Centre|Darlinghurst|2010":'2026-12-24',

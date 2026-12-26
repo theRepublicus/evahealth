@@ -43,6 +43,11 @@ async function refreshRegistry(){
 }
 
 const localSites={
+ "NCT06909032|Icon Cancer Centre Windsor Gardens|Windsor Gardens|5087": {
+  label:'Icon Windsor Gardens',participation:'2026-12-26',source:'hospital',status:'open',at:Date.UTC(2026,11,26),
+  url:'https://iconcancercentre.com.au/research/find-a-trial/puma/',
+  phone:'08 8164 3600',placesNote:'The hospital confirmed it is enrolling patients. Ask the team about current places.'
+ },
  "NCT06909032|Icon Cancer Centre|Hobart|7000": {
   label:'Icon Cancer Centre Hobart',participation:'2026-12-26',source:'hospital',status:'open',at:Date.UTC(2026,11,26),
   url:'https://iconcancercentre.com.au/research/find-a-trial/puma/',
@@ -184,6 +189,7 @@ const siteChecks={
  "NCT04889924|GenesisCare Norwest|Sydney|2153":'2026-12-26',
  "NCT07527819|Icon Cancer Centre|Hobart|7000":'2026-12-26',
  "NCT06909032|Icon Cancer Centre|Hobart|7000":'2026-12-26',
+ "NCT06909032|Icon Cancer Centre Windsor Gardens|Windsor Gardens|5087":'2026-12-26',
  "NCT07106632|Icon Cancer Centre|Hobart|7000":'2026-12-26',
  "NCT06784193|The Kinghorn Cancer Centre|Darlinghurst|2010":'2026-12-24',
  "NCT07173751|St Vincent's Hospital - The Kinghorn Cancer Centre|Darlinghurst|2010":'2026-12-24',

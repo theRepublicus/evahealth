@@ -68,7 +68,7 @@ with sync_playwright() as p:
   expect(page.locator('#studySites .siteStatus:not(.verified)')).to_contain_text('Not yet verified with the site')
   expect(page.locator('#sites .siteSeal')).to_have_count(1)
   confirmed=page.evaluate("()=>all.flatMap(s=>s.sites.filter(l=>verifiedSite(s,l)).map(l=>s.id+' '+siteCheck(s,l))).sort()")
-  assert 'NCT04889924 2026-12-26' in confirmed and 'NCT07527819 2026-12-26' in confirmed and len(confirmed)==8,confirmed
+  assert 'NCT04889924 2026-12-26' in confirmed and 'NCT07527819 2026-12-26' in confirmed and len(confirmed)==9,confirmed
   # A shared link opens on the hospital that confirmed the study.
   page.goto(f'http://127.0.0.1:{server.server_port}/trial.html?id=NCT04889924')
   expect(page.locator('.siteIdentity')).to_contain_text('GenesisCare Norwest')

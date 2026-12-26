@@ -36,12 +36,11 @@ function siteMap(s){
 // The map sits in the site list when there are several sites to choose from.
 function visitPanel(s){
  const single=ordered(s).length<2
- if(!accessFor(s)&&!single)return '<a class="help travelLink" href="/tools/travel-costs/">Estimate travel costs →</a>'
+ if(!accessFor(s)&&!single)return ''
  return `<section class="sheet visitPanel"><h2>${accessFor(s)?"Travel and local visits":"Study locations"}</h2>
  ${visitSummary(s)}
  ${single?siteMap(s):''}
- ${accessFor(s)?'<details><summary>What to ask my doctor</summary><p>'+localQuestion(s)+'</p></details>':''}
- <a href="/tools/travel-costs/">Estimate travel costs →</a></section>`
+ ${accessFor(s)?'<details><summary>What to ask my doctor</summary><p>'+localQuestion(s)+'</p></details>':''}</section>`
 }
 // Public domain Natural Earth coastline, 1:110m. Positions are approximate, rendered locally.
 function drawVisitMap(box,id){

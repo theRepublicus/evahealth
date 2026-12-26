@@ -683,7 +683,6 @@ body .navigator #studySites #saveStudy[aria-pressed=true]{background:#ffedf1;bor
 #studySites .siteSelect .siteSeal{display:flex;align-items:center;gap:6px;color:#0b5a3a;font-weight:600}
 #studySites .siteSelect .siteClosed{color:#885200;font-weight:600}
 .navigator .station:has(.changeSite[aria-expanded=true]){position:static}
-.station .travelLink{display:block;margin-top:12px}
 
 /* Open the match to see which answers it is based on. */
 .trial details.matchLine{padding:0 12px;font-size:15px}

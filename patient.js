@@ -112,6 +112,11 @@ function selected(s){
 }
 // Match the complete registry identity. Preserve the sponsor's facility name for contact lookups.
 const localSites={
+ "NCT06909032|Icon Cancer Centre Windsor Gardens|Windsor Gardens|5087": {
+  label:'Icon Windsor Gardens',participation:'2026-12-26',source:'hospital',status:'open',at:Date.UTC(2026,11,26),
+  url:'https://iconcancercentre.com.au/research/find-a-trial/puma/',
+  phone:'08 8164 3600',placesNote:'The hospital confirmed it is enrolling patients. Ask the team about current places.'
+ },
  "NCT06909032|Icon Cancer Centre|Hobart|7000": {
   label:'Icon Cancer Centre Hobart',participation:'2026-12-26',source:'hospital',status:'open',at:Date.UTC(2026,11,26),
   url:'https://iconcancercentre.com.au/research/find-a-trial/puma/',
@@ -858,16 +863,6 @@ function refreshSave(){
  btn.setAttribute('aria-pressed',String(saved.has(focused)))
  btn.innerHTML=heart(focused)+(saved.has(focused)?' Saved':' Save')
 }
-async function copyTrialLink(id){
- const link=location.origin+trialUrl(id)
- try{
-  await navigator.clipboard.writeText(link)
-  toast('Trial link copied')
- }catch{
-  popup(`<h2>Copy the trial link</h2><input aria-label="Trial link" id="trialLink" readonly value="${esc(link)}">`)
-  $('#trialLink').select()
- }
-}
 let snapshotText
 async function fullRecord(s){
  if(s.criteria!==undefined)return s
@@ -913,7 +908,7 @@ function openTrial(id){
  <div id="answerContext"></div>${patientOverview(s)}${studyDiscussion(s)}</div>
  <section class="sheet" id="check" tabindex="-1" aria-live="polite"></section>
  <aside class="station"><div class="sheet" id="studySites" tabindex="-1">${sitePanel(s)}</div>
- ${visitPanel(s)}<button class="help" onclick="copyTrialLink('${id}')">Copy link</button></aside>
+ ${visitPanel(s)}</aside>
  </div></section>`
  updateCheck(s);loadStudyThreads();scrollTo(0,0)
  rememberStudy(id);evaCount('t');evaJourney('view')
