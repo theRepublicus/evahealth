@@ -415,7 +415,44 @@ function revealReply(el) {
 const focusPost = id => { const el = document.getElementById('r-' + id) || M; revealReply(el); el.scrollIntoView({ block: el === M ? 'start' : 'center' }); el.focus({ preventScroll: true }); };
 let back = '', pend = null, joinFor = '';
 const finish = async () => { if (pend) await call('react', pend).catch(() => {}); pend = null; };
-const showKey = (h, r) => { const b = back; back = ''; $('#rail').innerHTML = ''; M.innerHTML = `<h1>${h}</h1><p>Save this sign-in key. It's how you get back in on another device, and we can't recover it for you. While you're signed in, you can get a new one from your profile.</p><form id="kf"><label>Username<input name="username" autocomplete="username" readonly value="${esc(r.name)}"></label><label>Sign-in key<input class="key" id="key" name="password" autocomplete="new-password" readonly value="${esc(r.key)}"></label></form><div class="acts"><button data-dl="${esc(r.name)}">Download key</button><button data-copy>Copy key</button></div><br><label class="ck"><input type="checkbox" id="kept"><span>I've saved my key somewhere safe</span></label><div class="acts" id="next" hidden>${b ? `<a class="btn go" href="${esc(publicURL(b))}">${b.endsWith('#reply') ? 'Write your reply' : 'Back to where you were'}</a>` : '<a class="btn go" href="/community/new?title=Hello%2C%20I%E2%80%99m%20new%20here">Say hello</a><a class="btn" href="/community/edit">Choose your flower</a><a class="btn txt" href="/community/">Just read</a>'}</div>`; $('#kept').onchange = e => { $('#next').hidden = !e.target.checked; }; M.focus(); scrollTo(0, 0); };
+function showKey(h, r) {
+  const destination = back;
+  back = '';
+  $('#rail').innerHTML = '';
+  const next = destination.endsWith('#reply') ? 'Write your reply'
+    : destination.startsWith('/new') ? 'Write your post'
+    : destination ? 'Return to conversation' : 'Browse conversations';
+  M.innerHTML = `<div class="keyPage">
+    <h1>${h}</h1>
+    <p>Save your private key to sign in again. Eva can’t recover it. Never share it in a post.</p>
+    <form id="kf">
+      <input type="hidden" name="username" autocomplete="username" value="${esc(r.name)}">
+      <label>Sign-in key<input class="key" id="key" name="password" autocomplete="new-password" readonly value="${esc(r.key)}"></label>
+    </form>
+    <div class="acts"><button data-copy>Copy key</button><button data-dl="${esc(r.name)}">Download key</button></div>
+    <p id="keyStatus" role="status">Keep it in a password manager or somewhere private.</p>
+    <label class="ck"><input type="checkbox" id="kept"><span>I've saved my key somewhere safe</span></label>
+    <div id="next"><button class="go" disabled>${next} →</button></div>
+  </div>`;
+  M.after($('#tabs'));
+  const button = $('#next button');
+  $('#kept').onchange = e => { button.disabled = !e.target.checked; };
+  button.onclick = async () => {
+    if (!$('#kept').checked) return;
+    button.disabled = true;
+    try {
+      if (!me) await refresh();
+      if (!me) return swap('/signin');
+      await finish();
+      await swap(destination || '/');
+    } catch {
+      $('#keyStatus').textContent = 'Your account is created. Check your connection and try again.';
+      button.disabled = false;
+    }
+  };
+  M.focus();
+  scrollTo(0, 0);
+}
 const forget = () => { clearReads(); try { localStorage.removeItem('eva-questions'); Object.keys(sessionStorage).filter(k => k.startsWith('d:')).forEach(k => sessionStorage.removeItem(k)); } catch {} };
 const quote = id => { const r = cur.replies.find(x => x.id === id), form = $('#reply'), under = r && document.getElementById('r-' + id); if (!form) return; if (under) { revealReply(under); under.append(form); } else if ($('#reps').contains(form)) $('#reps').after(form); $('#rl').textContent = r ? 'Reply to ' + r.name : 'Add a reply'; $('#qt').innerHTML = r ? `<div class="qt" data-q="${id}"><button type="button" class="txt" data-unquote="${id}">Cancel</button></div>` : ''; };
 const roleSel = v => `<label>Which fits you best? <small>Optional. Shown beside your posts.</small><select name="role">${info.roles.map(r => `<option value="${esc(r)}"${r === v ? ' selected' : ''}>${esc(r || 'Prefer not to say')}</option>`).join('')}</select></label>`;
@@ -424,7 +461,28 @@ const SPACE = sp => `<label>Category<select name="space" required><option value=
 const V = {
   new() { if (!me) { back = currentRoute(); return V.join(); } const d = draft.get('new'), ps = new URLSearchParams(location.search), sp = ps.get('space') || d.space || ''; if (ps.get('title')) { d.title = ps.get('title'); if (sp) d.space = sp; draft.set('new', d); history.replaceState(0, '', B + '/new'); last = '/new'; } $('#rail').innerHTML = `<div id="sim" aria-live="polite"></div><section><h2>Before you post</h2><ul><li>Say it in your own words. There's no right way to post.</li><li>Say where you are in treatment, if you're comfortable.</li><li>Leave out names, hospital numbers and contact details.</li></ul></section><section><h2>Need help now?</h2><p>Replies can take a while. Call <a href="tel:000">000</a> in an emergency, or <a href="tel:131114">Lifeline on 13 11 14</a>.</p></section>`;
     M.innerHTML = `<h1>Start a conversation</h1><form data-f="posts" id="np">${SPACE(sp)}<label>Title <small id="title-length">10–140 characters</small><input name="title" id="nt" aria-describedby="title-length" required minlength="10" maxlength="140" placeholder="Sum it up in one line" value="${esc(d.title || '')}"></label><label>Details <small>Optional</small><textarea name="body" maxlength="4000" rows="4">${esc(d.body || '')}</textarea></label><p class="err" role="alert"></p><div class="hd"><small>Anyone can read this. Leave out personal contact details. <span class="left"></span></small><button type="submit" class="go">Publish post</button></div><small id="kept-draft" role="status">${d.title || d.body ? 'Draft restored in this tab.' : ''}</small></form>`; return 'Start a conversation'; },
-  join() { if (me) return swap('/'); $('#rail').innerHTML = howCard(); const h = joinFor || { '/new': 'Join to start a conversation', '/inbox': 'Join to see your conversations' }[here()] || 'Join the community'; joinFor = ''; M.innerHTML = `<h1>${esc(h)}</h1><p>No email or real name needed. <a href="/community/signin">Already a member? Sign in</a></p><form data-f="join"><label>Choose a username <small>3 to 24 letters, numbers, hyphens or underscores. Pick something friends and family wouldn't recognise.</small><input name="name" id="un" aria-describedby="uf" required minlength="3" maxlength="24" autocomplete="off" autocapitalize="off" spellcheck="false"></label><p id="uf" class="m" role="status"></p>${roleSel('')}<div class="note"><b>We ask everyone to</b><ul>${RULES.map(r => `<li>${r[0]}</li>`).join('')}</ul></div><label class="ck"><input type="checkbox" name="agree" required><span>I agree. I understand my posts are public and may reveal health information. <a href="/community/privacy">Read about privacy</a></span></label><p class="err" role="alert"></p><button class="go">Join</button></form>`; return 'Join'; },
+  join() {
+    if (me) return swap('/');
+    $('#rail').innerHTML = howCard();
+    const h = joinFor || { '/new': 'Join to post', '/inbox': 'Join to see your conversations' }[here()] || 'Join the community';
+    joinFor = '';
+    M.innerHTML = `<h1>${esc(h)}</h1>
+      <p class="joinIntro">No email or real name needed. <a href="/community/signin">Sign in instead</a></p>
+      <form data-f="join">
+        <label>Choose a username
+          <small>3–24 letters, numbers, - or _. Avoid your real name.</small>
+          <input name="name" id="un" aria-describedby="uf" required minlength="3" maxlength="24" pattern="[a-zA-Z0-9_\\-]{3,24}" autocomplete="off" autocapitalize="off" spellcheck="false">
+        </label>
+        <p id="uf" class="m" role="status"></p>
+        <input type="hidden" name="role" value="">
+        <details class="joinRules"><summary>Community rules</summary><ul>${RULES.map(r => `<li>${r[0]}</li>`).join('')}</ul></details>
+        <label class="ck"><input type="checkbox" name="agree" required><span>I agree to the community rules and understand my posts are public and may reveal health information. <a href="/community/privacy" target="_blank" rel="noopener noreferrer">Privacy ↗</a></span></label>
+        <p class="err" role="alert"></p>
+        <button class="go">Join</button>
+        <small>Next, save your private sign-in key.</small>
+      </form>`;
+    return 'Join';
+  },
   signin() { if (me) return swap('/'); M.innerHTML = `<h1>Welcome back</h1><form data-f="signin"><div class="kf"><label>Sign-in key <small>The key you saved when you joined.</small><input name="key" id="sk" type="password" required autocomplete="current-password" autocapitalize="off" spellcheck="false"></label><button type="button" class="txt" data-show="1">Show key</button></div><p class="err" role="alert"></p><button class="go">Sign in</button></form><br><p>New here? <a href="/community/join">Join the community</a></p>`; return 'Sign in'; },
   async inbox() { if (!me) return V.join(); const [{ items: l, held, at }, un] = await Promise.all([call('notices'), call('feed?sort=unanswered')]); $('#rail').innerHTML = helpful('Waiting for a reply', un.items.slice(0, 4)); M.innerHTML = `<h1>Inbox</h1><p class="m">Posts you started, replied to or follow.</p>${l.some(n => n.fresh) ? `<button data-read="${at}">Mark all as read</button>` : ''}${held.map(h => `<div class="note"><b>${h.state === 'review' ? 'Your post is hidden while we check it' : 'Your post was removed'}</b><br>"${esc(h.words)}"<br><small>Reported for: ${esc(why(h.reasons))}. </small>${h.state === 'removed' && !h.appealed ? `<br><br><button data-appeal="${h.id}">Ask for another review</button>` : h.state === 'removed' ? '<br><small>This decision is final.</small>' : ''}<br><button data-del="${h.id}">Delete it</button></div>`).join('')}<h2 class="vh">Conversations</h2>${l.map(n => `<article class="row">${n.last ? av(n.last, '', n.look) : petal('trials', 'av')}<div><h3><a href="/community/?t=${n.id}">${esc(n.title)}</a></h3>${n.words ? `<p>${esc(n.words)}</p>` : ''}<div class="meta">${n.fresh ? `<span class="chip hl">${n.fresh} new</span>` : ''}<span>${n.last ? `${esc(n.last)} replied` : 'No replies yet'}</span><span>${ago(n.active)}</span>${n.mine ? '<span>You started this</span>' : ''}</div></div></article>`).join('') || empty('Nothing here yet', 'When you post, reply or follow, the conversation appears here.', '<a class="btn go" href="/community/">Browse conversations</a>')}`; return 'Inbox'; },
   guidelines: () => swap('/'),
@@ -562,7 +620,7 @@ document.addEventListener('submit', async e => {
   const b = f.querySelector('.go') || f.querySelector('button'), er = f.querySelector('.err'); if (b.getAttribute('aria-disabled') === 'true') return; busy(b, true); er && (er.textContent = ''); const areas = [...f.querySelectorAll('textarea,input:not([type=radio],[type=checkbox])')].filter(x => !x.readOnly); areas.forEach(x => x.readOnly = true);
   let undo = () => {};
   try {
-    if (k === 'join') { const r = await call('join', { ...d, agree: !!d.agree }); await refresh(); await finish(); return showKey(`Welcome, ${esc(r.name)}`, r); }
+    if (k === 'join') { const r = await call('join', { ...d, agree: !!d.agree }); return showKey(`Welcome, ${esc(r.name)}`, r); }
     if (k === 'signin') { await call(k, d); await refresh(); await finish(); const b = back; back = ''; return swap(b || '/'); }
     if (k === 'posts') { draft.set('new'); undo = () => draft.set('new', d); const r = await call(k, d); if (!f.isConnected) return toast('Your post is up.'); note = d.title + '\n' + d.body; return go('/t/' + r.id); }
     if (k === 'replies') { const id = cur.id, q = $('#qt [data-q]')?.dataset.q; draft.set(id); undo = () => { if (!draft.get(id).body) draft.set(id, { body: d.body, quote: q }); }; const r = await call(k, { body: d.body, parent: id, quote: q }); undo = () => {}; f.reset(); if (!f.isConnected) { toast('Your reply is up.'); if (cur?.id === id && !$('#reply textarea')?.value) await thread(id); return; } try { await thread(id); } catch { return toast('Your reply is up. Refresh the page to see it.'); } revealReply(document.getElementById('r-' + r.id)); if (Safety.card(d.body)) { document.getElementById('r-' + r.id).insertAdjacentHTML('beforebegin', Safety.card(d.body)); $('.safe').scrollIntoView({ block: 'center' }); $('.safe').focus({ preventScroll: true }); } else { focusPost(r.id); toast('Your reply is up.'); } return; }
@@ -589,7 +647,7 @@ let st; document.addEventListener('input', e => {
       }, 350);
     }
   }
-  if (e.target.id === 'un') { clearTimeout(st); const v = e.target.value.trim(); $('#uf').textContent = ''; if (v.length > 2) st = setTimeout(async () => { const r = await call('name?q=' + encodeURIComponent(v)).catch(() => 0); if (r && $('#un')?.value.trim() === v) $('#uf').textContent = r.free ? 'That name is free.' : 'That name is taken. Try another.'; }, 350); }
+  if (e.target.id === 'un') { clearTimeout(st); const v = e.target.value.trim(); $('#uf').textContent = ''; if (v.length > 2 && e.target.validity.valid) st = setTimeout(async () => { const r = await call('name?q=' + encodeURIComponent(v)).catch(() => 0); if (r && $('#un')?.value.trim() === v) $('#uf').textContent = r.free ? 'That name is free.' : 'That name is taken. Try another.'; }, 350); }
   if (f?.dataset.f === 'profile') draft.set('profile', Object.fromEntries(new FormData(f)));
   if (f?.id === 'cf') { const c = document.documentElement.classList, v = new FormData(f), z = v.get('size'), t = v.get('theme'); c.remove('size-l', 'size-xl'); if (z) c.add('size-' + z); c.toggle('dark', t === 'dark'); try { localStorage.setItem('eva-size', z); localStorage.setItem('eva-theme', t); } catch {} }
   if (e.target.name === 'body' && f) { const n = 4000 - e.target.value.length, o = f.querySelector('.left'); if (o) o.textContent = n < 500 ? `${n} characters left.` : ''; if (f.dataset.f === 'edit') draft.set('e' + f.dataset.id, { body: e.target.value }); }
@@ -599,11 +657,15 @@ document.addEventListener('click', async e => {
   for (const x of document.querySelectorAll('.more[open]')) if (!x.contains(e.target)) x.open = false;
   const a = e.target.closest('a');
   if (a?.getAttribute('href')?.startsWith('#r-')) revealReply(document.getElementById(a.hash.slice(1)));
-  if (a && a.origin === location.origin && (a.pathname + '/').startsWith(B + '/') && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.button) { if (a.getAttribute('href')[0] === '#') return; e.preventDefault();
+  if (a && !a.target && a.origin === location.origin && (a.pathname + '/').startsWith(B + '/') && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.button) { if (a.getAttribute('href')[0] === '#') return; e.preventDefault();
     if (a.pathname === B + '/new' && here() === '/new' && $('#np')) {
       const title = $('#nt');
       (title.value.trim() ? $('#np textarea') : title).focus();
       return;
+    }
+    if (!me && cur && a.closest('#reply')) {
+      last = here() + '#reply';
+      if (a.pathname === B + '/join') joinFor = 'Join to reply';
     }
     return go((a.pathname.slice(B.length) || '/') + a.search + a.hash); }
   const b = e.target.closest('button'); if (!b) return; if (b.closest('.more')) { b.closest('.more').open = false; b.closest('.more').firstElementChild.focus(); } if (b.getAttribute('aria-disabled') === 'true') return; const d = b.dataset, need = () => { if (me) return 1; const w = d.quote && cur?.replies.find(x => x.id === d.quote); joinFor = w ? `Join to reply to ${w.name}` : (d.quote || 'write' in d) ? 'Join to reply' : d.react ? 'Join to support this post' : ''; go('/join'); return 0; };
@@ -633,7 +695,16 @@ document.addEventListener('click', async e => {
     else if ('export' in d) save('eva-community-data.json', JSON.stringify(await call('export'), null, 2));
     else if (d.show) { const i = $('#sk'); i.type = i.type === 'password' ? 'text' : 'password'; b.textContent = i.type === 'text' ? 'Hide key' : 'Show key'; }
     else if (d.mute) { const r = await call('mute', { name: d.mute }); if (gone(r.muted ? 'Muted.' : 'Unmuted.')) return; await profile(encodeURIComponent(d.mute)); $('[data-mute]').focus(); toast(r.muted ? 'Muted.' : 'Unmuted.'); }
-    else if ('copy' in d) { await navigator.clipboard.writeText($('#key').value); toast('Key copied.'); }
+    else if ('copy' in d) {
+      const key = $('#key'), status = $('#keyStatus');
+      try {
+        await navigator.clipboard.writeText(key.value);
+        status.textContent = 'Copied. Save it somewhere private before continuing.';
+      } catch {
+        key.focus(); key.select();
+        status.textContent = 'Key selected. Choose Copy or use Download key.';
+      }
+    }
     else if ('out' in d) { if (!await ask('Sign out on every device?', 'You\'ll need your sign-in key to come back.', '<button class="go" data-x="y">Sign out</button>')) return; await call('signout', {}); forget(); await refresh(); await go('/'); }
     else if ('leave' in d) { if (!await ask('Delete your account?', "This deletes your profile, your posts and your replies. Other people's replies stay. It can't be undone.", '<button class="go" data-x="y">Delete everything</button>')) return; await call('leave', {}); forget(); await refresh(); await go('/'); toast('Your account is deleted.'); }
   } catch (x) { toast(x.message); }
@@ -660,7 +731,7 @@ async function openForum() {
 openForum().finally(() => pending.clear()).catch(e => { chrome(here(), ''); const x = here().slice(1); if (x === 'privacy') V[x](); else M.innerHTML = empty('Sorry', esc(e.message), '<button class="go" data-retry>Try again</button>', 'h1'); });
 
 // Says what is missing beside the field, in our own words, instead of the browser's bubble.
-const NEED = { space: 'Choose a space so the right people see this.', title: 'Give it a title of at least 10 characters.', body: 'Write a few words first.', name: 'Choose a username of 3 to 24 letters, numbers, hyphens or underscores.', agree: 'Please tick the box to join.', key: 'Enter your sign-in key.', q: 'Write a question first.' };
+const NEED = { space: 'Choose a category so the right people see this.', title: 'Give it a title of at least 10 characters.', body: 'Write a few words first.', name: 'Choose a username of 3 to 24 letters, numbers, hyphens or underscores.', agree: 'Please tick the box to join.', key: 'Enter your sign-in key.', q: 'Write a question first.' };
 document.addEventListener('invalid', e => {
   const t = e.target; e.preventDefault(); if (t.getAttribute('aria-invalid')) return;
   const p = document.createElement('p'); p.className = 'fe'; p.id = 'fe-' + t.name; p.textContent = NEED[t.name] || 'Please fill this in.'; (t.closest('label') || t).after(p);
