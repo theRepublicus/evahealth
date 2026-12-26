@@ -659,10 +659,12 @@ body .cards .trial .copy .studyHeading .titleBlock{flex:1}
 body .cards>.trial .copy .studyHeading h3.trialTitle.trialTitle{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;width:100%;height:2lh;text-wrap:wrap;align-self:start}
 body .navigator #studySites .applyDock{display:grid;gap:8px}
 body .navigator #studySites .applyDock button{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;margin:0;padding:10px 16px;border-radius:40px;font-size:17px;font-weight:600}
-/* Contact is the main action on a study site. Save stays at the top of the page. */
+/* Contact is the main action on a study site. Saving builds the list for an oncologist. */
 body .navigator #studySites #contact,body .navigator #studySites #teamContact{background:var(--accent);color:white;border:1px solid var(--accent);box-shadow:none}
-body .navigator #studySites #teamContact+#contact{background:transparent;color:var(--accent);border-color:transparent;min-height:44px;font-size:15px}
-body .navigator #studySites #teamContact+#contact:hover{background:#fff0f4}
+body .navigator #studySites #contact.quiet{background:transparent;color:var(--accent);border-color:transparent;min-height:44px;font-size:15px}
+body .navigator #studySites :is(#contact.quiet,#saveStudy):hover{background:#fff0f4}
+body .navigator #studySites #saveStudy{background:white;color:var(--accent);border:1px solid #d9b3c1;box-shadow:none}
+body .navigator #studySites #saveStudy[aria-pressed=true]{background:#ffedf1;border-color:#f5c5d1;color:#8f2350}
 #studySites [hidden]{display:none}
 #studySites .changeSite{min-height:44px;padding:0;background:none;color:var(--accent);font-size:15px;font-weight:600}
 #studySites .siteStatus{margin-top:14px;padding:12px 14px;border-radius:12px;background:#f8f4f6;font-size:15px;line-height:1.45}

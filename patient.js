@@ -301,8 +301,11 @@ function isFixed(s){
 }
 function handoutLocation(s,l){
  if(!l)return 'Site to confirm'
- const status=!l.review.available?l.review.label:unnamedSite(l)?'Hospital unconfirmed':!l.state?'Location unconfirmed':verifiedSite(s,l)?'Confirm current places':'Places unconfirmed'
+ const status=!l.review.available?l.review.label:unnamedSite(l)?'Hospital unconfirmed':!l.state?'Location unconfirmed':'Places unconfirmed'
  const place=unnamedSite(l)?siteLabel(l):[siteLabel(l),l.city,l.state].filter(Boolean).join(', ')
+ // Tell the doctor when the hospital confirmed the study.
+ const check=siteCheck(s,l)
+ if(check)return place+' · Verified with the site · '+checkDate(check)+' · Confirm current places'
  return status+' · '+place
 }
 function rotateOptions(s){
@@ -527,6 +530,7 @@ function card(s,sites,first,index){
  </div></article>`
 }
 
+function saveStudyLabel(id){return heart(id)+(saved.has(id)?'<span>Saved</span>':'<span>Save study</span>')}
 function siteOption(s,x,current){
  const place=unnamedSite(x)?'Hospital name unconfirmed':[x.city,x.state].filter(Boolean).join(', ')
  const distance=originCode()&&namedLocation(x)?kmLabel(siteKm(x)):''
@@ -536,6 +540,8 @@ function siteOption(s,x,current){
 }
 function sitePanel(s){
  const l=selected(s),sites=ordered(s),nearby=rotateOptions(s),verified=verifiedSite(s,l)
+ const direct=!verified&&!isANZ(s.id)&&l.review.available
+ const save=`<button id="saveStudy" aria-pressed="${saved.has(s.id)}" onclick="toggle('${s.id}')">${saveStudyLabel(s.id)}</button>`
  const note=l.local?.placesNote?esc(l.local.placesNote):verified?'Ask the team if this site has places available.':isANZ(s.id)?'Ask the team which locations have places.':l.review.confirmed?'Ask Eva for a status update before making travel plans.':''
  return `<div class="locationHead"><h2>Study site</h2>
  ${sites.length>1?`<button type="button" class="changeSite" aria-expanded="false" aria-controls="sites" onclick="toggleSites(this)">Change site (${sites.length})</button>`:''}</div>
@@ -546,8 +552,9 @@ function sitePanel(s){
  <div class="siteCurrent"><div aria-live="polite" aria-atomic="true"><div class="siteIdentity">${hospitalImage(l)}<div><b title="${esc(siteLabel(l))}">${esc(cardSiteName(l))}</b><div>${unnamedSite(l)?'':esc([l.city,l.state].filter(Boolean).join(', '))} ${namedLocation(l)?distanceBadge(l):''}</div></div></div>
  ${siteStatus(s,l)}</div>
  ${note?`<div class="openingNote">${note}</div>`:''}
- <div class="applyDock">${!verified&&!isANZ(s.id)&&l.review.available?`<button id="teamContact" onclick="enquiry('${s.id}',true)">Contact study team →</button>`:''}
- <button id="contact" onclick="enquiry('${s.id}')">${verified?'Contact study team →':'Ask Eva to check for me'}</button>
+ <div class="applyDock">${direct?`<button id="teamContact" onclick="enquiry('${s.id}',true)">Contact study team →</button>${save}`:''}
+ <button id="contact" class="${direct?'quiet':''}" onclick="enquiry('${s.id}')">${verified?'Contact study team →':'Ask Eva to check for me'}</button>
+ ${direct?'':save}
  <small id="contactHint"></small></div>
  ${window.contactPlan?.(s,l)||""}</div>`
 }
@@ -844,6 +851,8 @@ for(const event of ['scroll','resize'])window.addEventListener(event,()=>{
 },{capture:true,passive:true})
 const progressKey='eva.trialSteps.1'
 function refreshSave(){
+ const main=$('#saveStudy')
+ if(main){main.setAttribute('aria-pressed',String(saved.has(focused)));main.innerHTML=saveStudyLabel(focused)}
  const btn=$('.navline .saveAction')
  if(!btn)return
  btn.setAttribute('aria-pressed',String(saved.has(focused)))
@@ -1115,7 +1124,7 @@ function recentPanel(){
 }
 function savedTools(rows){
  return `<div class="savedTools">
- ${rows.length?`<button class="primary appointment" onclick="brief(this.dataset.ids.split(','),true)" data-ids="${rows.map(s=>s.id).join(',')}">${studyIcon('file')} Create appointment PDF</button>`:''}
+ ${rows.length?`<button class="primary appointment" onclick="brief(this.dataset.ids.split(','),true)" data-ids="${rows.map(s=>s.id).join(',')}">${studyIcon('file')} PDF for my oncologist</button>`:''}
 
  <details class="deviceInfo"><summary>Saved in this browser</summary>
  <p>Anyone using this browser can see your saved trials and follow-ups.</p>

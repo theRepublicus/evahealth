@@ -89,7 +89,7 @@ function profilePlan(){
  return `<section class="nextPlan"><h2>Your next steps</h2>
  <div class="planActions">
  ${saved.size?`<button class="help" onclick="shortlist()"><span>Saved trials</span> (${saved.size}) →</button>`:''}
- ${studies.length?`<button class="primary" onclick="brief([...saved].filter(findStudy),true)">Create appointment PDF</button>`:''}</div>
+ ${studies.length?`<button class="primary" onclick="brief([...saved].filter(findStudy),true)">PDF for my oncologist</button>`:''}</div>
  ${list.map(({key,due,day,status})=>{
   const [s,l]=planSite(key)
   return `<div class="planRow" data-follow="${esc(key)}"><button ${l?'onclick="openFollow(this.parentElement.dataset.follow)"':'disabled'}>

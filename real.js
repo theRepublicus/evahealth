@@ -877,7 +877,7 @@ function toggle(id,undo=false){
  }
  if(!stored)return
  if(!undo&&saved.has(id))evaJourney(mode==='list'&&!book?'card':'save')
- toast(saved.has(id)?'Saved in My trials':'Removed from My trials')
+ toast(saved.has(id)?'Added to the list for your oncologist':'Removed from My trials')
  if(!undo&&!modal.open){
   const on=saved.has(id),action=document.createElement('button')
   action.textContent=on?'View saved':'Undo'
