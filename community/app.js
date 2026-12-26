@@ -504,8 +504,35 @@ async function thread(id) {
   const ppl = [...new Map([p, ...p.replies].filter(x => !x.gone).map(x => [x.name, x])).values()]; $('#rail').innerHTML = `<section class="nophone"><h2>In this conversation</h2><div class="ppl">${ppl.slice(0, 12).map(x => `<a href="/community/?u=${encodeURIComponent(x.name)}">${av(x.name, '', x.look)}<span>${esc(x.name)}<small>${esc((x.host ? 'Automated host' : x.role) || 'Member')}</small></span></a>`).join('')}</div></section>` + helpful('More in ' + esc(s.name), p.related); replies(); if ($('#ord')) $('#ord').onchange = e => { order = e.target.value; replies(); }; if (d.quote) quote(d.quote); watch?.disconnect(); if ($('#reply')) { watch = new IntersectionObserver(([e]) => document.body.classList.toggle('replying', e.isIntersecting)); watch.observe($('#reply')); const top = $('main article.card>.acts'); if (top) { seen?.disconnect(); seen = new IntersectionObserver(([e]) => document.body.classList.toggle('opening', e.isIntersecting || e.boundingClientRect.top > 0)); seen.observe(top); } } if (p.seen) refresh();
   const study=linkedTrial(p)
   if(study){
-    M.querySelector('h1').textContent=p.title.replace(' ['+study+']','')
-    M.querySelector('.crumb').innerHTML=studyBack(study)
+    const heading=M.querySelector('h1')
+    const site=announcementSites[p.id]
+    const locationKey=site?.study===study?site.location:null
+    const href='/trial.html?id='+study+'&from=community'+(locationKey?'#'+encodeURIComponent(JSON.stringify(locationKey)):'')
+    const link=(label,cls)=>{
+      const a=document.createElement('a')
+      a.href=href
+      a.rel='noreferrer'
+      a.className=cls
+      a.textContent=label
+      a.addEventListener('click',()=>{
+        try{sessionStorage.setItem('eva.study.entry',JSON.stringify([study,Date.now(),true,'']))}catch{}
+      })
+      return a
+    }
+    const title=link(p.title.replace(' ['+study+']',''),'trialHeadline')
+    title.style.cssText='color:inherit;font:inherit;letter-spacing:inherit'
+    heading.replaceChildren(title)
+    const cta=link(locationKey?'View trial at '+locationKey[0]+' →':'View trial →','btn go')
+    cta.style.cssText='margin:16px 0 4px;max-width:100%;white-space:normal;text-align:center'
+    const card=heading.closest('article')
+    const target=card.querySelector('.body')||card.querySelector('.acts')
+    if(target)target.before(cta)
+    else card.append(cta)
+    M.querySelector('.crumb').replaceChildren(link('← ','trialCrumb'))
+    const label=document.createElement('span')
+    label.dataset.publicStudy=study
+    label.textContent=study
+    M.querySelector('.trialCrumb').append(label)
     labelStudies(M)
     if(!p.mine)forumMetric('d')
   }else studyPanel(p);
@@ -590,6 +617,10 @@ function labelStudies(root){
  }
 }
 const studyBack=id=>`<a href="/trial.html?id=${id}&amp;from=community" rel="noreferrer">← <span data-public-study="${id}">${id}</span></a>`
+// Pin a location only for an announcement reviewed against its registry record.
+const announcementSites={
+ 'b200c807-fe5c-4f85-958d-b04611be978f':{study:'NCT04889924',location:['GenesisCare Norwest','Sydney','2153']}
+}
 const linkedTrial=p=>p&&!p.gone&&p.space==='trials'&&(p.title+' '+(p.body||'')).match(/\b(NCT\d{8}|ACTRN\d{14})\b/i)?.[1].toUpperCase()
 function questionPage(id){
  const key='study:'+id,d=draft.get(key)
