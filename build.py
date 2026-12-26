@@ -327,6 +327,8 @@ errorfile=root/"404.html"
 errorfile.write_text(forum_language(errorfile.read_text(),(root/"language.js").read_text()))
 from trial_links import publish_trial_links
 publish_trial_links(root,rows)
+from hobart_trials import publish as publish_hobart
+publish_hobart(root,pages,{r["id"] for r in rows})
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{base+p}</loc></url>\n' for p in sorted(pages))+'</urlset>')
 write('robots.txt','User-agent: *\nAllow: /\n\nSitemap: '+base+'/sitemap.xml\n')
 write('llms.txt',f'''# Eva Health

@@ -1679,7 +1679,36 @@ body footer:not(#evaFooter) a:focus-visible{outline:3px solid #ffc194;outline-of
 .trialTabs button:focus-visible{outline:3px solid #93264d;outline-offset:2px}
 @media(max-width:750px){.trialTabs{padding:0 5%}}
 @media print{.siteNav,.siteLinks,.trialTabs{display:none!important}}
-</style></head><body><template id="homeTemplate"><style>
+</style><script>// Display dated site information separately from automated eligibility results.
+(()=>{
+ const records=[{"id": "NCT06909032", "name": "PUMA", "title": "Five radiotherapy visits after breast surgery", "status": "Icon lists recruitment as open", "path": "/studies/nct06909032/", "terms": "radiation radiotherapy partial breast irradiation DCIS VMAT"}, {"id": "NCT07106632", "name": "OPTIMA Young", "title": "Using a tumour test to guide chemotherapy decisions", "status": "Hobart recruitment unconfirmed", "path": "/studies/nct07106632/", "terms": "hormone therapy genomic test chemotherapy Prosigna"}]
+ const id=new URLSearchParams(location.search).get('id')?.toUpperCase()
+ const direct=records.find(r=>r.id===id)
+ if(direct && location.pathname==='/trial.html')return location.replace(direct.path)
+ function refresh(){
+   const input=document.querySelector('#query'),hits=document.querySelector('#hits')
+   if(!input||!hits)return
+   const q=input.value.toLowerCase().trim().replace(/[- ]+/g,' ')
+   let panel=document.querySelector('#hobartStudies')
+   if(panel?.dataset.query===q)return
+   panel?.remove()
+   if(q.length<3)return
+   const selected=records.filter(r=>q.split(' ').every(w=>(r.name+' '+r.id+' '+r.title+' '+r.terms+' Icon Cancer Centre Hobart Tasmania TAS 7000').toLowerCase().includes(w)))
+   if(!selected.length)return
+   panel=document.createElement('aside')
+   panel.id='hobartStudies'
+   panel.dataset.query=q
+   panel.style.cssText='padding:16px;border-radius:16px;background:var(--soft,#fcf3ed);margin-block:12px'
+   panel.innerHTML='<strong>Icon Cancer Centre Hobart · Site updates</strong>'+selected.map(r=>'<p><a href="'+r.path+'">'+r.name+' · '+r.title+'</a><br>'+r.status+'</p>').join('')+'<small>26 Dec 2026 · Separate from filtered results</small>'
+   hits.before(panel)
+ }
+ document.addEventListener('input',e=>{if(e.target.id==='query')refresh()})
+ document.addEventListener('DOMContentLoaded',()=>{
+   refresh()
+   new MutationObserver(refresh).observe(document.querySelector('main'),{childList:true})
+ })
+})()
+</script></head><body><template id="homeTemplate"><style>
 
 *{box-sizing:border-box}:host{display:block;margin:0;font:17px/1.5 var(--system),Arial,sans-serif;color:#351c32;background:#fffdf9}a,button,summary{color:inherit;font-weight:650;text-decoration:none;cursor:pointer}button,input{font:inherit;border:0;background:none;padding:0;color:inherit}button{font-weight:650}a:hover,summary:hover,button:hover{text-decoration:underline;text-underline-offset:4px}:focus-visible{outline:3px solid #6349ae;outline-offset:4px}h1,h2,h3,p{margin:0}h1,h2{font:400 clamp(51px,5.55vw,88px)/1.01 EvaSerif,Georgia,serif;letter-spacing:-.058em}h2{font-size:clamp(34px,3.5vw,56px);line-height:1.1}h3{font-size:22px;line-height:1.23;letter-spacing:-.03em}
 .wrap{width:min(88%,1320px);margin:auto}header,nav,.brand,.flex,.pill,.cta,.toggle{display:flex;align-items:center}header,.flex{justify-content:space-between}header{height:84px}nav{gap:36px;font-size:16px}.brand{font-size:48px;line-height:1;letter-spacing:-.085em;gap:5px}.brand svg{width:42px;height:42px}.pill,.cta{justify-content:center;gap:9px;border:1px solid #d6c2c7;border-radius:60px;padding:11px 21px}.hero{background:#fff1e8;position:relative;isolation:isolate;overflow:hidden}.art{position:absolute;right:0;bottom:0;width:54%;height:100%;z-index:-2}.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#fff1e8 46%,transparent 62%);z-index:-1}.intro{padding:clamp(56px,5vw,85px) 0;width:55%}em{font-style:normal;color:#a32450}.intro p{max-width:490px;width:93%;margin:24px 0 30px;font-size:clamp(18px,1.45vw,22px);line-height:1.45;color:#57404d}
