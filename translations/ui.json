@@ -4898,5 +4898,10 @@
   "保存研究",
   "儲存研究",
   "Guardar estudio"
+ ],
+ "A green tick means the hospital has confirmed the study with Eva.": [
+  "绿色对勾表示该医院已向 Eva 确认此研究。",
+  "綠色剔號表示該醫院已向 Eva 確認此研究。",
+  "Una marca verde significa que el hospital ha confirmado el estudio con Eva."
  ]
 }

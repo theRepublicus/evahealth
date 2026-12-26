@@ -103,6 +103,17 @@ function homeLocations(box,row,sites,studyLink,id,position){
  }
  return ()=>sites[index]
 }
+// Recruiting hospitals that confirmed the study with Eva. With a postcode, only
+// those within reach count, so a distant hospital never outranks a local one.
+function homeVerified(s){
+ const reach=originCode()?Math.min(radius(),100):Infinity
+ return s.sites.filter(l=>l.review.available&&verifiedSite(s,l)&&(!originCode()||siteKm(l)<=reach))
+}
+function homeOrder(rows){
+ const near=s=>Math.min(...s.sites.filter(l=>l.review.available).map(l=>siteKm(l)))
+ return rows.map(s=>({s,ok:homeVerified(s).length>0,km:originCode()?near(s):0}))
+  .sort((a,b)=>Number(b.ok)-Number(a.ok)||(a.km===b.km?0:a.km-b.km)).map(x=>x.s)
+}
 function refreshHome(){
  if(mode==='home'&&ready){
   setupTour()
@@ -128,12 +139,12 @@ function refreshHome(){
  })
 
  const active=rows[homeType]
- homeEl('scope').textContent=ready?(live?'ClinicalTrials.gov checked today':'ClinicalTrials.gov · '+date(stamp))+(anzFeed?' · ANZCTR · '+date(anzFeed.asOf):' · ANZCTR unavailable'):homeType?'Scans, support and other research.':'New treatments and combinations for breast cancer.'
  const cards=homeEl('cards')
  const focus=homeRoot.activeElement?.dataset.trial
  cards.replaceChildren()
- for(const [position,s] of active.slice().sort((a,b)=>originCode()?Math.min(...a.sites.map(l=>siteKm(l)))-Math.min(...b.sites.map(l=>siteKm(l))):verifiedFirst(a,b)).slice(0,3).entries()){
-  const nearby=s.sites.filter(l=>l.review.available&&siteKm(l)<=radius()).sort((a,b)=>siteKm(a)-siteKm(b))
+ for(const [position,s] of homeOrder(active).slice(0,3).entries()){
+  const open=s.sites.filter(l=>l.review.available&&siteKm(l)<=radius()).sort((a,b)=>siteKm(a)-siteKm(b))
+  const proven=homeVerified(s).sort((a,b)=>siteKm(a)-siteKm(b)),nearby=proven.length?proven:open
   const sites=[...new Map(nearby.map(l=>[siteText(l),l])).values()]
   const box=document.createElement('article')
   box.innerHTML=studyIllustration([1,0,3][position],!!homeType)
@@ -148,6 +159,7 @@ function refreshHome(){
   add('h3',s.name)
   if(accessFor(s))add('small',visitLabel(accessFor(s)))
   const locationRow=fact('small','pin','')
+  if(proven.length)add('small','').outerHTML='<small class="verifiedLine">'+seal(true)+'<span>Verified with the site</span></small>'
   fact('p','flask',s.takeaways?.what||s.shortPlan)
   fact('p','people','Who it’s for · '+audience(s).replace(/[.]+$/,'')+'.')
   const link=add('a','View study →')
