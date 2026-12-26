@@ -134,18 +134,29 @@ page('/guide/','How to find a breast cancer clinical trial in Australia | Eva','
 <h2>Can I join if I match?</h2><p>Only the trial team can confirm. They may need your previous treatment dates, test results and other information. Save the study or bring its ACTRN or NCT number to your visit.</p>
 <p><a href="/resources/">Find breast cancer support</a> · <a href="/research/state-of-breast-cancer/">Read about treatment research</a></p><h2>What should I ask?</h2><p><a href="/tools/appointment-questions/">Make a question list</a> or <a href="/tools/travel-costs/">estimate your travel costs</a>.</p><ul><li>Is the nearest hospital still accepting participants?</li><li>Which tests, treatments and visits would be extra?</li><li>What are the possible risks and alternatives?</li><li>Do I need a referral, and who pays for travel?</li></ul><p>Find the study team’s contact details on ClinicalTrials.gov.</p><p><a href="https://www.australianclinicaltrials.gov.au/">Australian Clinical Trials</a> · <a href="https://www.cancer.gov/types/breast/diagnosis/breast-cancer-biomarker-tests">HER2 information from the National Cancer Institute</a></p>''')
 page('/sources/','How Eva checks breast cancer trials and hospital availability','Eva combines ANZCTR and ClinicalTrials.gov study records with Australian hospital listings, local trial directories and study team updates where available.','How Eva verifies trial locations',f'''
-<p><strong>One study, one centre.</strong> A tick means the local team confirmed that study at that location. Other hospitals running the same study are checked separately.</p>
-<h2>What has the team confirmed?</h2>
-<ul><li><strong>Recruitment confirmed</strong> means the team told Eva it was enrolling at that centre on the date shown. Ask whether there is a place for you before travelling.</li>
-<li><strong>Participation confirmed</strong> means the centre runs the study. It may be full or waiting to open. Accepting enquiries alone does not confirm recruitment.</li>
-<li><strong>Registry listing</strong> means the study appears in a public register. An open listing alone does not earn a verification tick.</li></ul>
-<p>For example, a reply about <a href="/trial.html?id=NCT06909032">PUMA at Windsor Gardens</a> cannot confirm places for PUMA in Hobart.</p>
-<h2>How to read the homepage counts</h2>
-<p>We count named centres and distinct study–centre pairs in the finder with a team check in the past 30 days. A centre with three checked studies counts once under centres and three times under listings. Only explicit enrolment confirmations count in the recruitment total. These numbers do not count places or imply hospital endorsement.</p>
-<p><a href="/trials.html?only=verified">See checked locations →</a></p>
-<h2>What if something has changed?</h2>
-<p>Contact the study team through the listing to check current availability. To flag a correction, share only the study ID, centre and suburb in the <a href="/community/">Eva forum</a>. Please leave out personal medical details.</p>
-<p>Eva uses several sources to help you find a breast cancer trial and check where it runs.</p>
+<style>
+main:has(.checks){{max-width:760px}}.checks .intro{{font-size:1.17rem;line-height:1.55}}
+.checks h2{{font:650 1.35rem/1.3 system-ui;letter-spacing:-.02em;margin:1.6em 0 .6em}}
+.levels>div{{padding:16px 20px;border-radius:16px;background:#f1eef6;margin:10px 0}}
+.levels>div:first-child{{background:#edf7f1;color:#164c3c}}.levels>div:nth-child(2){{background:#fff0e6}}
+.levels p{{margin:4px 0 0;color:inherit}}.checks .checkedLink{{display:inline-block;background:#971d4c;color:white;font-weight:600;padding:12px 20px;border-radius:28px;text-decoration:none}}
+.checks details{{border-top:1px solid #e4d8db;padding:0}}.checks summary{{cursor:pointer;padding:17px 0;font-weight:650;color:#861d45}}
+.checks summary:focus-visible,.checks .checkedLink:focus-visible{{outline:3px solid #381c34;outline-offset:3px}}
+</style><div class="checks">
+<p class="intro">A tick means the team at that centre has confirmed the trial runs there. <strong>It doesn’t guarantee a place.</strong></p>
+<h2>Is the trial open near me?</h2>
+<div class="levels">
+<div><strong>Recruitment confirmed</strong><p>The team was accepting new participants when we checked. Ask if places are still available.</p></div>
+<div><strong>Participation confirmed</strong><p>The centre runs this trial. We haven’t confirmed whether it’s taking new participants.</p></div>
+<div><strong>Registry listing</strong><p>The trial appears in a public register. We haven’t confirmed it with the local team yet.</p></div>
+</div>
+<p><a class="checkedLink" href="/trials.html?only=verified">Find trials at checked centres →</a></p>
+<h2>Before you travel</h2>
+<p>Open the trial, choose your centre and check the date beside its tick. Ask the team, “Are you still taking new participants, and do I need a referral?”</p>
+<details><summary>Why do centres show different statuses?</summary><p>Each centre recruits separately. For example, a reply about <a href="/trial.html?id=NCT06909032">PUMA at Windsor Gardens</a> tells us nothing about places in Hobart.</p></details>
+<details><summary>What do the homepage numbers mean?</summary><p>We count checks from the past 30 days. If one centre confirms three trials, that counts as one centre and three listings. Only listings where the team explicitly confirmed recruitment count as recruiting.</p><p>These numbers tell you how many listings we checked. They don’t tell you how many places are available.</p></details>
+<details><summary>How can I report a change?</summary><p>Share the trial ID, centre and suburb in the <a href="/community/">Eva forum</a>. The forum is public. Leave out personal and medical details.</p></details>
+<details><summary>Which sources does Eva check?</summary>
 <h2>Where do the study records come from?</h2>
 <p>Eva searches the <a href="/anzctr/">Australian New Zealand Clinical Trials Registry (ANZCTR)</a> and ClinicalTrials.gov for breast cancer studies with an Australian location listed as recruiting. We use the registry for study IDs, treatments and eligibility criteria. Some studies include several cancer types.</p>
 <h2>How does Eva check individual hospitals?</h2>
@@ -159,8 +170,10 @@ page('/sources/','How Eva checks breast cancer trials and hospital availability'
 <h2>How does Eva use ANZCTR data?</h2>
 <p>We show the registration date and the date ANZCTR produced the export. Eva selects public study fields, shortens titles, summarises key eligibility criteria and study aims, groups studies by purpose and standardises dates and locations. We match postcodes by suburb when unambiguous. State-only listings do not identify a hospital. See the original record for full wording and contacts.</p>
 <p>We compare registry and protocol IDs, titles and acronyms to avoid duplicate listings. Possible matches are held for review. The finder requires ethics approval, recruiting status and an Australian state or territory. We keep linked substudies and studies with past recruitment or completion dates in the catalogue. If no recruitment end is recorded, we keep registrations older than three years out of the finder until confirmed.</p>
-<h2>How should I read the percentage?</h2><p>A score of 40% means you meet 2 of 5 checks. It can’t tell you your chance of joining or how well treatment might work. Unknown answers leave a check open. A conflicting answer can remove a study from results.</p>
+</details>
+<details><summary>How does matching work?</summary><h2>How should I read the percentage?</h2><p>A score of 40% means you meet 2 of 5 checks. It can’t tell you your chance of joining or how well treatment might work. Unknown answers leave a check open. A conflicting answer can remove a study from results.</p>
 <h2>What is saved?</h2><p>Saved studies stay in this browser. Remembering answers is optional. Other people using this browser may see saved information.</p>
+</details></div>
 <p><a href="/studies.json">Download the public study directory (JSON)</a></p>''')
 for asset in ['care-data.json','care.js','care.css']:shutil.copy(asset,root)
 # Standalone patient tools also work without a saved profile.

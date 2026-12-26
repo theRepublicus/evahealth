@@ -319,22 +319,22 @@ section.nextSteps{padding-block:clamp(22px,3vw,42px)}
 <button id=explore><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></span>Connect with others</button>
 </div>
 <style>
-#trustBand{display:flex;align-items:center;gap:26px;flex-wrap:wrap;background:#f1f8f3;color:#164b40;padding:24px 3%;margin:26px auto 0;border-radius:22px;box-sizing:border-box}
-#trustBand h2{font:600 23px/1.2 var(--sys,system-ui);margin:0 0 5px;letter-spacing:-.5px;color:#164b40}
-#trustBand p,#trustBand a{font:500 15px/1.5 system-ui;margin:0;color:inherit}
-#trustBand a{text-decoration:underline;text-underline-offset:4px}
-#trustBand .trustText{flex:1 1 300px}
-#trustNumbers{display:flex;gap:25px;flex:1 1 380px;justify-content:space-around}
-#trustNumbers[hidden],#trustBand[hidden]{display:none}
-#trustNumbers span{flex:1;font:500 14px/1.35 system-ui}
-#trustNumbers b{display:block;font:600 32px/1.2 system-ui;font-variant-numeric:tabular-nums}
-@media(max-width:640px){#trustBand{padding:20px;gap:16px}#trustNumbers{gap:10px}#trustNumbers span{font-size:13px}}
+#trustBand{display:flex;align-items:center;gap:20px 5%;flex-wrap:wrap;background:#edf7f1;color:#184d40;padding:24px 3%;margin:24px auto 0;border-radius:22px;box-sizing:border-box}
+#trustBand h2{font:650 1.35rem/1.25 system-ui;letter-spacing:-.03em;margin:0;color:inherit}
+#trustBand p,#trustBand a{font:500 1rem/1.5 system-ui;margin:6px 0 0;color:inherit}
+#trustBand a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+#trustBand .trustText{flex:1 1 290px}
+#trustNumbers{flex:1 1 380px}
+#trustNumbers span{display:flex;align-items:center;gap:16px;font:500 1rem/1.4 system-ui;padding:9px 0}
+#trustNumbers span+span{border-top:1px solid #c7dfd4}
+#trustNumbers b{min-width:2ch;text-align:right;font:650 1.45rem/1.2 system-ui;font-variant-numeric:tabular-nums}
+@media(max-width:640px){#trustBand{padding:18px;gap:4px}#trustNumbers span{gap:10px}}
 </style>
 <section class="wrap" id="trustBand" aria-labelledby="trustHeading">
-<div class="trustText"><h2 id="trustHeading">Checked with local study teams</h2>
-<p id="trustDate">Each check applies to one study at one centre.</p>
-<a href="/sources/">How we verify locations →</a></div>
-<div id="trustNumbers" hidden><span><b id="trustSites"></b>Centres</span><span><b id="trustPairs"></b>Study listings checked</span><span><b id="trustOpen"></b>Recruitment confirmed</span></div>
+<div class="trustText"><h2 id="trustHeading">What study teams told us</h2>
+<p id="trustDate">We check each trial at each centre separately.</p>
+<a href="/sources/">What the verification tick means →</a></div>
+<div id="trustNumbers" hidden><span><b id="trustOpen"></b>Listings confirmed as recruiting</span><span><b id="trustPairs"></b>Trial listings checked</span><span><b id="trustSites"></b>Centres covered</span></div>
 </section>
 <section class="wrap nextSteps" aria-labelledby="nextTitle">
 <h2 id="nextTitle">What would help today?</h2>
