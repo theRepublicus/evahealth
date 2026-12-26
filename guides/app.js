@@ -187,6 +187,9 @@ function siteLabel(l){
 
 const siteChecks={
  "NCT04889924|GenesisCare Norwest|Sydney|2153":'2026-12-26',
+ "NCT04889924|GenesisCare Mater|Sydney|2060":'2026-12-26',
+ "NCT04889924|GenesisCare Frenchs Forest|Sydney|2086":'2026-12-26',
+ "NCT04889924|GenesisCare North Shore|Sydney|2065":'2026-12-26',
  "NCT07527819|Icon Cancer Centre|Hobart|7000":'2026-12-26',
  "NCT06909032|Icon Cancer Centre|Hobart|7000":'2026-12-26',
  "NCT06909032|Icon Cancer Centre Windsor Gardens|Windsor Gardens|5087":'2026-12-26',
@@ -200,6 +203,9 @@ const checkDate=at=>new Date(at).toLocaleDateString('en-AU',{day:'numeric',month
 // Only explicit recruitment replies. A participating centre may have no current places.
 const recruitmentChecks=new Map([
  ["NCT04889924|GenesisCare Norwest|Sydney|2153","2026-12-26"],
+ ["NCT04889924|GenesisCare Mater|Sydney|2060","2026-12-26"],
+ ["NCT04889924|GenesisCare Frenchs Forest|Sydney|2086","2026-12-26"],
+ ["NCT04889924|GenesisCare North Shore|Sydney|2065","2026-12-26"],
  ["NCT06909032|Icon Cancer Centre Windsor Gardens|Windsor Gardens|5087","2026-12-26"]
 ])
 function siteCheck(s,l){
