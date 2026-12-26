@@ -87,14 +87,16 @@ function about(){popup(`<h2>Data &amp; privacy</h2>
 const siteStudies=[
  {id:'NCT06909032',title:'Accelerated Partial Breast Irradiation Using External Beam Volumetric Modulated Arc Therapy (VMAT): a Randomised Non-inferiority Trial of 30 Gy Versus 26 Gy in Five Fractions Investigating Patient-reported Outcomes',
   updated:'2025-04-03',start:{date:'2025-12-12',type:'ACTUAL'},conditions:['Breast Cancer'],age:[50,null],sex:'FEMALE',sponsor:'Integrated Community Oncology Network',phase:'Phase 3',type:'General research',
-  // ANZCTR lists the same trial as recruiting at these five hospitals.
+  // ANZCTR lists the same trial as recruiting at the five Icon hospitals.
   aliases:['ACTRN12625000309482'],
   anchors:['Sentinel nodes negative','breast conserving surgery','BRCA1, BRCA2'],
   sites:[{name:'Icon Cancer Centre',city:'Hobart',zip:'7000',state:'TAS'},
    {name:'Icon Cancer Centre Wahroonga',city:'Wahroonga',zip:'2076',state:'NSW'},
    {name:'Icon Cancer Centre Windsor Gardens',city:'Windsor Gardens',zip:'5087',state:'SA'},
    {name:'Icon Cancer Centre Toowoomba',city:'Toowoomba',zip:'4350',state:'QLD'},
-   {name:'Icon Cancer Centre Mulgrave',city:'Mulgrave',zip:'3170',state:'VIC'}],
+   {name:'Icon Cancer Centre Mulgrave',city:'Mulgrave',zip:'3170',state:'VIC'},
+   // Named on Icon's own trial page. ANZCTR does not list it.
+   {name:'Gold Coast University Hospital',city:'Southport',zip:'4215',state:'QLD'}],
   exclusion:'Triple-negative or lobular breast cancer, cancer in both breasts, earlier radiation to the same breast, or a known BRCA1, BRCA2 or TP53 mutation.',
   review:{date:'2025-04-03',title:'PUMA · Five radiotherapy visits after breast surgery',rule:'DE-h',breastOnly:true,
    desc:'Researchers compare two doses of radiation to the part of the breast where the tumour was removed.',

@@ -39,7 +39,7 @@ with sync_playwright() as p:
    assert t.evaluate('document.documentElement.scrollWidth<=innerWidth')
    t.goto(base+'/trials.html');t.wait_for_function('ready&&!checking');t.evaluate("category=1;limit=9;draw()")
   # The Australian registry record is the same trial: one listing, every hospital, and old links still work.
-  assert t.evaluate("!findStudy('ACTRN12625000309482')&&findStudy('NCT06909032').sites.length===5")
+  assert t.evaluate("!findStudy('ACTRN12625000309482')&&findStudy('NCT06909032').sites.length===6")
   t.evaluate("localStorage.setItem('eva.registry.bookmarks.1',JSON.stringify(['ACTRN12625000309482']))")
   t.goto(base+'/trial.html?id=ACTRN12625000309482')
   t.wait_for_function('ready&&!checking')

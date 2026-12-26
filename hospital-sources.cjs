@@ -90,7 +90,7 @@ async function check(){
   const match=named||(!r.ids.length&&own.find(s=>r.title.length>40&&alike(r.title,s.title)>=.7))||undefined
   r.study=match?.id
   // Eva links a hospital to this page only when the page names that hospital.
-  if(match&&r.open)r.sites=match.sites.filter(l=>new RegExp(r.group,'i').test(l.name)&&r.locations.some(p=>r.group==='Icon'?[...words(p)].some(w=>(l.name+' '+l.city).toLowerCase().includes(w)):sameCentre(p,l))).map(l=>[l.name,l.city,l.zip].join('|'))
+  if(match&&r.open)r.sites=match.sites.filter(l=>r.locations.includes(l.name)||new RegExp(r.group,'i').test(l.name)&&r.locations.some(p=>r.group==='Icon'?[...words(p)].some(w=>(l.name+' '+l.city).toLowerCase().includes(w)):sameCentre(p,l))).map(l=>[l.name,l.city,l.zip].join('|'))
   const old=prior.find(p=>p.url===r.url)
   if(prior.length&&!old)report.push('NEW LISTING · '+r.group+' '+r.name+' · '+r.url)
   if(old&&old.status!==r.status)report.push('STATUS CHANGED · '+r.group+' '+r.name+' · '+old.status+' → '+r.status)
