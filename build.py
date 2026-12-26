@@ -242,6 +242,12 @@ footer=footer.replace('="./' ,'="/').replace('<button','<a').replace('</button>'
 shell=forum/'index.html'
 footer=footer.replace('<img ', '<img loading="lazy" decoding="async" ')
 template=Path('forum.template.html').read_text()
+# Share the finder navigation without its inline home handler (forum CSP).
+from languages import picker
+finder_head=Path('finder.template.html').read_text().split('<header>',1)[1].split('</header>',1)[0]
+logo=re.search(r'<button class="logo"[^>]*>(.*?)</button>',finder_head,re.S)[1]
+navigation=finder_head[finder_head.index('<nav '):].replace('<!--LANGUAGE-->',picker('en'))
+template=template.replace('<!--FINDER_HEADER-->',f'<a class="logo" href="/" aria-label="Eva home">{logo}</a>'+navigation)
 support=re.search(footer_pattern,template,re.S)[0].split('>',1)[1].removesuffix('</footer>')
 footer=footer.replace('<a href="/community/privacy">Data &amp; privacy</a>', '')
 footer=footer.replace('style="display:flex;flex-wrap:wrap;gap:6px 14px"', 'class="stateLinks"')
