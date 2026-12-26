@@ -294,11 +294,10 @@ def bundle(fallback=False):
  app=compact_js(app)
  assert '</script' not in (boot+app).lower() and '</style' not in css.lower()
  page=page.replace("script-src 'self'",'script-src '+digest(boot)+' '+digest(app)).replace("style-src 'self'",'style-src '+digest(css))
- script='<script>'+app+'</script>'
- if not fallback:
-  integrity=digest(app).strip("'")
-  (forum/'bundle.js').write_text(app)
-  script=f'<script src="/community/bundle.js?v={hashlib.sha256(app.encode()).hexdigest()[:12]}" integrity="{integrity}"></script>'
+ integrity=digest(app).strip("'")
+ asset='fallback.js' if fallback else 'bundle.js'
+ (forum/asset).write_text(app)
+ script=f'<script src="/community/{asset}?v={hashlib.sha256(app.encode()).hexdigest()[:12]}" integrity="{integrity}"></script>'
  return page.replace('<!--BOOT-->','<script>'+boot+'</script>').replace('<!--CSS-->','<style>'+css+'</style>').replace('<!--APP-->',script)
 shell.write_text(bundle())
 # Pages resolves extensionless URLs to matching HTML files. All copies use

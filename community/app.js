@@ -423,9 +423,15 @@ function replyHash(id) {
 }
 async function thread(id) {
   cur = await call('thread/' + encodeURIComponent(id)); order = 'old'; const p = cur, notes = note ? Safety.card(note) : ''; note = ''; const d = draft.get(id), s = space(p.space);
-  M.innerHTML = `<div class="crumb"><a href="/community/">All categories</a><span aria-hidden="true">/</span><a href="/community/s/${p.space}">${esc(s.name)}</a></div><article class="card"><h1>${esc(p.title)}</h1>${by(p)}${p.body ? `<div class="body">${esc(p.body)}</div>` : ''}${urgent(p)}${acts(p, true)}</article>${notes}${best(p)}<div class="hd" id="rh" tabindex="-1"><h2>${p.replies.length ? plural(p.replies.length, 'reply') : 'No replies yet'}</h2><div class="acts rt">${p.replies.some(isNew) ? '<button class="txt" data-jump>Jump to new</button>' : p.replies.length > 10 ? '<button class="txt" data-latest>Jump to latest</button>' : ''}${p.replies.length > 2 ? '<label class="ord">Sort <select id="ord"><option value="old">Oldest first</option><option value="top">Most helpful</option></select></label>' : ''}${me ? `<button data-follow aria-pressed="${p.following}">${ic('bell')}<span>${p.following ? 'Following' : 'Follow'}</span></button>` : ''}</div></div><div id="reps"></div>${p.gone ? '<p class="note jn">The author deleted this post, so it is closed to new replies. Other people\'s replies are still here.</p>' : me ? `<form id="reply" class="card" data-f="replies"><div id="qt"></div><label><span id="rl">Add a reply</span><textarea name="body" required minlength="2" maxlength="4000" placeholder="Share what helped you, or just say you're here">${esc(d.body || '')}</textarea></label><p class="err" role="alert"></p><div class="hd"><small>Anyone can read this. <span class="left"></span></small><button class="go">Post reply</button></div></form><button id="say" data-write>${ic('reply')}Add a reply</button>` : `<div id="reply" tabindex="-1" class="card jn"><h2>Been through something similar?</h2><p>Join to reply with a public username.</p><div class="acts"><a class="btn go" href="/community/join">Join the community</a><a class="btn txt" href="/community/signin">Sign in</a></div></div>`}`;
-  const ppl = [...new Map([p, ...p.replies].filter(x => !x.gone).map(x => [x.name, x])).values()]; $('#rail').innerHTML = `<section class="nophone"><h2>In this conversation</h2><div class="ppl">${ppl.slice(0, 12).map(x => `<a href="/community/?u=${encodeURIComponent(x.name)}">${av(x.name, '', x.look)}<span>${esc(x.name)}<small>${esc((x.host ? 'Automated host' : x.role) || 'Member')}</small></span></a>`).join('')}</div></section>` + helpful('More in ' + esc(s.name), p.related); replies(); if ($('#ord')) $('#ord').onchange = e => { order = e.target.value; replies(); }; if (me && d.quote) quote(d.quote); watch?.disconnect(); if ($('#reply')) { watch = new IntersectionObserver(([e]) => document.body.classList.toggle('replying', e.isIntersecting)); watch.observe($('#reply')); const top = $('main article.card>.acts'); if (top) { seen?.disconnect(); seen = new IntersectionObserver(([e]) => document.body.classList.toggle('opening', e.isIntersecting || e.boundingClientRect.top > 0)); seen.observe(top); } } if (p.seen) refresh();
-  studyPanel(p);
+  M.innerHTML = `<div class="crumb"><a href="/community/">All categories</a><span aria-hidden="true">/</span><a href="/community/s/${p.space}">${esc(s.name)}</a></div><article class="card"><h1>${esc(p.title)}</h1>${by(p)}${p.body ? `<div class="body">${esc(p.body)}</div>` : ''}${urgent(p)}${acts(p, true)}</article>${notes}${best(p)}<div class="hd" id="rh" tabindex="-1"><h2>${p.replies.length ? plural(p.replies.length, 'reply') : 'No replies yet'}</h2><div class="acts rt">${p.replies.some(isNew) ? '<button class="txt" data-jump>Jump to new</button>' : p.replies.length > 10 ? '<button class="txt" data-latest>Jump to latest</button>' : ''}${p.replies.length > 2 ? '<label class="ord">Sort <select id="ord"><option value="old">Oldest first</option><option value="top">Most helpful</option></select></label>' : ''}${me ? `<button data-follow aria-pressed="${p.following}">${ic('bell')}<span>${p.following ? 'Following' : 'Follow'}</span></button>` : ''}</div></div><div id="reps"></div>${p.gone ? '<p class="note jn">The author deleted this post, so it is closed to new replies. Other people\'s replies are still here.</p>' : `<form id="reply" class="card" data-f="replies"><div id="qt"></div><label><span id="rl">Add a reply</span><textarea name="body" required minlength="2" maxlength="4000" placeholder="Share what helped you, or just say you're here">${esc(d.body || '')}</textarea></label><p class="err" role="alert"></p><div class="hd"><small>Anyone can read this. <span class="left"></span></small><button class="go">${me?'Post reply':'Continue to sign in'}</button></div></form><button id="say" data-write>${ic('reply')}Add a reply</button>`}`;
+  const ppl = [...new Map([p, ...p.replies].filter(x => !x.gone).map(x => [x.name, x])).values()]; $('#rail').innerHTML = `<section class="nophone"><h2>In this conversation</h2><div class="ppl">${ppl.slice(0, 12).map(x => `<a href="/community/?u=${encodeURIComponent(x.name)}">${av(x.name, '', x.look)}<span>${esc(x.name)}<small>${esc((x.host ? 'Automated host' : x.role) || 'Member')}</small></span></a>`).join('')}</div></section>` + helpful('More in ' + esc(s.name), p.related); replies(); if ($('#ord')) $('#ord').onchange = e => { order = e.target.value; replies(); }; if (d.quote) quote(d.quote); watch?.disconnect(); if ($('#reply')) { watch = new IntersectionObserver(([e]) => document.body.classList.toggle('replying', e.isIntersecting)); watch.observe($('#reply')); const top = $('main article.card>.acts'); if (top) { seen?.disconnect(); seen = new IntersectionObserver(([e]) => document.body.classList.toggle('opening', e.isIntersecting || e.boundingClientRect.top > 0)); seen.observe(top); } } if (p.seen) refresh();
+  const study=linkedTrial(p)
+  if(study){
+    M.querySelector('h1').textContent=p.title.replace(' ['+study+']','')
+    M.querySelector('.crumb').innerHTML=studyBack(study)
+    labelStudies(M)
+    if(!p.mine)forumMetric('d')
+  }else studyPanel(p);
   const hash = location.hash;
   const hits = p.replies.filter(r => hash === '#r-' + r.id || hash === '#' + r.id.slice(0,8));
   const selected = hits.length === 1 ? replyHash(hits[0].id) : hash;
@@ -446,8 +452,8 @@ function showKey(h, r) {
   const destination = back;
   back = '';
   $('#rail').innerHTML = '';
-  const next = destination.endsWith('#reply') ? 'Write your reply'
-    : destination.startsWith('/new') ? 'Write your post'
+  const next = destination.endsWith('#reply') ? 'Review your reply'
+    : destination.startsWith('/new') ? 'Review your post'
     : destination ? 'Return to conversation' : 'Browse conversations';
   M.innerHTML = `<div class="keyPage">
     <h1>${h}</h1>
@@ -485,12 +491,54 @@ const quote = id => { const r = cur.replies.find(x => x.id === id), form = $('#r
 const roleSel = v => `<label>Which fits you best? <small>Optional. Shown beside your posts.</small><select name="role">${info.roles.map(r => `<option value="${esc(r)}"${r === v ? ' selected' : ''}>${esc(r || 'Prefer not to say')}</option>`).join('')}</select></label>`;
 const PROFILE = (look, dr = draft.get('profile'), v = dr.look === undefined ? look : +dr.look) => `<h1>Edit profile</h1><form data-f="profile"><fieldset class="looks"><legend>Choose your flower</legend>${PAL.map((_, i) => `<label><input type="radio" name="look" value="${i}"${v === i ? ' checked' : ''} aria-label="Flower ${i + 1}">${av(me.name, '', i)}</label>`).join('')}</fieldset>${roleSel(dr.role ?? me.role)}<label>About you <small>Optional. Anyone can read this.</small><textarea name="bio" maxlength="300">${esc(draft.get('profile').bio ?? me.bio)}</textarea></label><p class="err" role="alert"></p><div class="acts"><button class="go">Save</button><a class="btn" href="/community/?u=${encodeURIComponent(me.name)}">Cancel</a></div></form>`;
 const SPACE = sp => `<label>Category<select name="space" required><option value="">Choose a category</option>${info.spaces.map(s => `<option value="${s.id}"${s.id === sp ? ' selected' : ''}>${esc(s.name)}</option>`).join('')}</select></label>`;
+// Public records are resolved locally. The URL carries a registry ID only.
+const catalogues=new Map()
+async function publicStudyName(id){
+ if(!validStudy(id))return ''
+ const path=id.startsWith('ACTRN')?'/anzctr.json':'/studies.json'
+ if(!catalogues.has(path))catalogues.set(path,fetch(path,{credentials:'omit',referrerPolicy:'no-referrer'}).then(r=>r.json()).then(d=>new Map(d.studies.map(x=>[x.id,x.name]))).catch(()=>{catalogues.delete(path);return new Map()}))
+ return (await catalogues.get(path)).get(id)||''
+}
+function labelStudies(root){
+ for(const a of root.querySelectorAll('[data-public-study]')){
+  publicStudyName(a.dataset.publicStudy).then(name=>{if(a.isConnected&&name)a.textContent=name})
+ }
+}
+const studyBack=id=>`<a href="/trial.html?id=${id}&amp;from=community" rel="noreferrer">← <span data-public-study="${id}">${id}</span></a>`
+const linkedTrial=p=>p&&!p.gone&&p.space==='trials'&&(p.title+' '+(p.body||'')).match(/\b(NCT\d{8}|ACTRN\d{14})\b/i)?.[1].toUpperCase()
+function questionPage(id){
+ const key='study:'+id,d=draft.get(key)
+ $('#rail').replaceChildren()
+ M.innerHTML=`<p>${studyBack(id)}</p><h1>Ask about this trial</h1>
+ <form data-f="studyQuestion" data-study="${id}">
+ <label>Your question<textarea required minlength="10" maxlength="4000" rows="5" name="body" placeholder="What would you like to ask other patients?">${esc(d.body||'')}</textarea></label>
+ <p class="m">Public in Clinical trials · ${id}<br>Leave out personal details.</p>
+ <p class="err" role="alert"></p><button class="go">${me?'Publish question':'Continue to sign in'}</button>
+ <p class="m" role="status">${me?'Posting as '+esc(me.name):'You’ll review your question before it goes public.'}</p>
+ </form>`
+ labelStudies(M)
+ return 'Ask about this trial'
+}
+function forumMetric(code){
+ try{
+  if(location.origin!=='https://evahealth.com.au'||self!==top||navigator.webdriver||navigator.globalPrivacyControl||navigator.doNotTrack==='1'||window.doNotTrack==='1')return
+  const key='eva.ux.1',v=JSON.parse(sessionStorage.getItem(key)),now=Date.now()
+  if(!v||!v.flags.includes('v')||v.flags.includes(code)||v.until<=now||v.day!==new Intl.DateTimeFormat('sv-SE',{timeZone:'Australia/Sydney'}).format(now))return
+  v.flags+=code
+  sessionStorage.setItem(key,JSON.stringify(v))
+  fetch('https://eva-visit-counts.khalaresearch.chatgpt.site/ux',{method:'POST',body:v.device+code,credentials:'omit',keepalive:true,redirect:'error',referrerPolicy:'no-referrer'}).catch(()=>{})
+ }catch{}
+}
+
 const V = {
-  new() { if (!me) { back = currentRoute(); return V.join(); } const d = draft.get('new'), ps = new URLSearchParams(location.search), sp = ps.get('space') || d.space || ''; if (ps.get('title')) { d.title = ps.get('title'); if (sp) d.space = sp; draft.set('new', d); history.replaceState(0, '', B + '/new'); last = '/new'; } $('#rail').innerHTML = `<div id="sim" aria-live="polite"></div><section><h2>Before you post</h2><ul><li>Say it in your own words. There's no right way to post.</li><li>Say where you are in treatment, if you're comfortable.</li><li>Leave out names, hospital numbers and contact details.</li></ul></section><section><h2>Need help now?</h2><p>Replies can take a while. Call <a href="tel:000">000</a> in an emergency, or <a href="tel:131114">Lifeline on 13 11 14</a>.</p></section>`;
-    M.innerHTML = `<h1>Start a conversation</h1><form data-f="posts" id="np">${SPACE(sp)}<label>Title <small id="title-length">10–140 characters</small><input name="title" id="nt" aria-describedby="title-length" required minlength="10" maxlength="140" placeholder="Sum it up in one line" value="${esc(d.title || '')}"></label><label>Details <small>Optional</small><textarea name="body" maxlength="4000" rows="4">${esc(d.body || '')}</textarea></label><p class="err" role="alert"></p><div class="hd"><small>Anyone can read this. Leave out personal contact details. <span class="left"></span></small><button type="submit" class="go">Publish post</button></div><small id="kept-draft" role="status">${d.title || d.body ? 'Draft restored in this tab.' : ''}</small></form>`; return 'Start a conversation'; },
+  new() {
+    const study=new URLSearchParams(location.search).get('study')
+    if(study&&validStudy(study))return questionPage(study)
+    const d = draft.get('new'), ps = new URLSearchParams(location.search), sp = ps.get('space') || d.space || ''; if (ps.get('title')) { d.title = ps.get('title'); if (sp) d.space = sp; draft.set('new', d); history.replaceState(0, '', B + '/new'); last = '/new'; } $('#rail').innerHTML = `<div id="sim" aria-live="polite"></div><section><h2>Before you post</h2><ul><li>Say it in your own words. There's no right way to post.</li><li>Say where you are in treatment, if you're comfortable.</li><li>Leave out names, hospital numbers and contact details.</li></ul></section><section><h2>Need help now?</h2><p>Replies can take a while. Call <a href="tel:000">000</a> in an emergency, or <a href="tel:131114">Lifeline on 13 11 14</a>.</p></section>`;
+    M.innerHTML = `<h1>Start a conversation</h1><form data-f="posts" id="np">${SPACE(sp)}<label>Title <small id="title-length">10–140 characters</small><input name="title" id="nt" aria-describedby="title-length" required minlength="10" maxlength="140" placeholder="Sum it up in one line" value="${esc(d.title || '')}"></label><label>Details <small>Optional</small><textarea name="body" maxlength="4000" rows="4">${esc(d.body || '')}</textarea></label><p class="err" role="alert"></p><div class="hd"><small>Anyone can read this. Leave out personal contact details. <span class="left"></span></small><button type="submit" class="go">${me?'Publish post':'Continue to sign in'}</button></div><small id="kept-draft" role="status">${d.title || d.body ? 'Draft restored in this tab.' : ''}</small></form>`; return 'Start a conversation'; },
   join(legacy=false) {
     if (me) return swap('/');
-    $('#rail').innerHTML = howCard();
+    $('#rail').replaceChildren();
     const h = joinFor || { '/new': 'Join to post', '/inbox': 'Join to see your conversations' }[here()] || 'Join the community';
     if(!legacy){
       if(accessToken())return resumeEmail(true).catch(()=>emailEntry(h,true))
@@ -634,12 +682,15 @@ let last = '';
 const spots = {}, keep = () => { spots[currentRoute()] = scrollY; }; history.scrollRestoration = 'manual';
 async function route(first) {
   const prev = last;
-  if (/^\/(join|signin)$/.test(here())) { if (/^\/(t\/|new)/.test(last)) back = last; } else { pend = null; back = ''; } last = currentRoute();
+  if (/^\/(join|signin)$/.test(here())) { if (/^\/(t\/|new)/.test(last)) back = last;
+    if(first===true&&typeof history.state?.draftRoute==='string'&&/^\/(?:new(?:\?|$)|t\/[a-f0-9-]{36}#reply$)/.test(history.state.draftRoute))back=history.state.draftRoute;
+    if(back&&here()==='/join')history.replaceState({draftRoute:back},''); } else { pend = null; back = ''; } last = currentRoute();
   $('#toast').classList.remove('on');
   const n = ++seq, x = here(), [, a, b] = x.split('/'); cur = null;
   stopStudyResize?.(); stopStudyResize = null;
   if (first !== true) refresh().catch(() => {}); chrome(x, a === 's' ? b : ''); $('#rail').innerHTML = '';
   document.body.classList.toggle('directory', !a || a === 'spaces' || a === 'home');
+  const promo=$('#evaFooter .closing'); if(promo)promo.hidden=['join','signin','new','inbox'].includes(a)
   const own = Object.hasOwn(V, a); if (!own || a === 'inbox') M.innerHTML = '<div class="sk"></div>'.repeat(4);
   let t = ''; try { t = a === 't' ? await thread(b) : a === 'u' ? await profile(b) : own && a !== 'mine' ? await V[a]() : a === 's' && !space(b).id || a && a !== 's' ? (M.innerHTML = empty('Page not found', 'It may have moved.', '<a class="btn go" href="/community/">Go home</a>', 'h1'), '') : a === 's' ? await feed(b) : await home(); }
   catch (e) {
@@ -661,6 +712,31 @@ document.addEventListener('submit', async e => {
   const b = f.querySelector('.go') || f.querySelector('button'), er = f.querySelector('.err'); if (b.getAttribute('aria-disabled') === 'true') return; busy(b, true); er && (er.textContent = ''); const areas = [...f.querySelectorAll('textarea,input:not([type=radio],[type=checkbox])')].filter(x => !x.readOnly); areas.forEach(x => x.readOnly = true);
   let undo = () => {};
   try {
+    if (['posts','studyQuestion','replies'].includes(k)&&!me){
+      const reply=k==='replies'
+      const name=reply?cur.id:k==='posts'?'new':'study:'+f.dataset.study
+      const data=reply?{body:d.body,quote:$('#qt [data-q]')?.dataset.q}:d
+      if(!draft.set(name,data))throw Error('Allow storage in this tab to keep your draft while you sign in.')
+      last=currentRoute()+(reply?'#reply':'')
+      joinFor=reply?'Sign in to reply':'Sign in to post'
+      return go('/join')
+    }
+    if(k==='studyQuestion'){
+      const id=f.dataset.study,question=d.body.trim()
+      if(!validStudy(id)||question.length<10)throw Error('Please write at least 10 characters.')
+      if(!f.isConnected)return
+      const first=question.replace(/\s+/g,' ')
+      const long=first.length>110
+      const title=(long?first.slice(0,108).replace(/\s+\S*$/,'')+'…':first)+' ['+id+']'
+      const r=await call('posts',{space:'trials',title,body:long?question:''})
+      draft.set('study:'+id)
+      forumMetric('q')
+      if(!f.isConnected)return toast('Your question is up.')
+      f.reset()
+      f.querySelector('textarea').value=''
+      note=question
+      return swap('/t/'+r.id)
+    }
     if (k === 'join') {
       const {linkEmail,...fields}=d
       const r=await call('join',{...fields,agree:!!d.agree})
@@ -688,13 +764,14 @@ document.addEventListener('submit', async e => {
       }
        await finish(); const b = back; back = ''; return swap(b || (accessToken()?'/inbox':'/')); }
     if (k === 'posts') { draft.set('new'); undo = () => draft.set('new', d); const r = await call(k, d); if (!f.isConnected) return toast('Your post is up.'); note = d.title + '\n' + d.body; return go('/t/' + r.id); }
-    if (k === 'replies') { const id = cur.id, q = $('#qt [data-q]')?.dataset.q; draft.set(id); undo = () => { if (!draft.get(id).body) draft.set(id, { body: d.body, quote: q }); }; const r = await call(k, { body: d.body, parent: id, quote: q }); undo = () => {}; f.reset(); if (!f.isConnected) { toast('Your reply is up.'); if (cur?.id === id && !$('#reply textarea')?.value) await thread(id); return; } try { await thread(id); } catch { return toast('Your reply is up. Refresh the page to see it.'); } revealReply(document.getElementById('r-' + r.id)); if (Safety.card(d.body)) { document.getElementById('r-' + r.id).insertAdjacentHTML('beforebegin', Safety.card(d.body)); $('.safe').scrollIntoView({ block: 'center' }); $('.safe').focus({ preventScroll: true }); } else { focusPost(r.id); toast('Your reply is up.'); } return; }
+    if (k === 'replies') { const id = cur.id, q = $('#qt [data-q]')?.dataset.q; draft.set(id); undo = () => { if (!draft.get(id).body) draft.set(id, { body: d.body, quote: q }); }; const r = await call(k, { body: d.body, parent: id, quote: q }); if(linkedTrial(cur))forumMetric('y'); undo = () => {}; f.reset(); if (!f.isConnected) { toast('Your reply is up.'); if (cur?.id === id && !$('#reply textarea')?.value) await thread(id); return; } try { await thread(id); } catch { return toast('Your reply is up. Refresh the page to see it.'); } revealReply(document.getElementById('r-' + r.id)); if (Safety.card(d.body)) { document.getElementById('r-' + r.id).insertAdjacentHTML('beforebegin', Safety.card(d.body)); $('.safe').scrollIntoView({ block: 'center' }); $('.safe').focus({ preventScroll: true }); } else { focusPost(r.id); toast('Your reply is up.'); } return; }
     if (k === 'edit') { const id = cur.id; await call(k, { post: f.dataset.id, body: d.body }); draft.set('e' + f.dataset.id); if (!f.isConnected) return toast('Saved.'); note = d.body; await thread(id); focusPost(f.dataset.id); return toast('Saved.'); }
     if (k === 'profile') { await call(k, d); draft.set('profile'); await refresh(); await go('/u/' + encodeURIComponent(me.name)); toast('Saved.'); }
   } catch (x) { undo(); er && f.isConnected ? er.textContent = x.message : toast(x.message); } finally { busy(b, false); areas.forEach(x => x.readOnly = false); }
 });
 let st; document.addEventListener('input', e => {
   const f = e.target.form;
+  if(f?.dataset.f==='studyQuestion')draft.set('study:'+f.dataset.study,{body:e.target.value})
   if (f?.id === 'np') {
     const saved = draft.set('new', Object.fromEntries(new FormData(f)));
     const status = $('#kept-draft');
@@ -704,7 +781,7 @@ let st; document.addEventListener('input', e => {
       clearTimeout(st);
       const title = e.target, q = title.value.trim(), sim = $('#sim');
       sim.replaceChildren();
-      if (q.length >= title.minLength) st = setTimeout(async () => {
+      if (me && q.length >= title.minLength) st = setTimeout(async () => {
         if (!title.isConnected) return;
         const results = await call('similar', { q }).catch(() => []);
         if (!sim.isConnected || title.value.trim() !== q || !results.length) return;
@@ -741,9 +818,9 @@ document.addEventListener('click', async e => {
       return toast('Link copied.');
     }
     if (d.react) { if (!me) pend = { post: d.id, kind: d.react }; if (!need()) return; busy(b, true); const r = await call('react', { post: d.id, kind: d.react }).finally(() => busy(b, false)); b.setAttribute('aria-pressed', r.on); b.querySelector('span').textContent = r.count || ''; if (!cur) return; const x = d.id === cur.id ? cur : cur.replies.find(y => y.id === d.id); if (!x) return; if (d.react === 'helped') { x.helped = r.count; x.i_helped = r.on; } else { x.hugs = r.count; x.i_with = r.on; } }
-    else if (d.quote) { if (!me) { draft.set(cur.id, { ...draft.get(cur.id), quote: d.quote }); last = here() + '#reply'; } if (!need()) return; quote(d.quote); const t = $('#reply textarea'); draft.set(cur.id, t.value.trim() ? { body: t.value, quote: d.quote } : undefined); t.focus(); $('#reply').scrollIntoView({ block: 'nearest' }); }
+    else if (d.quote) { quote(d.quote); const t = $('#reply textarea'); draft.set(cur.id, t.value.trim() ? { body: t.value, quote: d.quote } : undefined); t.focus(); $('#reply').scrollIntoView({ block: 'nearest' }); }
     else if ('unquote' in d) { quote(''); draft.set(cur.id, { body: $('#reply textarea').value }); $(`[data-quote="${d.unquote}"]`)?.focus({ preventScroll: true }); }
-    else if ('write' in d) { if (!me) last = here() + '#reply'; if (!need()) return; const t = $('#reply textarea'); t.scrollIntoView({ block: 'center' }); t.focus({ preventScroll: true }); }
+    else if ('write' in d) { const t = $('#reply textarea'); t.scrollIntoView({ block: 'center' }); t.focus({ preventScroll: true }); }
     else if ('jump' in d) focusPost($('.fresh').id.slice(2));
     else if ('latest' in d) focusPost(cur.replies.at(-1).id);
     else if ('retry' in d) location.reload();
@@ -781,7 +858,7 @@ addEventListener('popstate', () => { if (currentRoute() !== last) route('back');
 // a signed-in identity. All other routes use the live account metadata.
 async function openForum() {
   evaCount('v');
-  const guest = API && !saved.get() && (here() === '/' || /^\/t\//.test(here()));
+  const guest = API && !saved.get() && (here() === '/' || here() === '/new' || /^\/t\//.test(here()));
   if (guest) {
     info.spaces = [["new", "Newly diagnosed", "First weeks, first questions"], ["trials", "Clinical trials", "Finding, joining and asking about studies"], ["treatment", "Treatment and side effects", "Chemo, surgery, radiation, hormones"], ["spread", "Cancer that has spread", "Living with metastatic breast cancer"], ["after", "Life after treatment", "Work, body, fear of it coming back"], ["carers", "Family and carers", "For the people alongside"], ["daily", "Money, travel and daily life", "The practical side"]].map(([id,name,about]) => ({id,name,about}));
     info.roles = ['', 'Living with breast cancer', 'Finished treatment', 'Family or carer', 'Waiting for results'];

@@ -47,15 +47,16 @@ with sync_playwright() as p:
    page.wait_for_function('ready&&!checking')
    row='.'+('studyList' if mode=='list' else 'cards')+' article[data-study]'
    href=verify(row+' a[data-alert-topic]')
-   assert href==host+'/alerts?topic='+page.locator(row).first.get_attribute('data-study')
+   assert href=='/community/inbox?topic='+page.locator(row).first.get_attribute('data-study')
   page.goto(base+'/trial.html?id=NCT07085767')
-  assert verify('a[data-alert-topic]')==host+'/alerts?topic=NCT07085767'
+  page.click('.followTrial summary')
+  assert verify('a[data-alert-topic]')=='/community/inbox?topic=NCT07085767'
   page.goto(base+'/community/?t=b1ae2ce3-6826-4059-bfe1-89a126dacf59')
   panel=page.locator('.studyPanel')
   if not panel.evaluate('e=>e.open'):panel.locator('summary').first.click()
-  assert verify('.studyHits a.studyAll')==host+'/alerts?topic=NCT07085767'
+  assert verify('.studyHits a.studyAll')=='/community/inbox?topic=NCT07085767'
   page.select_option('.studyRegion select',label='NSW')
-  expect(page.locator('.studyHits a.studyAll')).to_have_attribute('href',host+'/alerts?topic=NSW')
+  expect(page.locator('.studyHits a.studyAll')).to_have_attribute('href','/community/inbox?topic=NSW')
   ready=False
   page.goto(base+'/c/?Kg1aif1EQgemj-yM6HVMTQ')
   if not panel.evaluate('e=>e.open'):panel.locator('summary').first.click()

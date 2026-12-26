@@ -544,7 +544,9 @@ function sitePanel(s){
  <button class="primary" id="contact" onclick="enquiry('${s.id}')">${verifiedSite(s,l)?'Contact study team':'Request status'} →</button>
  <small id="contactHint"></small></div>
  ${window.contactPlan?.(s,l)||""}
- <button class="help" id="trialAlert" onclick="watchTrial('${s.id}')">${watches().some(w=>w.query.trial===s.id)?'Manage trial alert':'Track in browser'}</button> ${trialEmailLink(s)}
+ <details class="followTrial"><summary>Follow trial</summary>
+ <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px">${trialEmailLink(s)}
+ <button class="help" id="trialAlert" onclick="watchTrial('${s.id}')">${watches().some(w=>w.query.trial===s.id)?'Manage trial alert':'Track in browser'}</button></div></details>
  ${sites.length>1?`<details id="sites"><summary>All Australian sites (${sites.length})</summary>
  ${nearby.length<sites.length?'<p>Includes sites outside your filters.</p>':''}
  ${sites.map(x=>`<button class="siteSelect" style="background:${x===l?'#f7e9ef':'#f6f5f8'};color:#392132" aria-pressed="${x===l}" onclick="chooseSite('${s.id}',${s.sites.indexOf(x)})">${hospitalImage(x)}<span>${x===l?'Selected · ':''}${esc(siteText(x))}<small style="display:block;font-weight:400">${esc(x.review.label)}${unnamedSite(x)?' · Hospital name unconfirmed':''}</small></span></button>`).join('')}</details>`:''}
@@ -665,6 +667,41 @@ function cardBrief(s,detail=false){
 
  </div>`
 }
+// The public category feed is identical for every study. Match IDs locally.
+function studyDiscussion(s){
+ if(!/^(NCT\d{8}|ACTRN\d{14})$/.test(s.id))return ''
+ return `<section class="sheet" style="margin-top:14px" aria-label="Community discussion">
+ <h2>Community discussion</h2><div id="studyThreads" data-id="${s.id}"></div>
+ <a style="display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:#80224a" href="/community/new?study=${s.id}" rel="noreferrer">Ask about this trial →</a>
+ </section>`
+}
+async function loadStudyThreads(){
+ const box=document.getElementById('studyThreads')
+ if(!box)return
+ const id=box.dataset.id
+ const matches=[],visited=new Set()
+ let cursor=0
+ try{
+  do{
+   visited.add(cursor)
+   const res=await fetch('https://eva-community.jack-3ac.workers.dev/community/api/feed?space=trials&sort=latest&role=&from='+encodeURIComponent(cursor),{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(8500)})
+   if(!box.isConnected)return
+   if(!res.ok)throw Error()
+   const page=await res.json()
+   for(const post of page.items){
+    if(post.gone||post.space!=='trials'||!/^[a-f0-9-]{36}$/.test(post.id))continue
+    if((post.title+' '+(post.body||'')).match(/\b(NCT\d{8}|ACTRN\d{14})\b/i)?.[1].toUpperCase()===id)matches.push(post)
+   }
+   if(!page.next||visited.has(page.next))break
+   cursor=page.next
+  }while(box.isConnected)
+  if(!box.isConnected)return
+  const item=x=>`<a style="display:block;padding:12px 0;color:#652347;border-bottom:1px solid #ebdbe2;overflow-wrap:anywhere" rel="noreferrer" href="/community/?t=${x.id}">${esc(x.title.replace(' ['+id+']',''))} · ${Number(x.replies)||0} ${x.replies===1?'reply':'replies'}</a>`
+  box.innerHTML=matches.slice(0,2).map(item).join('')+(matches.length>2?'<details><summary>More about this trial</summary>'+matches.slice(2).map(item).join('')+'</details>':'')
+ }catch{
+  if(box.isConnected)box.innerHTML='<a href="/community/s/trials">Browse trial discussions</a>'
+ }
+}
 function patientOverview(s){
  const a=isANZ(s.id)
  const brief=eligibilityBriefs[s.id]?.date===s.updated?eligibilityBriefs[s.id]:null
@@ -677,10 +714,10 @@ function patientOverview(s){
  <h3>Who may be able to join</h3>${list(groups)}
  <h3>What may rule someone out</h3>${list(excluded)}
  <p class="criteriaNote">These are selected criteria. The study team checks the full list and any exceptions.</p>
- <div class="recordMeta">${esc(s.sponsor)} · ${esc(s.phase)}<br>
+ <details><summary>Study record</summary><div class="recordMeta">${esc(s.sponsor)} · ${esc(s.phase)}<br>
  ${a?'ANZCTR · Registered '+date(s.updated)+' · Exported '+date(anzFeed.asOf):'ClinicalTrials.gov · Updated '+date(s.updated)}
- <br>${official(s.id,'Full criteria and study record ↗')} · ${s.id}
- ${a?'<br><a href="/sources/">How Eva summarises ANZCTR records</a>':''}</div></section>`
+ <br>${s.id}
+ ${a?'<br><a href="/sources/">How Eva summarises ANZCTR records</a>':''}</div></details></section>`
 }
 const patientTerms=[
  [/sacituzumab govitecan|sacituzumab tirumotecan/i,'Targeted cancer medicine','This medicine attaches to a protein called TROP2 on cells and delivers a cancer drug. It can affect healthy cells too.'],
@@ -865,12 +902,12 @@ function openTrial(id){
  </div>
  <div class="layout">
  <div class="intro">
- <div id="answerContext"></div>${patientOverview(s)}</div>
+ <div id="answerContext"></div>${patientOverview(s)}${studyDiscussion(s)}</div>
  <section class="sheet" id="check" tabindex="-1" aria-live="polite"></section>
  <aside class="station"><div class="sheet" id="studySites" tabindex="-1">${sitePanel(s)}</div>
  ${visitPanel(s)}<button class="help" onclick="copyTrialLink('${id}')">Copy link</button></aside>
  </div></section>`
- updateCheck(s);scrollTo(0,0)
+ updateCheck(s);loadStudyThreads();scrollTo(0,0)
  rememberStudy(id);evaCount('t');evaJourney('view')
  const heading=main.querySelector("h1");heading.tabIndex=-1;heading.focus({preventScroll:true})
 }
@@ -924,7 +961,7 @@ function updateCheck(s){
  $('#check').innerHTML=`<h2>Check your answers</h2>
  ${failed.length?'<p class="outside">Some requirements differ from your answers. Ask the study team if you can join.</p>':matches.length?scorePanel(result):''}
  ${missing.length&&!failed.length?`<button class="checkNext" onclick="refine('${s.id}')">${missing.length===rows.length?'Start check':'Continue check'} <span>${missing.length} ${missing.length===1?'question':'questions'} →</span></button>`:''}
- <section id="eligibilitySummary"></section>`
+ ${rows.length&&missing.length===rows.length?'<details><summary>See all requirements</summary><section id="eligibilitySummary"></section></details>':'<section id="eligibilitySummary"></section>'}`
  showCriteria(s,result)
 }
 function revealResults(previous=[]){

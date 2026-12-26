@@ -24,6 +24,7 @@ const requestedTopic=()=>{
 const validStudy=id=>/^(NCT\d{8}|ACTRN\d{14})$/.test(id)
 const accountBox='<section id="evaMember" class="card"></section>'
 function memberPanel(el,html,action){
+ queueMicrotask(()=>labelStudies(el))
  el.innerHTML=html+'<p class="err" role="alert"></p>'
  let running=false
  async function run(e){
@@ -48,11 +49,11 @@ function emailEntry(title='Sign in to Eva',posting=false,legacy=true){
  const keyOption=legacy?'<button type="button" data-member="key" class="txt">Use a forum sign-in key</button>':''
  const guest=posting?'<button class="txt" type="button" data-member="skip">Join with a private key instead</button>':''
  function start(){
-  memberPanel(el,`<p>${topic?'Manage email updates for '+esc(topic)+'. ':''}One account for community replies and trial updates. Your email stays private.</p>
+  memberPanel(el,`<p>${topic?'Follow <strong data-public-study="'+esc(topic)+'">'+esc(topic)+'</strong>. ':''}${posting?'You can review before posting. ':''}Your email stays private.</p>
   <form><label>Email address<input name="email" type="email" maxlength="254" required autocomplete="email" placeholder="you@example.com"></label>
   <button class="go" type="submit">Email me a code</button></form>
   <small>Verifying creates or opens your Eva account. Choose your emails separately. <a href="/community/privacy" target="_blank" rel="noopener">Privacy</a></small>
-  <div class="acts">${keyOption}${guest}</div>`,async task=>{
+  ${keyOption||guest?'<details><summary>Other sign-in options</summary><div class="acts">'+keyOption+guest+'</div></details>':''}`,async task=>{
    if(task==='key')return V.signin(true)
    if(task==='skip')return V.join(true)
    const email=el.querySelector('input').value.trim()
@@ -114,7 +115,7 @@ async function accountInbox(){
  }
  if(!el.isConnected)return
  const topic=requestedTopic(),linked=me&&s.name===me.name
- const trialLink=id=>validStudy(id)?'<a data-account-study="'+id+'" href="/trial.html?id='+id+'">'+id+'</a>':esc(id)
+ const trialLink=id=>validStudy(id)?'<a data-public-study="'+id+'" data-account-study="'+id+'" href="/trial.html?id='+id+'">'+id+'</a>':esc(id)
  const btn=(action,label,value='')=>'<button type="button" class="txt" data-member="'+action+'" value="'+esc(value)+'">'+label+'</button>'
  const current=s.topics.some(t=>t.topic===topic)
  const unread=s.topics.filter(t=>t.changed>(t.seen||0))
@@ -162,12 +163,4 @@ async function accountInbox(){
   await accountInbox()
  })
 
- const links=el.querySelectorAll('[data-account-study]')
- if(links.length)fetch('/studies.json',{credentials:'omit',referrerPolicy:'no-referrer'}).then(r=>r.json()).then(({studies})=>{
-  const titles=new Map(studies.map(row=>[row.id,row.name]))
-  for(const link of links){
-   const id=link.dataset.accountStudy
-   if(titles.get(id))link.textContent=titles.get(id)+' · '+id
-  }
- }).catch(()=>{})
 }

@@ -42,6 +42,7 @@ with sync_playwright() as p:
   page.evaluate('modal.close()')
   pick('Heidelberg')
   expect(page.locator('#teamContact')).to_have_count(0)
+  page.click('.followTrial summary')
   page.click('#trialAlert')
   page.click('#confirmWatch')
   assert page.evaluate('watches()[0].query.trial===focused&&Object.keys(watches()[0].query.answers).length===0')
@@ -50,6 +51,7 @@ with sync_playwright() as p:
   page.wait_for_function('ready&&!checking')
   pick('Geelong')
   expect(page.locator('#teamContact')).to_have_count(0)
+  page.click('.followTrial summary')
   page.click('#trialAlert')
   signup=page.locator('[data-alert-topic]')
   if enabled:

@@ -47,7 +47,7 @@ for nct,record in json.loads(read('access.json')).items():
         assert re.fullmatch(r'\d{4}',site['postcode'])
 bundle=read('freshness.js')+'\n;const eligibilityBriefs='+json.dumps(json.loads(read('eligibility-briefs.json')),ensure_ascii=False,separators=(',',':'))+';\n'+read('forum-counts.js')+';\nwindow.evaAccess='+read('access.json')+';window.evaSnapshot='+data+';\n'+'\n;\n'.join(read(name) for name in scripts)
 # Strip comments and formatting while preserving global names used by inline handlers.
-bundle=subprocess.run(['node','node_modules/terser/bin/terser','--comments','/^!/'],input=bundle,text=True,capture_output=True,check=True).stdout
+bundle=subprocess.run(['node','node_modules/terser/bin/terser','--mangle','--comments','/^!/'],input=bundle,text=True,capture_output=True,check=True).stdout
 version=hashlib.sha256(bundle.encode()).hexdigest()[:16]
 (root/'finder-app.js').write_text(bundle)
 from browse import dropdown
