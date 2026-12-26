@@ -179,7 +179,7 @@ function offerEmailAlerts(){
  emailReady.then(result=>{
   if(result?.enabled!==true)return
   for(const link of links){
-   link.href='https://eva-visit-counts.khalaresearch.chatgpt.site/alerts?topic='+encodeURIComponent(link.dataset.alertTopic)
+   link.href='/community/inbox?topic='+encodeURIComponent(link.dataset.alertTopic)
    link.hidden=false
   }
  })

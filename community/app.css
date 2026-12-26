@@ -370,6 +370,17 @@ form[data-f=join]>small{display:block;text-align:center;margin-top:6px}
 @media(max-width:760px){
  #main:has(#kf)+#tabs{position:static;margin:16px auto 0;background:var(--plum);box-shadow:none}
 }
+#evaMember{margin:18px 0 24px;overflow-wrap:anywhere}
+#evaMember h2{margin:18px 0 8px}
+#evaMember form .go{width:100%;margin:4px 0 12px;min-height:48px}
+#evaMember input[name=code]{letter-spacing:.35em;font-size:1.25rem;font-variant-numeric:tabular-nums}
+#evaMember .hd{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0;padding:6px 0;border-bottom:1px solid var(--line)}
+#evaMember .hd button{margin-left:auto}
+#evaMember summary{cursor:pointer;padding:12px 0;color:var(--link);font-weight:600}
+#evaMember .acts{margin-top:10px}
+#evaMember .err:empty{display:none}
+#evaMember .txt{text-align:left;min-height:44px}
+#evaMember details{margin:8px 0 0}
 /* Generated homepage footer */
 body #evaFooter{display:block;width:100%;max-width:none;padding:0;background:#381c34;color:#fffaf5;text-align:left;margin:0;font:400 16px/1.5 var(--sys),Arial,sans-serif}
 #evaFooter .closing{display:none;background:linear-gradient(112deg,#fff1e8 15%,#ffe0de 100%);color:#381c34;text-align:center;padding:clamp(46px,5vw,80px) 5%}

@@ -44,6 +44,7 @@ with sync_playwright() as pw:
                 page.locator('#reply a.go').click()
             elif nested:
                 page.locator('button[data-quote]').click()
+            page.locator("[data-member=skip]").click()
             form = page.locator('form[data-f=join]')
             expect(form).to_be_visible()
             submit = form.locator('.go')

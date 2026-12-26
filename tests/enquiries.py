@@ -53,7 +53,7 @@ with sync_playwright() as p:
   page.click('#trialAlert')
   signup=page.locator('[data-alert-topic]')
   if enabled:
-   expect(signup).to_have_attribute('href','https://eva-visit-counts.khalaresearch.chatgpt.site/alerts?topic=NCT07085767')
+   expect(signup).to_have_attribute('href','/community/inbox?topic=NCT07085767')
    expect(signup).to_be_visible()
    expect(signup).to_have_attribute('rel','noreferrer')
   else:expect(signup).to_be_hidden()

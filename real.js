@@ -75,7 +75,7 @@ function popup(html){
  if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true})}
 }
 function about(){popup(`<h2>Data &amp; privacy</h2>
- <p>Saved trials, follow-ups and any answers you choose to remember stay in this browser. Anyone using it can see them. Avoid saving on shared devices.</p>
+ <p>Saved trials stay in this browser unless you also copy them to your account. Follow-ups and remembered answers stay here. Anyone using it can see them. Avoid saving on shared devices.</p>
  <p>Eva uses ANZCTR and ClinicalTrials.gov to find Australian breast cancer studies. Where available, we also check hospital listings, Australian trial directories and study team updates. Your answers aren’t sent with these requests. <a href="/sources/">How Eva checks sources</a>.</p>
  <p>Eva checks selected requirements only. Ask the team if the breast cancer group is open at your hospital.</p>
  <details><summary>How studies are listed</summary>
@@ -545,7 +545,7 @@ function sectionBanner(){
  const art=book?studyIllustration(profile?3:1):categoryArt()
  return `<div class="sectionHeading">
   <div class="sectionBanner vista ${book?'myTrialsHeading':'categoryHeading'}"><h1>${title}</h1><span class="vistaArt" aria-hidden="true">${art}</span></div>
-  ${book?'':'<button id="switchCategory" onclick="switchCat(1-category)"></button>'}
+  ${book?'<a class="help" href="/community/inbox">Notifications &amp; account</a>':'<button id="switchCategory" onclick="switchCat(1-category)"></button>'}
  </div>`
 }
 function categoryArt(){return studyIllustration(category?2:0,category===1)}

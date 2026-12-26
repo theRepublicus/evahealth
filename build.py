@@ -280,7 +280,7 @@ def compact_js(source):
  return subprocess.run(['node','node_modules/terser/bin/terser','--compress','--mangle'],input=source,text=True,capture_output=True,check=True).stdout
 def bundle(fallback=False):
  boot=(forum/'theme.js').read_text()+(forum/'boot.js').read_text().replace('/*threadIds*/',json.dumps(thread_ids)[1:-1])
- app=dropdown(True)+';'+Path('forum-counts.js').read_text()+'\n'+(forum/'safety.js').read_text()+'\n'+(forum/'app.js').read_text()
+ app=dropdown(True)+';'+Path('forum-counts.js').read_text()+'\n'+(forum/'safety.js').read_text()+'\n'+(forum/'account.js').read_text()+'\n'+(forum/'app.js').read_text()
  app=re.sub(r'(?m)^[ \t]*//[^\n]*\n','',app)
  boot=re.sub(r'(?m)^[ \t]*//[^\n]*\n','',boot)
  css=re.sub(r'/\*.*?\*/','',cssfile.read_text()+Path('dropdown.css').read_text(),flags=re.S)

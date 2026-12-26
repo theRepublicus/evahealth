@@ -38,7 +38,7 @@ function chrome(path, sp) {
   if (path === '/new' && me) M.after(tabs);
   else if (tabs.parentElement !== document.body) $('#toast').before(tabs);
   document.body.classList.toggle('in', !!me);
-  $('#top').innerHTML = `<div><a class="logo" href="${path === '/' ? '/' : '/community/'}" aria-label="${path === '/' ? 'Eva home' : 'Community conversations'}"><svg width="35" height="35" viewBox="-22 -22 44 44" aria-hidden="true">${flower(8, '#f15b72', '#ffbf64')}</svg>eva</a><form id="find" role="search">${ic('search')}<input name="q" type="search" aria-label="Search the community" placeholder="Search" maxlength="80" value="${esc(here() === '/search' ? draft.get('search').q || '' : '')}"></form>${me ? `<a class="btn wide" href="/community/new${path.startsWith('/s/') && sp ? '?space=' + sp : ''}"${path === '/new' ? ' aria-current="page"' : ''}>${ic('plus')}Post</a><a class="btn ib dot wide" href="/community/inbox" aria-label="Inbox${info.unread ? ', ' + info.unread + ' with new replies' : ''}">${ic('bell')}${info.unread ? `<b>${info.unread}</b>` : ''}</a><a class="wide" href="/community/?u=${encodeURIComponent(me.name)}" aria-label="Your profile">${av(me.name, '', me.look)}</a>` : `<a class="btn txt" href="/community/signin">Sign in</a>`}</div>`;
+  $('#top').innerHTML = `<div><a class="logo" href="${path === '/' ? '/' : '/community/'}" aria-label="${path === '/' ? 'Eva home' : 'Community conversations'}"><svg width="35" height="35" viewBox="-22 -22 44 44" aria-hidden="true">${flower(8, '#f15b72', '#ffbf64')}</svg>eva</a><form id="find" role="search">${ic('search')}<input name="q" type="search" aria-label="Search the community" placeholder="Search" maxlength="80" value="${esc(here() === '/search' ? draft.get('search').q || '' : '')}"></form>${me ? `<a class="btn wide" href="/community/new${path.startsWith('/s/') && sp ? '?space=' + sp : ''}"${path === '/new' ? ' aria-current="page"' : ''}>${ic('plus')}Post</a><a class="btn ib dot wide" href="/community/inbox" aria-label="Inbox${info.unread ? ', ' + info.unread + ' with new replies' : ''}">${ic('bell')}${info.unread ? `<b>${info.unread}</b>` : ''}</a><a class="wide" href="/community/?u=${encodeURIComponent(me.name)}" aria-label="Your profile">${av(me.name, '', me.look)}</a>` : accessToken() ? `<a class="btn ib" href="/community/inbox" aria-label="Notifications">${ic("bell")}</a>` : `<a class="btn txt" href="/community/signin">Sign in</a>`}</div>`;
   mountEvaBrowse($("#top"),true)
   const phonePath = /^\/(conversations|search)$/.test(path) ? '/' : /^\/(review|edit|comfort)$/.test(path) && me ? '/u/' + encodeURIComponent(me.name) : path, cu = c => c ? ' aria-current="page"' : '';
   $('#side').innerHTML = `<a href="/community/"${cu(path === '/')}>${ic('home')}All categories</a><a href="/community/conversations"${cu(path === '/conversations')}>${ic('list')}All conversations</a>${me?.reviewer ? `<a href="/community/review"${cu(path === '/review')}>${ic('shield')}Review queue<span class="n">${info.queue || ''}</span></a>` : ''}<h2>Categories</h2>${info.spaces.map(s => `<a href="/community/s/${s.id}"${cu(sp === s.id)}>${petal(s.id)}${esc(s.name.replace('Money, travel and', 'Money and'))}<span class="n">${s.count > 4 ? s.count : ''}</span></a>`).join('')}`;
@@ -200,7 +200,7 @@ function addTrialEmailLinks(hits,region){
    const link=document.createElement('a')
    link.className='studyAll'
    link.rel='noreferrer'
-   link.href=base+'/alerts?topic='+encodeURIComponent(topic)
+   link.href='/community/inbox?topic='+encodeURIComponent(topic)
    link.textContent=label
    if(context)link.setAttribute('aria-label',label+' · '+context)
    return link
@@ -423,7 +423,7 @@ function replyHash(id) {
 }
 async function thread(id) {
   cur = await call('thread/' + encodeURIComponent(id)); order = 'old'; const p = cur, notes = note ? Safety.card(note) : ''; note = ''; const d = draft.get(id), s = space(p.space);
-  M.innerHTML = `<div class="crumb"><a href="/community/">All categories</a><span aria-hidden="true">/</span><a href="/community/s/${p.space}">${esc(s.name)}</a></div><article class="card"><h1>${esc(p.title)}</h1>${by(p)}${p.body ? `<div class="body">${esc(p.body)}</div>` : ''}${urgent(p)}${acts(p, true)}</article>${notes}${best(p)}<div class="hd" id="rh" tabindex="-1"><h2>${p.replies.length ? plural(p.replies.length, 'reply') : 'No replies yet'}</h2><div class="acts rt">${p.replies.some(isNew) ? '<button class="txt" data-jump>Jump to new</button>' : p.replies.length > 10 ? '<button class="txt" data-latest>Jump to latest</button>' : ''}${p.replies.length > 2 ? '<label class="ord">Sort <select id="ord"><option value="old">Oldest first</option><option value="top">Most helpful</option></select></label>' : ''}${me ? `<button data-follow aria-pressed="${p.following}">${ic('bell')}<span>${p.following ? 'Following' : 'Follow'}</span></button>` : ''}</div></div><div id="reps"></div>${p.gone ? '<p class="note jn">The author deleted this post, so it is closed to new replies. Other people\'s replies are still here.</p>' : me ? `<form id="reply" class="card" data-f="replies"><div id="qt"></div><label><span id="rl">Add a reply</span><textarea name="body" required minlength="2" maxlength="4000" placeholder="Share what helped you, or just say you're here">${esc(d.body || '')}</textarea></label><p class="err" role="alert"></p><div class="hd"><small>Anyone can read this. <span class="left"></span></small><button class="go">Post reply</button></div></form><button id="say" data-write>${ic('reply')}Add a reply</button>` : `<div id="reply" tabindex="-1" class="card jn"><h2>Been through something similar?</h2><p>Join to reply. No email or real name needed.</p><div class="acts"><a class="btn go" href="/community/join">Join the community</a><a class="btn txt" href="/community/signin">Sign in</a></div></div>`}`;
+  M.innerHTML = `<div class="crumb"><a href="/community/">All categories</a><span aria-hidden="true">/</span><a href="/community/s/${p.space}">${esc(s.name)}</a></div><article class="card"><h1>${esc(p.title)}</h1>${by(p)}${p.body ? `<div class="body">${esc(p.body)}</div>` : ''}${urgent(p)}${acts(p, true)}</article>${notes}${best(p)}<div class="hd" id="rh" tabindex="-1"><h2>${p.replies.length ? plural(p.replies.length, 'reply') : 'No replies yet'}</h2><div class="acts rt">${p.replies.some(isNew) ? '<button class="txt" data-jump>Jump to new</button>' : p.replies.length > 10 ? '<button class="txt" data-latest>Jump to latest</button>' : ''}${p.replies.length > 2 ? '<label class="ord">Sort <select id="ord"><option value="old">Oldest first</option><option value="top">Most helpful</option></select></label>' : ''}${me ? `<button data-follow aria-pressed="${p.following}">${ic('bell')}<span>${p.following ? 'Following' : 'Follow'}</span></button>` : ''}</div></div><div id="reps"></div>${p.gone ? '<p class="note jn">The author deleted this post, so it is closed to new replies. Other people\'s replies are still here.</p>' : me ? `<form id="reply" class="card" data-f="replies"><div id="qt"></div><label><span id="rl">Add a reply</span><textarea name="body" required minlength="2" maxlength="4000" placeholder="Share what helped you, or just say you're here">${esc(d.body || '')}</textarea></label><p class="err" role="alert"></p><div class="hd"><small>Anyone can read this. <span class="left"></span></small><button class="go">Post reply</button></div></form><button id="say" data-write>${ic('reply')}Add a reply</button>` : `<div id="reply" tabindex="-1" class="card jn"><h2>Been through something similar?</h2><p>Join to reply with a public username.</p><div class="acts"><a class="btn go" href="/community/join">Join the community</a><a class="btn txt" href="/community/signin">Sign in</a></div></div>`}`;
   const ppl = [...new Map([p, ...p.replies].filter(x => !x.gone).map(x => [x.name, x])).values()]; $('#rail').innerHTML = `<section class="nophone"><h2>In this conversation</h2><div class="ppl">${ppl.slice(0, 12).map(x => `<a href="/community/?u=${encodeURIComponent(x.name)}">${av(x.name, '', x.look)}<span>${esc(x.name)}<small>${esc((x.host ? 'Automated host' : x.role) || 'Member')}</small></span></a>`).join('')}</div></section>` + helpful('More in ' + esc(s.name), p.related); replies(); if ($('#ord')) $('#ord').onchange = e => { order = e.target.value; replies(); }; if (me && d.quote) quote(d.quote); watch?.disconnect(); if ($('#reply')) { watch = new IntersectionObserver(([e]) => document.body.classList.toggle('replying', e.isIntersecting)); watch.observe($('#reply')); const top = $('main article.card>.acts'); if (top) { seen?.disconnect(); seen = new IntersectionObserver(([e]) => document.body.classList.toggle('opening', e.isIntersecting || e.boundingClientRect.top > 0)); seen.observe(top); } } if (p.seen) refresh();
   studyPanel(p);
   const hash = location.hash;
@@ -488,13 +488,17 @@ const SPACE = sp => `<label>Category<select name="space" required><option value=
 const V = {
   new() { if (!me) { back = currentRoute(); return V.join(); } const d = draft.get('new'), ps = new URLSearchParams(location.search), sp = ps.get('space') || d.space || ''; if (ps.get('title')) { d.title = ps.get('title'); if (sp) d.space = sp; draft.set('new', d); history.replaceState(0, '', B + '/new'); last = '/new'; } $('#rail').innerHTML = `<div id="sim" aria-live="polite"></div><section><h2>Before you post</h2><ul><li>Say it in your own words. There's no right way to post.</li><li>Say where you are in treatment, if you're comfortable.</li><li>Leave out names, hospital numbers and contact details.</li></ul></section><section><h2>Need help now?</h2><p>Replies can take a while. Call <a href="tel:000">000</a> in an emergency, or <a href="tel:131114">Lifeline on 13 11 14</a>.</p></section>`;
     M.innerHTML = `<h1>Start a conversation</h1><form data-f="posts" id="np">${SPACE(sp)}<label>Title <small id="title-length">10–140 characters</small><input name="title" id="nt" aria-describedby="title-length" required minlength="10" maxlength="140" placeholder="Sum it up in one line" value="${esc(d.title || '')}"></label><label>Details <small>Optional</small><textarea name="body" maxlength="4000" rows="4">${esc(d.body || '')}</textarea></label><p class="err" role="alert"></p><div class="hd"><small>Anyone can read this. Leave out personal contact details. <span class="left"></span></small><button type="submit" class="go">Publish post</button></div><small id="kept-draft" role="status">${d.title || d.body ? 'Draft restored in this tab.' : ''}</small></form>`; return 'Start a conversation'; },
-  join() {
+  join(legacy=false) {
     if (me) return swap('/');
     $('#rail').innerHTML = howCard();
     const h = joinFor || { '/new': 'Join to post', '/inbox': 'Join to see your conversations' }[here()] || 'Join the community';
+    if(!legacy){
+      if(accessToken())return resumeEmail(true).catch(()=>emailEntry(h,true))
+      return emailEntry(h,true)
+    }
     joinFor = '';
     M.innerHTML = `<h1>${esc(h)}</h1>
-      <p class="joinIntro">No email or real name needed. <a href="/community/signin">Sign in instead</a></p>
+      <p class="joinIntro">${accessToken()?'Your email is verified. Choose a public username.':'No real name needed. <a href="/community/signin">Sign in instead</a>'}</p>
       <form data-f="join">
         <label>Choose a username
           <small>3–24 letters, numbers, - or _. Avoid your real name.</small>
@@ -505,13 +509,21 @@ const V = {
         <details class="joinRules"><summary>Community rules</summary><ul>${RULES.map(r => `<li>${r[0]}</li>`).join('')}</ul></details>
         <label class="ck"><input type="checkbox" name="agree" required><span>I agree to the community rules and understand my posts are public and may reveal health information. <a href="/community/privacy" target="_blank" rel="noopener noreferrer">Privacy ↗</a></span></label>
         <p class="err" role="alert"></p>
+        ${accessToken()?'<label class="ck"><input name="linkEmail" type="checkbox" checked><span>Link my profile to my verified email. Eva stores an encrypted copy of my forum key for future sign-ins.</span></label>':''}
         <button class="go">Join</button>
-        <small>Next, save your private sign-in key.</small>
+        ${accessToken()?'':'<small>Next, save your private sign-in key.</small>'}
       </form>`;
     return 'Join';
   },
-  signin() { if (me) return swap('/'); M.innerHTML = `<h1>Welcome back</h1><form data-f="signin"><div class="kf"><label>Sign-in key <small>The key you saved when you joined.</small><input name="key" id="sk" type="password" required autocomplete="current-password" autocapitalize="off" spellcheck="false"></label><button type="button" class="txt" data-show="1">Show key</button></div><p class="err" role="alert"></p><button class="go">Sign in</button></form><br><p>New here? <a href="/community/join">Join the community</a></p>`; return 'Sign in'; },
-  async inbox() { if (!me) return V.join(); const [{ items: l, held, at }, un] = await Promise.all([call('notices'), call('feed?sort=unanswered')]); $('#rail').innerHTML = helpful('Waiting for a reply', un.items.slice(0, 4)); M.innerHTML = `<h1>Inbox</h1><p class="m">Posts you started, replied to or follow.</p>${l.some(n => n.fresh) ? `<button data-read="${at}">Mark all as read</button>` : ''}${held.map(h => `<div class="note"><b>${h.state === 'review' ? 'Your post is hidden while we check it' : 'Your post was removed'}</b><br>"${esc(h.words)}"<br><small>Reported for: ${esc(why(h.reasons))}. </small>${h.state === 'removed' && !h.appealed ? `<br><br><button data-appeal="${h.id}">Ask for another review</button>` : h.state === 'removed' ? '<br><small>This decision is final.</small>' : ''}<br><button data-del="${h.id}">Delete it</button></div>`).join('')}<h2 class="vh">Conversations</h2>${l.map(n => `<article class="row">${n.last ? av(n.last, '', n.look) : petal('trials', 'av')}<div><h3><a href="/community/?t=${n.id}">${esc(n.title)}</a></h3>${n.words ? `<p>${esc(n.words)}</p>` : ''}<div class="meta">${n.fresh ? `<span class="chip hl">${n.fresh} new</span>` : ''}<span>${n.last ? `${esc(n.last)} replied` : 'No replies yet'}</span><span>${ago(n.active)}</span>${n.mine ? '<span>You started this</span>' : ''}</div></div></article>`).join('') || empty('Nothing here yet', 'When you post, reply or follow, the conversation appears here.', '<a class="btn go" href="/community/">Browse conversations</a>')}`; return 'Inbox'; },
+  signin(legacy=false) { if (me) return swap('/inbox'); if(!legacy)return accessToken()?swap('/inbox'):emailEntry(); M.innerHTML = `<h1>Welcome back</h1><form data-f="signin"><div class="kf"><label>Sign-in key <small>The key you saved when you joined.</small><input name="key" id="sk" type="password" required autocomplete="current-password" autocapitalize="off" spellcheck="false"></label><button type="button" class="txt" data-show="1">Show key</button></div><p class="err" role="alert"></p><button class="go">Sign in</button></form><br><p>New here? <a href="/community/join">Join the community</a></p>`; return 'Sign in'; },
+  async inbox() {
+    if(!me&&!accessToken())return emailEntry('Your notifications')
+    if(!me){
+      M.innerHTML='<h1>Notifications</h1>'+accountBox
+      await accountInbox()
+      return 'Notifications'
+    }
+     const [{ items: l, held, at }, un] = await Promise.all([call('notices'), call('feed?sort=unanswered')]); $('#rail').innerHTML = helpful('Waiting for a reply', un.items.slice(0, 4)); M.innerHTML = `<h1>Notifications</h1>${accountBox}<h2>Community</h2><p class="m">Posts you started, replied to or follow.</p>${l.some(n => n.fresh) ? `<button data-read="${at}">Mark all as read</button>` : ''}${held.map(h => `<div class="note"><b>${h.state === 'review' ? 'Your post is hidden while we check it' : 'Your post was removed'}</b><br>"${esc(h.words)}"<br><small>Reported for: ${esc(why(h.reasons))}. </small>${h.state === 'removed' && !h.appealed ? `<br><br><button data-appeal="${h.id}">Ask for another review</button>` : h.state === 'removed' ? '<br><small>This decision is final.</small>' : ''}<br><button data-del="${h.id}">Delete it</button></div>`).join('')}<h2 class="vh">Conversations</h2>${l.map(n => `<article class="row">${n.last ? av(n.last, '', n.look) : petal('trials', 'av')}<div><h3><a href="/community/?t=${n.id}">${esc(n.title)}</a></h3>${n.words ? `<p>${esc(n.words)}</p>` : ''}<div class="meta">${n.fresh ? `<span class="chip hl">${n.fresh} new</span>` : ''}<span>${n.last ? `${esc(n.last)} replied` : 'No replies yet'}</span><span>${ago(n.active)}</span>${n.mine ? '<span>You started this</span>' : ''}</div></div></article>`).join('') || empty('Nothing here yet', 'When you post, reply or follow, the conversation appears here.', '<a class="btn go" href="/community/">Browse conversations</a>')}`; accountInbox(); return 'Notifications'; },
   guidelines: () => swap('/'),
   edit() { if (!me) return V.join(); $('#rail').innerHTML = ''; const mineLook = me.look >= 0 ? me.look : lookOf(me.name); M.innerHTML = PROFILE(mineLook); return 'Edit profile'; },
   privacy() {
@@ -520,7 +532,7 @@ const V = {
       ['public', 'Who can see what I post?', `<p>Anyone with a link can read discussions, replies and public profiles without signing in. Your username appears alongside your posts. Your profile can show your recent contributions, when you joined, and any role or bio you add.</p>
       <p>Choose a username you don’t use elsewhere. Leave out full names, dates of birth, hospital numbers and contact details. Even a combination of a small town, a clinic and an appointment date can identify someone.</p>
       <p>We ask search engines not to index the forum. That cannot prevent screenshots, copies or links shared outside Eva.</p>`],
-      ['account', 'What information does Eva collect?', `<p>You can read without an account. To join, choose a username. We don’t ask for your legal name, email address, phone number or date of birth. Your profile details are optional.</p>
+      ['account', 'What information does Eva collect?', `<p>You can read without an account. To join, choose a username. Email sign-in is optional. Your address stays private. We don’t ask for your legal name, phone number or date of birth. Your profile details are optional.</p>
       <p>Eva stores your account, posts and replies, plus your reactions, follows, reports and muted accounts. These help us display conversations, update your inbox and moderate the forum. Following a discussion lets Eva track which replies are new for you.</p>
       <p>Health information you choose to share in a post is public. Don’t paste reports, prescriptions or someone else’s medical history into a discussion.</p>`],
       ['moderation', 'Who reviews posts and reports?', `<p>EvaSupport is the forum moderator account. We use automated tools to read public discussions and publish some EvaSupport replies. Posts are public even before a moderator sees them.</p>
@@ -531,10 +543,12 @@ const V = {
       ['device', 'What stays on my device?', `<p>This browser remembers your sign-in session, text size and colour settings. Drafts are stored in the current tab. Signing out clears your sign-in and forum drafts. On a shared device, sign out before leaving.</p>
       <p>A red dot beside the reply count means there are replies you haven’t seen in this browser. The forum stores time stamps for discussions you open, without copying titles or messages into the read list. Dots cover the last seven days. Older entries are cleared the next time you open a discussion.</p>
       <button type="button" id="clearReads">Clear forum read markers</button><p id="readsStatus" role="status"></p>
-      <p>Keep your sign-in key private. Eva stores a hashed version for verification. If you’re still signed in, you can get a new key from your profile. Without your key or an active session, we can’t recover your account.</p>`],
+      <p>The forum stores a hash of your sign-in key. When you link your email, the account service also stores an encrypted copy of that key to sign you in. Without a link, save your key privately. Get a new one from your profile while signed in.</p>
+      <p>Eva stores your email, selected trial IDs, notification choices and linked username until you remove them. Verified email opens existing active alerts for that address. Codes expire after ten minutes and email sessions last up to a day in this tab. Your forum session can last longer. Sign out on shared devices.</p>
+      <p>Community email reminders use a protected forum session to check for unread activity. Manage or stop emails, unlink your profile or delete the email account in Notifications. Deleting a forum profile alone leaves trial subscriptions in place.</p>`],
       ['counts', 'How are visits counted?', `<p>Eva counts forum visits, discussion opens and moves to the trial finder or a study page. We use these totals to understand which parts of Eva people use. Your tab remembers which actions it counted until 30 minutes of inactivity.</p>
       <p>The counter sends an event code without your post, username, study ID, page link or health answers. It skips counting when your browser sends Global Privacy Control or Do Not Track. Like other web requests, the connection can expose technical details such as your IP address to the service provider.</p>`],
-      ['providers', 'Which services handle my information?', `<p>GitHub Pages serves the website. Cloudflare runs the community service that handles accounts and discussions. Eva uses GitHub Actions to publish moderator replies and an OpenAI-hosted service for visit counts. Automated moderation can process public posts using OpenAI services.</p>
+      ['providers', 'Which services handle my information?', `<p>GitHub Pages serves the website. Cloudflare runs the community service that handles accounts and discussions. Eva uses GitHub Actions to publish moderator replies and an OpenAI-hosted service for accounts, alerts and visit counts. Resend delivers sign-in codes and emails. Automated moderation can process public posts using OpenAI services.</p>
       <p>These services may process data outside Australia. We haven’t confirmed every processing location. See the privacy notices for <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a>, <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a> and <a href="https://openai.com/policies/privacy-policy/">OpenAI</a>.</p>`],
       ['control', 'How do I access, correct or delete my data?', `<p>${account}. Choose <strong>Download my data</strong> to save a copy of your forum data as a JSON file. Store the file somewhere private. Choose <strong>Edit profile</strong> to change your role or bio.</p>
       <p>Use the three dots on your own contribution to edit or delete it. Deleting a discussion you started removes your text and your own replies there. Other people’s replies can remain.</p>
@@ -583,7 +597,7 @@ async function profile(n) {
       ${lines([...(me.reviewer ? [['/review', 'shield', 'Review queue', info.queue ? plural(info.queue, 'post') + ' waiting for your vote' : 'Nothing waiting']] : []), ['/comfort', 'eye', 'Reading comfort', 'Text size and dark mode']])}
       <h2>Account and sign-in</h2>
       <p class="m">Lost your key? Get a new one here while you are signed in.</p>
-      <div class="acts"><button data-newkey>Get a new sign-in key</button><button data-export>Download my data</button><button data-out>Sign out everywhere</button></div>
+      <p><a href="/community/inbox">Email sign-in and notifications</a></p><div class="acts"><button data-newkey>Get a new sign-in key</button><button data-export>Download my data</button><button data-out>Sign out everywhere</button></div>
       <button class="txt" data-leave>Delete account</button>
     </section>` : ''}
   </section>
@@ -647,8 +661,32 @@ document.addEventListener('submit', async e => {
   const b = f.querySelector('.go') || f.querySelector('button'), er = f.querySelector('.err'); if (b.getAttribute('aria-disabled') === 'true') return; busy(b, true); er && (er.textContent = ''); const areas = [...f.querySelectorAll('textarea,input:not([type=radio],[type=checkbox])')].filter(x => !x.readOnly); areas.forEach(x => x.readOnly = true);
   let undo = () => {};
   try {
-    if (k === 'join') { const r = await call('join', { ...d, agree: !!d.agree }); return showKey(`Welcome, ${esc(r.name)}`, r); }
-    if (k === 'signin') { await call(k, d); await refresh(); await finish(); const b = back; back = ''; return swap(b || '/'); }
+    if (k === 'join') {
+      const {linkEmail,...fields}=d
+      const r=await call('join',{...fields,agree:!!d.agree})
+      if(linkEmail&&accessToken()){
+        try {
+          const result=await accountAPI('link',{name:r.name,key:r.key})
+          saved.set(result.session)
+          await refresh()
+          if(me?.name===r.name){
+            const dest=back;back='';await finish()
+            return swap(dest||'/inbox')
+          }
+        }catch{}
+        showKey('Save your forum key',r)
+        $('#keyStatus').textContent='Your profile was created but email sign-in needs another check. Save this key and open Notifications to check the link.'
+        return
+      }
+      return showKey(`Welcome, ${esc(r.name)}`, r); }
+    if (k === 'signin') { await call(k, d); await refresh();
+      if(accessToken()&&me&&!me.reviewer&&confirm('Link this forum profile to your verified email? Eva will save an encrypted copy of the forum key for future sign-ins.')){
+        try{
+          const state=await accountAPI('state')
+          if(!state.name)saved.set((await accountAPI('link',{name:me.name,key:d.key})).session)
+        }catch{toast('Signed in with your key. Check the email link in Notifications.')}
+      }
+       await finish(); const b = back; back = ''; return swap(b || (accessToken()?'/inbox':'/')); }
     if (k === 'posts') { draft.set('new'); undo = () => draft.set('new', d); const r = await call(k, d); if (!f.isConnected) return toast('Your post is up.'); note = d.title + '\n' + d.body; return go('/t/' + r.id); }
     if (k === 'replies') { const id = cur.id, q = $('#qt [data-q]')?.dataset.q; draft.set(id); undo = () => { if (!draft.get(id).body) draft.set(id, { body: d.body, quote: q }); }; const r = await call(k, { body: d.body, parent: id, quote: q }); undo = () => {}; f.reset(); if (!f.isConnected) { toast('Your reply is up.'); if (cur?.id === id && !$('#reply textarea')?.value) await thread(id); return; } try { await thread(id); } catch { return toast('Your reply is up. Refresh the page to see it.'); } revealReply(document.getElementById('r-' + r.id)); if (Safety.card(d.body)) { document.getElementById('r-' + r.id).insertAdjacentHTML('beforebegin', Safety.card(d.body)); $('.safe').scrollIntoView({ block: 'center' }); $('.safe').focus({ preventScroll: true }); } else { focusPost(r.id); toast('Your reply is up.'); } return; }
     if (k === 'edit') { const id = cur.id; await call(k, { post: f.dataset.id, body: d.body }); draft.set('e' + f.dataset.id); if (!f.isConnected) return toast('Saved.'); note = d.body; await thread(id); focusPost(f.dataset.id); return toast('Saved.'); }
@@ -716,7 +754,7 @@ document.addEventListener('click', async e => {
     else if (d.del) { const top = d.del === cur?.id; if (!await ask('Delete this post?', top && cur.replies.length ? "This removes your post, your name and your own replies here. Other people's replies stay. It can't be undone." : "It can't be undone.", '<button class="go" data-x="y">Delete</button>')) return; await call('delete', { post: d.del }); if (gone('Deleted.')) return; if (top) await go('/'); else if (cur) { await thread(cur.id); $('#rh').focus(); } else { await V.inbox(); M.focus(); } toast('Deleted.'); }
     else if (d.vote) { if (!await ask(d.keep ? 'Vote to keep this post?' : 'Vote to take this post down?', 'You can\'t change your vote afterwards.', `<button class="go" data-x="y">${d.keep ? 'Keep it up' : 'Take it down'}</button>`)) return; const r = await call('vote', { post: d.vote, keep: !!d.keep }); await refresh(); if (gone('Your vote is in.')) return; await V.review(); M.focus(); toast(r.state === 'review' ? 'Your vote is in.' : r.state === 'live' ? 'Decided: the post is back up.' : 'Decided: the post is down.'); }
     else if (d.dl) { save('eva-community-key.txt', `Eva community\nUsername: ${d.dl}\nSign-in key: ${$('#key').value}\n`); }
-    else if ('newkey' in d) { if (!await ask('Get a new sign-in key?', 'Your old key will stop working.', '<button class="go" data-x="y">Get a new key</button>')) return; showKey('Your new key', await call('newkey', {})); }
+    else if ('newkey' in d) { if (!await ask('Get a new sign-in key?', 'Your old key and any email link will stop working. Save the new key, then unlink and reconnect your profile in Notifications.', '<button class="go" data-x="y">Get a new key</button>')) return; showKey('Your new key', await call('newkey', {})); }
     else if (d.appeal) { if (!await ask('Ask for another review?', 'We will check your post again. You can ask once.', '<button class="go" data-x="y">Ask for another review</button>')) return; await call('appeal', { post: d.appeal }); if (gone('We will take another look.')) return; await V.inbox(); M.focus(); toast('We will take another look.'); }
     else if (d.read) { await call('read', { at: +d.read }); await refresh(); if (gone()) return; await V.inbox(); M.focus(); toast('All marked as read.'); }
     else if ('export' in d) save('eva-community-data.json', JSON.stringify(await call('export'), null, 2));
@@ -732,8 +770,8 @@ document.addEventListener('click', async e => {
         status.textContent = 'Key selected. Choose Copy or use Download key.';
       }
     }
-    else if ('out' in d) { if (!await ask('Sign out on every device?', 'You\'ll need your sign-in key to come back.', '<button class="go" data-x="y">Sign out</button>')) return; await call('signout', {}); forget(); await refresh(); await go('/'); }
-    else if ('leave' in d) { if (!await ask('Delete your account?', "This deletes your profile, your posts and your replies. Other people's replies stay. It can't be undone.", '<button class="go" data-x="y">Delete everything</button>')) return; await call('leave', {}); forget(); await refresh(); await go('/'); toast('Your account is deleted.'); }
+    else if ('out' in d) { if (!await ask('Sign out on every device?', 'Use your linked email or private key to return.', '<button class="go" data-x="y">Sign out</button>')) return; await endEmail(); await call('signout', {}); forget(); await refresh(); await go('/'); }
+    else if ('leave' in d) { if (!await ask('Delete your account?', "This deletes your profile, your posts and your replies. Other people's replies stay. It can't be undone.", '<button class="go" data-x="y">Delete everything</button>')) return; if(accessToken()&&(await accountAPI('state')).name===me.name)await accountAPI('unlink');await call('leave', {}); await endEmail(); forget(); await refresh(); await go('/'); toast('Your account is deleted.'); }
   } catch (x) { toast(x.message); }
 });
 document.addEventListener('keydown', e => { const m = e.key === 'Escape' && $('.more[open]'); if (m) { m.open = false; m.firstElementChild.focus(); } });
