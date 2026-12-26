@@ -992,7 +992,7 @@ function contactLinks(id,site,person,message){
  const phone=/\bu\.?s\.?(?:a\.?)?\s*only\b/i.test(person.phone||'')?'':String(person.phone||'')
  const dial=phone.replace(/[^+0-9]/g,'').replace(/^\+?610?(?=[23478]\d{8}$)/,'+61')
  const subject=encodeURIComponent(id+' — '+siteLabel(site))
- const mail=/^[\w.+-]+@[\w.-]+$/.test(email)?`<a href="mailto:${esc(email)}?subject=${esc(subject)}&amp;body=${esc(encodeURIComponent(message))}"><span>Draft email</span> · ${esc(email)}</a>`:''
+ const mail=/^[\w.+-]+@[\w.-]+$/.test(email)?`<a href="mailto:${esc(email)}?subject=${esc(subject)}&amp;body=${esc(encodeURIComponent(message))}"><span>Draft email</span> · ${esc(email)}</a><button type="button" class="help copyAddress">Copy email address</button>`:''
  const number=/^(?:\+\d{7,15}|0[23478]\d{8}|1800\d{6}|13\d{4})$/.test(dial)?`<a href="tel:${dial}">Call ${esc(phone)}</a>`:esc(phone)
  const tel=number+(phone&&person.phoneExt?' ext. '+esc(person.phoneExt):'')
  return mail||tel?`<div class="flex">${mail} ${tel}</div>`:''
@@ -1033,7 +1033,14 @@ async function contacts(id,message=''){
  }
  if(info.querySelector('a[href^="mailto:"],a[href^="tel:"]')){
   evaJourney('options')
-  info.onclick=e=>{
+  info.onclick=async e=>{
+   const btn=e.target.closest('.copyAddress')
+   if(btn){
+    const address=btn.previousElementSibling.getAttribute('href').slice(7).split('?')[0]
+    try{await navigator.clipboard.writeText(address);btn.textContent='Email address copied'}
+    catch{const field=Object.assign(document.createElement('input'),{readOnly:true,value:address,ariaLabel:'Email'});btn.replaceWith(field);field.focus();field.select()}
+    return
+   }
    if(!e.target.closest('a'))return
    const plan=document.querySelector('#studySites .contactPlan')
    if(plan)plan.open=true

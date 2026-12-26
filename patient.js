@@ -294,6 +294,7 @@ function refreshSite(s){
  const panel=$('#studySites')
  if(!panel)return
  panel.innerHTML=sitePanel(s)
+ if(mode==='detail')rememberStudy(s.id)
 
  updateContact(s)
 }
@@ -367,15 +368,17 @@ function hospitalLine(l){
 }
 // Reserve single-site and explicitly selected hospitals before distributing the others.
 function renderCards(rows){
+ const recent=book?recentStudies():[]
  const used=new Map()
  const count=l=>used.get(cardSiteName(l).toLowerCase())||0
  const reserve=l=>used.set(cardSiteName(l).toLowerCase(),count(l)+1)
  const cards=rows.map(s=>{
   const sites=searchSites(s,cardSites(s),book?'':term).filter(l=>namedLocation(l)&&(book||!limOnly||verifiedSite(s,l)))
   const sorted=!book&&(sortBy==='near'||sortBy==='site')
-  const preferred=sites.find(l=>l===chosen.get(s.id))
+  const lastSite=recent.find(x=>x.id===s.id)?.site
+  const preferred=sites.find(l=>l.key===lastSite)||sites.find(l=>l===chosen.get(s.id))
   if(originCode()&&sortBy!=='site')sites.sort((a,b)=>siteKm(a)-siteKm(b))
-  const first=sorted||originCode()?sites[0]:preferred||(sites.length===1?sites[0]:null)
+  const first=(book&&preferred)||(sorted||originCode()?sites[0]:preferred||(sites.length===1?sites[0]:null))
   if(first)reserve(first)
   return {s,sites,first}
  })
@@ -474,8 +477,9 @@ function savedChecks(s){
 }
 function savedContact(s,l){
  if(!l&&!isANZ(s.id))return ''
- const label=isANZ(s.id)?'Find study contacts':verifiedSite(s,l)?'Contact study team':'Request status'
- return `<button class="pill" onclick="enquiry('${s.id}')">${label}</button>`
+ const direct=!isANZ(s.id)&&!!l?.review?.available
+ const label=isANZ(s.id)?'Find study contacts':direct?'Contact study team':'Request status'
+ return `<button class="pill" onclick="enquiry('${s.id}',${direct})">${label}</button>`
 }
 function savedStudy(s,sites,first,index){
  const follow=(window.followList?.()||[]).filter(r=>r.key.split('|')[0]===s.id)
@@ -606,10 +610,7 @@ function enquiry(id,direct=false){
  const place=unnamedSite(site)?siteLabel(site):[siteLabel(site),siteLabel(site).includes(site.city)?'':site.city,site.state].filter(Boolean).join(', ')
  if(!verifiedSite(s,site)&&(!direct||!site.review.available))return requestStatus(s,place)
  evaJourney('open')
- const result=checkResults(s)
- const topics=result.rows.filter(r=>!result.matches.includes(r)).map(r=>r[1])
- const ask=topics.length?'Could you confirm the requirements for '+topics.join(', ')+'? ':''
- const message=`Hello, I’m interested in study ${id} at ${place}. Is the breast cancer group open here? ${ask}${s.takeaways?.ask||'Could you tell me how often I would need to visit?'}${accessFor(s)?" "+localQuestion(s):""} How can I apply and do I need a referral?`
+ const message=`Hello, I’m interested in study ${id} at ${place}. Is the breast cancer group open here? ${s.takeaways?.ask||'Could you tell me how often I would need to visit?'}${accessFor(s)?" "+localQuestion(s):""} How can I apply and do I need a referral?`
  popup(`<div class="enquiry"><div class="kicker">Study ${id}</div><h2>Contact the study team</h2>
  <strong>${esc(place)}</strong>
  <p>Ask if this site is taking participants. Email drafts exclude your questionnaire answers.</p>
@@ -854,13 +855,13 @@ function openTrial(id){
  </div>
  <div class="layout">
  <div class="intro">
- ${patientOverview(s)}</div>
+ <div id="answerContext"></div>${patientOverview(s)}</div>
  <section class="sheet" id="check" tabindex="-1" aria-live="polite"></section>
  <aside class="station"><div class="sheet" id="studySites" tabindex="-1">${sitePanel(s)}</div>
  ${visitPanel(s)}<button class="help" onclick="copyTrialLink('${id}')">Copy link</button></aside>
  </div></section>`
  updateCheck(s);scrollTo(0,0)
- evaCount('t');evaJourney('view')
+ rememberStudy(id);evaCount('t');evaJourney('view')
  const heading=main.querySelector("h1");heading.tabIndex=-1;heading.focus({preventScroll:true})
 }
 function updateContact(s){
@@ -892,11 +893,24 @@ function showCriteria(s,{rows,matches,failed,conditional}){
  ${s.conditionalAge?'<p>Your team will also check previous treatment, disease progression, organ function and the requirements for each study group.</p>':''}
  <p>The study team checks the full rules before you can join.</p>`
 }
+// Show the evidence for a direct arrival without treating a forum topic as a clinical answer.
+function answerContext({matches,failed,conditional}){
+ const concerns=[...failed,...conditional]
+ const fields=concerns.length?concerns:matches.slice().sort(([a],[b])=>Number(a===0)-Number(b===0))
+ if(!fields.length)return ''
+ const label=concerns.length?'Check with the study team':'From your answers'
+ const names=fields.slice(0,2).map(([i,name,requirement])=>
+  `<span><b>${esc(i===1?'Stage':name)}</b> · <span>${esc(answerName(i))}</span><br><span>Study</span> · <span>${esc(requirement)}</span></span>`)
+ return `<button type="button" class="answerLink ${concerns.length?'needsCheck':''}" onclick="jumpToStudyPart('check')">
+ <strong>${label}</strong>${names.join('')}<u>Review study checks</u></button>`
+}
 function updateCheck(s){
  const result=checkResults(s)
  const {rows,failed,matches}=result
  const missing=rows.filter(([i])=>!(i in answers))
  updateContact(s)
+ const context=$('#answerContext')
+ if(context)context.innerHTML=answerContext(result)
  $('#check').innerHTML=`<h2>Check your answers</h2>
  ${failed.length?'<p class="outside">Some requirements differ from your answers. Ask the study team if you can join.</p>':matches.length?scorePanel(result):''}
  ${missing.length&&!failed.length?`<button class="checkNext" onclick="refine('${s.id}')">${missing.length===rows.length?'Start check':'Continue check'} <span>${missing.length} ${missing.length===1?'question':'questions'} →</span></button>`:''}
@@ -1018,6 +1032,42 @@ function editResponse(i){
  if(numeric)form.querySelector('[data-unsure]').onclick=()=>apply(-1)
  form.querySelector('[data-remove-response]').onclick=()=>apply()
 }
+// Session-only shortcuts. Store no answers, forum data or contact details.
+const recentKey='eva.recent.studies.1'
+function recentStudies(){
+ try{
+  const list=JSON.parse(sessionStorage.getItem(recentKey)||'[]')
+  return list.filter(x=>typeof x.id==='string'&&studyId.test(x.id)&&x.until>Date.now()).slice(0,3)
+ }catch{return []}
+}
+function rememberStudy(id){
+ try{
+  const list=recentStudies().filter(x=>x.id!==id)
+  const site=selected(findStudy(id))
+  list.unshift({id,site:site&&namedLocation(site)?site.key:null,until:Date.now()+1800000})
+  sessionStorage.setItem(recentKey,JSON.stringify(list.slice(0,3)))
+ }catch{}
+}
+function clearRecent(){
+ try{sessionStorage.removeItem(recentKey)}catch{}
+ const panel=$('#recentStudies')
+ if(panel){panel.remove();const h=$('.myTrialsHeading h1');if(h){h.tabIndex=-1;h.focus()}}
+}
+function resumeRecent(id){
+ const study=findStudy(id)
+ if(!study)return
+ const key=recentStudies().find(x=>x.id===id)?.site
+ const site=study.sites.find(l=>l.key===key&&namedLocation(l))
+ if(site){chosen.set(id,site);fixedSites.set(id,site)}
+ openTrial(id)
+}
+function recentPanel(){
+ const recent=recentStudies().map(x=>findStudy(x.id)).filter(s=>s&&s.sites.length)
+ if(!recent.length)return ''
+ return `<details id="recentStudies"><summary><span>Recently viewed in this tab</span> (${recent.length})</summary>
+ ${recent.map(s=>`<button class="recentLink" onclick="resumeRecent('${s.id}')"><span>${esc(s.name)}</span>${saved.has(s.id)?'<b>Saved</b>':''} →</button>`).join('')}
+ <button class="help" onclick="clearRecent()">Clear recent views</button></details>`
+}
 function savedTools(rows){
  return `<div class="savedTools">
  ${rows.length?`<button class="primary appointment" onclick="brief(this.dataset.ids.split(','),true)" data-ids="${rows.map(s=>s.id).join(',')}">${studyIcon('file')} Create appointment PDF</button>`:''}
@@ -1031,7 +1081,7 @@ function clearBrowserData(){
  if(!confirm('Remove saved searches, trials, follow-ups and answers from this browser?'))return
  try{for(const key of [watchKey,profileKey,savedKey,'eva.trialAccount.v1',progressKey,'eva.followups.v1'])localStorage.removeItem(key)}
  catch{toast('Clear site data in your browser to finish.');return}
- remember=false;saved.clear();answers={};chosen.clear();fixedSites.clear();lastInline=null;shortlist()
+ clearRecent();remember=false;saved.clear();answers={};chosen.clear();fixedSites.clear();lastInline=null;shortlist()
 }
 addEventListener('storage',e=>{
  if(![savedKey,progressKey,'eva.followups.v1',null].includes(e.key))return
@@ -1049,6 +1099,7 @@ function dashboard(){
  const rows=all.filter(s=>saved.has(s.id)).sort(verifiedFirst)
  $('#hits').innerHTML=`
  ${savedTools(rows)}
+ ${recentPanel()}
  ${rows.length?`<h2 class="sr">Saved studies</h2><div class="savedRows">${renderCards(rows.slice(0,limit))}</div>${rows.length>limit?'<button class="pill more" onclick="limit+=9;draw()">Show more studies</button>':''}`:saved.size?'':`<div class="sheet startSaved">${icon('heart',30)}<p>Choose Save on a study to find it here on this browser.</p><button class="primary" onclick="browse()"><span>Find trials</span> →</button></div>`}
  ${[...saved].filter(id=>!findStudy(id)).map(id=>`<section class="sheet pastTrial"><strong>${esc(reviews[id]?.title||id)}</strong><p>${official(id,id)} · Outside current results. Check availability with the team.</p><button class="help" onclick="toggle('${id}')">Remove</button></section>`).join('')}
  ${watchPanel()}`
