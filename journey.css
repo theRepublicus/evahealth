@@ -143,7 +143,6 @@ body.home header nav .quizLink{font-size:16px;padding:12px 22px;background:#381c
 body.home header nav .quizLink:hover{background:#93264d}
 body.home header nav{gap:clamp(14px,2vw,32px)}
 
-body:has(.navigator) #evaFooter{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 @media(max-width:960px){#evaFooter .footLinks{grid-template-columns:repeat(3,1fr)}#evaFooter .footLinks>div:first-child{grid-column:1/-1}#evaFooter .footLinks p{max-width:none;margin-top:8px}}
 @media(max-width:760px){
  #evaFooter .footLinks{grid-template-columns:1fr 1fr;gap:28px 12px;padding:46px 0;font-size:16px}
@@ -467,7 +466,7 @@ body .results #resultTotal{font-size:16px;font-weight:700}
  body .resultBar .sortControl>span,body .resultBar #viewSwitch{font-size:0;gap:0}
  body .resultBar #viewSwitch{width:36px;display:flex;justify-content:center}
  body .resultBar #viewSwitch svg{width:21px;height:21px}
- body .resultBar .sortControl select{width:clamp(128px,40vw,184px);font-size:14px;padding-left:8px}
+ body .resultBar .sortControl select{width:clamp(128px,54vw,214px);font-size:16px;padding-left:8px}
  body .results .resultBar .viewTools{gap:4px}
  body .results .answerReview{padding:8px}
  body .results .answerReview .answerPills{display:flex;flex-wrap:wrap;gap:6px}
@@ -704,3 +703,12 @@ body .navigator #studySites #saveStudy[aria-pressed=true]{background:#ffedf1;bor
 .matchLine ul{margin:0;padding:0 0 12px 20px;list-style:disc}
 .matchLine li{margin:3px 0}
 .trial .cardExtras:empty{display:none}
+/* Touch: comfortable targets, even spacing and centred main buttons. */
+.sectionHeading>a.help{display:inline-flex;align-items:center;min-height:44px}
+body .enquiry .help{min-height:44px}
+body .enquiry #info .site a{gap:.3em}
+body dialog button.primary,body .results button.primary{justify-content:center;text-align:center}
+#questionLanguage{border:1px solid #d9c3cb;border-radius:12px;background:white;color:var(--ink)}
+@media(max-width:750px){
+ body dialog .close{width:44px;height:44px}
+}

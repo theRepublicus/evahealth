@@ -1202,6 +1202,12 @@ async function load(){
   }catch{statusText='Checking ClinicalTrials.gov…'}
  }
  draw()
+ // The quiz can open before the studies load. Fill in its counts once they arrive.
+ if(ready&&modal.open){
+  const count=$('#studyCount')
+  if(count)count.textContent=countText()
+  refreshOptions()
+ }
  const requested=place().id
  const linked=anzFeed?.held.find(a=>a.id===requested&&a.reason==='cross-registration')?.match||siteAlias(requested)||requested
  if(mode==='list'&&findStudy(linked)){category=choices.indexOf(findStudy(linked).type);openLinkedTrial(linked)}

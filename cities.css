@@ -21,3 +21,4 @@
 .facility button{display:block;text-align:left;color:var(--berry);background:none;border:none;font-size:15px;margin:0;padding:9px 0 4px}
 #cards article{content-visibility:auto;contain-intrinsic-size:auto 420px}
 @media print{#cards article{content-visibility:visible}}
+.facility button{min-height:44px}

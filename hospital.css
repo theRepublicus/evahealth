@@ -20,3 +20,4 @@
  main #studies .note{margin:8px 0 16px}
  main #list .copy{padding:18px}
 }
+.contact a{display:inline-flex;align-items:center;min-height:44px}
