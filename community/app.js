@@ -503,7 +503,27 @@ async function thread(id) {
   M.innerHTML = `<div class="crumb"><a href="/community/">All categories</a><span aria-hidden="true">/</span><a href="/community/s/${p.space}">${esc(s.name)}</a></div><article class="card"><h1>${esc(p.title)}</h1>${by(p)}${p.body ? `<div class="body">${esc(p.body)}</div>` : ''}${urgent(p)}${acts(p, true)}</article>${notes}${best(p)}<div class="hd" id="rh" tabindex="-1"><h2>${p.replies.length ? plural(p.replies.length, 'reply') : 'No replies yet'}</h2><div class="acts rt">${p.replies.some(isNew) ? '<button class="txt" data-jump>Jump to new</button>' : p.replies.length > 10 ? '<button class="txt" data-latest>Jump to latest</button>' : ''}${p.replies.length > 2 ? '<label class="ord">Sort <select id="ord"><option value="old">Oldest first</option><option value="top">Most helpful</option></select></label>' : ''}${me ? `<button data-follow aria-pressed="${p.following}">${ic('bell')}<span>${p.following ? 'Following' : 'Follow'}</span></button>` : ''}</div></div><div id="reps"></div>${p.gone ? '<p class="note jn">The author deleted this post, so it is closed to new replies. Other people\'s replies are still here.</p>' : `<form id="reply" class="card" data-f="replies"><div id="qt"></div><label><span id="rl">Add a reply</span><textarea name="body" required minlength="2" maxlength="4000" placeholder="Share what helped you, or just say you're here">${esc(d.body || '')}</textarea></label><p class="err" role="alert"></p><div class="hd"><small>Anyone can read this. <span class="left"></span></small><button class="go">${me?'Post reply':'Continue to sign in'}</button></div></form><button id="say" data-write>${ic('reply')}Add a reply</button>`}`;
   const ppl = [...new Map([p, ...p.replies].filter(x => !x.gone).map(x => [x.name, x])).values()]; $('#rail').innerHTML = `<section class="nophone"><h2>In this conversation</h2><div class="ppl">${ppl.slice(0, 12).map(x => `<a href="/community/?u=${encodeURIComponent(x.name)}">${av(x.name, '', x.look)}<span>${esc(x.name)}<small>${esc((x.host ? 'Automated host' : x.role) || 'Member')}</small></span></a>`).join('')}</div></section>` + helpful('More in ' + esc(s.name), p.related); replies(); if ($('#ord')) $('#ord').onchange = e => { order = e.target.value; replies(); }; if (d.quote) quote(d.quote); watch?.disconnect(); if ($('#reply')) { watch = new IntersectionObserver(([e]) => document.body.classList.toggle('replying', e.isIntersecting)); watch.observe($('#reply')); const top = $('main article.card>.acts'); if (top) { seen?.disconnect(); seen = new IntersectionObserver(([e]) => document.body.classList.toggle('opening', e.isIntersecting || e.boundingClientRect.top > 0)); seen.observe(top); } } if (p.seen) refresh();
   const study=linkedTrial(p)
-  if(study){
+  const actions=study&&p.body?[...p.body.matchAll(/^View ([A-Za-z0-9 -]{1,48}) \[(NCT\d{8}|ACTRN\d{14})\]$/gm)]:[]
+  if(actions.length>1){
+    const body=M.querySelector('article.card .body')
+    const content=document.createDocumentFragment()
+    let start=0
+    for(const match of actions){
+      const id=match[2],a=document.createElement('a')
+      a.className='btn go trialCta'
+      a.textContent='View '+match[1]+' →'
+      a.href='/trial.html?id='+id+'&from=community'
+      a.rel='noreferrer'
+      a.addEventListener('click',()=>{
+        try{sessionStorage.setItem('eva.study.entry',JSON.stringify([id,Date.now(),true,'']))}catch{}
+      })
+      content.append(p.body.slice(start,match.index),a)
+      start=match.index+match[0].length
+    }
+    content.append(p.body.slice(start))
+    body.replaceChildren(content)
+    if(!p.mine)forumMetric('d')
+  }else if(study){
     const heading=M.querySelector('h1')
     const site=announcementSites[p.id]
     const locationKey=site?.study===study?site.location:null

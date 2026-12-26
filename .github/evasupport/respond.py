@@ -37,6 +37,20 @@ def run():
         if not page.get('next') or len(ids)>=500: break
         if page['next']<=offset: break
         offset=page['next']
+    if set(queue)=={'announcement'}:
+        post=queue['announcement']
+        if post['space']!='trials' or len(post['body'])>4000 or re.search(r'https?://|utm_',post['body'],re.I):
+            sys.exit('Check announcement')
+        for identifier in ids:
+            old=api('thread/'+identifier)
+            if old['name']=='EvaSupport' and old['title']==post['title']:
+                sys.exit('Already posted')
+        result=api('posts',post)
+        public=api('thread/'+result['id'])
+        if public['name']!='EvaSupport' or any(public[k]!=v for k,v in post.items()):
+            sys.exit('Check publication manually')
+        print('Published',result['id'])
+        return
     for thread in sorted(ids):
         if not re.fullmatch('[0-9a-f-]{36}',thread): continue
         if not queue: break
