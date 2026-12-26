@@ -45,9 +45,8 @@ with sync_playwright() as p:
    page.evaluate("m=>localStorage.setItem('eva.resultLayout',m)",mode)
    page.reload()
    page.wait_for_function('ready&&!checking')
-   row='.'+('studyList' if mode=='list' else 'cards')+' article[data-study]'
-   href=verify(row+' a[data-alert-topic]')
-   assert href=='/community/inbox?topic='+page.locator(row).first.get_attribute('data-study')
+   expect(page.locator('article[data-study]').first).to_be_visible()
+   expect(page.locator('article a[data-alert-topic]')).to_have_count(0)
   page.goto(base+'/community/?t=b1ae2ce3-6826-4059-bfe1-89a126dacf59')
   panel=page.locator('.studyPanel')
   if not panel.evaluate('e=>e.open'):panel.locator('summary').first.click()

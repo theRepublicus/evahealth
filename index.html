@@ -1657,6 +1657,16 @@ body .navigator #studySites #saveStudy[aria-pressed=true]{background:#ffedf1;bor
 body .navigator #studySites :is(#contact,#teamContact),body .navigator #studySites #teamContact+#contact{background:transparent;color:var(--accent);border:1px solid #d9b3c1;box-shadow:none}
 body .navigator #studySites #teamContact+#contact{border-color:transparent;min-height:44px;font-size:15px}
 body .navigator #studySites :is(#contact,#teamContact):hover{background:#fff0f4}
+
+/* Open the match to see which answers it is based on. */
+.trial details.matchLine{padding:0 12px;font-size:15px}
+.matchLine summary{display:flex;align-items:center;justify-content:space-between;min-height:44px;cursor:pointer;list-style:none;font-weight:650;color:#12573c}
+.matchLine summary::-webkit-details-marker{display:none}
+.matchLine summary::after{content:'+';font-size:18px;font-weight:500}
+.matchLine[open] summary::after{content:'−'}
+.matchLine ul{margin:0;padding:0 0 12px 20px;list-style:disc}
+.matchLine li{margin:3px 0}
+.trial .cardExtras:empty{display:none}
 </style><style>
 header details.evaLang{position:relative;flex:none;padding:0;margin:0;background:none;color:#381c34;border:0;font:600 16px system-ui;letter-spacing:normal}
 body>header:has(.evaLang[open]){z-index:1050}
@@ -2223,7 +2233,7 @@ section.nextSteps{padding-block:clamp(22px,3vw,42px)}
  matchMedia('(max-width:960px)').addEventListener('change',()=>dismiss(null))
  mountEvaBrowse(document.querySelector('.resourceMenu')||document.querySelector('header nav.siteNav,header .verifyNav'))
 })()
-})();</script><script defer src="/explore.js"></script><script data-app="./finder-app.js?v=2223d2d3b935a2e0">// Paint the homepage before loading matching, postcode data and the trial snapshot.
+})();</script><script defer src="/explore.js"></script><script data-app="./finder-app.js?v=3f7e51a1c5b71663">// Paint the homepage before loading matching, postcode data and the trial snapshot.
 (()=>{
  const src=document.currentScript.dataset.app
  const home=/\/(index\.html)?$/.test(location.pathname)&&!location.hash

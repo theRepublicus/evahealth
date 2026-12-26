@@ -28,9 +28,7 @@ with sync_playwright() as p:
   page.wait_for_selector('#saveSearch:enabled')
   page.evaluate("answers={0:47,4:'2000'};questionsHidden=true;limit=12;draw()")
   expect(page.locator('.matchLine').first).to_contain_text('47 years')
-  page.locator('.involvement summary').first.click()
-  expect(page.locator('.involvement').first).to_contain_text('Duration')
-  page.locator('.involvement summary').first.click()
+  expect(page.locator('.cards .involvement')).to_have_count(0)
   assert page.evaluate("""[...document.querySelectorAll('.trial[data-study]')].every(el=>{
     const s=findStudy(el.dataset.study),first=visibleSite(s)
     return !first||siteKm(first)===Math.min(...cardSites(s).filter(namedLocation).map(l=>siteKm(l)))

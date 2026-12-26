@@ -34,13 +34,14 @@ with sync_playwright() as playwright:
         for width in [1280,375]:
             page.set_viewport_size({'width':width,'height':840})
             page.evaluate('()=>{answers={0:22,1:2,2:0};questionsHidden=true;limit=all.length;draw()}')
-            before=page.locator('.matchLine').all_inner_texts()
-            assert before
-            detail=page.locator('.matchLine details').first
+            detail=page.locator('.matchLine').first
+            expect(detail.locator('li').first).to_be_hidden()
             detail.locator('summary').click()
             expect(detail.locator('li').first).to_be_visible()
-            expect(detail).to_contain_text('Only the study team can say if you can join.')
-            detail.locator('summary').click()
+            expect(page.locator('.cards')).not_to_contain_text(re.compile('Why this study|Still to confirm|Checks matched|What’s involved|Email trial updates'))
+            page.evaluate("document.querySelectorAll('.matchLine').forEach(d=>d.open=true)")
+            before=page.locator('.matchLine').all_inner_texts()
+            assert before
             for code in [lang,'en']:
                 page.locator('.evaLang summary').click()
                 page.locator(f'.evaLang a[lang="{code}"]').click()
@@ -56,7 +57,6 @@ with sync_playwright() as playwright:
                     assert not re.search('Matches your answers|Locally advanced|HER2-positive| more|Age ·|Stage ·',translated),translated
                     if 'Locally advanced' in source: assert stage in translated
                     if 'HER2-positive' in source: assert receptor in translated
-                    if '+1 more' in source: assert '+1 '+ui['more'] in translated
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
             print(lang,width,len(before),'matches verified')
         assert not errors,errors

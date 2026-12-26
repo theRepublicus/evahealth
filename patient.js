@@ -447,16 +447,12 @@ function listingTitle(s){
  return `<div class="titleBlock"><h3 class="trialTitle"><button class="openTitle" aria-label="View study · ${esc(s.name)}" onclick="openTrial('${s.id}')"></button>${medicalText(s.name,true)}</h3></div>`
 }
 function matchLine(s){
- const {matches,failed,rows}=checkResults(s)
+ const {matches,failed}=checkResults(s)
  if(failed.length||!matches.length)return ''
  // Translate each field and value independently. Joining them in one text
  // node makes a dynamic match impossible to look up in the language pack.
- const labels=matches.slice().sort(([a],[b])=>Number(a===0)-Number(b===0)).slice(0,2)
-  .map(([i,label])=>`<span>${esc(i===1?'Stage':label)}</span> · <span>${esc(answerName(i))}</span>`)
- const extra=matches.length>2?` +${matches.length-2} <span>more</span>`:''
- const remaining=rows.filter(row=>!matches.includes(row)).map(([i,label])=>'<span>'+esc(i===1?'Stage':label)+'</span>').join(' · ')
- const explanation=matches.map(([i,label])=>`<li><span>${esc(i===1?'Stage':label)}</span> · <span>${esc(answerName(i))}</span></li>`).join('')
- return `<div class="matchLine"><strong>✓ Matches your answers</strong><div>${labels.join(' / ')}${extra}</div><details><summary style="cursor:pointer;padding:5px 0">Why this study?</summary><ul>${explanation}</ul>${remaining?`<p><strong>Still to confirm</strong> ${remaining}</p>`:''}<span>Checks matched</span> ${matches.length}/${rows.length} · <span>Only the study team can say if you can join.</span></details></div>`
+ const why=matches.slice().sort(([a],[b])=>Number(a===0)-Number(b===0)).map(([i,label])=>`<li><span>${esc(i===1?'Stage':label)}</span> · <span>${esc(answerName(i))}</span></li>`).join('')
+ return `<details class="matchLine"><summary>✓ Matches your answers</summary><ul>${why}</ul></details>`
 }
 function involvement(s,visits=null){
  const info=facts(s)
@@ -466,22 +462,12 @@ function involvement(s,visits=null){
  ${plan?`<p>${esc(plan)}</p>`:''}
  ${info.slice(2,4).map(([k,v])=>`<p><b>${k}</b> · ${esc(v)}</p>`).join('')}</details>`
 }
-let trialEmailPending=false
-function trialEmailLink(s){
- if(!/^(NCT\d{8}|ACTRN\d{14})$/.test(s.id))return ''
- if(!trialEmailPending){
-  trialEmailPending=true
-  queueMicrotask(()=>{trialEmailPending=false;offerEmailAlerts()})
- }
- const label=({'zh-Hans':'接收试验邮件更新','zh-Hant':'接收試驗電郵更新',es:'Recibir novedades por correo'})[document.documentElement.lang]||'Email trial updates'
- return '<a hidden rel="noreferrer" data-alert-topic="'+s.id+'" style="color:#762952;font-size:15px;line-height:1.5;padding:11px 0;text-decoration:underline;text-underline-offset:3px" aria-label="'+label+' · '+esc(s.name)+'">'+label+'</a>'
-}
 function studyRow(s,sites,first,index){
  return `<article class="trial scanRow" data-study="${s.id}">
  <div class="rowMain">${listingTitle(s)}
  ${locationStrip(s,sites,first,index)}
  ${matchLine(s)}<div class="rowMeta">${visitBadge(s)}<details class="rowSummary"><summary>Study summary</summary>
- ${cardBrief(s)}${involvement(s)}</details>${trialEmailLink(s)}</div></div>
+ ${cardBrief(s)}</details></div></div>
  <div class="rowActions"><button class="primary" onclick="openTrial('${s.id}')">View study →</button>${saveAction(s)}</div>
  </article>`
 }
@@ -525,8 +511,7 @@ function card(s,sites,first,index){
  ${studyHeading(s,listingTitle(s))}
  <div class="cardPlace">${locationStrip(s,sites,first,index)}${first&&originCode()?distanceBadge(first):''}</div>
  <div class="cardBody">${cardBrief(s)}${matchLine(s)}</div>
- <div class="cardExtras">${visitBadge(s)}
- ${involvement(s)}${trialEmailLink(s)}</div>
+ <div class="cardExtras">${visitBadge(s)}</div>
  ${actions}
  </div></article>`
 }
