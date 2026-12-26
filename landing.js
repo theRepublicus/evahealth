@@ -107,7 +107,7 @@ function homeLocations(box,row,sites,studyLink,id,position){
 // those within reach count, so a distant hospital never outranks a local one.
 function homeVerified(s){
  const reach=originCode()?Math.min(radius(),100):Infinity
- return s.sites.filter(l=>l.review.available&&verifiedSite(s,l)&&(!originCode()||siteKm(l)<=reach))
+ return s.sites.filter(l=>l.review.available&&!l.local?.unlisted&&verifiedSite(s,l)&&(!originCode()||siteKm(l)<=reach))
 }
 function homeOrder(rows){
  const near=s=>Math.min(...s.sites.filter(l=>l.review.available).map(l=>siteKm(l)))

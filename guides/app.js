@@ -43,6 +43,15 @@ async function refreshRegistry(){
 }
 
 const localSites={
+ "NCT06909032|Icon Cancer Centre|Hobart|7000": {
+  label:'Icon Cancer Centre Hobart',participation:'2026-12-26',source:'hospital',status:'open',at:Date.UTC(2026,11,26),
+  url:'https://iconcancercentre.com.au/research/find-a-trial/puma/',
+  phone:'03 6240 2600',placesNote:'Icon lists this study as open. Ask the team about current places.'
+ },
+ "NCT07106632|Icon Cancer Centre|Hobart|7000": {
+  label:'Icon Cancer Centre Hobart',participation:'2026-12-26',unlisted:true,
+  phone:'03 6240 2600',placesNote:'Hobart confirmed it is taking part. The registry does not list it yet, so ask the team if places are open.'
+ },
  "NCT07527819|Icon Cancer Centre|Hobart|7000": {
   label:'Icon Cancer Centre Hobart',participation:'2026-12-26',
   url:'https://iconcancercentre.com.au/research/find-a-trial/fertile/'
@@ -148,14 +157,14 @@ function applySiteSources(s){
  for(const l of s.sites){
   l.key=[s.id,l.name,l.city,l.zip].join('|')+(s.id.startsWith('ACTRN')?'|'+l.state:'')
   l.local=localSites[l.key]
-  l.review=s.id.startsWith('ACTRN')?{available:true,label:'ANZCTR location',note:'This location has not confirmed places.'}:resolveSite(l)
+  l.review=s.id.startsWith('ACTRN')?{available:true,label:'ANZCTR location',note:'This location has not confirmed places.'}:l.local?.unlisted?{available:true,label:'Participation confirmed',note:'Places unconfirmed'}:resolveSite(l)
  }
  // Keep every registry row addressable. The search excludes unavailable sites.
  s.sites.sort((a,b)=>Number(b.review.available)-Number(a.review.available)||Number(unnamedSite(a))-Number(unnamedSite(b)))
 }
 function siteSource(s,l){
  const r=l.review,check=!r.confirmed&&siteCheck(s,l)
- if(check&&l.local?.participation)return '<div><span>Verified with the site</span> · <time>'+checkDate(check)+'</time> · <a href="'+esc(l.local.url)+'" rel="noreferrer" target="_blank">Icon listing ↗</a></div>'
+ if(check&&l.local?.participation)return '<div><span>Verified with the site</span> · <time>'+checkDate(check)+'</time>'+(l.local.url?' · <a href="'+esc(l.local.url)+'" rel="noreferrer" target="_blank">Icon listing ↗</a>':'')+'</div>'
  return '<div style="font-weight:600;color:'+(r.confirmed&&r.available?'#11634c':r.available?'#46384a':'#885200')+'">'+esc(r.label)+'</div><div>'+(check?'<span>Verified with the site</span> · <time>'+checkDate(check)+'</time>':esc(r.note))+'</div>'+
  (l.local?'<a href="'+esc(l.local.url)+'" target="_blank" rel="noopener noreferrer">Site source ↗</a>':'')
 }
@@ -170,6 +179,8 @@ function siteLabel(l){
 const siteChecks={
  "NCT04889924|GenesisCare Norwest|Sydney|2153":'2026-12-26',
  "NCT07527819|Icon Cancer Centre|Hobart|7000":'2026-12-26',
+ "NCT06909032|Icon Cancer Centre|Hobart|7000":'2026-12-26',
+ "NCT07106632|Icon Cancer Centre|Hobart|7000":'2026-12-26',
  "NCT06784193|The Kinghorn Cancer Centre|Darlinghurst|2010":'2026-12-24',
  "NCT07173751|St Vincent's Hospital - The Kinghorn Cancer Centre|Darlinghurst|2010":'2026-12-24',
  "NCT04947189|Kinghorn Cancer Centre|Darlinghurst|2010":'2026-12-24',

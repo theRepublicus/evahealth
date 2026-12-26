@@ -4903,5 +4903,50 @@
   "绿色对勾表示该医院已向 Eva 确认此研究。",
   "綠色剔號表示該醫院已向 Eva 確認此研究。",
   "Una marca verde significa que el hospital ha confirmado el estudio con Eva."
+ ],
+ "PUMA · Five radiotherapy visits after breast surgery": [
+  "PUMA · 乳房手术后五次放疗",
+  "PUMA · 乳房手術後五次放射治療",
+  "PUMA · Cinco sesiones de radioterapia tras la cirugía de mama"
+ ],
+ "OPTIMA Young · Using a tumour test to guide chemotherapy decisions": [
+  "OPTIMA Young · 用肿瘤检测帮助决定是否化疗",
+  "OPTIMA Young · 用腫瘤檢測協助決定是否化療",
+  "OPTIMA Young · Una prueba del tumor para orientar la decisión sobre la quimioterapia"
+ ],
+ "Two radiation doses are compared after surgery for a small, early breast cancer.": [
+  "比较小型早期乳腺癌手术后的两种放疗剂量。",
+  "比較小型早期乳癌手術後的兩種放射治療劑量。",
+  "Se comparan dos dosis de radiación después de la cirugía de un cáncer de mama pequeño y temprano."
+ ],
+ "A tumour test helps decide whether to add chemotherapy to hormone therapy.": [
+  "用肿瘤检测帮助决定是否在激素治疗之外加用化疗。",
+  "用腫瘤檢測協助決定是否在荷爾蒙治療之外加用化療。",
+  "Una prueba del tumor ayuda a decidir si se añade quimioterapia a la terapia hormonal."
+ ],
+ "Icon lists this study as open. Ask the team about current places.": [
+  "Icon 网站显示该研究正在招募。请向研究团队确认目前是否有名额。",
+  "Icon 網站顯示該研究正在招募。請向研究團隊確認目前是否有名額。",
+  "Icon indica que este estudio está abierto. Pregunta al equipo si hay plazas."
+ ],
+ "Hobart confirmed it is taking part. The registry does not list it yet, so ask the team if places are open.": [
+  "Hobart 已确认参与。登记平台尚未列出该地点，请向团队确认是否有名额。",
+  "Hobart 已確認參與。登記平台尚未列出該地點，請向團隊確認是否有名額。",
+  "Hobart confirmó que participa. El registro aún no lo incluye, así que pregunta al equipo si hay plazas."
+ ],
+ "Ask reception for the research team.": [
+  "请前台转接研究团队。",
+  "請櫃台轉接研究團隊。",
+  "Pide en recepción que te comuniquen con el equipo de investigación."
+ ],
+ "DCIS (stage 0) or Early invasive": [
+  "DCIS（0 期）或早期浸润性",
+  "DCIS（0 期）或早期浸潤性",
+  "DCIS (estadio 0) o invasivo temprano"
+ ],
+ "35–45 years": [
+  "35–45 岁",
+  "35–45 歲",
+  "35–45 años"
  ]
 }

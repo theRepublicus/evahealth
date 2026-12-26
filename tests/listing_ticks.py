@@ -68,7 +68,7 @@ with sync_playwright() as p:
   page.evaluate("chooseSite(focused,findStudy(focused).sites.findIndex(l=>!/Kinghorn/.test(l.name)))")
   expect(page.locator('.siteIdentity .listing:not(.confirmed)')).to_be_visible()
   confirmed=page.evaluate("()=>all.flatMap(s=>s.sites.filter(l=>verifiedSite(s,l)).map(l=>s.id+' '+siteCheck(s,l))).sort()")
-  assert 'NCT04889924 2026-12-26' in confirmed and 'NCT07527819 2026-12-26' in confirmed and len(confirmed)==6,confirmed
+  assert 'NCT04889924 2026-12-26' in confirmed and 'NCT07527819 2026-12-26' in confirmed and len(confirmed)==8,confirmed
   # A shared link opens on the hospital that confirmed the study.
   page.goto(f'http://127.0.0.1:{server.server_port}/trial.html?id=NCT04889924')
   expect(page.locator('.siteIdentity')).to_contain_text('GenesisCare Norwest')

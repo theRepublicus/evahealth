@@ -82,11 +82,53 @@ function about(){popup(`<h2>Data &amp; privacy</h2>
  <p>New treatments covers trials of therapies or combinations. General research includes scans, support, dose changes and studies awaiting review. A green tick beside a hospital means the study was confirmed at that location. Hover over or tap it to see when it was confirmed. A grey tick means confirmation is pending. Ask the study team about current openings.</p>
  <p>Distances are straight-line estimates using <a href="https://www.geonames.org/" target="_blank" rel="noreferrer">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) and registry locations. Actual travel may be longer.</p>
  <a href="https://clinicaltrials.gov/about-site/terms-conditions" target="_blank" rel="noopener">Registry terms</a></details><p>${esc(statusText)}</p>`)}
+// Studies a hospital confirmed with Eva that the recruiting registry feed leaves
+// out. The registry record replaces an entry here once it lists an open site.
+const siteStudies=[
+ {id:'NCT06909032',title:'Accelerated Partial Breast Irradiation Using External Beam Volumetric Modulated Arc Therapy (VMAT): a Randomised Non-inferiority Trial of 30 Gy Versus 26 Gy in Five Fractions Investigating Patient-reported Outcomes',
+  updated:'2025-04-03',start:{date:'2025-12-12',type:'ACTUAL'},conditions:['Breast Cancer'],age:[50,null],sex:'FEMALE',sponsor:'Integrated Community Oncology Network',phase:'Phase 3',type:'General research',
+  // ANZCTR lists the same trial as recruiting at these five hospitals.
+  aliases:['ACTRN12625000309482'],
+  anchors:['Sentinel nodes negative','breast conserving surgery','BRCA1, BRCA2'],
+  sites:[{name:'Icon Cancer Centre',city:'Hobart',zip:'7000',state:'TAS'},
+   {name:'Icon Cancer Centre Wahroonga',city:'Wahroonga',zip:'2076',state:'NSW'},
+   {name:'Icon Cancer Centre Windsor Gardens',city:'Windsor Gardens',zip:'5087',state:'SA'},
+   {name:'Icon Cancer Centre Toowoomba',city:'Toowoomba',zip:'4350',state:'QLD'},
+   {name:'Icon Cancer Centre Mulgrave',city:'Mulgrave',zip:'3170',state:'VIC'}],
+  exclusion:'Triple-negative or lobular breast cancer, cancer in both breasts, earlier radiation to the same breast, or a known BRCA1, BRCA2 or TP53 mutation.',
+  review:{date:'2025-04-03',title:'PUMA · Five radiotherapy visits after breast surgery',rule:'DE-h',breastOnly:true,
+   desc:'Researchers compare two doses of radiation to the part of the breast where the tumour was removed.',
+   card:'Two radiation doses are compared after surgery for a small, early breast cancer.',
+   takeaways:{what:'Two radiation doses are compared after surgery for a small, early breast cancer.',
+    who:'Women aged 50 or over after breast-conserving surgery for a small (up to 2 cm), hormone receptor-positive, HER2-negative ductal cancer or DCIS',
+    detail:'Both groups have five radiation treatments to the part of the breast where the tumour was removed. Researchers compare how each dose affects quality of life.',
+    participation:'You would have a planning scan of about an hour, then five daily treatments of about 15 minutes each. You would also complete questionnaires.',
+    ask:'Is my pathology report suitable for the five-treatment study?'},
+   checks:[['clearNodes',0,'No evidence of cancer in the underarm lymph nodes','Inclusion','Sentinel nodes negative'],['bcs',0,'Breast-conserving surgery','Inclusion','breast conserving surgery'],['brca',1,'No known positive BRCA1 or BRCA2 result','Exclusion','BRCA1, BRCA2']]}},
+ {id:'NCT07106632',title:'Optimising Adjuvant Chemotherapy Prescription in Young Patients With Hormone-dependent Breast Cancer Using Genomic Tests',
+  updated:'2026-07-31',start:{date:'2026-06-26',type:'ACTUAL'},conditions:['Early Breast Cancer','Premenopausal Breast Cancer','HR+/HER2- Breast Cancer'],age:[35,45],sex:'FEMALE',sponsor:'UNICANCER',phase:'Phase 3',type:'General research',aliases:[],
+  sites:[{name:'Icon Cancer Centre',city:'Hobart',zip:'7000',state:'TAS'}],
+  exclusion:'Having gone through menopause.',
+  review:{date:'2026-07-31',title:'OPTIMA Young · Using a tumour test to guide chemotherapy decisions',rule:'EL-h',breastOnly:true,
+   desc:'Researchers test whether a tumour test can show who can safely have hormone therapy without chemotherapy.',
+   card:'A tumour test helps decide whether to add chemotherapy to hormone therapy.',
+   takeaways:{what:'A tumour test helps decide whether to add chemotherapy to hormone therapy.',
+    who:'Premenopausal women aged 35–45 with hormone receptor-positive, HER2-negative invasive breast cancer, within 12 weeks of surgery',
+    detail:'One group has standard chemotherapy and hormone therapy. In the other group, a test on tumour tissue guides whether chemotherapy is added to hormone therapy.',
+    participation:'You would be placed in one of two groups by chance. Researchers use tumour tissue from your surgery.',
+    ask:'Is Hobart accepting patients, and am I still within the time window after surgery?'}}}
+]
+// One trial can have two registry records. Old links and saves use the other ID.
+const siteAlias=id=>siteStudies.find(s=>s.aliases.includes(id))?.id
+const anzRecord=id=>siteStudies.find(s=>s.id===id)?.aliases[0]
+for(const id of [...saved]){const now=siteAlias(id);if(now){saved.delete(id);saved.add(now)}}
 // Locations confirmed directly with Eva. Each entry records when the
 // study was confirmed at that hospital. Availability is separate.
 const siteChecks={
  "NCT04889924|GenesisCare Norwest|Sydney|2153":'2026-12-26',
  "NCT07527819|Icon Cancer Centre|Hobart|7000":'2026-12-26',
+ "NCT06909032|Icon Cancer Centre|Hobart|7000":'2026-12-26',
+ "NCT07106632|Icon Cancer Centre|Hobart|7000":'2026-12-26',
  "NCT06784193|The Kinghorn Cancer Centre|Darlinghurst|2010":'2026-12-24',
  "NCT07173751|St Vincent's Hospital - The Kinghorn Cancer Centre|Darlinghurst|2010":'2026-12-24',
  "NCT04947189|Kinghorn Cancer Centre|Darlinghurst|2010":'2026-12-24',
@@ -110,7 +152,7 @@ function locationTick(s,l,place='card'){
  const label=check?'Verified with the site':closed?r.label:'Not yet verified with the site'
  const note=check?`<span class="tipRow"><span>Confirmed on</span><time>${checkDate(check)}</time></span>`
   :closed?`<span>${esc(r.note)}</span>`
-  :'<span>No one at this site has confirmed this study with Eva yet.</span>'+(isANZ(s.id)?'':`<a href="https://clinicaltrials.gov/study/${s.id}" target="_blank" rel="noreferrer">View registry listing</a>`)
+  :'<span>No one at this site has confirmed this study with Eva yet.</span>'+(isANZ(s.id)?'':`<a href="${url(anzRecord(s.id)||s.id)}" target="_blank" rel="noreferrer">View registry listing</a>`)
  const id=`tip-${place}-${s.id}-${s.sites.indexOf(l)}`
  return `<span class="listing ${check?'confirmed':''}"><button type="button" class="statusTick" aria-label="${esc(label)}" aria-describedby="${id}" aria-expanded="false" onclick="toggleTip(this)">${seal(!!check)}</button>
  <span popover="manual" class="tickTip siteTip" id="${id}"><strong>${seal(!!check)}<span>${esc(label)}</span></strong>${!l||unnamedSite(l)?'':`<span class="tipSite">${esc(siteLabel(l))}</span>`}${note}</span></span>`
@@ -221,16 +263,17 @@ function combinedStudies(rows){
   accepted.push(extra?{...s,sites:s.sites.map(l=>({...l}))}:s)
  }
  for(const s of rows)add(s,false)
+ for(const s of siteStudies)add({...s,sites:s.sites.map(l=>({...l}))},false)
  for(const link of anzFeed?.held||[])if(link.reason==='cross-registration'&&ids.has(link.match))ids.add(link.id)
  for(const s of anzFeed?.studies||[])add(s,true)
  return accepted
 }
 function prepare(rows){
  rows=combinedStudies(rows)
- const ranked=['NCT05417516','NCT07085767','NCT07527819']
+ const ranked=['NCT05417516','NCT07085767','NCT07527819','NCT06909032','NCT07106632']
  for(const s of rows){
  applySiteSources(s)
- const entry=reviews[s.id]
+ const entry=reviews[s.id]||s.review
  const review=entry&&s.updated&&(entry.date===s.updated||entry.previousDate===s.updated)?entry:null
  // The registry purpose covers all arms. Classify the breast cancer group separately.
  if(review?.breastCancerCategory!==choices[0])s.type=choices[1]
@@ -1017,6 +1060,17 @@ function contactLinks(id,site,person,message){
 async function contacts(id,message=''){
  const site=selected(findStudy(id)),info=$('#info')
  const fallback='No direct contact found. Ask your treating team about a referral and quote '+id+'.'
+ // The registry has no open contact for these, so give the hospital's own number.
+ const phone=site.local?.phone
+ if(phone){
+  info.innerHTML=`<div class="site"><b>${esc(siteLabel(site))}</b><p><a href="tel:${phone.replaceAll(' ','')}">${phone}</a></p><p>Ask reception for the research team.</p></div>`
+  return
+ }
+ const alias=anzRecord(id)
+ if(alias){
+  info.innerHTML=`<p>Open the ANZCTR record and look under Contacts.</p>${official(alias,'Open ANZCTR contacts ↗')}`
+  return
+ }
  info.textContent='Checking study contacts…'
  const block=(label,people)=>(people||[]).filter(x=>!x.role||x.role==='CONTACT').map(x=>{
   const links=contactLinks(id,site,x,message)
@@ -1080,7 +1134,8 @@ function showSnapshot(fallback){
   all=prepare(fallback.studies);stamp=fallback.asOf
  }
  ready=true
- if(!book&&/^fertile\b/i.test(term.trim())&&all.some(s=>s.id==="NCT07527819"))category=choices.indexOf(findStudy("NCT07527819").type)
+ const named=!book&&Object.entries({fertile:'NCT07527819',puma:'NCT06909032',optima:'NCT07106632'}).find(([name])=>new RegExp('^'+name+'\\b','i').test(term.trim()))
+ if(named&&findStudy(named[1]))category=choices.indexOf(findStudy(named[1]).type)
  statusText='Saved data from '+date(stamp)+' · Checking for updates…'
 }
 let checking=false
@@ -1126,7 +1181,7 @@ async function load(){
  }
  draw()
  const requested=place().id
- const linked=anzFeed?.held.find(a=>a.id===requested&&a.reason==='cross-registration')?.match||requested
+ const linked=anzFeed?.held.find(a=>a.id===requested&&a.reason==='cross-registration')?.match||siteAlias(requested)||requested
  if(mode==='list'&&findStudy(linked)){category=choices.indexOf(findStudy(linked).type);openLinkedTrial(linked)}
  // Give the cached results a paint before any registry traffic or parsing.
  if(ready&&!document.hidden)await new Promise(resolve=>{
@@ -1200,7 +1255,7 @@ else{
 }
 load().then(()=>{
  const requested=place().id
- const id=anzFeed?.held.find(a=>a.id===requested&&a.reason==='cross-registration')?.match||requested
+ const id=anzFeed?.held.find(a=>a.id===requested&&a.reason==='cross-registration')?.match||siteAlias(requested)||requested
  if(mode!=='list'||!id)return
  if(findStudy(id))openLinkedTrial(id)
  else unavailableStudy(id)

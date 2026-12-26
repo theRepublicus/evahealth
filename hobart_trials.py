@@ -4,14 +4,14 @@ import json,re
 site='/hospitals/icon-cancer-centre-hobart/'
 records=[
  ('NCT06909032','PUMA','Five radiotherapy visits after breast surgery',
-  'Icon lists recruitment as open','The Hobart team confirmed participation on 26 December 2026. The older registry record still says recruitment has yet to start. Ask the team about places before travelling.',
+  'Icon lists recruitment as open','The Hobart team confirmed participation on 26 December 2026. The Australian registry lists Hobart as a recruiting hospital for this study. Ask the team about places before travelling.',
   'The study compares two doses of radiation to the part of the breast where the tumour was removed. Both groups have five treatments. Researchers ask how treatment affects quality of life.',
   'People aged 50 or over after surgery for a small, hormone receptor-positive, HER2-negative ductal breast cancer or DCIS. Tumour grade, lymph nodes and surgical margins also matter.',
   'Is my pathology report suitable for the five-treatment study?', 'radiation radiotherapy partial breast irradiation DCIS VMAT'),
  ('NCT07106632','OPTIMA Young','Using a tumour test to guide chemotherapy decisions',
   'Hobart recruitment unconfirmed','The Hobart team confirmed participation. The study is recruiting internationally, but the registry does not list an Australian site. Ask whether Hobart is accepting new patients.',
   'Researchers compare standard care with using a test on tumour tissue to help decide whether to add chemotherapy to hormone therapy. Participants also complete quality-of-life questionnaires.',
-  'Premenopausal women aged 35 or older with hormone receptor-positive, HER2-negative invasive breast cancer. The study has a 12-week window after surgery. Other criteria apply.',
+  'Premenopausal women aged 35–45 with hormone receptor-positive, HER2-negative invasive breast cancer. The study has a 12-week window after surgery. Other criteria apply.',
   'Is Hobart accepting patients, and am I still within the time window after surgery?', 'hormone therapy genomic test chemotherapy Prosigna')]
 def publish(root,pages,known):
     import shutil
@@ -55,11 +55,6 @@ def publish(root,pages,known):
         anchor='</h1>' if route.startswith('studies') else '</main>'
         assert anchor in html
         file.write_text(html.replace(anchor,anchor+section if anchor=='</h1>' else section+anchor,1))
-    from pathlib import Path
-    script=Path("hobart-search.js").read_text()
-    for name in ['index','finder','trials','trial']:
-        file=root/(name+'.html')
-        file.write_text(file.read_text().replace('</head>','<script>'+script.replace('/*records*/[]',json.dumps(rows,ensure_ascii=False))+'</script></head>',1))
     for route in ['studies','studies/tas',site.strip('/'),'cities/hobart',*[r['path'].strip('/') for r in rows],'index.html','finder.html','trial.html','trials.html']:
         file=root/route if route.endswith('.html') else root/route/'index.html'
         file.write_text(file.read_text().replace('</body>','<script defer src="/facilities/live.js"></script></body>',1))

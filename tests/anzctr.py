@@ -27,7 +27,7 @@ with sync_playwright() as p:
   page.wait_for_function('typeof ready!=="undefined"&&ready&&!checking')
   print(w,page.evaluate('all.length'),errors,flush=True)
   assert page.evaluate('new Set(all.map(x=>x.id)).size===all.length')
-  assert set(page.evaluate('all.filter(s=>isANZ(s.id)).map(s=>s.id)'))==ids
+  assert set(page.evaluate('all.filter(s=>isANZ(s.id)).map(s=>s.id)'))==ids-{'ACTRN12625000309482'}  # Merged into PUMA
   page.fill('#query','ACTRN12623000657628')
   page.locator('.trial .primary').first.click()
   expect(page.locator('.patientOverview')).to_contain_text('olaparib')
@@ -49,7 +49,7 @@ with sync_playwright() as p:
   page.locator('#anzCards a').first.click()
   expect(page.locator('.patientOverview')).to_contain_text('OLIO')
   page.evaluate('''()=>{const rows=all.filter(s=>isANZ(s.id));const x={...rows[0]}
-  if(combinedStudies([x]).length!==rows.length)throw Error('duplicate')
+  if(combinedStudies([x]).length!==rows.length+siteStudies.length)throw Error('duplicate')
   const test=all.map(s=>s.id)
   for(const id of test){
    openTrial(id)

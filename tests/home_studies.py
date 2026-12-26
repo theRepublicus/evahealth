@@ -21,7 +21,7 @@ with sync_playwright() as p:
   expect(ticks()).to_have_count(3)
   expect(t.locator('#scope')).to_have_text('A green tick means the hospital has confirmed the study with Eva.')
   t.evaluate('homeType=1;refreshHome()')
-  assert set(ids())=={'NCT04889924','NCT07527819','NCT06926920'},ids()
+  assert set(ids())=={'NCT07527819','NCT06909032','NCT04889924'},ids()
   expect(ticks()).to_have_count(3)
   # Sydney keeps verified studies first. Perth has none nearby, so distance decides.
   t.evaluate("homeType=0;answers[4]='2000';delete answers[5];refreshHome()")

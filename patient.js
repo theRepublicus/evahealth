@@ -112,6 +112,15 @@ function selected(s){
 }
 // Match the complete registry identity. Preserve the sponsor's facility name for contact lookups.
 const localSites={
+ "NCT06909032|Icon Cancer Centre|Hobart|7000": {
+  label:'Icon Cancer Centre Hobart',participation:'2026-12-26',source:'hospital',status:'open',at:Date.UTC(2026,11,26),
+  url:'https://iconcancercentre.com.au/research/find-a-trial/puma/',
+  phone:'03 6240 2600',placesNote:'Icon lists this study as open. Ask the team about current places.'
+ },
+ "NCT07106632|Icon Cancer Centre|Hobart|7000": {
+  label:'Icon Cancer Centre Hobart',participation:'2026-12-26',unlisted:true,
+  phone:'03 6240 2600',placesNote:'Hobart confirmed it is taking part. The registry does not list it yet, so ask the team if places are open.'
+ },
  "NCT07527819|Icon Cancer Centre|Hobart|7000": {
   label:'Icon Cancer Centre Hobart',participation:'2026-12-26',
   url:'https://iconcancercentre.com.au/research/find-a-trial/fertile/'
@@ -217,14 +226,14 @@ function applySiteSources(s){
  for(const l of s.sites){
   l.key=[s.id,l.name,l.city,l.zip].join('|')+(s.id.startsWith('ACTRN')?'|'+l.state:'')
   l.local=localSites[l.key]
-  l.review=s.id.startsWith('ACTRN')?{available:true,label:'ANZCTR location',note:'This location has not confirmed places.'}:resolveSite(l)
+  l.review=s.id.startsWith('ACTRN')?{available:true,label:'ANZCTR location',note:'This location has not confirmed places.'}:l.local?.unlisted?{available:true,label:'Participation confirmed',note:'Places unconfirmed'}:resolveSite(l)
  }
  // Keep every registry row addressable. The search excludes unavailable sites.
  s.sites.sort((a,b)=>Number(b.review.available)-Number(a.review.available)||Number(unnamedSite(a))-Number(unnamedSite(b)))
 }
 function siteSource(s,l){
  const r=l.review,check=!r.confirmed&&siteCheck(s,l)
- if(check&&l.local?.participation)return '<div><span>Verified with the site</span> · <time>'+checkDate(check)+'</time> · <a href="'+esc(l.local.url)+'" rel="noreferrer" target="_blank">Icon listing ↗</a></div>'
+ if(check&&l.local?.participation)return '<div><span>Verified with the site</span> · <time>'+checkDate(check)+'</time>'+(l.local.url?' · <a href="'+esc(l.local.url)+'" rel="noreferrer" target="_blank">Icon listing ↗</a>':'')+'</div>'
  return '<div style="font-weight:600;color:'+(r.confirmed&&r.available?'#11634c':r.available?'#46384a':'#885200')+'">'+esc(r.label)+'</div><div>'+(check?'<span>Verified with the site</span> · <time>'+checkDate(check)+'</time>':esc(r.note))+'</div>'+
  (l.local?'<a href="'+esc(l.local.url)+'" target="_blank" rel="noopener noreferrer">Site source ↗</a>':'')
 }
@@ -523,7 +532,7 @@ function sitePanel(s){
  ${nearby.length>1?`<div class="siteArrows"><button aria-label="Previous site" onclick="moveStudySite(-1)">‹</button><span>${index+1} / ${nearby.length}</span><button aria-label="Next site" onclick="moveStudySite(1)">›</button></div>`:''}</div>
  ${history.state?.forumRegion && !nearby.some(x=>x.state===history.state.forumRegion)?'<p role="status">No matching site is currently listed in your selected state. Showing another location.</p>':''}
  <div aria-live="polite" aria-atomic="true"><div class="siteIdentity">${hospitalImage(l)}<div><b>${esc(siteLabel(l))}</b> ${locationTick(s,l,'site')}<div>${unnamedSite(l)?'':esc([l.city,l.state].filter(Boolean).join(', '))} ${namedLocation(l)?distanceBadge(l):''}</div>${siteSource(s,l)}</div></div></div>
- <div class="openingNote">${verifiedSite(s,l)?'Ask the team if this site has places available.':isANZ(s.id)?'Ask the team which locations have places.':l.review.available?'Ask the team about places or get an update from Eva.':'Ask Eva for a status update before making travel plans.'}</div>
+ <div class="openingNote">${l.local?.placesNote?esc(l.local.placesNote):verifiedSite(s,l)?'Ask the team if this site has places available.':isANZ(s.id)?'Ask the team which locations have places.':l.review.available?'Ask the team about places or get an update from Eva.':'Ask Eva for a status update before making travel plans.'}</div>
  <div class="applyDock"><button class="primary" id="saveStudy" aria-pressed="${saved.has(s.id)}" onclick="toggle('${s.id}')">${saveStudyLabel(s.id)}</button>
  ${!verifiedSite(s,l)&&!isANZ(s.id)&&l.review.available?`<button id="teamContact" onclick="enquiry('${s.id}',true)">Contact study team →</button>`:''}
  <button id="contact" onclick="enquiry('${s.id}')">${verifiedSite(s,l)?'Contact study team':'Request status'} →</button>
