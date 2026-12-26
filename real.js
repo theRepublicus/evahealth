@@ -141,11 +141,17 @@ const siteChecks={
  "NCT06926920|St. Vincent's Hospital - Kinghorn Cancer Center|Darlinghurst|2010":'2026-12-24'
 }
 const checkDate=at=>new Date(at).toLocaleDateString('en-AU',{day:'numeric',month:'short',year:'numeric',timeZone:'Australia/Sydney'})
+// Only explicit recruitment replies. A participating centre may have no current places.
+const recruitmentChecks=new Map([
+ ["NCT04889924|GenesisCare Norwest|Sydney|2153","2026-12-26"],
+ ["NCT06909032|Icon Cancer Centre Windsor Gardens|Windsor Gardens|5087","2026-12-26"]
+])
 function siteCheck(s,l){
  const r=l?.review
  if(!r||!r.available)return null
- if(r.confirmed)return r.at
- return siteChecks[[s.id,l.name,l.city,l.zip].join('|')]||null
+ const date=r.confirmed?r.at:siteChecks[l.key]
+ const age=Date.now()-new Date(date).getTime()
+ return date&&age>=0&&age<30*86400000?date:null
 }
 let limOnly=!!opened.verified
 function seal(verified){
@@ -156,7 +162,7 @@ function locationTick(s,l,place='card'){
  const check=siteCheck(s,l),r=l?.review
  const closed=r&&!r.available
  const label=check?'Verified with the site':closed?r.label:'Not yet verified with the site'
- const note=check?`<span class="tipRow"><span>Confirmed on</span><time>${checkDate(check)}</time></span>`
+ const note=check?`<span>${r.confirmed?"Accepting enquiries":recruitmentChecks.get(l.key)===check?"Recruitment confirmed":"Participation confirmed · Ask about places"}</span><span class="tipRow"><span>Confirmed on</span><time>${checkDate(check)}</time></span>`
   :closed?`<span>${esc(r.note)}</span>`
   :'<span>No one at this site has confirmed this study with Eva yet.</span>'+(isANZ(s.id)?'':`<a href="${url(anzRecord(s.id)||s.id)}" target="_blank" rel="noreferrer">View registry listing</a>`)
  const id=`tip-${place}-${s.id}-${s.sites.indexOf(l)}`

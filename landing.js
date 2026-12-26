@@ -114,7 +114,26 @@ function homeOrder(rows){
  return rows.map(s=>({s,ok:homeVerified(s).length>0,km:originCode()?near(s):0}))
   .sort((a,b)=>Number(b.ok)-Number(a.ok)||(a.km===b.km?0:a.km-b.km)).map(x=>x.s)
 }
+function refreshTrust(){
+ const centres=new Set(),pairs=new Set(),open=new Set()
+ let latest=0
+ for(const study of all)for(const site of study.sites){
+  const date=siteCheck(study,site)
+  if(!date||unnamedSite(site))continue
+  const centre=/kinghorn/i.test(site.name)&&site.zip==='2010'?'Kinghorn 2010':[site.name,site.city,site.zip,site.state].join('|')
+  const pair=study.id+'|'+centre
+  centres.add(centre);pairs.add(pair)
+  if(recruitmentChecks.get(site.key)===date)open.add(pair)
+  latest=Math.max(latest,new Date(date).getTime())
+ }
+ homeEl('trustNumbers').hidden=!pairs.size
+ homeEl('trustSites').textContent=centres.size
+ homeEl('trustPairs').textContent=pairs.size
+ homeEl('trustOpen').textContent=open.size
+ homeEl('trustDate').textContent=latest?'Last 30 days · Latest check '+checkDate(latest)+'. Ask the team about places.':'Each check applies to one study at one centre.'
+}
 function refreshHome(){
+ if(mode==='home'&&ready)refreshTrust()
  if(mode==='home'&&ready){
   setupTour()
   if(homeRoot.institutionData!==all){homeRoot.institutionData=all;setupInstitutions()}

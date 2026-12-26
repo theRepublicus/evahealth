@@ -197,11 +197,17 @@ const siteChecks={
  "NCT06926920|St. Vincent's Hospital - Kinghorn Cancer Center|Darlinghurst|2010":'2026-12-24'
 }
 const checkDate=at=>new Date(at).toLocaleDateString('en-AU',{day:'numeric',month:'short',year:'numeric',timeZone:'Australia/Sydney'})
+// Only explicit recruitment replies. A participating centre may have no current places.
+const recruitmentChecks=new Map([
+ ["NCT04889924|GenesisCare Norwest|Sydney|2153","2026-12-26"],
+ ["NCT06909032|Icon Cancer Centre Windsor Gardens|Windsor Gardens|5087","2026-12-26"]
+])
 function siteCheck(s,l){
  const r=l?.review
  if(!r||!r.available)return null
- if(r.confirmed)return r.at
- return siteChecks[[s.id,l.name,l.city,l.zip].join('|')]||null
+ const date=r.confirmed?r.at:siteChecks[l.key]
+ const age=Date.now()-new Date(date).getTime()
+ return date&&age>=0&&age<30*86400000?date:null
 }
 
 function verifiedSite(s,l){
