@@ -56,7 +56,7 @@ with sync_playwright() as p:
    const panel=document.querySelector('.patientOverview')
    if(!panel||panel.querySelectorAll('li').length<2||panel.textContent.includes('undefined'))throw Error(id)
    if(document.documentElement.scrollWidth>innerWidth)throw Error('overflow '+id)
-   if(findStudy(id).sites.length>1)moveStudySite(1)
+   if(findStudy(id).sites.length>1)chooseSite(id,1)
   }}''')
   page.evaluate('''()=>{const s=anzFeed.studies[0]
    const nct={id:'NCT00000000',title:'Distinct title',aliases:[s.id]}

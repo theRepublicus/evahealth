@@ -29,7 +29,7 @@ with sync_playwright() as p:
               if(!$('#contact').textContent.startsWith('Contact study team'))throw Error('Verified')
               verified++
             }else{
-              if(!$('#contact').textContent.startsWith('Request status'))throw Error('Registry')
+              if(!$('#contact').textContent.startsWith('Ask Eva to check for me'))throw Error('Registry')
               unverified++
             }
           }

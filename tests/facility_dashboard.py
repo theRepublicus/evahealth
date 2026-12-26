@@ -62,9 +62,9 @@ with sync_playwright() as p:
   t.goto(base+'/trial.html?id=NCT07527819')
   expect(t.locator('#studySites')).to_contain_text('Hobart')
   t.evaluate("()=>{const s=findStudy('NCT07527819');chooseSite(s.id,s.sites.findIndex(l=>l.city==='Hobart'))}")
-  expect(t.locator('.siteIdentity .listing.confirmed')).to_have_count(1)
-  t.click('[aria-label="Next site"]')
-  expect(t.locator('.siteIdentity .listing.confirmed')).to_have_count(0)
+  expect(t.locator('.siteStatus.verified')).to_have_count(1)
+  t.click('.changeSite');t.locator('.siteSelect[aria-pressed=false]').first.click()
+  expect(t.locator('.siteStatus.verified')).to_have_count(0)
   assert not errors,errors
   print(width,'passed',flush=True)
   t.close()

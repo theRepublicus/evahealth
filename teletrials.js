@@ -30,10 +30,16 @@ function savedVisits(s){
  if(!accessFor(s))return ''
  return '<details class="listBrief closer"><summary>'+visitLabel(accessFor(s))+'</summary>'+visitSummary(s)+'<p>'+localQuestion(s)+'</p></details>'
 }
+function siteMap(s){
+ return `<details ontoggle="if(this.open&&!this.querySelector('select'))drawVisitMap(this,'${s.id}')"><summary>View site map</summary></details>`
+}
+// The map sits in the site list when there are several sites to choose from.
 function visitPanel(s){
+ const single=ordered(s).length<2
+ if(!accessFor(s)&&!single)return '<a class="help travelLink" href="/tools/travel-costs/">Estimate travel costs →</a>'
  return `<section class="sheet visitPanel"><h2>${accessFor(s)?"Travel and local visits":"Study locations"}</h2>
  ${visitSummary(s)}
- <details ontoggle="if(this.open&&!this.querySelector('select'))drawVisitMap(this,'${s.id}')"><summary>View site map</summary></details>
+ ${single?siteMap(s):''}
  ${accessFor(s)?'<details><summary>What to ask my doctor</summary><p>'+localQuestion(s)+'</p></details>':''}
  <a href="/tools/travel-costs/">Estimate travel costs →</a></section>`
 }

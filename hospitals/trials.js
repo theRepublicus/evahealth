@@ -153,11 +153,15 @@ function applySiteSources(s){
  // Keep every registry row addressable. The search excludes unavailable sites.
  s.sites.sort((a,b)=>Number(b.review.available)-Number(a.review.available)||Number(unnamedSite(a))-Number(unnamedSite(b)))
 }
-function siteSource(s,l){
- const r=l.review,check=!r.confirmed&&siteCheck(s,l)
- if(check&&l.local?.participation)return '<div><span>Verified with the site</span> · <time>'+checkDate(check)+'</time> · <a href="'+esc(l.local.url)+'" rel="noreferrer" target="_blank">Icon listing ↗</a></div>'
- return '<div style="font-weight:600;color:'+(r.confirmed&&r.available?'#11634c':r.available?'#46384a':'#885200')+'">'+esc(r.label)+'</div><div>'+(check?'<span>Verified with the site</span> · <time>'+checkDate(check)+'</time>':esc(r.note))+'</div>'+
- (l.local?'<a href="'+esc(l.local.url)+'" target="_blank" rel="noopener noreferrer">Site source ↗</a>':'')
+// One status box per site. It always says whether the site has verified the study.
+function siteStatus(s,l){
+ const r=l.review,check=siteCheck(s,l),listing=check&&!r.confirmed&&l.local?.participation
+ const extra=unnamedSite(l)?'Hospital name unconfirmed':/^Source checked/.test(r.note)?r.note:''
+ const line=check?`${seal(true)}<span><span>Verified with the site</span> · <time>${checkDate(check)}</time></span>`
+  :r.available?`<span><span>Not yet verified with the site</span>${extra?' · <span>'+esc(extra)+'</span>':''}</span>`
+  :`<span>${esc(r.note)}</span>`
+ return `<div class="siteStatus${check?' verified':r.available?'':' unavailable'}">${listing?'':`<strong>${esc(r.label)}</strong>`}<div class="siteCheck">${line}</div>
+ ${l.local?`<a href="${esc(l.local.url)}" target="_blank" rel="noopener noreferrer">${listing?'Icon listing':'Site source'} ↗</a>`:''}</div>`
 }
 function unnamedSite(l){
  return !l.local&&(!l.name.trim()||/^(?:research facility|research site|study site|clinical trial site|.+ (?:investigative|recruiting|trial) site)$/i.test(l.name.trim()))

@@ -4898,5 +4898,30 @@
   "保存研究",
   "儲存研究",
   "Guardar estudio"
+ ],
+ "Change site": [
+  "更换地点",
+  "更換地點",
+  "Cambiar centro"
+ ],
+ "Ask Eva to check for me": [
+  "请 Eva 帮我核实",
+  "請 Eva 幫我核實",
+  "Pedir a Eva que lo consulte"
+ ],
+ "Contact study team": [
+  "联系研究团队",
+  "聯絡研究團隊",
+  "Contactar al equipo del estudio"
+ ],
+ "Hospital name unconfirmed": [
+  "医院名称未确认",
+  "醫院名稱未確認",
+  "Nombre del hospital sin confirmar"
+ ],
+ "Selected": [
+  "已选",
+  "已選",
+  "Seleccionado"
  ]
 }
