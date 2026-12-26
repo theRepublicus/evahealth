@@ -22,7 +22,7 @@ def explorer(root):
     roles=collections.Counter(role for item in load('care-data') for role in item['roles'])
     catalogue=load('anzctr-catalogue')
     data=dict(links=sum(links(),[]),areas=areas,allTrials=len(set.union(*counts.values())),date=studies['asOf'],stats=stats,
-        roles=dict(roles.most_common(4)),sections=[r['heading'] for r in load('frontier-data')['sections']],
+        roles=dict(roles.most_common(4)),answers=[r['summary'] for r in load('frontier-data')['sections']],sections=[r['heading'] for r in load('frontier-data')['sections']],
         topics=dict(collections.Counter(s['category'] for s in studies['studies'])),
         catalogue=len(catalogue['studies']),support=len(load('resource-data')['resources']))
     (root/'explore.js').write_text(Path('explore.src.js').read_text().replace('EVA_DATA',json.dumps(data,ensure_ascii=False)))

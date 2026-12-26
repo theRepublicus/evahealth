@@ -336,15 +336,34 @@ section.nextSteps{padding-block:clamp(22px,3vw,42px)}
 <a href="/sources/">What the verification tick means →</a></div>
 <div id="trustNumbers" hidden><span><b id="trustOpen"></b>Listings confirmed as recruiting</span><span><b id="trustPairs"></b>Trial listings checked</span><span><b id="trustSites"></b>Centres covered</span></div>
 </section>
+<style>
+.nextSteps .helpGrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,64px);margin-top:24px}
+.nextSteps .helpGrid>*{min-width:0}
+.nextSteps .helpGrid .stepLinks{display:block;margin:0}
+.nextSteps .helpGrid .stepLinks a{display:grid;background:none;color:#381c34;border:0;border-bottom:1px solid #eadde2;border-radius:0;padding:15px 4px;min-height:0}
+.nextSteps .stepLinks a:after{grid-row:1/3}
+.nextSteps .stepLinks small{grid-column:1;font:400 1rem/1.45 system-ui;color:#634c5b}
+.nextSteps .stepLinks b{font:650 1.1rem/1.3 system-ui}
+.nextSteps .helpGrid .stepLinks a:hover{background:#fff1eb}
+.nextSteps .helpGrid .moreHelp{display:inline-flex;align-items:center;min-height:46px;color:#931947;font:600 1rem/1.4 system-ui;text-decoration:underline}
+.nextSteps eva-path{display:block}
+.nextSteps .quickBudget{background:#edf7f1;border-radius:16px;padding:0 16px;margin-top:12px}
+.nextSteps .quickBudget summary{font:600 1rem/1.5 system-ui;padding:14px 0;cursor:pointer;color:#184d40}
+.nextSteps .quickBudget summary:focus-visible{outline:2px solid #941949}
+@media(max-width:800px){.nextSteps .helpGrid{grid-template-columns:1fr;gap:8px}}
+</style>
 <section class="wrap nextSteps" aria-labelledby="nextTitle">
 <h2 id="nextTitle">What would help today?</h2>
-<div class="stepLinks">
-<a href="/tools/breast-screening/">Find free breast screening</a>
-<a href="/tools/pathology-report/">Understand my pathology report</a>
-<a href="/tools/appointment-questions/">Prepare questions for my doctor</a>
-<a href="/resources/">Find support for me or my family</a>
-</div>
-<a href="/explore/#tools">All tools →</a> <a href="/explore/#research">Explore research →</a>
+<div class="helpGrid"><div><div class="stepLinks">
+<a href="/tools/breast-screening/"><b>Find free breast screening</b><small>Search by postcode for clinics and mobile vans.</small></a>
+<a href="/tools/pathology-report/"><b>Understand my pathology report</b><small>Explore a sample report, one term at a time.</small></a>
+<a href="/tools/appointment-questions/"><b>Prepare for my appointment</b><small>Choose questions and print a list for your doctor.</small></a>
+<a href="/resources/"><b>Find support for my family or me</b><small>Look up nurses, peer support and financial help.</small></a>
+</div><details class="quickBudget"><summary>Estimate travel costs here</summary>
+<eva-explorer single="4" budget></eva-explorer>
+<a class="moreHelp" href="/tools/travel-costs/#travel">Continue with parking and accommodation →</a>
+</details><a class="moreHelp" href="/explore/#tools">Explore all tools →</a></div>
+<eva-path><a class="moreHelp" href="/explore/#research">Explore breast cancer research →</a></eva-path></div>
 </section>
 <section id="peers" aria-labelledby="peerTitle">
 <div class="wrap peerGrid">

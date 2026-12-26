@@ -1,5 +1,5 @@
 ;(()=>{
-const data={"links": [["/tools/breast-screening/", "Find free breast screening"], ["/tools/pathology-report/", "Understand a pathology report"], ["/tools/care-finder/", "Find a breast cancer care team"], ["/tools/appointment-questions/", "Prepare questions for your doctor"], ["/tools/travel-costs/", "Estimate trial travel costs"], ["/resources/", "Find breast cancer support"], ["/tools/breast-cancer-statistics/", "Compare breast cancer rates by age"], ["/tools/trial-access/", "Explore trial access by state"], ["/research/state-of-breast-cancer/", "See where treatment is heading"], ["/treatments/", "Explore new treatment trials"], ["/research/", "Browse other breast cancer studies"], ["/anzctr/", "Search Australian trial registrations"]], "areas": {"NSW": 59, "VIC": 54, "WA": 35, "QLD": 31, "SA": 27, "TAS": 4, "ACT": 1, "NT": 1}, "allTrials": 88, "date": "2026-12-25", "stats": {"source": "https://www.aihw.gov.au/getContentAsset/38506d8d-6008-4146-aade-1614c7f47ba5/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/CDiA-2026-Book-1a-Cancer-incidence-age-standardised-rates-5-year-age-groups.xlsx", "observed": 2022, "projected": 2026, "Actual": {"total": 19674, "ages": {"00-04": [0, 0], "05-09": [0, 0], "10-14": [0, 0], "15-19": [0, 0], "20-24": [12, 1.5], "25-29": [72, 8], "30-34": [268, 27.7], "35-39": [634, 66.4], "40-44": [1045, 121.1], "45-49": [1791, 218.6], "50-54": [2250, 267.9], "55-59": [2163, 277.2], "60-64": [2498, 325.7], "65-69": [2524, 373.6], "70-74": [2446, 412], "75-79": [1631, 359.1], "80-84": [1203, 394.2], "85-89": [698, 361.9], "90+": [439, 317]}}, "Projections": {"total": 20656, "ages": {"00-04": [0, 0], "05-09": [0, 0], "10-14": [0, 0], "15-19": [0, 0], "20-24": [15, 1.7], "25-29": [92, 9.2], "30-34": [304, 29], "35-39": [659, 63.7], "40-44": [1156, 117.5], "45-49": [1812, 210.7], "50-54": [2180, 259.6], "55-59": [2106, 257.5], "60-64": [2366, 302.4], "65-69": [2599, 351.9], "70-74": [2626, 411.7], "75-79": [1978, 359.2], "80-84": [1503, 411.7], "85-89": [815, 364.7], "90+": [445, 302.5]}}, "updated": "2026-12-25"}, "roles": {"Breast surgeon": 271, "Medical oncologist": 129, "Radiation oncologist": 84, "General surgeon": 82}, "sections": ["What matters for my diagnosis?", "Hormone-sensitive cancer and gene changes", "HER2-positive cancer after previous treatment", "Why a low HER2 result can matter", "Triple-negative cancer after surgery", "Could a smaller area need radiation?", "Can I get this treatment in Australia?"], "topics": {"New treatments": 58, "General research": 16}, "catalogue": 441, "support": 58}
+const data={"links": [["/tools/breast-screening/", "Find free breast screening"], ["/tools/pathology-report/", "Understand a pathology report"], ["/tools/care-finder/", "Find a breast cancer care team"], ["/tools/appointment-questions/", "Prepare questions for your doctor"], ["/tools/travel-costs/", "Estimate trial travel costs"], ["/resources/", "Find breast cancer support"], ["/tools/breast-cancer-statistics/", "Compare breast cancer rates by age"], ["/tools/trial-access/", "Explore trial access by state"], ["/research/state-of-breast-cancer/", "See where treatment is heading"], ["/treatments/", "Explore new treatment trials"], ["/research/", "Browse other breast cancer studies"], ["/anzctr/", "Search Australian trial registrations"]], "areas": {"NSW": 59, "VIC": 54, "WA": 35, "QLD": 31, "SA": 27, "TAS": 4, "ACT": 1, "NT": 1}, "allTrials": 88, "date": "2026-12-25", "stats": {"source": "https://www.aihw.gov.au/getContentAsset/38506d8d-6008-4146-aade-1614c7f47ba5/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/CDiA-2026-Book-1a-Cancer-incidence-age-standardised-rates-5-year-age-groups.xlsx", "observed": 2022, "projected": 2026, "Actual": {"total": 19674, "ages": {"00-04": [0, 0], "05-09": [0, 0], "10-14": [0, 0], "15-19": [0, 0], "20-24": [12, 1.5], "25-29": [72, 8], "30-34": [268, 27.7], "35-39": [634, 66.4], "40-44": [1045, 121.1], "45-49": [1791, 218.6], "50-54": [2250, 267.9], "55-59": [2163, 277.2], "60-64": [2498, 325.7], "65-69": [2524, 373.6], "70-74": [2446, 412], "75-79": [1631, 359.1], "80-84": [1203, 394.2], "85-89": [698, 361.9], "90+": [439, 317]}}, "Projections": {"total": 20656, "ages": {"00-04": [0, 0], "05-09": [0, 0], "10-14": [0, 0], "15-19": [0, 0], "20-24": [15, 1.7], "25-29": [92, 9.2], "30-34": [304, 29], "35-39": [659, 63.7], "40-44": [1156, 117.5], "45-49": [1812, 210.7], "50-54": [2180, 259.6], "55-59": [2106, 257.5], "60-64": [2366, 302.4], "65-69": [2599, 351.9], "70-74": [2626, 411.7], "75-79": [1978, 359.2], "80-84": [1503, 411.7], "85-89": [815, 364.7], "90+": [445, 302.5]}}, "updated": "2026-12-25"}, "roles": {"Breast surgeon": 271, "Medical oncologist": 129, "Radiation oncologist": 84, "General surgeon": 82}, "answers": ["Start with two questions. Where is the cancer, and what do the test results say about how it grows?", "Researchers are testing whether a change in a gene called PIK3CA could help guide the first treatment for advanced cancer.", "What can you try if a medicine that targets HER2 stops working?", "Some medicines use small amounts of HER2 to deliver chemotherapy to cancer cells. This is why your team may ask for the exact HER2 test score.", "When invasive cancer remains after treatment and surgery, researchers are looking for better ways to reduce the chance it returns.", "Some studies ask whether treating less tissue can control cancer just as well and reduce lasting changes to the breast.", "Ask if the treatment suits you, if it’s approved in Australia, where you can get it and what it costs."], "sections": ["What matters for my diagnosis?", "Hormone-sensitive cancer and gene changes", "HER2-positive cancer after previous treatment", "Why a low HER2 result can matter", "Triple-negative cancer after surgery", "Could a smaller area need radiation?", "Can I get this treatment in Australia?"], "topics": {"New treatments": 58, "General research": 16}, "catalogue": 441, "support": 58}
 const {links,stats,areas}=data
 const titles=['Free breast screening','Pathology reports','Care teams','Appointment questions','Travel costs','Support services','按年龄查看乳腺癌发病率','各州试验分布','Treatment research','New treatment trials','Other breast cancer studies','Australian trial register']
 const hints=['Age guide','Example report','Specialist directory','Checklist','Cost calculator','Directory','AIHW data','Two registries','Reading guide','Study directory','Study directory','ANZCTR']
@@ -105,6 +105,12 @@ class Explorer extends HTMLElement{
  }
  if(single){
  r.querySelector('.frame').append(panel);draw(current)
+ if(current===4&&this.hasAttribute('budget')&&this.nextElementSibling){
+  const next=this.nextElementSibling
+  next.addEventListener('click',()=>{
+   try{sessionStorage.setItem('eva.travel.preview',JSON.stringify([...panel.querySelectorAll('input')].map(x=>x.valueAsNumber)))}catch{}
+  })
+ }
  const series=document.getElementById('series')
  if(series&&current===6){
   const opts=panel.querySelectorAll('.choices button')
@@ -139,4 +145,35 @@ class Explorer extends HTMLElement{
  disconnectedCallback(){if(this.onResize)matchMedia('(max-width:800px)').removeEventListener('change',this.onResize)}
 }
 customElements.define('eva-explorer',Explorer)
+customElements.define('eva-path',class extends HTMLElement{
+ connectedCallback(){
+  if(this.shadowRoot)return
+  const root=this.attachShadow({mode:'open'})
+  root.innerHTML=`<style>
+  *{box-sizing:border-box}section{padding:clamp(18px,3vw,32px);border-radius:24px;background:#fff0e8;color:#361b31;font:1rem/1.55 system-ui}
+  h3{font:650 1.4rem/1.25 system-ui;letter-spacing:-.025em;margin:0 0 16px}
+  label{display:block;font-weight:600}select{width:100%;font:inherit;color:inherit;background:white;border:1px solid #bfa6ac;border-radius:14px;padding:12px;margin-top:6px}
+  h4{font-size:1.15rem;line-height:1.35;margin:20px 0 6px}p{margin:0 0 12px}
+  a{display:inline-flex;align-items:center;color:#901845;min-height:44px;font-weight:600;text-underline-offset:4px}
+  #read{padding:10px 18px;background:#941949;color:white;text-decoration:none;border-radius:28px;margin:4px 0}
+  a:focus-visible,select:focus-visible{outline:3px solid #391b33;outline-offset:3px}
+  </style><section><h3>What are researchers studying?</h3><label>Choose a topic<select></select></label>
+  <div aria-live="polite"><h4></h4><p></p></div><a id="read">Read this section →</a><br><a id="next"></a></section>
+  <a href="/explore/#research">Explore all research →</a>`
+  const get=s=>root.querySelector(s),menu=get('select')
+  const topics=['Understanding a diagnosis','Hormone-sensitive cancer','HER2-positive cancer','HER2-low cancer','Triple-negative cancer','Radiation therapy','Access in Australia']
+  const anchors=['diagnosis','hormone-sensitive','her2-positive','her2-low','triple-negative','radiation','access']
+  topics.forEach(t=>menu.add(new Option(t)))
+  function choose(){
+   const i=menu.selectedIndex
+   get('h4').textContent=data.sections[i]
+   get('p').textContent=data.answers[i]
+   get('#read').href=links[8][0]+'#'+anchors[i]
+   const target=['','er','her2','her2'][i]
+   get('#next').href=i<4?links[1][0]+(target?'#'+target:''):i===6?links[4][0]:links[3][0]
+   get('#next').textContent=i<4?'See '+(target?target.toUpperCase()+' in ':'')+'a sample report →':i===6?'Estimate travel costs →':'Prepare questions for my doctor →'
+  }
+  menu.onchange=choose;choose()
+ }
+})
 })()

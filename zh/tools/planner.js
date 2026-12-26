@@ -51,6 +51,17 @@
   review.textContent=root.querySelector('.plan h2').textContent+' ('+selected.length+') ↓'
   printButton.disabled=!selected.length
  }
+ if(travel&&location.hash==='#travel'){
+  try{
+   const key='eva.travel.preview'
+   const [visits,trip]=JSON.parse(sessionStorage.getItem(key)||'[]')
+   sessionStorage.removeItem(key)
+   if(Number.isInteger(visits)&&visits>=1&&visits<=20&&Number.isInteger(trip)&&trip>=0&&trip<=200){
+    $('visits').value=visits
+    $('trip').value=trip
+   }
+  }catch{}
+ }
  const update=travel?calculate:questions
  root.addEventListener('input',update)
  window.addEventListener('pageshow',update)

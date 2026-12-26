@@ -1,9 +1,9 @@
 #care{--teal:#096250;margin:26px 0}#care *{box-sizing:border-box}
 #care button,#care input,#care select{font:inherit;color:inherit;border:1px solid #e5d4ce;background:white;border-radius:14px;padding:12px;min-height:46px;min-width:0}
-#care button{font-size:15px;font-weight:650;cursor:pointer;padding:10px 16px;border-radius:28px}
+#care button{font-size:16px;font-weight:650;cursor:pointer;padding:10px 16px;border-radius:28px}
 #care button:hover{border-color:#a51f50}
 #care .careFilters{display:grid;grid-template-columns:1.18fr 1fr .55fr;padding:24px;gap:14px;border-radius:24px;background:linear-gradient(115deg,#ffefe1,#fbe8f1)}
-#care label{font-weight:650;min-width:0;font-size:15px}
+#care label{font-weight:650;min-width:0;font-size:16px}
 #care :is(select,input){width:100%;font-size:16px;font-weight:400;margin-top:7px}
 #care [hidden]{display:none!important}
 #care .toolbar,#controls{display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px}
@@ -13,7 +13,7 @@
 #controls label{display:flex;align-items:center;gap:10px}
 #controls select,#clinic select{width:auto;margin:0}
 #care #controls input{width:20px;min-height:20px;margin:0;accent-color:#a51f50}
-#totalcare,.loc{font-size:15px;color:#674e60;line-height:1.5}
+#totalcare,.loc{font-size:16px;color:#674e60;line-height:1.5}
 #totalcare{margin:16px 0}
 #care h2{margin:0 0 6px;font-size:clamp(26px,4vw,34px);line-height:1.2}
 #care small{font:600 15px system-ui;vertical-align:middle;background:#f6eae6;border-radius:20px;padding:4px 10px}
@@ -41,7 +41,7 @@
 #providers .specialty{margin:22px 0}
 }
 @media(max-width:365px){#care .careFilters{grid-template-columns:1fr}}
-#providers table{border-collapse:separate;border-spacing:0;width:100%;max-width:none;table-layout:fixed;border:1px solid #eadbd7;border-radius:18px;overflow:hidden;background:white;font-size:15px;line-height:1.45;margin:16px 0;text-align:left}
+#providers table{border-collapse:separate;border-spacing:0;width:100%;max-width:none;table-layout:fixed;border:1px solid #eadbd7;border-radius:18px;overflow:hidden;background:white;font-size:16px;line-height:1.45;margin:16px 0;text-align:left}
 #providers th,#providers td{padding:16px;text-align:left;vertical-align:top;overflow-wrap:anywhere;border:0}
 #providers thead th{background:#f8efeb;font-size:14px;font-weight:650;color:#614454;padding-block:12px}
 #providers th:first-child{width:31%}
@@ -50,11 +50,11 @@
 #providers tbody th{font-size:17px;font-weight:680}
 #providers tbody tr+tr>*{border-top:1px solid #f0e5e2}
 #providers .loc{font-weight:400}
-#providers .note{margin:0;padding:0;border:0;background:none;font-size:15px}
+#providers .note{margin:0;padding:0;border:0;background:none;font-size:16px}
 #providers .note div{color:#624657;padding:8px 0;font-size:14px}
-#providers .note p{font-size:15px;margin:5px 0}
+#providers .note p{font-size:16px;margin:5px 0}
 #providers .sources span{display:none}
-#providers a{font-size:15px;display:block;padding:3px 0;text-underline-offset:3px}
+#providers a{font-size:16px;display:block;padding:3px 0;text-underline-offset:3px}
 @media(max-width:870px){
 #providers table,#providers tbody{display:block}
 #providers thead{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}

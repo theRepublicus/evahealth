@@ -246,7 +246,7 @@ const topicDefaults = {spread: 'Metastatic', new: 'Early breast cancer'};
 // Reconcile markers on browser Back and changes from other tabs without reloading the thread.
 function syncForumSaves() {
   const panel = document.querySelector('.studyPanel');
-  if (!panel) return;
+  if (!panel?.querySelector('[data-shortlist]')) return;
   let ids = new Set();
   try {
     const bookmarks = JSON.parse(localStorage.getItem('eva.registry.bookmarks.1') || '[]');
@@ -579,7 +579,23 @@ async function thread(id) {
     row.append(cta)
     card.querySelector('.acts')?.before(row)
     if(!p.mine)forumMetric('d')
-  }else studyPanel(p);
+  }else if(!p.gone && !Safety.flags([p.title,p.body].join(' ')).length){
+    // Never send post text, IDs or member information to a tool.
+    const idea=[
+      [/\b(travel costs?|parking fees?|travel expenses|travel assistance)\b/i,'What might visits cost?','Add up return trips, parking and overnight stays.','Estimate my costs','/tools/travel-costs/'],
+      [/\b(pathology reports?|pathology results?)\b/i,'Reading a pathology report?','Choose a term in a sample report to see what it means.','Explore the sample','/tools/pathology-report/'],
+      [/\b(financial help|financial assistance|money worries)\b/i,'Looking for financial help?','See Australian services that help with costs and travel.','Find support','/resources/#costs'],
+      [/\b(questions to ask|first appointment|first oncology visit)\b/i,'Getting ready for an appointment?','Build a short list to take to your doctor.','Choose questions','/tools/appointment-questions/'],
+      [/\bHER[ -]?2[ -]?low\b/i,'What does HER2-low mean?','Read about this test result and the research behind it.','Read the HER2-low section','/research/state-of-breast-cancer/#her2-low']
+    ].find(([pattern])=>pattern.test(p.title))
+    if(idea && !/\btrials?\b/i.test(p.title)){
+      const [,heading,copy,action,path]=idea
+      const helper=document.createElement('details')
+      helper.className='studyPanel'
+      helper.innerHTML=`<summary><span>${heading}</span></summary><div class="studyContent"><p>${copy}</p><a class="studyAll" rel="noreferrer" href="${path}">${action} →</a></div>`
+      M.querySelector('article.card').after(helper)
+    }else studyPanel(p)
+  }
   const hash = location.hash;
   const timestamp=/^#at-(\d{12,14})$/.exec(hash)
   const hits = timestamp ? p.replies.filter(r=>!r.gone&&r.created===Number(timestamp[1])) : p.replies.filter(r => hash === '#r-' + r.id || hash === '#' + r.id.slice(0,8));

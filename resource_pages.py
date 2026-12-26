@@ -14,10 +14,10 @@ def build_resources(page,write,root,base):
  assert all(r['url'].startswith('https://') and set(r['tags'])<=topics.keys() for r in rows)
  common='<link rel="stylesheet" href="/library.css">'
  reportURL='/research/state-of-breast-cancer/'
- body=common+'''<p class="lead">Find Australian services for yourself or someone you care about.</p>
+ body=common+'''<p class="lead">Choose a topic or search by service, state or keyword.</p>
  <div class="call"><strong>Want to talk?</strong> <span>Cancer Council <a href="tel:131120">13 11 20</a></span> <span>BCNA <a href="tel:1800500258">1800 500 258</a></span></div>
  <small><a href="https://www.tisnational.gov.au/en/Who/We-speak-your-language/TIS-Multilingual-support">Interpreter help</a> · Opening hours vary. <a href="https://www.bcna.org.au/helpline/">BCNA hours and callbacks</a>.</small>
- <div id="controls" hidden><div class="lookup"><input type="search" placeholder="Try “travel”, “nurse” or “NSW”" aria-label="Search resources" id="findResource" autocomplete="off"><select aria-label="Jump to a topic" id="resourceTopic"><option value="">All topics</option>'''+''.join(f'<option value="{k}">{e(t)}</option>' for k,t in topics.items())+'''</select></div>
+ <div id="controls" hidden><div class="lookup"><input type="search" placeholder="Try “travel”, “nurse” or “NSW”" aria-label="Search resources" id="findResource" autocomplete="off"><select aria-label="Filter by topic" id="resourceTopic"><option value="">All topics</option>'''+''.join(f'<option value="{k}">{e(t)}</option>' for k,t in topics.items())+'''</select></div>
  <div class="guideBar"><span id="found" role="status"></span><button type="button" id="resetResources">Clear filters</button></div></div>
  <div class="services">'''
  schema=[]
@@ -37,7 +37,6 @@ def build_resources(page,write,root,base):
   schema.append({'@type':'ListItem','position':i+1,'name':r['title']+' — '+r['org'],'url':r['url']})
  body+='''</div><button class="cta" id="moreResources" hidden>Show more</button>
  <p id="noResources" hidden>Try one word or clear the filters. For help finding a service, call Cancer Council on <a href="tel:131120">13 11 20</a>.</p>
- <div class="nextRead"><a href="/research/state-of-breast-cancer/">Where breast cancer treatment is heading →</a><a href="/tools/appointment-questions/">Prepare for an appointment →</a><a href="/tools/travel-costs/">Estimate travel costs →</a></div>
  <details><summary>How we chose these resources</summary><p>Eva selected Australian patient information, advocacy groups and practical services. We checked source pages on 23 December 2026 and wrote short summaries. This directory is selective and has no paid placements. Check service areas, eligibility and fees with the provider.</p>
  <p>Names and logos identify sources. They belong to their owners and do not imply a partnership or endorsement. This guide has not been independently clinically reviewed.</p><a href="resources.json">Directory data (JSON)</a></details>
  <script src="resources.js" defer></script>'''
@@ -61,6 +60,9 @@ def build_resources(page,write,root,base):
    for nct in set(re.findall('NCT[0-9]{8}',text)):
     path='/studies/'+nct.lower()+'/'
     if (root/path.strip('/')/'index.html').is_file():text=text.replace(nct,f'<a href="{path}">{nct}</a>')
+   if len(text.split())>45:
+    sentences=re.split(r'(?<=[.?]) (?=[A-Z])',text)
+    text='</p><p>'.join(' '.join(sentences[i:i+2]) for i in range(0,len(sentences),2))
    body+='<p>'+text+'</p>'
   body+='<details><summary>View sources</summary><div class="citations">'
   for ref in s['sources']:
@@ -69,7 +71,7 @@ def build_resources(page,write,root,base):
    body+=f'<a href="{e(ref["url"])}">{e(ref["name"])} →</a>'
   body+='</div></details><a href="#topics">Back to topics ↑</a></section>'
  body+='<h2 id="questions">Questions for my cancer team</h2><ul>'+''.join('<li>'+e(q)+'</li>' for q in report['questions'])+'</ul>'
- body+='''<div class="nextRead"><a href="/tools/appointment-questions/">Make a question list →</a><a href="/resources/">Find support →</a><a href="/studies/">Explore Australian studies →</a></div>
+ body+='''<div class="nextRead"><strong>Taking these questions to your next visit?</strong><a href="/tools/appointment-questions/">Build a printable question list →</a></div>
  <p>Download the report in <a href="report.md">Markdown</a> or <a href="report.json">JSON</a>.</p></div>'''
  page(reportURL,title+' | Eva',report['summary'],title,body,{'@type':'Article','headline':title,'datePublished':report['dateChecked'],'author':{'@type':'Organization','name':'Eva Health','url':base+'/'},'citation':sorted(links),'inLanguage':'en-AU','hasPart':[{'@type':'WebPageElement','name':s['heading'],'url':s['url'],'description':s['summary']} for s in sections]})
  write(reportURL+'report.json',json.dumps(report,ensure_ascii=False,indent=2))

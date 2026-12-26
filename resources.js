@@ -10,9 +10,29 @@
  const cards=[...document.querySelectorAll('.services article')].map(el=>({
   el, tags:el.dataset.tags.split(' '),text:searchable(el.textContent+' '+el.dataset.words)
  }))
+ const start=location.hash.slice(1)
+ if([...topic.options].some(o=>o.value===start))topic.value=start
+ const task=document.createElement('div')
+ task.className='nextRead'
+ $('controls').after(task)
+ const tasks={
+ costs:['Planning repeated hospital visits?','Estimate travel and parking costs','travel-costs'],
+ diagnosis:['Unsure what a test result means?','Walk through a sample pathology report','pathology-report'],
+ trials:['Thinking about joining a trial?','Make a list of questions for the team','appointment-questions'],
+ screening:['Looking for a screening location?','Find a clinic or mobile van','breast-screening'],
+ treatment:['Getting ready for a visit?','Choose questions for your doctor','appointment-questions']
+ }
  const pageSize=6
  let limit=pageSize
  function update(){
+  const match=tasks[topic.value]
+  task.hidden=!match||!!search.value
+  if(match&&!task.hidden){
+   const a=document.createElement('a')
+   a.href='/tools/'+match[2]+'/'
+   a.textContent=match[1]+' →'
+   task.replaceChildren(match[0],a)
+  }
   const words=clean(search.value).split(' ')
   const matches=cards.filter(card=>(!topic.value||card.tags.includes(topic.value))&&words.every(w=>Object.hasOwn(states,w)?card.text.split(' ').includes(w):card.text.includes(w)))
   if(topic.value){
