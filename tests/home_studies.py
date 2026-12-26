@@ -16,6 +16,7 @@ with sync_playwright() as p:
   t.route('https://**',lambda r:r.abort())
   t.goto(f'http://127.0.0.1:{server.server_port}/')
   t.wait_for_selector('#cards [data-trial]')
+  t.wait_for_function('ready&&!checking')
   ids=lambda:t.evaluate("[...homeRoot.querySelectorAll('#cards [data-trial]')].map(a=>a.dataset.trial)")
   ticks=lambda:t.locator('#cards .verifiedLine')
   expect(ticks()).to_have_count(3)
