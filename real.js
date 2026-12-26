@@ -118,6 +118,11 @@ const siteStudies=[
     participation:'You would be placed in one of two groups by chance. Researchers use tumour tissue from your surgery.',
     ask:'Is Hobart accepting patients, and am I still within the time window after surgery?'}}}
 ]
+// Open the right tab when someone searches for one of these studies by name.
+function namedStudy(){
+ const names={fertile:'NCT07527819',puma:'NCT06909032',optima:'NCT07106632'}
+ return findStudy(names[term.trim().toLowerCase().split(/[^a-z]/)[0]])
+}
 // One trial can have two registry records. Old links and saves use the other ID.
 const siteAlias=id=>siteStudies.find(s=>s.aliases.includes(id))?.id
 const anzRecord=id=>siteStudies.find(s=>s.id===id)?.aliases[0]
@@ -325,7 +330,9 @@ function searchTrials(value){
  if(exact&&choices.includes(exact.type))return switchCat(choices.indexOf(exact.type))
  if(id.length>=3&&!book){
   const matches=pool()
-  if(matches.length&&!matches.some(s=>s.type===choices[category]))category=1-category
+  const named=namedStudy()
+  if(named&&matches.includes(named))category=choices.indexOf(named.type)
+  else if(matches.length&&!matches.some(s=>s.type===choices[category]))category=1-category
  }
  draw()
 }
@@ -1134,8 +1141,8 @@ function showSnapshot(fallback){
   all=prepare(fallback.studies);stamp=fallback.asOf
  }
  ready=true
- const named=!book&&Object.entries({fertile:'NCT07527819',puma:'NCT06909032',optima:'NCT07106632'}).find(([name])=>new RegExp('^'+name+'\\b','i').test(term.trim()))
- if(named&&findStudy(named[1]))category=choices.indexOf(findStudy(named[1]).type)
+ const named=!book&&namedStudy()
+ if(named)category=choices.indexOf(named.type)
  statusText='Saved data from '+date(stamp)+' · Checking for updates…'
 }
 let checking=false

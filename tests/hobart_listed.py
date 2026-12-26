@@ -52,6 +52,11 @@ with sync_playwright() as p:
   t.keyboard.press('Escape')
   # Only a study known to be open can lead the home page.
   assert t.evaluate("[homeVerified(findStudy('NCT06909032')).length,homeVerified(findStudy('NCT07106632')).length]")==[1,0]
+  t.goto(base+'/trials.html');t.wait_for_function('ready&&!checking')
+  for word,id in [('PUMA','NCT06909032'),('OPTIMA','NCT07106632'),('FERTILE','NCT07527819')]:
+   t.fill('#query',word)
+   expect(t.locator(f'.trial[data-study="{id}"]')).to_be_visible()
+   t.fill('#query','');t.evaluate('switchCat(0)')
   assert not errors,errors
   print(width,'passed')
  b.close()
