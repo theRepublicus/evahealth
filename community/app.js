@@ -93,6 +93,83 @@ function categoryRows(space, posts) {
     <span>${esc(p.title)}${p.fresh ? ` <span class="nw">${p.fresh} new</span>` : ''}</span>
     <small>${unread(p)}${plural(p.replies, 'reply')}</small></a>`).join('');
 }
+// Evaluate public threads without opening them as a member or marking them read.
+async function trialResponseStats(read,now=Date.now()){
+ const day=86400000,threads=new Map(),pages=new Set(),waiting=[],times=[]
+ let cursor=0,missing=0,partial=false
+ do{
+  if(pages.has(cursor)||pages.size>=30){partial=true;break}
+  pages.add(cursor)
+  const page=await read(cursor?'feed?sort=latest&from='+encodeURIComponent(cursor):'feed')
+  if(!Array.isArray(page.items))throw Error('Feed unavailable')
+  for(const p of page.items){
+   if(!/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(p.id)||p.gone||p.team||p.host||!p.name||!Number.isFinite(p.created)||p.created>now)continue
+   if(p.space==='trials'||/\b(?:trials?|research stud(?:y|ies)|NCT\d{8}|ACTRN\d{14})\b/i.test(p.title+' '+(p.body||'')))threads.set(p.id,p)
+  }
+  cursor=page.next
+ }while(cursor)
+ const needs=[]
+ for(const p of threads.values()){
+  if(p.replies===0)waiting.push(p)
+  else needs.push(p)
+ }
+ // Bound fan-out on large feeds. Unknowns must never count as unanswered.
+ const limit=Math.max(0,42-pages.size)
+ missing=Math.max(0,needs.length-limit)
+ needs.length=Math.min(limit,needs.length)
+ async function scan(){
+  while(needs.length){
+   const p=needs.shift()
+   try{
+    const t=await read('thread/'+p.id)
+    if(t.gone||!Array.isArray(t.replies)||t.id!==p.id)throw Error('Thread unavailable')
+    const first=t.replies.filter(r=>!r.gone&&!r.host&&r.name&&r.name.toLowerCase()!==p.name.toLowerCase()&&Number.isFinite(r.created)&&r.created>=p.created&&r.created<=now).sort((a,b)=>a.created-b.created)[0]
+    if(!first)waiting.push(p)
+    else if(p.created>=now-30*day)times.push(first.created-p.created)
+   }catch{missing++}
+  }
+ }
+ await Promise.all([scan(),scan(),scan()])
+ times.sort((a,b)=>a-b)
+ waiting.sort((a,b)=>a.created-b.created)
+ const mid=Math.floor(times.length/2)
+ return {waiting,overdue:waiting.filter(x=>now-x.created>=day).length,answered:times.length,median:times.length?(times[mid]+times[Math.floor((times.length-1)/2)])/2:null,missing,partial}
+}
+function supportDuration(ms){
+ if(ms===null)return 'No replies yet'
+ if(ms<60000)return '<1 min'
+ if(ms<3600000)return Math.round(ms/60000)+' min'
+ return ms<86400000?(ms/3600000).toFixed(1)+' h':(ms/86400000).toFixed(1)+' days'
+}
+function mountSupportQueue(){
+ if(!(me?.reviewer||me?.staff||me?.name==='EvaSupport'))return
+ const box=document.createElement('section')
+ box.className='card'
+ box.id='supportQueue'
+ box.innerHTML='<h2>Trial questions</h2><p role="status">Checking for replies…</p>'
+ M.prepend(box)
+ const controller=new AbortController()
+ const timer=setTimeout(()=>controller.abort(),15000)
+ const read=async path=>{
+  if(!box.isConnected)throw Error()
+  const res=await fetch(API+B+'/api/'+path,{credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',signal:controller.signal})
+  if(!res.ok)throw Error()
+  return res.json()
+ }
+ trialResponseStats(read).then(s=>{
+  if(!box.isConnected)return
+  const row=p=>`<article class="row"><div><h3><a href="/community/?t=${p.id}">${esc(p.title)}</a></h3><small>Waiting ${esc(supportDuration(Math.max(0,Date.now()-p.created)))}</small></div><a class="btn" href="/community/?t=${p.id}#reply">Reply</a></article>`
+  const incomplete=s.missing||s.partial
+  box.innerHTML=`<div class="hd"><h2>Trial questions</h2><button class="txt" type="button">Refresh</button></div>
+   ${incomplete?'<p role="status">Partial results. Some conversations could not be checked.</p>':''}
+   <p><strong>${s.waiting.length} waiting</strong> · ${s.overdue} over 24 hours</p>
+   ${s.waiting.slice(0,3).map(row).join('')}
+   ${s.waiting.length>3?'<details><summary>Show '+(s.waiting.length-3)+' more</summary>'+s.waiting.slice(3).map(row).join('')+'</details>':''}
+   <small>Median time to first reply · ${s.answered?esc(supportDuration(s.median))+' across '+s.answered+' answered questions opened in the last 30 days':'No answered questions from the last 30 days'}</small>`
+ }).catch(()=>{box.innerHTML='<h2>Trial questions</h2><p>Couldn’t load the queue.</p><button class="txt" type="button">Try again</button>'}).finally(()=>clearTimeout(timer))
+ box.onclick=e=>{if(e.target.closest('button')){box.remove();mountSupportQueue()}}
+}
+
 async function home() {
   const visit = seq;
   const spaces = info.spaces;
@@ -127,6 +204,7 @@ async function home() {
       <div class="boardRows" aria-busy="true"><span class="boardLoading">Loading discussions…</span></div>
     </section>`).join('')}</div>
     ${me?.reviewer ? '<div class="boardLinks"><a href="/community/review">Review queue</a></div>' : ''}`;
+  mountSupportQueue();
   const rows = M.querySelectorAll('.boardRows');
   // One feed request covers small forums. Only fetch missing previews if paginated.
   const page = await call('feed').catch(() => null);
@@ -433,10 +511,18 @@ async function thread(id) {
     if(!p.mine)forumMetric('d')
   }else studyPanel(p);
   const hash = location.hash;
-  const hits = p.replies.filter(r => hash === '#r-' + r.id || hash === '#' + r.id.slice(0,8));
-  const selected = hits.length === 1 ? replyHash(hits[0].id) : hash;
+  const timestamp=/^#at-(\d{12,14})$/.exec(hash)
+  const hits = timestamp ? p.replies.filter(r=>!r.gone&&r.created===Number(timestamp[1])) : p.replies.filter(r => hash === '#r-' + r.id || hash === '#' + r.id.slice(0,8));
+  const selected = hits.length === 1 ? replyHash(hits[0].id) : timestamp ? '' : hash;
   history.replaceState(history.state, '', shortPath(p.id) + selected);
   if (hash && !hits.length && hash !== '#reply') toast('This reply is unavailable.');
+  if(!p.gone&&me&&(p.mine||p.following||p.replies.some(x=>x.mine))){
+    const link=document.createElement('a')
+    link.href='/community/inbox#evaMember'
+    link.className='btn txt'
+    link.textContent='Reply notifications'
+    M.querySelector('article.card').after(link)
+  }
   if (!p.gone) { markRead(p); evaCount('c'); }
   return p.title;
 }
@@ -571,7 +657,7 @@ const V = {
       await accountInbox()
       return 'Notifications'
     }
-     const [{ items: l, held, at }, un] = await Promise.all([call('notices'), call('feed?sort=unanswered')]); $('#rail').innerHTML = helpful('Waiting for a reply', un.items.slice(0, 4)); M.innerHTML = `<h1>Notifications</h1>${accountBox}<h2>Community</h2><p class="m">Posts you started, replied to or follow.</p>${l.some(n => n.fresh) ? `<button data-read="${at}">Mark all as read</button>` : ''}${held.map(h => `<div class="note"><b>${h.state === 'review' ? 'Your post is hidden while we check it' : 'Your post was removed'}</b><br>"${esc(h.words)}"<br><small>Reported for: ${esc(why(h.reasons))}. </small>${h.state === 'removed' && !h.appealed ? `<br><br><button data-appeal="${h.id}">Ask for another review</button>` : h.state === 'removed' ? '<br><small>This decision is final.</small>' : ''}<br><button data-del="${h.id}">Delete it</button></div>`).join('')}<h2 class="vh">Conversations</h2>${l.map(n => `<article class="row">${n.last ? av(n.last, '', n.look) : petal('trials', 'av')}<div><h3><a href="/community/?t=${n.id}">${esc(n.title)}</a></h3>${n.words ? `<p>${esc(n.words)}</p>` : ''}<div class="meta">${n.fresh ? `<span class="chip hl">${n.fresh} new</span>` : ''}<span>${n.last ? `${esc(n.last)} replied` : 'No replies yet'}</span><span>${ago(n.active)}</span>${n.mine ? '<span>You started this</span>' : ''}</div></div></article>`).join('') || empty('Nothing here yet', 'When you post, reply or follow, the conversation appears here.', '<a class="btn go" href="/community/">Browse conversations</a>')}`; accountInbox(); return 'Notifications'; },
+     const [{ items: l, held, at }, un] = await Promise.all([call('notices'), call('feed?sort=unanswered')]); $('#rail').innerHTML = helpful('Waiting for a reply', un.items.slice(0, 4)); M.innerHTML = `<h1>Notifications</h1>${accountBox}<h2>Community</h2><p class="m">Posts you started, replied to or follow.</p>${l.some(n => n.fresh) ? `<button data-read="${at}">Mark all as read</button>` : ''}${held.map(h => `<div class="note"><b>${h.state === 'review' ? 'Your post is hidden while we check it' : 'Your post was removed'}</b><br>"${esc(h.words)}"<br><small>Reported for: ${esc(why(h.reasons))}. </small>${h.state === 'removed' && !h.appealed ? `<br><br><button data-appeal="${h.id}">Ask for another review</button>` : h.state === 'removed' ? '<br><small>This decision is final.</small>' : ''}<br><button data-del="${h.id}">Delete it</button></div>`).join('')}<h2 class="vh">Conversations</h2>${l.map(n => `<article class="row">${n.last ? av(n.last, '', n.look) : petal('trials', 'av')}<div><h3><a href="/community/?t=${esc(n.id)}${n.fresh&&Number.isSafeInteger(n.active)?'#at-'+n.active:''}">${esc(n.title)}</a></h3>${n.words ? `<p>${esc(n.words)}</p>` : ''}<div class="meta">${n.fresh ? `<span class="chip hl">${n.fresh} new</span>` : ''}<span>${n.last ? `${esc(n.last)} replied` : 'No replies yet'}</span><span>${ago(n.active)}</span>${n.mine ? '<span>You started this</span>' : ''}</div></div></article>`).join('') || empty('Nothing here yet', 'When you post, reply or follow, the conversation appears here.', '<a class="btn go" href="/community/">Browse conversations</a>')}`; accountInbox(); return 'Notifications'; },
   guidelines: () => swap('/'),
   edit() { if (!me) return V.join(); $('#rail').innerHTML = ''; const mineLook = me.look >= 0 ? me.look : lookOf(me.name); M.innerHTML = PROFILE(mineLook); return 'Edit profile'; },
   privacy() {
@@ -621,7 +707,7 @@ const V = {
   saved: () => swap('/'),
   decisions: () => swap('/'), help: () => swap('/'), words: () => swap('/'), questions: () => swap('/'),
   home, conversations: () => feed(''), search: () => feed(''),
-  async review() { const l = await call('review'); $('#rail').innerHTML = `<section><h2>Our guidelines</h2><ul>${RULES.map(r => `<li>${r[0]}</li>`).join('')}</ul></section>`; M.innerHTML = `<h1>Review queue</h1><p class="m">Does each post follow our guidelines? Three votes decide. You won't see posts you reported.</p><h2 class="vh">Posts to review</h2>${l.map(p => `<article class="card rq"><div class="meta"><span class="chip hl">${esc(why(p.reasons))}</span>${p.appealed ? '<span class="chip">Second review</span>' : ''}<span>${p.parent ? 'Reply' : 'Post'} in ${esc(space(p.space).name)} · ${ago(p.created)}</span></div>${p.title ? `<h3>${esc(p.title)}</h3>` : ''}<div class="body">${esc(p.body)}</div>${p.thread ? `<div class="quo">In reply to <b>${esc(p.thread)}</b><br>${esc(p.thread_body)}</div>` : ''}<div class="acts"><button data-vote="${p.id}" data-keep="1">Keep it up</button><button data-vote="${p.id}">Take it down</button><span class="m">${p.votes} of 3 votes in</span></div></article>`).join('') || empty('All caught up', 'There is nothing to review right now.')}`; return 'Review queue'; }
+  async review() { const l = await call('review'); $('#rail').innerHTML = `<section><h2>Our guidelines</h2><ul>${RULES.map(r => `<li>${r[0]}</li>`).join('')}</ul></section>`; M.innerHTML = `<h1>Review queue</h1><p class="m">Does each post follow our guidelines? Three votes decide. You won't see posts you reported.</p><h2 class="vh">Posts to review</h2>${l.map(p => `<article class="card rq"><div class="meta"><span class="chip hl">${esc(why(p.reasons))}</span>${p.appealed ? '<span class="chip">Second review</span>' : ''}<span>${p.parent ? 'Reply' : 'Post'} in ${esc(space(p.space).name)} · ${ago(p.created)}</span></div>${p.title ? `<h3>${esc(p.title)}</h3>` : ''}<div class="body">${esc(p.body)}</div>${p.thread ? `<div class="quo">In reply to <b>${esc(p.thread)}</b><br>${esc(p.thread_body)}</div>` : ''}<div class="acts"><button data-vote="${p.id}" data-keep="1">Keep it up</button><button data-vote="${p.id}">Take it down</button><span class="m">${p.votes} of 3 votes in</span></div></article>`).join('') || empty('All caught up', 'There is nothing to review right now.')}`; mountSupportQueue(); return 'Review queue'; }
 };
 async function profile(n) {
   const p = await call('member/' + n);

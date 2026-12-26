@@ -128,7 +128,7 @@ async function accountInbox(){
  ${s.name&&!linked?'<p>Your linked forum profile is not connected here. Sign out and verify again to switch profiles.</p>'+(!me?btn('key','Use a forum key'):'')+'':''}
  ${linkForm}
  ${!me&&!s.name?'<p>Choose a public username when you’re ready to post.</p><div class="acts">'+btn('join','Create forum profile')+btn('key','Use existing forum key')+'</div>':''}
- ${linked?'<div class="hd"><span>Daily email for new community replies</span>'+btn('digest',s.digest?'Turn off':'Turn on')+'</div>':''}
+ ${linked?'<div class="hd"><span>Daily email for unread replies</span>'+btn('digest',s.digest?'Turn off':'Turn on')+'</div>':''}
  <h2>Trial updates</h2>
  ${topic?(current?'<p>Following '+trialLink(topic)+'</p>':'<p>Receive email when listings change for '+trialLink(topic)+'?</p><button type="button" class="go" data-member="add">Turn on email updates</button>'):''}
  ${unread.length?btn('seen','Mark trial updates as read'):''}
@@ -156,6 +156,7 @@ async function accountInbox(){
   if(task==='digest'||task==='link'){
    const result=task==='link'?await accountAPI('link',{key:el.querySelector('[name=linkKey]').value.trim(),name:me.name}):await accountAPI('digest',{active:!s.digest})
    if(result.session)saved.set(result.session)
+   if(task==='digest')toast(s.digest?'Reply emails turned off':'Daily reply emails turned on')
   }
   if(task==='add'||task==='stop')await accountAPI('topic',{topic:task==='add'?topic:b.value,active:task==='add'})
   if(task==='seen')await accountAPI('seen')
