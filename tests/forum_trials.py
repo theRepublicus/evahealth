@@ -62,6 +62,7 @@ with sync_playwright() as pw:
         page.goto(thread)
         if width <= 1080:
             page.locator('.studyPanel>summary').click()
+        expect(page.locator('.studyPanel>summary')).to_contain_text('HER2-positive')
         hit = page.locator('.studyHit')
         expect(hit).to_have_count(1)
         expect(hit).to_contain_text('HER2-positive')
@@ -93,6 +94,8 @@ with sync_playwright() as pw:
         page.locator('.navline .help').click()
         expect(page.locator('.studyPanel')).to_be_visible()
         expect(hit).to_be_visible()
+        expect(hit).to_contain_text('✓ Saved')
+        expect(page.locator('[data-shortlist] a')).to_have_attribute('href', '/saved.html')
         expect(region).to_have_value('VIC')
         assert example['id'] in page.evaluate("localStorage.getItem('eva.registry.bookmarks.1')")
         title = 'HER2-negative or HER2-positive?'
@@ -105,6 +108,13 @@ with sync_playwright() as pw:
         expect(page.locator('.studyHits')).to_contain_text('unavailable')
         expect(page.locator('.studyHit')).to_have_count(0)
         directory['asOf'] = date.today().isoformat()
+        page.locator('[data-study-retry]').click()
+        expect(hit).to_have_count(1)
+        expect(hit).to_be_focused()
+        page.evaluate("localStorage.removeItem('eva.registry.bookmarks.1'); window.dispatchEvent(new StorageEvent('storage'))")
+        expect(page.locator('[data-shortlist]')).to_be_hidden()
+        expect(hit.locator('[data-saved-trial]')).to_be_hidden()
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
         assert not errors, errors
         page.close()
         print(width, 'passed')

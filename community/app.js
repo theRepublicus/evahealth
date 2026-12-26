@@ -166,6 +166,27 @@ function discussionTopics(text) {
 }
 let stopStudyResize;
 const topicDefaults = {spread: 'Metastatic', new: 'Early breast cancer'};
+// Reconcile markers on browser Back and changes from other tabs without reloading the thread.
+function syncForumSaves() {
+  const panel = document.querySelector('.studyPanel');
+  if (!panel) return;
+  let ids = new Set();
+  try {
+    const bookmarks = JSON.parse(localStorage.getItem('eva.registry.bookmarks.1') || '[]');
+    if (Array.isArray(bookmarks)) ids = new Set(bookmarks);
+  } catch { /* Private browsing can disable storage. */ }
+  let matched = false;
+  for (const marker of panel.querySelectorAll('[data-saved-trial]')) {
+    marker.hidden = !ids.has(marker.dataset.savedTrial);
+    if (!marker.hidden) matched = true;
+  }
+  panel.querySelector('[data-shortlist]').hidden = !matched;
+}
+addEventListener('pageshow', syncForumSaves);
+addEventListener('storage', e => {
+  if (e.key === null || e.key === 'eva.registry.bookmarks.1') syncForumSaves();
+});
+
 function studyPanel(p, category) {
   if (p && (p.gone || Safety.flags([p.title,p.body].join(' ')).length)) return;
   const text = p ? [p.title,p.body].join(' ').replace(/[‐‑–]/g, '-') : '';
@@ -180,6 +201,7 @@ function studyPanel(p, category) {
       <label>Study topic<select><option value="">All topics</option>${trialTopics.map(([name],i) => `<option value="${i}">${name}</option>`).join('')}</select></label>
       <label class="studyRegion">Location<select><option value="">All Australia</option>${['ACT','NSW','NT','QLD','SA','TAS','VIC','WA'].map(state => `<option>${state}</option>`).join('')}</select></label>
       <div class="studyHits" aria-live="polite"></div>
+      <div data-shortlist hidden><a class="studyAll" href="/saved.html">View saved trials →</a></div>
       <a class="studyAll" href="/trials.html">Browse all trials →</a>
     </div>`;
   const select = panel.querySelector('select'), hits = panel.querySelector('.studyHits');
@@ -191,6 +213,11 @@ function studyPanel(p, category) {
     select.value = topics.length > 1 ? 'topic' : String(trialTopics.indexOf(topics[0]));
   }
   const region = panel.querySelector('.studyRegion select');
+  function labelTopic() {
+    const topic = select.selectedOptions[0]?.textContent;
+    panel.querySelector('summary span').textContent = select.value && topic
+      ? 'Trials · ' + topic : 'Explore Australian trials';
+  }
   let request = 0, directory;
   async function loadDirectory() {
     const res = await fetch('/studies.json', {credentials:'omit',referrerPolicy:'no-referrer'});
@@ -201,6 +228,8 @@ function studyPanel(p, category) {
     return data.studies;
   }
   async function show() {
+    labelTopic();
+    panel.querySelector('[data-shortlist]').hidden = true;
     const ticket = ++request;
     const filters = select.value === 'topic' ? topics : select.value ? [trialTopics[select.value]] : [];
     hits.textContent = 'Finding studies…';
@@ -219,9 +248,10 @@ function studyPanel(p, category) {
           ? [sites[0].city, sites[0].state].filter(Boolean).join(', ')
           : region.value ? region.value + ' · ' + sites.length + ' sites'
           : states.join(' · ');
-        return `<a class="studyHit" href="/trial.html?id=${s.id}&amp;from=community"><strong>${esc(s.name)}</strong><small>${esc(s.who)}</small><small>${esc(place)} · View study →</small></a>`;
+        return `<a class="studyHit" href="/trial.html?id=${s.id}&amp;from=community"><strong><span data-saved-trial="${s.id}" hidden>✓ Saved · </span>${esc(s.name)}</strong><small>${esc(s.who)}</small><small>${esc(place)} · View study →</small></a>`;
       };
       hits.innerHTML = list.length ? `<small>Check eligibility and available places with the study team.</small>${list.slice(0,3).map(card).join('')}${list.length > 3 ? `<details><summary>Show ${list.length-3} more</summary>${list.slice(3).map(card).join('')}</details>` : ''}` : '<small>No close matches in this list. Try a different topic or location.</small>' + (region.value ? '<button type="button" class="txt" data-anywhere>Search all Australia</button>' : '');
+      syncForumSaves();
       if (restore) {
         const target = [...hits.querySelectorAll('.studyHit')].find(a => new URL(a.href).searchParams.get('id') === restore);
         restore = null;
@@ -233,8 +263,9 @@ function studyPanel(p, category) {
         }
       }
     } catch {
+      if (ticket !== request) return;
       directory = null;
-      if (ticket === request) hits.textContent = 'Related studies are unavailable right now.';
+      hits.innerHTML = '<small>Related studies are unavailable right now.</small> <button class="txt" type="button" data-study-retry>Try again</button>';
     }
   }
   const previous = history.state?.trialPanel;
@@ -245,8 +276,12 @@ function studyPanel(p, category) {
     select.value = previous.topic;
     region.value = previous.region;
   }
+  labelTopic();
   region.onchange = select.onchange = () => { restore = null; show(); };
   hits.onclick = e => {
+    if (e.target.closest('[data-study-retry]')) {
+      show().then(() => (hits.querySelector('.studyHit,button') || select).focus());
+    }
     if (e.target.closest('[data-anywhere]')) { region.value = ''; region.onchange(); }
   };
   panel.ontoggle = () => { if (panel.open && !request) show(); };
