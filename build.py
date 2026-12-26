@@ -109,8 +109,8 @@ for s in rows:
    travel+=f' <a href="{e(satellite["source"])}">{e(satellite["name"])} · Satellite of {e(satellite["primary"])}</a>'
  assert re.fullmatch('NCT[0-9]{8}',n)
  s['url']=base+url(s)
- body=f'''<div class="studyLabel">{s["category"]}</div><p class="studyIntro">{e(s["what"])}</p><aside class="audience"><h2>Who it’s for</h2><p>{e(s["who"].rstrip("."))}.</p><small>The study team makes the final decision.</small></aside>
- <div class="studyLinks"><a class="cta" href="/trial.html?id={n}">Could I join? →</a><a href="#locations">View locations ↓</a></div>
+ body=f'''<div class="studyLabel">{s["category"]}</div><p class="studyIntro">{e(s["what"])}</p><details class="audience recordDetail"><summary>Eligibility</summary><p>{e(s["who"].rstrip("."))}.</p><small>The study team makes the final decision.</small></details>
+ <div class="studyLinks"><a class="cta" href="/trial.html?id={n}&amp;check=1">Could I join? →</a><a href="#locations">View locations ↓</a></div>
  <h2>What’s involved</h2><p>{e(s["participation"])}</p>
  {('<h2>Visit options</h2><p>'+travel+'</p>') if travel else ''}
  <h2 id="locations">Australian locations</h2><p class="recordNote">Registry snapshot · {pretty}. Check local status in the <a href="/trial.html?id={n}">trial finder</a> before travelling.</p><ul>'''
@@ -327,8 +327,6 @@ errorfile=root/"404.html"
 errorfile.write_text(forum_language(errorfile.read_text(),(root/"language.js").read_text()))
 from trial_links import publish_trial_links
 publish_trial_links(root,rows)
-from hobart_trials import publish as publish_hobart
-publish_hobart(root,pages,{r["id"] for r in rows})
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{base+p}</loc></url>\n' for p in sorted(pages))+'</urlset>')
 write('robots.txt','User-agent: *\nAllow: /\n\nSitemap: '+base+'/sitemap.xml\n')
 write('llms.txt',f'''# Eva Health

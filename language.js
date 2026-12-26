@@ -79,6 +79,15 @@ function group(el){
   if(el.matches('p.studyIntro'))text=row[0]
   if(el.matches('.audience p'))text=row[1]
   if(el.matches('.patientOverview>p:first-of-type'))text=row[0]
+  // A translated brief covers the entire inclusion or exclusion list.
+  // Only replace that list, never individual personalised check rows.
+  if(el.matches('#checkBody>ul[data-criteria-part]>li')){
+   const part=row[Number(el.parentNode.dataset.criteriaPart)]
+   if(part){
+    el.hidden=lang!=='en'&&!!el.previousElementSibling
+    if(!el.previousElementSibling)text=part
+   }
+  }
   if(el.matches('.patientOverview>ul>li:first-child'))text=row[el.parentNode===el.closest('.patientOverview').querySelector('ul')?1:2]
  }
  if(!text&&lang!=='en')return false

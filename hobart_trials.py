@@ -32,7 +32,7 @@ def publish(root,pages,known):
         <div class="studyLinks"><a class="cta" href="{phone}">Call Icon Hobart · 03 6240 2600</a></div>
         <p class="recordNote">Ask reception for the research team and mention {name}.</p>
         <h2>What’s involved?</h2><p>{what}</p>
-        <aside class="audience"><h2>Who is it for?</h2><p>{who}</p><small>Only the study team can confirm whether you can join.</small></aside>
+        <details class="audience recordDetail"><summary>Eligibility</summary><p>{who}</p><small>Only the study team can confirm whether you can join.</small></details>
         <h2>What to ask</h2><p>“{ask}”</p><p>Discuss the study with your oncologist.</p>
         <p class="recordNote">{id} · Checked 26 December 2026<br>{source}</p>
         <a href="/studies/tas/">See more studies in Tasmania →</a></main>"""

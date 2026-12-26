@@ -49,6 +49,8 @@ with sync_playwright() as p:
         setup()
         page.locator('[data-study="NCT06982521"] .primary').click()
         expect(page.locator('#check')).to_contain_text('PIK3CA')
+        if not page.locator('#check').evaluate('panel=>panel.open'):
+            page.locator('#check>summary').click()
         page.locator('.checkNext').click()
         expect(dialog.locator('h2')).to_contain_text('PIK3CA')
         pick(0)
@@ -56,6 +58,8 @@ with sync_playwright() as p:
         pick(-1)
         expect(dialog.locator('h2')).to_contain_text('ECOG')
         page.keyboard.press('Escape')
+        if not page.locator('#check').evaluate('panel=>panel.open'):
+            page.locator('#check>summary').click()
         page.locator('.checkNext').click()
         expect(dialog.locator('h2')).to_contain_text('ECOG')
         pick(0)
@@ -63,6 +67,8 @@ with sync_playwright() as p:
         # Check a second study. Neither ECOG nor PIK3CA should be requested again.
         page.evaluate("openTrial('NCT05633654')")
         expect(page.locator('#check')).to_contain_text('ECOG')
+        if not page.locator('#check').evaluate('panel=>panel.open'):
+            page.locator('#check>summary').click()
         page.locator('.checkNext').click()
         expect(dialog.locator('#answeredLabel')).to_have_text('4 of 5 answered')
         expect(dialog.locator('h2')).not_to_contain_text('ECOG')
@@ -70,10 +76,12 @@ with sync_playwright() as p:
         page.evaluate('browse()')
         setup()
         page.locator('[data-study="NCT06982521"] .primary').click()
+        if not page.locator('#check').evaluate('panel=>panel.open'):
+            page.locator('#check>summary').click()
         page.locator('.checkNext').click()
         pick(1)
         expect(dialog).to_have_count(0)
-        expect(page.locator('#check')).to_contain_text('Some requirements differ from your answers.')
+        expect(page.locator('#checkStatus')).to_contain_text('1 answer differs')
         page.evaluate('browse()')
         expect(page.locator('[data-study="NCT06982521"]')).to_have_count(0)
         hidden=page.locator('.hiddenStudies')
