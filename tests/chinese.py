@@ -61,3 +61,24 @@ with sync_playwright() as p:
   choose('en')
   assert not errors,errors
   page.close()
+ # Direct arrivals cannot interact with the inert header behind a modal.
+ for width in (320,375,1280):
+  page=browser.new_page(viewport={'width':width,'height':820},reduced_motion='reduce')
+  page.route('https://**',lambda r:r.abort())
+  page.goto(base+'/quiz.html')
+  page.fill('#ageAnswer','22')
+  picker=page.locator('dialog[open] #questionLanguage')
+  expect(picker).to_be_visible(timeout=2500)
+  for code,title in [('zh-Hans','你今年几岁？'),('zh-Hant','你今年幾歲？'),('es','¿Cuántos años tienes?'),('en','How old are you?')]:
+   picker.select_option(code)
+   expect(page.locator('dialog h2')).to_have_text(title)
+   expect(page.locator('#ageAnswer')).to_have_value('22')
+   expect(picker).to_have_value(code)
+   assert page.evaluate('document.querySelector("dialog").scrollWidth<=document.querySelector("dialog").clientWidth+1')
+  picker.focus()
+  page.keyboard.press('ArrowDown')
+  expect(page.locator('html')).to_have_attribute('lang','es')
+  page.click('.ageForm .primary')
+  expect(page.locator('dialog .answerChoice').first).to_be_visible()
+  expect(picker).to_have_value('es')
+  page.close()

@@ -54,7 +54,26 @@ function updateSaved(){
  }
 }
 function toast(s){clearTimeout(timer);$('#toast').textContent=s;timer=setTimeout(()=>$('#toast').textContent='',3500)}
-function popup(html){modal.innerHTML='<button aria-label="Close" class="close" onclick="modal.close()">'+icon('close')+'</button>'+html;if(!modal.open)modal.showModal();modal.scrollTop=0;const heading=modal.querySelector('h2');if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true})}}
+function popup(html){
+ modal.innerHTML='<button aria-label="Close" class="close" onclick="modal.close()">'+icon('close')+'</button>'+html
+ // The header is inert while a native dialog is open. Use the same language
+ // links so switching keeps the current question and any unsubmitted input.
+ const links=[...document.querySelectorAll('.evaLang a[lang]')]
+ if(links.length&&modal.querySelector('.answerChoice,#postcodeForm,#rangeList,.filterPanel')){
+  const picker=document.createElement('select')
+  picker.id='questionLanguage'
+  picker.setAttribute('aria-label','Language')
+  picker.style.cssText='display:block;width:auto;max-width:75%;min-height:44px;padding:6px 12px;margin:0 0 12px;font-size:16px'
+  for(const a of links)picker.add(new Option(a.textContent,a.lang))
+  picker.value=document.documentElement.lang==='en-AU'?'en':document.documentElement.lang
+  picker.onchange=()=>links.find(a=>a.lang===picker.value)?.click()
+  modal.querySelector('.close').after(picker)
+ }
+ if(!modal.open)modal.showModal()
+ modal.scrollTop=0
+ const heading=modal.querySelector('h2')
+ if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true})}
+}
 function about(){popup(`<h2>Data &amp; privacy</h2>
  <p>Saved trials, follow-ups and any answers you choose to remember stay in this browser. Anyone using it can see them. Avoid saving on shared devices.</p>
  <p>Eva uses ANZCTR and ClinicalTrials.gov to find Australian breast cancer studies. Where available, we also check hospital listings, Australian trial directories and study team updates. Your answers aren’t sent with these requests. <a href="/sources/">How Eva checks sources</a>.</p>
