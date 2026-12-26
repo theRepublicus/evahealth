@@ -32,7 +32,7 @@ with sync_playwright() as p:
    t.goto(base+'/trial.html?id='+id)
    t.wait_for_function('ready&&!checking')
    expect(t.locator('.openingNote')).to_contain_text(note)
-   expect(t.locator('.siteIdentity')).to_contain_text('26 Dec 2026')
+   expect(t.locator('.siteStatus.verified')).to_contain_text('26 Dec 2026')
    t.locator('#contact').click()
    expect(t.locator('#info a[href="tel:0362402600"]')).to_be_visible()
    assert t.evaluate(f"!!findStudy('{id}')")

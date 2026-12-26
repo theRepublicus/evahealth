@@ -231,11 +231,15 @@ function applySiteSources(s){
  // Keep every registry row addressable. The search excludes unavailable sites.
  s.sites.sort((a,b)=>Number(b.review.available)-Number(a.review.available)||Number(unnamedSite(a))-Number(unnamedSite(b)))
 }
-function siteSource(s,l){
- const r=l.review,check=!r.confirmed&&siteCheck(s,l)
- if(check&&l.local?.participation)return '<div><span>Verified with the site</span> · <time>'+checkDate(check)+'</time>'+(l.local.url?' · <a href="'+esc(l.local.url)+'" rel="noreferrer" target="_blank">Icon listing ↗</a>':'')+'</div>'
- return '<div style="font-weight:600;color:'+(r.confirmed&&r.available?'#11634c':r.available?'#46384a':'#885200')+'">'+esc(r.label)+'</div><div>'+(check?'<span>Verified with the site</span> · <time>'+checkDate(check)+'</time>':esc(r.note))+'</div>'+
- (l.local?'<a href="'+esc(l.local.url)+'" target="_blank" rel="noopener noreferrer">Site source ↗</a>':'')
+// One status box per site. It always says whether the site has verified the study.
+function siteStatus(s,l){
+ const r=l.review,check=siteCheck(s,l),listing=check&&!r.confirmed&&l.local?.participation
+ const extra=unnamedSite(l)?'Hospital name unconfirmed':/^Source checked/.test(r.note)?r.note:''
+ const line=check?`${seal(true)}<span><span>Verified with the site</span> · <time>${checkDate(check)}</time></span>`
+  :r.available?`<span><span>Not yet verified with the site</span>${extra?' · <span>'+esc(extra)+'</span>':''}</span>`
+  :`<span>${esc(r.note)}</span>`
+ return `<div class="siteStatus${check?' verified':r.available?'':' unavailable'}">${listing?'':`<strong>${esc(r.label)}</strong>`}<div class="siteCheck">${line}</div>
+ ${l.local?.url?`<a href="${esc(l.local.url)}" target="_blank" rel="noopener noreferrer">${listing?'Icon listing':'Site source'} ↗</a>`:''}</div>`
 }
 function unnamedSite(l){
  return !l.local&&(!l.name.trim()||/^(?:research facility|research site|study site|clinical trial site|.+ (?:investigative|recruiting|trial) site)$/i.test(l.name.trim()))
@@ -324,14 +328,12 @@ function chooseSite(id,n){
  action.focus({preventScroll:true})
  if($('#studySites').getBoundingClientRect().top<0)$('#studySites').scrollIntoView({block:'center'})
 }
-function moveStudySite(direction){
- const s=findStudy(focused),sites=rotateOptions(s)
- if(!sites.length)return
- const i=sites.indexOf(selected(s))
- chosen.set(s.id,sites[i<0?0:(i+direction+sites.length)%sites.length])
- fixedSites.set(s.id,chosen.get(s.id))
- refreshSite(s)
- document.querySelector(direction>0?'#studySites .siteArrows button:last-child':'#studySites .siteArrows button:first-child')?.focus({preventScroll:true})
+function toggleSites(button){
+ const list=$('#sites'),open=list.hidden
+ list.hidden=!open
+ $('.siteCurrent').hidden=open
+ button.setAttribute('aria-expanded',String(open))
+ button.textContent=open?'Close':`Change site (${list.querySelectorAll('.siteSelect').length})`
 }
 function checkResults(s){
  const rows=tests(s)
@@ -525,23 +527,29 @@ function card(s,sites,first,index){
  </div></article>`
 }
 
-function saveStudyLabel(id){return heart(id)+(saved.has(id)?'<span>Saved</span>':'<span>Save study</span>')}
+function siteOption(s,x,current){
+ const place=unnamedSite(x)?'Hospital name unconfirmed':[x.city,x.state].filter(Boolean).join(', ')
+ const distance=originCode()&&namedLocation(x)?kmLabel(siteKm(x)):''
+ return `<button class="siteSelect" aria-pressed="${current}" onclick="chooseSite('${s.id}',${s.sites.indexOf(x)})">${hospitalImage(x)}<span><b>${esc(siteLabel(x))}</b>
+ <small>${[place,distance].filter(Boolean).map(esc).join(' · ')}${current?' · <span>Selected</span>':''}</small>
+ ${verifiedSite(s,x)?`<small class="siteSeal">${seal(true)} <span>Verified with the site</span></small>`:x.review.available?'':`<small class="siteClosed">${esc(x.review.label)}</small>`}</span></button>`
+}
 function sitePanel(s){
- const l=selected(s),sites=ordered(s),nearby=rotateOptions(s),index=nearby.indexOf(l)
+ const l=selected(s),sites=ordered(s),nearby=rotateOptions(s),verified=verifiedSite(s,l)
+ const note=l.local?.placesNote?esc(l.local.placesNote):verified?'Ask the team if this site has places available.':isANZ(s.id)?'Ask the team which locations have places.':l.review.confirmed?'Ask Eva for a status update before making travel plans.':''
  return `<div class="locationHead"><h2>Study site</h2>
- ${nearby.length>1?`<div class="siteArrows"><button aria-label="Previous site" onclick="moveStudySite(-1)">‹</button><span>${index+1} / ${nearby.length}</span><button aria-label="Next site" onclick="moveStudySite(1)">›</button></div>`:''}</div>
+ ${sites.length>1?`<button type="button" class="changeSite" aria-expanded="false" aria-controls="sites" onclick="toggleSites(this)">Change site (${sites.length})</button>`:''}</div>
  ${history.state?.forumRegion && !nearby.some(x=>x.state===history.state.forumRegion)?'<p role="status">No matching site is currently listed in your selected state. Showing another location.</p>':''}
- <div aria-live="polite" aria-atomic="true"><div class="siteIdentity">${hospitalImage(l)}<div><b>${esc(siteLabel(l))}</b> ${locationTick(s,l,'site')}<div>${unnamedSite(l)?'':esc([l.city,l.state].filter(Boolean).join(', '))} ${namedLocation(l)?distanceBadge(l):''}</div>${siteSource(s,l)}</div></div></div>
- <div class="openingNote">${l.local?.placesNote?esc(l.local.placesNote):verifiedSite(s,l)?'Ask the team if this site has places available.':isANZ(s.id)?'Ask the team which locations have places.':l.review.available?'Ask the team about places or get an update from Eva.':'Ask Eva for a status update before making travel plans.'}</div>
- <div class="applyDock"><button class="primary" id="saveStudy" aria-pressed="${saved.has(s.id)}" onclick="toggle('${s.id}')">${saveStudyLabel(s.id)}</button>
- ${!verifiedSite(s,l)&&!isANZ(s.id)&&l.review.available?`<button id="teamContact" onclick="enquiry('${s.id}',true)">Contact study team →</button>`:''}
- <button id="contact" onclick="enquiry('${s.id}')">${verifiedSite(s,l)?'Contact study team':'Request status'} →</button>
+ ${sites.length>1?`<div id="sites" hidden>${nearby.length<sites.length?'<p>Includes sites outside your filters.</p>':''}
+ ${sites.map(x=>siteOption(s,x,x===l)).join('')}
+ <div class="visitPanel">${siteMap(s)}</div></div>`:''}
+ <div class="siteCurrent"><div aria-live="polite" aria-atomic="true"><div class="siteIdentity">${hospitalImage(l)}<div><b>${esc(siteLabel(l))}</b><div>${unnamedSite(l)?'':esc([l.city,l.state].filter(Boolean).join(', '))} ${namedLocation(l)?distanceBadge(l):''}</div></div></div>
+ ${siteStatus(s,l)}</div>
+ ${note?`<div class="openingNote">${note}</div>`:''}
+ <div class="applyDock">${!verified&&!isANZ(s.id)&&l.review.available?`<button id="teamContact" onclick="enquiry('${s.id}',true)">Contact study team →</button>`:''}
+ <button id="contact" onclick="enquiry('${s.id}')">${verified?'Contact study team →':'Ask Eva to check for me'}</button>
  <small id="contactHint"></small></div>
- ${window.contactPlan?.(s,l)||""}
- ${sites.length>1?`<details id="sites"><summary>All Australian sites (${sites.length})</summary>
- ${nearby.length<sites.length?'<p>Includes sites outside your filters.</p>':''}
- ${sites.map(x=>`<button class="siteSelect" style="background:${x===l?'#f7e9ef':'#f6f5f8'};color:#392132" aria-pressed="${x===l}" onclick="chooseSite('${s.id}',${s.sites.indexOf(x)})">${hospitalImage(x)}<span>${x===l?'Selected · ':''}${esc(siteText(x))}<small style="display:block;font-weight:400">${verifiedSite(s,x)?'<span class="siteSeal">'+seal(true)+' <span>Verified with the site</span></span> · ':''}${esc(x.review.label)}${unnamedSite(x)?' · Hospital name unconfirmed':''}</small></span></button>`).join('')}</details>`:''}
- <div class="sources" id="siteStatus"><span>${s.id}</span></div>`
+ ${window.contactPlan?.(s,l)||""}</div>`
 }
 // Local handoff only. Never include patient answers or treat drafts as verified.
 function siteReview(id){
@@ -836,8 +844,6 @@ for(const event of ['scroll','resize'])window.addEventListener(event,()=>{
 },{capture:true,passive:true})
 const progressKey='eva.trialSteps.1'
 function refreshSave(){
- const main=$('#saveStudy')
- if(main){main.setAttribute('aria-pressed',String(saved.has(focused)));main.innerHTML=saveStudyLabel(focused)}
  const btn=$('.navline .saveAction')
  if(!btn)return
  btn.setAttribute('aria-pressed',String(saved.has(focused)))
@@ -909,10 +915,9 @@ function updateContact(s){
  const contact=$('#contact')
  const site=selected(s)
  const direct=verifiedSite(s,site)
- const label=isANZ(s.id)?'Find study contacts':direct?'Contact study team':'Request status'
- const action=label+(!direct&&!isANZ(s.id)?' from Eva':'')
- contact.setAttribute('aria-label',action+' at '+siteLabel(site))
- contact.textContent=action+(direct||isANZ(s.id)?' →':'')
+ const label=isANZ(s.id)?'Find study contacts':direct?'Contact study team':'Ask Eva to check for me'
+ contact.setAttribute('aria-label',label+' at '+siteLabel(site))
+ contact.textContent=label+(direct||isANZ(s.id)?' →':'')
  contact.onclick=()=>enquiry(s.id)
  $("#contactHint").textContent=direct&&failed?"Ask about the requirement above.":""
 }
