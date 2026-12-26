@@ -423,6 +423,9 @@ form[data-f=join]>small{display:block;text-align:center;margin-top:6px}
  #top .evaMast .logo{font-size:26px}
  #top .finderNav>a.quizCta{padding-inline:7px}
 }
+.trialAction{margin:18px 0;padding-bottom:18px;border-bottom:1px solid var(--line)}
+article.card .trialCta{max-width:100%;white-space:normal;text-align:center;line-height:1.35;min-height:46px}
+@media(max-width:600px){.trialAction .trialCta{width:100%}}
 /* Generated homepage footer */
 body #evaFooter{display:block;width:100%;max-width:none;padding:0;background:#381c34;color:#fffaf5;text-align:left;margin:0;font:400 16px/1.5 var(--sys),Arial,sans-serif}
 #evaFooter .closing{display:none;background:linear-gradient(112deg,#fff1e8 15%,#ffe0de 100%);color:#381c34;text-align:center;padding:clamp(46px,5vw,80px) 5%}

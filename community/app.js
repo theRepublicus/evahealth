@@ -503,6 +503,7 @@ async function thread(id) {
   M.innerHTML = `<div class="crumb"><a href="/community/">All categories</a><span aria-hidden="true">/</span><a href="/community/s/${p.space}">${esc(s.name)}</a></div><article class="card"><h1>${esc(p.title)}</h1>${by(p)}${p.body ? `<div class="body">${esc(p.body)}</div>` : ''}${urgent(p)}${acts(p, true)}</article>${notes}${best(p)}<div class="hd" id="rh" tabindex="-1"><h2>${p.replies.length ? plural(p.replies.length, 'reply') : 'No replies yet'}</h2><div class="acts rt">${p.replies.some(isNew) ? '<button class="txt" data-jump>Jump to new</button>' : p.replies.length > 10 ? '<button class="txt" data-latest>Jump to latest</button>' : ''}${p.replies.length > 2 ? '<label class="ord">Sort <select id="ord"><option value="old">Oldest first</option><option value="top">Most helpful</option></select></label>' : ''}${me ? `<button data-follow aria-pressed="${p.following}">${ic('bell')}<span>${p.following ? 'Following' : 'Follow'}</span></button>` : ''}</div></div><div id="reps"></div>${p.gone ? '<p class="note jn">The author deleted this post, so it is closed to new replies. Other people\'s replies are still here.</p>' : `<form id="reply" class="card" data-f="replies"><div id="qt"></div><label><span id="rl">Add a reply</span><textarea name="body" required minlength="2" maxlength="4000" placeholder="Share what helped you, or just say you're here">${esc(d.body || '')}</textarea></label><p class="err" role="alert"></p><div class="hd"><small>Anyone can read this. <span class="left"></span></small><button class="go">${me?'Post reply':'Continue to sign in'}</button></div></form><button id="say" data-write>${ic('reply')}Add a reply</button>`}`;
   const ppl = [...new Map([p, ...p.replies].filter(x => !x.gone).map(x => [x.name, x])).values()]; $('#rail').innerHTML = `<section class="nophone"><h2>In this conversation</h2><div class="ppl">${ppl.slice(0, 12).map(x => `<a href="/community/?u=${encodeURIComponent(x.name)}">${av(x.name, '', x.look)}<span>${esc(x.name)}<small>${esc((x.host ? 'Automated host' : x.role) || 'Member')}</small></span></a>`).join('')}</div></section>` + helpful('More in ' + esc(s.name), p.related); replies(); if ($('#ord')) $('#ord').onchange = e => { order = e.target.value; replies(); }; if (d.quote) quote(d.quote); watch?.disconnect(); if ($('#reply')) { watch = new IntersectionObserver(([e]) => document.body.classList.toggle('replying', e.isIntersecting)); watch.observe($('#reply')); const top = $('main article.card>.acts'); if (top) { seen?.disconnect(); seen = new IntersectionObserver(([e]) => document.body.classList.toggle('opening', e.isIntersecting || e.boundingClientRect.top > 0)); seen.observe(top); } } if (p.seen) refresh();
   const study=linkedTrial(p)
+  if(study)M.querySelector('.crumb').innerHTML='<a href="/community/">← Back to forum</a>'
   const actions=study&&p.body?[...p.body.matchAll(/^View ([A-Za-z0-9 -]{1,48}) \[(NCT\d{8}|ACTRN\d{14})\]$/gm)]:[]
   if(actions.length>1){
     const body=M.querySelector('article.card .body')
@@ -528,32 +529,20 @@ async function thread(id) {
     const site=announcementSites[p.id]
     const locationKey=site?.study===study?site.location:null
     const href='/trial.html?id='+study+'&from=community'+(locationKey?'#'+encodeURIComponent(JSON.stringify(locationKey)):'')
-    const link=(label,cls)=>{
-      const a=document.createElement('a')
-      a.href=href
-      a.rel='noreferrer'
-      a.className=cls
-      a.textContent=label
-      a.addEventListener('click',()=>{
-        try{sessionStorage.setItem('eva.study.entry',JSON.stringify([study,Date.now(),true,'']))}catch{}
-      })
-      return a
-    }
-    const title=link(p.title.replace(' ['+study+']',''),'trialHeadline')
-    heading.replaceChildren(title)
-    const cta=link(locationKey?'View trial at '+locationKey[0]:'View trial','btn go trialCta')
+    heading.textContent=p.title.replace(' ['+study+']','')
+    const cta=document.createElement('a')
+    cta.href=href
+    cta.rel='noreferrer'
+    cta.className='btn go trialCta'
+    cta.textContent=locationKey?'View trial at '+locationKey[0]:'View trial'
+    cta.addEventListener('click',()=>{
+      try{sessionStorage.setItem('eva.study.entry',JSON.stringify([study,Date.now(),true,'']))}catch{}
+    })
     const card=heading.closest('article')
-    const body=card.querySelector('.body')
-    const intro=body?.textContent.match(/^([\s\S]{1,320}?)\r?\n\s*\r?\n([\s\S]+)$/)
-    if(intro)body.replaceChildren(intro[1],cta,intro[2])
-    else if(body)body.before(cta)
-    else card.querySelector('.acts')?.before(cta)
-    M.querySelector('.crumb').replaceChildren(link('← ','trialCrumb'))
-    const label=document.createElement('span')
-    label.dataset.publicStudy=study
-    label.textContent=study
-    M.querySelector('.trialCrumb').append(label)
-    labelStudies(M)
+    const row=document.createElement('div')
+    row.className='trialAction'
+    row.append(cta)
+    card.querySelector('.acts')?.before(row)
     if(!p.mine)forumMetric('d')
   }else studyPanel(p);
   const hash = location.hash;
@@ -962,7 +951,7 @@ document.addEventListener('click', async e => {
     else if ('retry' in d) location.reload();
     else if ('follow' in d) { busy(b, true); const r = await call('follow', { post: cur.id }).finally(() => busy(b, false)); b.setAttribute('aria-pressed', r.following); b.querySelector('span').textContent = r.following ? 'Following' : 'Follow'; toast(r.following ? "You'll see new replies in your inbox." : 'You stopped following this.'); }
     else if (d.report) { if (!me) { const y = await ask('Report this post', 'Anyone can flag private details. For anything else, join first.', '<div class="opts"><button data-x="tip">It shows private details</button><button data-x="join">Something else</button></div>'); if (y === 'join') go('/join'); if (y === 'tip') { await call('tip', { post: d.report }); toast('Thank you. We will check it.'); } return; } const y = await ask('What\'s wrong with this post?', 'The person who wrote it won\'t know who reported it.', `<div class="opts">${Object.entries(REASON).map(([k, t]) => `<button data-x="${k}">${t}</button>`).join('')}</div>`); if (!y) return; if (y === 'danger') { if (await ask('If someone is in danger now, call 000', "Members can't respond to emergencies, so this doesn't send a report. A kind reply can help. You can point them to Lifeline on 13 11 14, day and night.", '<div class="acts"><a class="btn go" href="tel:000">Call 000</a><button data-x="y">Reply with support</button></div>')) { if (d.report !== cur.id) quote(d.report); $('#reply textarea').focus(); } return; } const r = await call('report', { post: d.report, reason: y }); if (gone('Thank you. Your report is counted.')) return; if (r.hidden) d.report === cur.id ? await go('/') : await thread(cur.id).then(() => $('#rh').focus()); toast(r.hidden ? 'Thank you. The post is hidden while we check it.' : r.cleared ? 'We already checked this post and kept it. Your report is noted.' : 'Thank you. Your report is counted.'); }
-    else if (d.edit) { const p = d.edit === cur.id ? cur : cur.replies.find(x => x.id === d.edit), box = b.closest('article'), old = box.querySelector('.body') || box.querySelector('.by'); box.querySelector('.acts').remove(); const h = `<form data-f="edit" data-id="${p.id}"><br><label>Edit your post<textarea name="body" maxlength="4000">${esc(draft.get('e' + p.id).body ?? p.body)}</textarea></label><p class="err" role="alert"></p><div class="acts"><button class="go">Save</button><button type="button" data-cancel>Cancel</button></div></form>`; if (old.className === 'body') old.outerHTML = h; else old.insertAdjacentHTML('afterend', h); box.querySelector('textarea').focus(); }
+    else if (d.edit) { const p = d.edit === cur.id ? cur : cur.replies.find(x => x.id === d.edit), box = b.closest('article'), old = box.querySelector('.body') || box.querySelector('.by'); box.querySelector('.trialAction')?.remove(); box.querySelector('.acts').remove(); const h = `<form data-f="edit" data-id="${p.id}"><br><label>Edit your post<textarea name="body" maxlength="4000">${esc(draft.get('e' + p.id).body ?? p.body)}</textarea></label><p class="err" role="alert"></p><div class="acts"><button class="go">Save</button><button type="button" data-cancel>Cancel</button></div></form>`; if (old.className === 'body') old.outerHTML = h; else old.insertAdjacentHTML('afterend', h); box.querySelector('textarea').focus(); }
     else if ('cancel' in d) { const x = b.closest('form').dataset.id; draft.set('e' + x); await thread(cur.id); focusPost(x); }
     else if (d.del) { const top = d.del === cur?.id; if (!await ask('Delete this post?', top && cur.replies.length ? "This removes your post, your name and your own replies here. Other people's replies stay. It can't be undone." : "It can't be undone.", '<button class="go" data-x="y">Delete</button>')) return; await call('delete', { post: d.del }); if (gone('Deleted.')) return; if (top) await go('/'); else if (cur) { await thread(cur.id); $('#rh').focus(); } else { await V.inbox(); M.focus(); } toast('Deleted.'); }
     else if (d.vote) { if (!await ask(d.keep ? 'Vote to keep this post?' : 'Vote to take this post down?', 'You can\'t change your vote afterwards.', `<button class="go" data-x="y">${d.keep ? 'Keep it up' : 'Take it down'}</button>`)) return; const r = await call('vote', { post: d.vote, keep: !!d.keep }); await refresh(); if (gone('Your vote is in.')) return; await V.review(); M.focus(); toast(r.state === 'review' ? 'Your vote is in.' : r.state === 'live' ? 'Decided: the post is back up.' : 'Decided: the post is down.'); }

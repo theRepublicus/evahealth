@@ -29,6 +29,20 @@ def run():
     me=api('me')['me']
     if not me or me['name']!='EvaSupport' or not me.get('reviewer'):
         sys.exit('Moderator identity not verified')
+    if set(queue)=={'editAnnouncement'}:
+        edit=queue['editAnnouncement']
+        thread=edit['id']
+        if not re.fullmatch('[0-9a-f-]{36}',thread): sys.exit('Invalid thread')
+        current=api('thread/'+thread)
+        if current.get('gone') or current['space']!='trials' or current['name']!=me['name']:
+            sys.exit('This is not a live EvaSupport trial announcement')
+        if current['body']==edit['body']: return
+        if hashlib.sha256(current['body'].encode()).hexdigest()!=edit['before']:
+            sys.exit('Announcement changed since review')
+        api('edit',dict(post=thread,body=edit['body']))
+        if api('thread/'+thread)['body']!=edit['body']: sys.exit('Check edit manually')
+        print('Verified announcement edit',thread)
+        return
     offset=0
     ids=set()
     while True:
