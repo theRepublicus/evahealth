@@ -518,10 +518,45 @@ async function thread(id) {
       a.addEventListener('click',()=>{
         try{sessionStorage.setItem('eva.study.entry',JSON.stringify([id,Date.now(),true,'']))}catch{}
       })
-      content.append(p.body.slice(start,match.index),a)
+      // Each standalone trial name starts a section ending at its matching link.
+      const chunk=p.body.slice(start,match.index)
+      const marker=match[1]+'\n'
+      const pos=chunk.lastIndexOf(marker)
+      const [question,details,...lines]=chunk.slice(pos+marker.length).trim().split('\n')
+      if(pos>=0 && (!pos||chunk[pos-1]==='\n') && question && details && lines.join('').trim()){
+        const section=document.createElement('section')
+        section.className='trialSection'
+        const title=document.createElement('h2')
+        title.id='study-section-'+match.index
+        section.setAttribute('aria-labelledby',title.id)
+        title.innerHTML=petal(['trials','new','treatment'][content.childElementCount%3],'studyFlower')
+        title.append(match[1])
+        const lead=document.createElement('h3')
+        lead.textContent=question
+        const meta=document.createElement('p')
+        meta.className='studyMeta'
+        meta.textContent=details
+        section.append(title,lead,meta)
+        for(const text of lines.join('\n').trim().split(/\n{2,}/)){
+          const para=document.createElement('p')
+          para.textContent=text
+          section.append(para)
+        }
+        section.append(a)
+        content.append(chunk.slice(0,pos).trim(),section)
+      }else content.append(chunk,a)
       start=match.index+match[0].length
     }
-    content.append(p.body.slice(start))
+    // Avoid repeating a trailing list of names already shown as headings.
+    if(content.childElementCount===actions.length){
+      const names=actions.map(m=>m[1])
+      const suffix=' — '+names.slice(0,-1).join(', ')+' and '+names.at(-1)
+      if(p.title.endsWith(suffix)&&p.title.length>suffix.length){
+        M.querySelector('article.card h1').textContent=p.title.slice(0,-suffix.length)
+      }
+    }
+    const closing=p.body.slice(start)
+    content.append(content.lastChild?.nodeName==='SECTION'?closing.trimStart():closing)
     body.replaceChildren(content)
     if(!p.mine)forumMetric('d')
   }else if(study){
