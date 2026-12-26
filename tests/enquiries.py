@@ -48,7 +48,16 @@ with sync_playwright() as p:
   page.wait_for_function('ready&&!checking')
   pick('Geelong')
   expect(page.locator('#teamContact')).to_have_count(0)
-  page.click('#trialAlert')
+  enabled=width>400
+  page.route('**/alert-ready',lambda r:r.fulfill(json={'enabled':enabled},headers={'Access-Control-Allow-Origin':'*'}))
+  with page.expect_response('**/alert-ready'):
+   page.click('#trialAlert')
+  signup=page.locator('[data-alert-topic]')
+  if enabled:
+   expect(signup).to_have_attribute('href','https://eva-visit-counts.khalaresearch.chatgpt.site/alerts?topic=NCT07085767')
+   expect(signup).to_be_visible()
+   expect(signup).to_have_attribute('rel','noreferrer')
+  else:expect(signup).to_be_hidden()
   expect(page.locator('.changeLink')).to_contain_text('Recruitment paused')
   with page.expect_download() as event:
    page.get_by_text('Add weekly calendar reminder').click()

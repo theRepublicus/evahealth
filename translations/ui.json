@@ -4833,5 +4833,15 @@
   "医院联系方式",
   "醫院聯絡方式",
   "Contacto del hospital"
+ ],
+ "Email trial updates": [
+  "通过邮件接收试验更新",
+  "透過電郵接收試驗更新",
+  "Recibir novedades del ensayo por correo"
+ ],
+ "Email regional updates": [
+  "通过邮件接收地区更新",
+  "透過電郵接收地區更新",
+  "Recibir novedades regionales por correo"
  ]
 }

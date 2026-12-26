@@ -113,13 +113,14 @@ function manageWatch(i,action){
 function watchPanel(){
  const rows=watches()
  if(!rows.length||section!=='saved')return ''
+ queueMicrotask(offerEmailAlerts)
  return '<section class="watchPanel"><h2>Trial alerts</h2><p>Checked when you visit Eva on this browser.</p><button onclick="reviewReminder()">Add weekly calendar reminder</button>'+rows.map((w,i)=>{
   const changes=checking?[]:watchChanges(w,watchSnapshot(w.query))
   const incomplete=!live||!reviewFeedReady||!anzFeedReady
   return `<article><strong>${esc(watchName(w.query))}</strong>
   <p>${checking?'Checking for updates…':(changes.length?'Updates since your last review. ':'')+(incomplete?'Some sources are unavailable. Check again later.':changes.length?'':'No new updates')}</p>
   ${changes.map(c=>c.missing?`<p class="changeLink">${esc(c.key.split('|').filter(Boolean).join(' · '))} · <span>Location no longer listed. Confirm with the team.</span></p>`:`<button class="changeLink" data-study-id="${c.id}" data-site-key="${esc(c.key)}" onclick="openWatchUpdate(this)"><b>${esc(c.label)} · ${esc(siteLabel(c.site))}</b><br>${esc(c.study.name)} →</button>`).join('')}
-  <div><button onclick="manageWatch(${i},'open')">${w.query.trial?'View study':'View results'}</button>
+  <div><a hidden rel="noreferrer" data-alert-topic="${esc(w.query.trial||w.query.locationFilter||'Australia')}">${w.query.trial?'Email trial updates':'Email regional updates'}</a> <button onclick="manageWatch(${i},'open')">${w.query.trial?'View study':'View results'}</button>
   ${changes.length?'<button onclick="manageWatch('+i+',&quot;read&quot;)">Mark as read</button>':''}
   <button onclick="manageWatch(${i},'remove')">${w.query.trial?'Delete alert':'Delete search'}</button></div></article>`
  }).join('')+'</section>'
@@ -158,4 +159,19 @@ function reviewReminder(){
  const a=document.createElement('a')
  a.href=URL.createObjectURL(new Blob([body],{type:'text/calendar'}))
  a.download='weekly-reminder.ics';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+
+// Only request the public capability flag. The choice is sent on explicit navigation.
+let emailReady
+function offerEmailAlerts(){
+ const links=[...document.querySelectorAll('[data-alert-topic]')]
+ if(!links.length)return
+ emailReady??=retrieve('https://eva-visit-counts.khalaresearch.chatgpt.site/alert-ready').catch(()=>null)
+ emailReady.then(result=>{
+  if(result?.enabled!==true)return
+  for(const link of links){
+   link.href='https://eva-visit-counts.khalaresearch.chatgpt.site/alerts?topic='+encodeURIComponent(link.dataset.alertTopic)
+   link.hidden=false
+  }
+ })
 }
