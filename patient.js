@@ -549,7 +549,7 @@ function sitePanel(s){
  ${sites.length>1?`<div id="sites" hidden>${nearby.length<sites.length?'<p>Includes sites outside your filters.</p>':''}
  ${sites.map(x=>siteOption(s,x,x===l)).join('')}
  <div class="visitPanel">${siteMap(s)}</div></div>`:''}
- <div class="siteCurrent"><div aria-live="polite" aria-atomic="true"><div class="siteIdentity">${hospitalImage(l)}<div><b>${esc(siteLabel(l))}</b><div>${unnamedSite(l)?'':esc([l.city,l.state].filter(Boolean).join(', '))} ${namedLocation(l)?distanceBadge(l):''}</div></div></div>
+ <div class="siteCurrent"><div aria-live="polite" aria-atomic="true"><div class="siteIdentity">${hospitalImage(l)}<div><b title="${esc(siteLabel(l))}">${esc(cardSiteName(l))}</b><div>${unnamedSite(l)?'':esc([l.city,l.state].filter(Boolean).join(', '))} ${namedLocation(l)?distanceBadge(l):''}</div></div></div>
  ${siteStatus(s,l)}</div>
  ${note?`<div class="openingNote">${note}</div>`:''}
  <div class="applyDock">${!verified&&!isANZ(s.id)&&l.review.available?`<button id="teamContact" onclick="enquiry('${s.id}',true)">Contact study team →</button>`:''}
