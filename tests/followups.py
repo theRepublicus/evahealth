@@ -39,6 +39,22 @@ with sync_playwright() as play,tempfile.TemporaryDirectory() as tmp:
   page.locator('.contactPlan .primary').click()
   expect(page.locator('.contactPlan summary')).to_contain_text('Follow up now')
   assert page.evaluate('followList()[0].key')==key
+  for state,label in [('reply','Reply received'),('appointment','Appointment')]:
+   page.locator('.contactPlan summary').click()
+   page.locator('.contactPlan select').select_option(state)
+   if state=='appointment':
+    expect(page.locator('[data-due-label]')).to_have_text('Appointment date')
+   page.locator('[name=due]').fill(page.evaluate('planDay(3)'))
+   page.locator('.contactPlan .primary').click()
+   expect(page.locator('.contactPlan summary')).to_contain_text(label)
+   assert page.evaluate('followList()[0].status')==state
+  page.locator('.contactPlan summary').click()
+  with page.expect_download() as dl:
+   page.get_by_text('Add to calendar',exact=True).click()
+  calendar=dl.value.path().read_text()
+  assert 'CLASS:PRIVATE' in calendar and 'DTSTART;VALUE=DATE:'+page.evaluate('planDay(3)').replace('-','') in calendar
+  assert all(x not in calendar for x in [key.split('|')[0],key.split('|')[1],'breast','@example'])
+  assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
   for lang,label in [('es','Tus próximos pasos'),('zh-Hans','接下来可以做什么'),('zh-Hant','接下來可以做甚麼'),('en','Your next steps')]:
    page.goto(base+'/profile.html?lang='+lang)
    page.wait_for_function('ready&&!checking')

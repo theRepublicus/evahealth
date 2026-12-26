@@ -14,27 +14,46 @@ function followList(){
 function planDate(day){
  return new Date(day+'T12:00:00').toLocaleDateString(document.documentElement.lang||'en-AU',{day:'numeric',month:'short',year:'numeric'})
 }
-function planLabel(due){
+function planLabel(due,status){
+ if(status==='appointment')return `<span>Appointment</span> · ${planDate(due)}`
+ if(status==='reply')return `<span>Reply received</span> · <span>Follow up</span> · ${planDate(due)}`
  return `<span>${due<=planDay()?'Follow up now':'Follow up'}</span> · ${planDate(due)}`
 }
 function contactPlan(s,l){
  if(!l?.key||unnamedSite(l))return ''
  const r=followList().find(x=>x.key===l.key)
- return `<details class="contactPlan"><summary>${r?planLabel(r.due):'Already contacted this hospital?'}</summary>
+ return `<details class="contactPlan"><summary>${r?planLabel(r.due,r.status):'Already contacted this hospital?'}</summary>
  <form onsubmit="saveFollow(event,'${s.id}',${s.sites.indexOf(l)})">
  <label>Contact date<input name="day" type="date" required max="${planDay()}" value="${r?.day||planDay()}"></label>
- <label>Follow-up date<input name="due" type="date" required value="${r?.due||planDay(7)}"></label>
+ <label><span>Progress</span><select name="status" onchange="this.form.querySelector('[data-due-label]').textContent=this.value==='appointment'?'Appointment date':'Follow-up date'">
+ <option value="waiting">Waiting for a reply</option>
+ <option value="reply" ${r?.status==='reply'?'selected':''}>Reply received</option>
+ <option value="appointment" ${r?.status==='appointment'?'selected':''}>Appointment booked</option></select></label>
+ <label><span data-due-label>${r?.status==='appointment'?'Appointment date':'Follow-up date'}</span><input name="due" type="date" required value="${r?.due||planDay(7)}"></label>
  <small>Saved in Profile on this device only. No notifications or messages are sent.</small>
  <div class="planActions"><button class="primary">Save follow-up</button>${r?`<button type="button" class="help" onclick="removeFollow('${s.id}',${s.sites.indexOf(l)})">Remove follow-up</button>`:''}</div>
- <span role="alert"></span></form></details>`
+ <span role="alert"></span></form>
+ ${r?`<button type="button" class="help" onclick="followCalendar('${r.due}')">Add to calendar</button>`:''}</details>`
+}
+function followCalendar(day){
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(day))return
+ const stamp=new Date().toISOString().replace(/[-:]/g,'').split('.')[0]+'Z'
+ const date=day.replaceAll('-','')
+ // Keep study, location, diagnosis and contact details out of shared calendars.
+ const body=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Eva//Personal Reminder//EN','BEGIN:VEVENT',
+ 'UID:personal-'+date+'@evahealth.com.au','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+date,
+ 'SUMMARY:Personal reminder','CLASS:PRIVATE','TRANSP:TRANSPARENT','END:VEVENT','END:VCALENDAR',''].join('\r\n')
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([body],{type:'text/calendar'}))
+ a.download='personal-reminder.ics';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
 }
 function saveFollow(e,id,n){
  e.preventDefault()
- const f=e.target,{day,due}=Object.fromEntries(new FormData(f))
+ const f=e.target,{day,due,status}=Object.fromEntries(new FormData(f))
  if(due<day){f.querySelector('[role=alert]').textContent='Choose a follow-up date on or after the contact date.';return}
  const s=findStudy(id),l=s.sites[n]
  if(selected(s)!==l)return refreshSite(s)
- storeFollow(l.key,{key:l.key,day,due},s)
+ storeFollow(l.key,{key:l.key,day,due,status},s)
 }
 function removeFollow(id,n){
  const s=findStudy(id)
@@ -70,10 +89,10 @@ function profilePlan(){
  <div class="planActions">
  ${saved.size?`<button class="help" onclick="shortlist()"><span>Saved trials</span> (${saved.size}) →</button>`:''}
  ${studies.length?`<button class="primary" onclick="brief([...saved].filter(findStudy),true)">Create appointment PDF</button>`:''}</div>
- ${list.map(({key,due,day})=>{
+ ${list.map(({key,due,day,status})=>{
   const [s,l]=planSite(key)
   return `<div class="planRow" data-follow="${esc(key)}"><button ${l?'onclick="openFollow(this.parentElement.dataset.follow)"':'disabled'}>
-  <strong>${planLabel(due)}</strong>${l?esc(siteLabel(l))+' · '+esc(l.city||''):'Site unavailable'}
+  <strong>${planLabel(due,status)}</strong>${l?esc(siteLabel(l))+' · '+esc(l.city||''):'Site unavailable'}
   <small>${esc(s?.name||key.split('|')[0])}</small><small><span>Contacted</span> · ${planDate(day)}</small></button>
   <button class="help" onclick="storeFollow(this.parentElement.dataset.follow,null)">Remove follow-up</button></div>`
  }).join('')}

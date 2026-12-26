@@ -492,7 +492,7 @@ function savedStudy(s,sites,first,index){
  <div class="shortCheck">${savedChecks(s)}
  ${follow.map(r=>{
   const l=s.sites.find(x=>x.key===r.key)
-  return l?`<button class="followLink" data-key="${esc(l.key)}" onclick="openFollow(this.dataset.key)">${planLabel(r.due)} · ${esc(siteLabel(l))} →</button>`:''
+  return l?`<button class="followLink" data-key="${esc(l.key)}" onclick="openFollow(this.dataset.key)">${planLabel(r.due,r.status)} · ${esc(siteLabel(l))} →</button>`:''
  }).join('')}</div>
  <div class="shortMore">${involvement(s,visits)}</div>
  <div class="shortActions"><button class="primary" onclick="openTrial('${s.id}')">View study →</button><span class="siteAction">${savedContact(s,first)}</span></div>
@@ -1098,6 +1098,7 @@ function dashboard(){
  if(section==='profile')return profilePage()
  const rows=all.filter(s=>saved.has(s.id)).sort(verifiedFirst)
  $('#hits').innerHTML=`
+ ${watchSummary()}
  ${savedTools(rows)}
  ${recentPanel()}
  ${rows.length?`<h2 class="sr">Saved studies</h2><div class="savedRows">${renderCards(rows.slice(0,limit))}</div>${rows.length>limit?'<button class="pill more" onclick="limit+=9;draw()">Show more studies</button>':''}`:saved.size?'':`<div class="sheet startSaved">${icon('heart',30)}<p>Choose Save on a study to find it here on this browser.</p><button class="primary" onclick="browse()"><span>Find trials</span> →</button></div>`}

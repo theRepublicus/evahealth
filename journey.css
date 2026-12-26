@@ -638,3 +638,7 @@ body #recentStudies{margin:0 0 16px;padding:0 16px;background:white;border:1px s
 .recentLink b{color:#14543e;font-size:14px}
 body .enquiry #info .copyAddress{min-height:44px;font-size:15px;text-decoration:underline;text-underline-offset:3px}
 .enquiry #info input[readonly]{width:100%;min-width:0}
+
+body button.watchSummary{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:48px;margin:0 0 12px;padding:12px 16px;border-radius:14px;background:#edf7f1;color:#12573c;font-weight:650;text-align:left}
+body .contactPlan select{display:block;width:100%;max-width:100%;min-width:0;min-height:44px;font-size:16px;padding:8px;border-radius:12px;background:white;border:1px solid #cfbdc5;color:var(--ink)}
+body .contactPlan button.help{min-height:44px}

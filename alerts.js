@@ -110,6 +110,15 @@ function manageWatch(i,action){
  }
  if(writeWatches(rows))draw()
 }
+function showWatchChanges(){
+ const target=document.querySelector('.watchPanel .changeLink')
+ if(target){target.tabIndex=0;target.focus({preventScroll:true});target.scrollIntoView({block:'center'})}
+}
+function watchSummary(){
+ if(checking)return ''
+ const changed=watches().filter(w=>watchChanges(w,watchSnapshot(w.query)).length).length
+ return changed?`<button class="watchSummary" onclick="showWatchChanges()"><span>Review trial updates</span> →</button>`:''
+}
 function watchPanel(){
  const rows=watches()
  if(!rows.length||section!=='saved')return ''
@@ -145,7 +154,7 @@ function watchTrial(id){
  $('#confirmWatch').onclick=()=>{
   if(writeWatches([...rows,{query,seen:watchSnapshot(query)}])){
    modal.close()
-   $('#trialAlert').textContent='Manage trial alert'
+   if($('#trialAlert'))$('#trialAlert').textContent='Manage trial alert'
    updateSaved()
    toast('Search saved. Check Saved for updates.')
   }

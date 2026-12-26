@@ -1632,6 +1632,10 @@ body #recentStudies{margin:0 0 16px;padding:0 16px;background:white;border:1px s
 .recentLink b{color:#14543e;font-size:14px}
 body .enquiry #info .copyAddress{min-height:44px;font-size:15px;text-decoration:underline;text-underline-offset:3px}
 .enquiry #info input[readonly]{width:100%;min-width:0}
+
+body button.watchSummary{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:48px;margin:0 0 12px;padding:12px 16px;border-radius:14px;background:#edf7f1;color:#12573c;font-weight:650;text-align:left}
+body .contactPlan select{display:block;width:100%;max-width:100%;min-width:0;min-height:44px;font-size:16px;padding:8px;border-radius:12px;background:white;border:1px solid #cfbdc5;color:var(--ink)}
+body .contactPlan button.help{min-height:44px}
 </style><style>
 header details.evaLang{position:relative;flex:none;padding:0;margin:0;background:none;color:#381c34;border:0;font:600 16px system-ui;letter-spacing:normal}
 body>header:has(.evaLang[open]){z-index:1050}
@@ -2167,7 +2171,7 @@ section.nextSteps{padding-block:clamp(22px,3vw,42px)}
  matchMedia('(max-width:960px)').addEventListener('change',()=>dismiss(null))
  mountEvaBrowse(document.querySelector('.resourceMenu')||document.querySelector('header nav.siteNav,header .verifyNav'))
 })()
-})();</script><script defer src="/explore.js"></script><script data-app="./finder-app.js?v=2e247ca107985416">// Paint the homepage before loading matching, postcode data and the trial snapshot.
+})();</script><script defer src="/explore.js"></script><script data-app="./finder-app.js?v=4cf5e8e2f0af5869">// Paint the homepage before loading matching, postcode data and the trial snapshot.
 (()=>{
  const src=document.currentScript.dataset.app
  const home=/\/(index\.html)?$/.test(location.pathname)&&!location.hash
@@ -2193,7 +2197,7 @@ section.nextSteps{padding-block:clamp(22px,3vw,42px)}
    if(pending?.isConnected)pending===form?form.requestSubmit():pending.click()
   }
   const steps=document.createElement('script')
-  steps.src='/next-steps.js?v=ac63bf7f4f6c365a'
+  steps.src='/next-steps.js?v=66c7fd3e11036851'
   steps.async=script.async=false
   document.head.append(steps,script)
  }
