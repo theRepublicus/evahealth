@@ -26,6 +26,12 @@ html=html.replace('<!--SITE-NAV-->',read('site-nav.html').strip(),1)
 html=html.replace('</head>','<style>'+read('site-nav.css')+'</style></head>',1)
 html=re.sub('<link rel="preload"[^>]+>', '',html)
 html=re.sub(r'<link rel="stylesheet" href="./([^"]+)">',lambda m:'<style>'+read(m[1])+'</style>',html)
+# Trim inline stylesheet formatting in the generated finder only.
+# Keep line breaks between rules, licence comments and original source files.
+def compact_style(match):
+    css=re.sub(r'^[ \t]*/\*(?!\!)[^*]*\*/[ \t]*$', '', match[1], flags=re.M)
+    return '<style>'+'\n'.join(line.strip() for line in css.splitlines() if line.strip())+'</style>'
+html=re.sub(r'<style>(.*?)</style>',compact_style,html,flags=re.S)
 scripts=re.findall(r'<script defer src="./([^"]+)"></script>',html)
 html=re.sub(r'<script defer src="./([^"]+)"></script>', '',html)
 # Preserve evidence for each reviewed question using the same normalisation as

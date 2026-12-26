@@ -36,3 +36,7 @@ Checked 18 production routes at 320, 390 and 1440 CSS pixels. All 54 checks retu
 The category and Profile headers still occupied more space than Saved trials. The revised design shares a 58 px mobile and 72 px desktop minimum across four English headings, with a separate touch target for switching categories on narrow screens. Translations and zoomed text can expand the heading. Long study titles retain their own flexible layout.
 
 The original first-result measurements above describe the first release. The follow-up also checks all four illustrations and dimensions in patient_journeys.py. Direct patient observation remains outstanding.
+
+## Save feedback · 27 December 2026
+
+The Spanish and both Chinese finders fell back to English after a save, removal or failed storage write. Translate the saved-list shortcut, removal notice, Undo and page-only warning in the existing language packs. Run tests/save_feedback.py at 320, 390, 768 and 1440 px. Require local persistence, removal, restoration, visible translated controls and a warning without a saved-list shortcut on storage failure. Keep English and event logic unchanged. This is a reproducible language fix. Its impact on patient behaviour is unknown.

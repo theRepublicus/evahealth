@@ -5168,5 +5168,25 @@
   "Icon 试验页面",
   "Icon 試驗頁面",
   "Ficha de Icon"
+ ],
+ "View saved": [
+  "查看收藏",
+  "查看收藏",
+  "Ver guardados"
+ ],
+ "Removed from My trials": [
+  "已从“我的试验”中移除",
+  "已從「我的試驗」移除",
+  "Se quitó de Mis ensayos"
+ ],
+ "Undo": [
+  "撤销",
+  "復原",
+  "Deshacer"
+ ],
+ "Storage unavailable. Saved for this page only.": [
+  "无法存储。更改仅在当前页面有效。",
+  "無法儲存。變更僅在目前頁面有效。",
+  "No se pudo guardar el cambio. Solo se aplica en esta página."
  ]
 }
