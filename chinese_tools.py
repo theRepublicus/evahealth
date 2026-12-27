@@ -1,5 +1,6 @@
 """Generate server-readable tool pages from the same content and data as English."""
 import re,json,html
+from datetime import datetime
 from pathlib import Path
 from html.parser import HTMLParser
 from cn_content import load,sources,valid
@@ -35,6 +36,11 @@ def publish(root,pages,base,write):
   def tx(x):
    x=' '.join(x.split())
    if x in d:return d[x]
+   if re.fullmatch(r'\d{1,2} [A-Za-z]+ \d{4}',x):
+    try:
+     day=datetime.strptime(x,'%d %B %Y')
+     return f'{day.year}年{day.month}月{day.day}日'
+    except ValueError:pass
    m=re.search(r'\b(?:ACTRN|NCT)\d+',x)
    if m:
     key=m[0];row=briefs.get(key)

@@ -22,6 +22,12 @@ with sync_playwright() as p:
     t.wait_for_selector('.evaLang')
     assert t.locator('html').get_attribute('lang')==code
     assert t.locator('link[hreflang]').count()==4
+    if slug in ('trial-access','breast-screening','breast-cancer-statistics'):
+     times=t.locator('main time')
+     assert times.count()==(2 if slug=='trial-access' else 1), (slug, 'source timestamps')
+     for time in times.all():
+      y,m,d=map(int,time.get_attribute('datetime').split('-'))
+      assert time.inner_text()==f'{y}年{m}月{d}日', (slug,time.inner_text())
     if slug=='appointment-questions':
      t.locator('main input').first.check()
      assert '1' in t.inner_text('#count') and t.is_enabled('#printPlan')

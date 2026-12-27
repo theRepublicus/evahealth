@@ -30,6 +30,15 @@ with sync_playwright() as w:
             p.route('**/*', serve)
             p.goto(origin+'trials.html?lang='+lang)
             p.wait_for_function("code=>typeof ready!=='undefined' && ready && !checking && document.documentElement.lang.startsWith(code)",arg=lang)
+            p.goto(origin+'saved.html?lang='+lang)
+            p.wait_for_function("code=>typeof ready!=='undefined' && ready && !checking && document.documentElement.lang.startsWith(code)",arg=lang)
+            label={'en':'Notifications & account','es':'Notificaciones y cuenta','zh-Hans':'通知与账户','zh-Hant':'通知與帳戶'}[lang]
+            assert p.locator('a.help[href="/community/inbox"]').inner_text()==label, (lang, 'saved notification label')
+            p.goto(origin+'profile.html?lang='+lang)
+            p.wait_for_function("code=>typeof ready!=='undefined' && ready && !checking && document.documentElement.lang.startsWith(code)",arg=lang)
+            assert p.locator('a.help[href="/community/inbox"]').inner_text()==label, (lang, 'profile notification label')
+            p.goto(origin+'trials.html?lang='+lang)
+            p.wait_for_function("code=>typeof ready!=='undefined' && ready && !checking && document.documentElement.lang.startsWith(code)",arg=lang)
             card = p.locator('.trial').first
             button = card.locator('.saveAction')
             toast = p.locator('#toast')

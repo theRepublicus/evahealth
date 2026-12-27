@@ -33,7 +33,13 @@ def publish(page,write,states,rows,stamp):
         if i==2:
             body=body.replace('<h2>All studies by location</h2>','<eva-explorer single="7"></eva-explorer><script defer src="/explore.js"></script><details><summary>View full table and site counts</summary>').replace('</tbody></table>','</tbody></table></details>')
         day=date.fromisoformat(updated[i])
-        body=f'<p style="font-size:16px;color:#70445a">Last updated <time datetime="{day}">{day.strftime("%d %B %Y").lstrip("0")}</time></p>'+body
+        def time_tag(value):
+            value=date.fromisoformat(value)
+            return f'<time datetime="{value}">{value.strftime("%d %B %Y").lstrip("0")}</time>'
+        if i==2:
+            body=f'<p style="font-size:16px;color:#70445a"><span>ClinicalTrials.gov snapshot</span> {time_tag(stamp)} · <span>ANZCTR export</span> {time_tag(anz["asOf"])}</p>'+body
+        else:
+            body=f'<p style="font-size:16px;color:#70445a">Last updated {time_tag(updated[i])}</p>'+body
         page(path,title+' | Eva Health',desc,h,style+'<div class="au">'+body+'<h2>Sources and method</h2>'+source+'<h2>More Australian tools</h2>'+links+'</div><script>(()=>{const q=s=>document.querySelector(".au "+s);'+script+'})()</script>',{'dateModified':updated[i],'mainEntity':{'@type':'WebApplication','name':h,'applicationCategory':'HealthApplication','operatingSystem':'Any','isAccessibleForFree':True}})
     base='https://www.health.gov.au/our-work/breastscreen-australia-program/having-a-breast-screen/'
     services=dict(NSW='book.breastscreen.nsw.gov.au/',VIC='bookings.breastscreen.org.au/',QLD='www.breastscreen.qld.gov.au/make-an-appointment',WA='www.breastscreen.health.wa.gov.au/Breast-screening/Making-an-appointment/Book-Online',SA='bookings.breastscreen.sa.gov.au/',ACT='www.canberrahealthservices.act.gov.au/services-and-clinics/services/breastscreen-act',NT='nt.gov.au/wellbeing/cancer-services/breastscreennt',TAS=None)

@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-25",
+ "asOf": "2026-12-27",
  "hidden": [
   "NCT07671092",
   "NCT05123482",
@@ -2082,11 +2082,11 @@
   {
    "key": "NCT07527819|Icon Cancer Centre|Hobart|7000",
    "study": "NCT07527819",
-   "site": "Icon Cancer Centre, Hobart, TAS",
+   "site": "Icon Cancer Centre Hobart, TAS",
    "state": "TAS",
    "unidentified": false,
    "conflict": false,
-   "source": "https://clinicaltrials.gov/study/NCT07527819",
+   "source": "https://iconcancercentre.com.au/research/find-a-trial/fertile/",
    "updated": "2026-12-08"
   },
   {
