@@ -22,6 +22,7 @@ const $=s=>document.querySelector(s),main=$('main'),modal=$('dialog'),esc=x=>Str
 const isANZ=id=>/^ACTRN[0-9]{14}$/.test(id)
 const url=id=>isANZ(id)?'https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?ACTRN='+id:'https://clinicaltrials.gov/study/'+id
 const official=(id,label='View registry record',anchor='')=>`<a href="${url(id)+anchor}" rel="noopener noreferrer" target="_blank">${label}</a>`
+const registryContact=id=>`<span data-registry-contact>${official(id,'Open ANZCTR contacts ↗')}</span>`
 const choices=['New treatments','General research'],savedKey='eva.registry.bookmarks.1',saved=new Set(),checked=new Set()
 try{for(const k of JSON.parse(localStorage.getItem(savedKey)||'[]'))if(studyId.test(k))saved.add(k)}catch{}
 const quiz=[
@@ -870,7 +871,7 @@ function evaJourney(event) {
 document.addEventListener('click',event=>{
  if(!event.isTrusted)return
  if(event.target.closest?.('#info a[href^="mailto:"],#info a[href^="tel:"]'))evaJourney('click')
- else if(event.target.closest?.('.enquiry a.official,.statusRequest a.official'))evaJourney('registry')
+ else if(event.target.closest?.('dialog [data-registry-contact] a'))evaJourney('registry')
 },true)
 
 function toggle(id,undo=false){
@@ -1085,12 +1086,13 @@ async function contacts(id,message=''){
  // The registry has no open contact for these, so give the hospital's own number.
  const phone=site.local?.phone
  if(phone){
-  info.innerHTML=`<div class="site"><b>${esc(siteLabel(site))}</b><p><a href="tel:${phone.replaceAll(' ','')}">${phone}</a></p><p>Ask reception for the research team.</p></div>`
+  info.innerHTML=`<div class="site"><b>${esc(siteLabel(site))}</b><p><a href="tel:${phone.replaceAll(' ','')}"><span>Call reception</span> ${esc(phone)}</a></p><p>Ask reception for the research team.</p></div>`
+  evaJourney('options')
   return
  }
  const alias=anzRecord(id)
  if(alias){
-  info.innerHTML=`<p>Open the ANZCTR record and look under Contacts.</p>${official(alias,'Open ANZCTR contacts ↗')}`
+  info.innerHTML=`<p>Open the ANZCTR record and look under Contacts.</p>${registryContact(alias)}`
   return
  }
  info.textContent='Checking study contacts…'

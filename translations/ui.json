@@ -5193,5 +5193,50 @@
   "通知与账户",
   "通知與帳戶",
   "Notificaciones y cuenta"
+ ],
+ "Call reception": [
+  "致电前台",
+  "致電櫃檯",
+  "Llamar a recepción"
+ ],
+ "Contact the study team": [
+  "联系研究团队",
+  "聯絡研究團隊",
+  "Contactar al equipo del estudio"
+ ],
+ "Ask if this site is taking participants.": [
+  "请询问该中心是否正在招募参与者。",
+  "請詢問該中心是否正在招募參與者。",
+  "Pregunta si este centro está aceptando participantes."
+ ],
+ "Copy study ID": [
+  "复制研究编号",
+  "複製研究編號",
+  "Copiar el ID del estudio"
+ ],
+ "Study ID copied": [
+  "已复制研究编号",
+  "已複製研究編號",
+  "ID del estudio copiado"
+ ],
+ "What to ask": [
+  "可以问什么",
+  "可以問什麼",
+  "Qué preguntar"
+ ],
+ "Copy enquiry": [
+  "复制咨询内容",
+  "複製詢問內容",
+  "Copiar consulta"
+ ],
+ "Copied ✓": [
+  "已复制 ✓",
+  "已複製 ✓",
+  "Copiado ✓"
+ ],
+ "Text selected · Copy to use": [
+  "已选中文本 · 请复制后使用",
+  "已選取文字 · 請複製後使用",
+  "Texto seleccionado · Cópialo para usarlo"
  ]
 }

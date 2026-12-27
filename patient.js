@@ -629,7 +629,7 @@ function requestStatus(s,place){
  }
 }
 function enquiry(id,direct=false){
- if(isANZ(id))return popup(`<h2>Contact the study team</h2><p>Open the ANZCTR record and look under Contacts. Ask whether your location is taking participants and quote ${id}.</p>${official(id,'Open ANZCTR contacts ↗')}<details><summary>What to ask</summary><p>Hello, I am asking about study ${id}. Is the study accepting enquiries in ${esc(siteLabel(selected(findStudy(id))))}? Do I need a referral?</p></details>`)
+ if(isANZ(id))return popup(`<h2>Contact the study team</h2><p>Open the ANZCTR record and look under Contacts. Ask whether your location is taking participants and quote ${id}.</p>${registryContact(id)}<details><summary>What to ask</summary><p>Hello, I am asking about study ${id}. Is the study accepting enquiries in ${esc(siteLabel(selected(findStudy(id))))}? Do I need a referral?</p></details>`)
  const s=findStudy(id)
  if(!s)return
  const site=selected(s)
@@ -639,8 +639,8 @@ function enquiry(id,direct=false){
  const message=`Hello, I’m interested in study ${id} at ${place}. Is the breast cancer group open here? ${s.takeaways?.ask||'Could you tell me how often I would need to visit?'}${accessFor(s)?" "+localQuestion(s):""} How can I apply and do I need a referral?`
  popup(`<div class="enquiry"><div class="kicker">Study ${id}</div><h2>Contact the study team</h2>
  <strong>${esc(place)}</strong>
- <p>Ask if this site is taking participants. Email drafts exclude your questionnaire answers.</p>
- <div id="info" role="status" style="overflow-wrap:anywhere"></div><small>Review before sending</small>
+ <p>${site.local?.phone?'Ask if this site is taking participants.':'Ask if this site is taking participants. Email drafts exclude your questionnaire answers.'}</p>
+ <div id="info" role="status" style="overflow-wrap:anywhere"></div>${site.local?.phone?'':'<small>Review before sending</small>'}
  <button class="help" id="copyStudy">Copy study ID</button>
  <details><summary>What to ask</summary><p>${esc(message)}</p><button class="pill" id="copyMessage">Copy enquiry</button></details></div>`)
  $('#copyStudy').onclick=async e=>{

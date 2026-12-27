@@ -40,3 +40,7 @@ The original first-result measurements above describe the first release. The fol
 ## Save feedback · 27 December 2026
 
 The Spanish and both Chinese finders fell back to English after a save, removal or failed storage write. Translate the saved-list shortcut, removal notice, Undo and page-only warning in the existing language packs. Run tests/save_feedback.py at 320, 390, 768 and 1440 px. Require local persistence, removal, restoration, visible translated controls and a warning without a saved-list shortcut on storage failure. Keep English and event logic unchanged. This is a reproducible language fix. Its impact on patient behaviour is unknown.
+
+## Phone-only handoff · 28 December 2026
+
+PUMA and OPTIMA Young reception links showed email instructions and skipped the option event. Label the reception number, retain the availability question and count the rendered option once. The registry click selector also missed both ANZCTR panel formats. Mark only those contact links and keep registry events separate. Run tests/reception.py offline across four languages and widths with dialling and navigation prevented. Check destinations, target size, panel overflow, event order and deduplication. Treat contact option and registry counts across this release as different measurement coverage. No behavioural uplift inferred.
