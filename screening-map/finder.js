@@ -9,6 +9,7 @@
  van:['Mobile stop','流动筛查点','流動篩查點'],clinic:['Clinic','固定筛查点','固定篩查點'],
  note:['Approximate straight-line distances from the postcode centre. Mobile stops are periodic. Confirm the date, location and eligibility before travelling.','距离为从邮编区域中心算起的直线估算值。筛查车定期到访。出发前请确认日期、地点和参加条件。','距離為從郵遞區號區域中心算起的直線估算值。篩查車定期到訪。出發前請確認日期、地點和參加條件。'],
  area:['Area estimate only','仅为地区估算','僅為地區估算'],
+ blocks:['Screening is offered in scheduled blocks. Confirm the next appointment before travelling.','筛查分时段开放。出发前请确认下一次预约时间。','篩查分時段開放。出發前請確認下一次預約時間。'],
  book:['Book via BreastScreen','前往英文预约网站','前往英文預約網站'],call:['Call','致电','致電'],
  dates:['Check visits','查看到访信息（英文）','查看到訪資訊（英文）'],site:['Site details','地点信息（英文）','地點資訊（英文）'],
  more:['Show more locations','显示更多地点','顯示更多地點'],
@@ -99,6 +100,9 @@
    el(card,'div',[tr(mobile?'van':'clinic'),state,(d<1?'<1':d.toFixed(d<10?1:0))+' km',area?tr('area'):''].filter(Boolean).join(' · '),'kind'+(mobile?' mobile':''))
    const button=el(card,map?'button':'strong',title,'locate')
    if(address)el(card,'p',address)
+   // BreastScreenNT lists Alice Springs screening in blocks, rather than year-round:
+   // https://nt.gov.au/wellbeing/cancer-services/breastscreennt
+   if(state==='NT'&&name==='Eurilpa House')el(card,'p',tr('blocks'))
    if(map){
     const marker=L.marker(point,{title,alt:title,icon:L.divIcon({className:'marker'+(mobile?' van':''),html:String(n),iconSize:[34,34]})}).addTo(layer)
     markers.push([marker,point]);function select(fromMap){

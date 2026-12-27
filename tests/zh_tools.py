@@ -47,6 +47,13 @@ with sync_playwright() as p:
      t.select_option('#series',index=1);assert '2026' in t.inner_text('output')
     if slug=='breast-screening':
      t.fill('#bsPost','2000');t.press('#bsPost','Enter');t.wait_for_selector('.spot');assert '查' in t.locator('.kind').first.inner_text()
+     t.click('[data-place=NT]')
+     assert t.locator('#booking .phone').get_attribute('href')=='tel:132050'
+     t.fill('#bsPost','0870');t.press('#bsPost','Enter')
+     alice=t.locator('.spot').filter(has_text='Eurilpa House')
+     alice.wait_for()
+     assert alice.locator('a[href^="tel:"]').get_attribute('href')=='tel:132050'
+     assert ('分时段' if code=='zh-Hans' else '分時段') in alice.inner_text()
     assert t.evaluate('document.documentElement.scrollWidth<=innerWidth'),url
     assert not errors,errors
     if w==360:t.screenshot(path='/tmp/z-'+slug+'.png')

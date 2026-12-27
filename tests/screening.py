@@ -19,7 +19,7 @@ with sync_playwright() as pw:
   assert t.locator('.places button').count()==8
   for k in 'ACT NT QLD SA TAS VIC WA NSW'.split():
    t.click('[data-place='+k+']')
-   assert t.locator('#booking .phone').get_attribute('href')=='tel:'+{'ACT':'0262054444','NT':'0889226448'}.get(k,'132050')
+   assert t.locator('#booking .phone').get_attribute('href')=='tel:'+{'ACT':'0262054444'}.get(k,'132050')
    assert t.locator('#booking .web').count()==int(k!='TAS')
    assert t.evaluate('document.documentElement.scrollWidth<=innerWidth')
   for i in range(4):

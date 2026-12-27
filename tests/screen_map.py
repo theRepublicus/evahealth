@@ -21,6 +21,11 @@ with sync_playwright() as pw:
    assert t.locator('.spot .opts [href^="tel:"]').count()==5
    assert t.locator('#bsMap .marker').count()==5
    assert t.evaluate('document.documentElement.scrollWidth<=innerWidth')
+  find('0870')
+  alice=t.locator('.spot').filter(has_text='Eurilpa House')
+  assert alice.count()==1
+  assert alice.locator('a[href^="tel:"]').get_attribute('href')=='tel:132050'
+  assert 'scheduled blocks' in alice.inner_text()
   find('2000')
   t.click('[data-mode=mobile]');assert t.locator('.mobile.kind').count()==5
   t.click('#bsMore');assert t.locator('.spot').count()==10

@@ -4,7 +4,9 @@ def finder(states,services):
     choices=directory=''
     for k in sorted(states):
         v=states[k]
-        phone={'NT':'08 8922 6448','ACT':'02 6205 4444'}.get(k,'13 20 50')
+        # The NT's current booking advice is 13 20 50; the 08 number is for group bookings.
+        # https://nt.gov.au/wellbeing/cancer-services/breastscreennt
+        phone={'ACT':'02 6205 4444'}.get(k,'13 20 50')
         web='' if not services[k] else f'<a class="web" rel="noreferrer" href="https://{services[k]}">Visit BreastScreen {k} →</a>'
         choices+=f'<button type="button" data-place="{k}" aria-label="{v}" aria-pressed="false">{k}</button>'
         directory+=f'<div class="bsService" id="service{k}"><strong>{v}</strong><div>{web}<a class="phone" href="tel:{phone.replace(" ","")}">Call {phone}</a></div></div>'
