@@ -185,3 +185,32 @@ if(forum)observe(document.body)
 restore()
 window.addEventListener('pageshow',e=>{if(e.persisted){menu.open=false;restore()}})
 })()
+
+// Public support is available even when sign-in fails.
+;(()=>{
+ const copy={
+  en:['Feedback and requests','Email us anytime. Please leave out medical details and login codes.'],
+  'zh-Hans':['反馈与请求','欢迎随时来信。请勿提供医疗信息或登录验证码。'],
+  'zh-Hant':['意見與需求','歡迎隨時來信。請勿提供醫療資訊或登入驗證碼。'],
+  es:['Comentarios y solicitudes','Escríbenos cuando quieras. No incluyas datos médicos ni códigos de acceso.']
+ }
+ const footer=document.querySelector('#evaFooter, body > footer, footer')
+ if(!footer||footer.querySelector('[data-eva-support]'))return
+ const host=footer.querySelector('.footQuiz')?.parentElement?.nextElementSibling||footer
+ const box=document.createElement('div'),title=document.createElement('strong'),link=document.createElement('a'),note=document.createElement('small')
+ box.dataset.evaSupport=''
+ box.style.cssText='flex-basis:100%;min-width:0;max-width:100%;margin-block:1em;line-height:1.5;overflow-wrap:anywhere'
+ link.textContent='support@evahealth.com.au'
+ link.href='mailto:'+link.textContent
+ link.style.cssText='display:flex;align-items:center;min-height:44px;text-decoration:underline;overflow-wrap:anywhere;white-space:normal;color:inherit'
+ note.style.cssText='display:block;font-size:14px;color:inherit;white-space:normal'
+ function render(){
+  const [heading,body]=copy[document.documentElement.lang]||copy.en
+  title.textContent=heading
+  note.textContent=body
+ }
+ render()
+ box.append(title,link,note)
+ host.append(box)
+ new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})
+})()
