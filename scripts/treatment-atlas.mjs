@@ -108,8 +108,106 @@ const pages=[], link=(n,label=n)=>'<a href="../'+slug(n)+'/index.html">'+esc(lab
 const add=(group,title,answer,body='')=>pages.push({group,title,answer,body})
 const count=a=>a.length+' studies · '+a.reduce((n,s)=>n+s.sites.length,0)+' site records'
 const list=a=>'<h2>Australian study mentions</h2><p>'+count(a)+'</p>'+(a.length?a.map(s=>'<details><summary>'+esc(reviews[s.id]?.title||s.title)+'</summary>'+esc(s.title)+'<p>'+esc(unique(s.sites.map(l=>l.state).filter(Boolean)).join(' · '))+'</p><a href="https://evahealth.com.au/trial.html?id='+s.id+'">Check '+s.id+' →</a></details>').join(''):'No matching title or summary in this snapshot. Other studies may exist.')
-const refs='<p><a href="https://www.cancer.gov/types/breast/treatment">NCI treatment guide</a> · <a href="https://www.cancer.gov/about-cancer/treatment/clinical-trials">Clinical trial guide</a> · <a href="https://evahealth.com.au/sources/">Eva sources</a></p>'
-const access=n=>'<section><h2>Check Australian access</h2>Look up '+esc(n)+' in the <a href="https://www.tga.gov.au/resources/artg">TGA register</a> and <a href="https://www.pbs.gov.au/pbs/search?term='+encodeURIComponent(n)+'">PBS</a>. Match the cancer type, treatment setting and previous medicines. Registration and subsidy have not been verified here.</section>'
+const reading=[
+ [
+  "https://www.bcna.org.au/resources/about-breast-cancer/types-and-subtypes-of-breast-cancer",
+  "Breast Cancer Network Australia · Understand your breast cancer subtype"
+ ],
+ [
+  "https://www.canceraustralia.gov.au/cancer-types/breast-cancer/types-breast-cancer",
+  "Cancer Australia · Explore different types of breast cancer"
+ ],
+ [
+  "https://www.cancer.gov/types/breast/diagnosis/breast-cancer-biomarker-tests",
+  "US National Cancer Institute · Read about hormone receptors and HER2 tests"
+ ],
+ [
+  "https://www.cancer.gov/types/breast/treatment",
+  "US National Cancer Institute · Learn about surgery, medicines and radiation"
+ ],
+ [
+  "https://www.cancer.org.au/cancer-information/screening-tests-and-treatments/treatment/clinical-trials",
+  "Cancer Council Australia · Understand what joining a trial involves"
+ ],
+ [
+  "https://www.breastcancertrials.org.au/research/what-is-a-clinical-trial/",
+  "Breast Cancer Trials · Learn how trials test treatments"
+ ],
+ [
+  "https://www.tga.gov.au/products/regulations-all-products/about-australian-register-therapeutic-goods-artg/searching-australian-register-therapeutic-goods-artg",
+  "Therapeutic Goods Administration · Look up an Australian registration"
+ ],
+ [
+  "https://www.pbs.gov.au/info/about-the-pbs",
+  "Pharmaceutical Benefits Scheme · Understand Australian medicine subsidies"
+ ],
+ [
+  "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/antibody-drug-conjugate",
+  "US National Cancer Institute · Antibody-drug conjugates"
+ ],
+ [
+  "https://www.cancer.gov/about-cancer/treatment/research/car-t-cells",
+  "US National Cancer Institute · CAR-T research"
+ ],
+ [
+  "https://www.cancer.gov/about-cancer/treatment/types/immunotherapy",
+  "US National Cancer Institute · Immunotherapy"
+ ],
+ [
+  "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/bispecific-antibody",
+  "US National Cancer Institute · Bispecific antibodies"
+ ],
+ [
+  "https://www.cancer.gov/about-cancer/treatment/types/targeted-therapies",
+  "US National Cancer Institute · Targeted therapy"
+ ],
+ [
+  "https://www.cancer.gov/news-events/cancer-currents-blog/2020/radiopharmaceuticals-cancer-radiation-therapy",
+  "US National Cancer Institute · Radiopharmaceuticals"
+ ],
+ [
+  "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/cancer-treatment-vaccine",
+  "US National Cancer Institute · Treatment vaccines"
+ ],
+ [
+  "https://www.cancer.gov/about-cancer/treatment/types/biomarker-testing-cancer-treatment",
+  "US National Cancer Institute · Biomarker testing"
+ ],
+ [
+  "https://www.cancer.gov/research/participate/clinical-trials/how-trials-work",
+  "US National Cancer Institute · How trials work"
+ ],
+ [
+  "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/progression-free-survival",
+  "US National Cancer Institute · Progression-free survival"
+ ],
+ [
+  "https://www.cancer.gov/about-cancer/diagnosis-staging/prognosis",
+  "US National Cancer Institute · Understanding prognosis"
+ ],
+ [
+  "https://www.cancer.gov/about-cancer/treatment/drugs/breast",
+  "US National Cancer Institute · US breast cancer drug list (US approvals only)"
+ ],
+ [
+  "https://www.cancer.gov/types/breast/treatment/hormone-therapy",
+  "US National Cancer Institute · Hormone therapy"
+ ]
+]
+const primary=[["KEYNOTE-522",[39282906]],["OlympiA",[36228963,42636977]],["FAST-Forward",[42134381]],["DESTINY-Breast04",[35665782,41062831]],["ASCENT",[33882206]],["MONALEESA-2",[35263519]],["TROPION-Breast01",[39265124,41448362]]]
+const papersByDrug={0:3,1:4,2:6,3:0,4:5,7:1,15:5}
+function refs(p){
+ const q=questions.findIndex(t=>t[0]===p.title)
+ const techId=tech.findIndex(t=>t[0]===p.title)
+ const inds=techId>=0?[3,[8,9,10,11,12,13,20,14][techId]]:p.group==='Markers'?[0,2,15]:q>=0?
+ q>=30&&q<=32?[6,7]:q>=25&&q<=29?[17,18]:q>=15&&q<=19?[0,2,15]:q>=34&&q<=37?[4,[8,9,13,14][q-34]]:[4,5,16]:
+ ['Medicines','Comparisons'].includes(p.group)?[3,6,7,19]:[0,1,4,5]
+ const papers=unique(drugs.flatMap(([name,,,brand],i)=> (p.title===name||p.title.split(' vs ').includes(brand||name))&&i in papersByDrug?[papersByDrug[i]]:[]))
+ const refs=inds.map(i=>reading[i]).concat(papers.flatMap(i=>primary[i][1].map(n=>['https://pubmed.ncbi.nlm.nih.gov/'+n+'/',primary[i][0]+' · PubMed '+n])))
+ assert(refs.every(([url,n])=>url.startsWith('https://')&&n))
+ return '<h2>Sources and further reading</h2><p>General background for this topic. Australian access and individual study criteria require separate checks.</p><ul>'+refs.map(([url,name])=>'<li><a href="'+esc(url)+'">'+esc(name)+'</a></li>').join('')+'</ul><a href="https://evahealth.com.au/research/treatment-evidence/">Read the evidence summaries</a> · <a href="https://evahealth.com.au/sources/">Eva registry methods</a>'
+}
+const access=n=>'<section><h2>Check Australian access</h2>Look up '+esc(n)+' in the <a href="https://www.tga.gov.au/products/regulations-all-products/about-australian-register-therapeutic-goods-artg/searching-australian-register-therapeutic-goods-artg">TGA register</a> and <a href="https://www.pbs.gov.au/pbs/search?term='+encodeURIComponent(n)+'">PBS</a>. Match the cancer type, treatment setting and previous medicines. Registration and subsidy have not been verified here.</section>'
 const table=(labels,data)=>'<div class="scroll"><table><thead><tr>'+labels.map(l=>'<th>'+l+'</th>').join('')+'</tr></thead><tbody>'+data.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
 const terms=t=>'<p>Search terms and patterns · '+esc(t[1].split(';').join(', '))+'</p>'
 for(const t of [...tech,...markers,...drugs]){
@@ -142,7 +240,7 @@ assert.equal(unique(pages.map(p=>slug(p.title))).length,116)
 for(const p of pages){
 const dir=root+'/'+slug(p.title)
 fs.mkdirSync(dir,{recursive:true})
-const html=`<!doctype html><html lang="en-AU"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>${esc(p.title)} | Eva breast cancer research</title><meta name="description" content="${esc(p.answer)}"><style>body{max-width:1050px;margin:auto;padding:5vw;background:#fffaf5;color:#371e33;font:18px/1.55 system-ui;overflow-wrap:anywhere}h1,h2{font:500 clamp(32px,5vw,60px)/1.1 Georgia}h2{font-size:28px}a{color:#94204d}section,details,.grid a,input{padding:16px;border:1px solid #ebdad8;background:white;border-radius:16px;margin:6px 0}summary,button{cursor:pointer;font-weight:bold}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:8px}.scroll{overflow:auto}table{background:white;border-spacing:0}td,th{padding:12px;border-bottom:1px solid #eee;min-width:110px;text-align:left}button{font:inherit;color:#075948;background:#dcf5eb;border:none;border-radius:18px;min-width:60px;height:46px}button:hover,button:focus{background:#ffc3ca}input{width:100%;box-sizing:border-box;font:inherit}small{display:block;margin:20px 0}</style><main>${link(index,'✿ eva / Research explorer')} · Clinical review pending<h1>${esc(p.title)}</h1><p>${esc(p.answer)}</p><small>Registry snapshot ${asOf} · ${count(studies)}. We search titles and summaries in Eva’s Australian NCT dataset. Mentions may include prior or comparison treatments. Site records can repeat. Counts do not establish eligibility, effectiveness or open places.</small>${p.body}${refs}</main></html>`
+const html=`<!doctype html><html lang="en-AU"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>${esc(p.title)} | Eva breast cancer research</title><meta name="description" content="${esc(p.answer)}"><style>body{max-width:1050px;margin:auto;padding:5vw;background:#fffaf5;color:#371e33;font:18px/1.55 system-ui;overflow-wrap:anywhere}h1,h2{font:500 clamp(32px,5vw,60px)/1.1 Georgia}h2{font-size:28px}a{color:#94204d}section,details,.grid a,input{padding:16px;border:1px solid #ebdad8;background:white;border-radius:16px;margin:6px 0}summary,button{cursor:pointer;font-weight:bold}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:8px}.scroll{overflow:auto}table{background:white;border-spacing:0}td,th{padding:12px;border-bottom:1px solid #eee;min-width:110px;text-align:left}button{font:inherit;color:#075948;background:#dcf5eb;border:none;border-radius:18px;min-width:60px;height:46px}button:hover,button:focus{background:#ffc3ca}input{width:100%;box-sizing:border-box;font:inherit}small{display:block;margin:20px 0}</style><main>${link(index,'✿ eva / Research explorer')} · General information · Clinical review pending<h1>${esc(p.title)}</h1><p>${esc(p.answer)}</p><small>Registry snapshot ${asOf} · ${count(studies)}. We search titles and summaries in Eva’s Australian NCT dataset. Mentions may include prior or comparison treatments. Site records can repeat. Counts do not establish eligibility, effectiveness or open places.</small>${p.body}${refs(p)}</main></html>`
 for(const [,s] of html.matchAll(/href="\.\.\/([^/]+)\//g))assert(pages.some(x=>slug(x.title)===s))
 fs.writeFileSync(dir+'/index.html',html)
 }
