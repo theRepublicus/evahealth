@@ -39,7 +39,7 @@ jobs:
                 assert((await p.locator('#results').innerText()).includes('records'))
                 assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
                 await p.fill('input','deruxtecan')
-                assert.equal(await p.locator('.grid a:visible').count(),3)
+                assert.deepEqual(await p.locator('.grid a:visible').allTextContents(),['Trastuzumab deruxtecan','Datopotamab deruxtecan','Patritumab deruxtecan','Enhertu vs Patritumab deruxtecan'])
                 await p.locator('.grid a:visible').first().click()
                 assert((await p.locator('h1').innerText()).includes('deruxtecan'))
                 assert.deepEqual(errors,[])
