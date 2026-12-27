@@ -1,0 +1,58 @@
+name: Treatment research review
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '40 19 * * *'
+  pull_request:
+    paths:
+      - scripts/treatment-atlas.mjs
+      - .github/workflows/treatment-atlas.yml
+      - au.json
+      - review.json
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/treatment-atlas.mjs
+      - name: Test mobile and desktop
+        run: |
+          npm install --prefix "$RUNNER_TEMP/eva" playwright@1.57.0
+          export NODE_PATH="$RUNNER_TEMP/eva/node_modules"
+          node <<'JS'
+          const {chromium}=require('playwright'), assert=require('node:assert')
+          ;(async()=>{
+            const b=await chromium.launch({channel:'chrome'})
+            try {
+              for(const width of [375,1440]){
+                const p=await b.newPage({viewport:{width,height:850}})
+                const errors=[]
+                p.on('pageerror',e=>errors.push(e.message))
+                await p.goto('file://'+process.cwd()+'/treatment-preview/treatment-explorer/index.html')
+                await p.selectOption('select',{index:2})
+                await p.locator('button:visible').first().click()
+                assert((await p.locator('#results').innerText()).includes('records'))
+                assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+                await p.fill('input','deruxtecan')
+                assert.equal(await p.locator('.grid a:visible').count(),3)
+                await p.locator('.grid a:visible').first().click()
+                assert((await p.locator('h1').innerText()).includes('deruxtecan'))
+                assert.deepEqual(errors,[])
+              }
+            }finally{await b.close()}
+          })()
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: treatment-review
+          path: treatment-preview
+      - name: Flag evidence changes
+        run: |
+          node -e "const a=require('./treatment-preview/audit.json'); if(Date.now()-Date.parse(a.asOf)>72*3600000) throw Error('Registry snapshot over 72 hours old')"
+          git fetch --depth=2 origin main
+          git log -1 --format='%h %cs %s' -- au.json review.json >> "$GITHUB_STEP_SUMMARY"
