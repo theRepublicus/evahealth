@@ -76,7 +76,27 @@ def collection(path,name,desc,selected,region=None):
   body+='</div>'
  page(path,name+' | Eva',desc,name,body,{'@type':'CollectionPage','dateModified':stamp,'spatialCoverage':{'@type':'Place','name':states.get(region,'Australia')},'mainEntity':{'@type':'ItemList','numberOfItems':len(listing),'itemListElement':listing}})
 for asset in ['anzctr.json','anzctr-catalogue.json']:shutil.copy(asset,root)
-page('/anzctr/','Australian breast cancer studies on ANZCTR | Eva','Search Australian breast cancer research by registry status, trial ID, state and sponsor.','ANZCTR breast cancer studies',Path('anzctr.inc').read_text(),{'@type':'CollectionPage'})
+anz_data=json.loads(Path('anzctr.json').read_text())
+anz_links=[]
+for record in anz_data['studies']:
+ n=record['id']
+ assert re.fullmatch(r'ACTRN[0-9]+',n)
+ path=url(record)
+ assert path not in pages
+ name=record.get('name') or record['title']
+ overview=record.get('overview') or record['title']
+ regions=', '.join(sorted({x['state'] for x in record['sites'] if x.get('state')}))
+ body=f'<p><a href="/anzctr/">ANZCTR studies</a> · {n}</p><p>{e(overview)}</p>'
+ for field,label in [('inclusion','Who might take part?'),('exclusion','What might rule someone out?')]:
+  if record.get(field):body+=f'<h2>{label}</h2><p>{e(record[field])}</p>'
+ body+='<h2>Study details</h2>'
+ for label,value in [('Registered title',record['title']),('Sponsor',record.get('sponsor')),('Australian locations',regions),('Registry data as of',anz_data['asOf'])]:
+  if value:body+=f'<p><strong>{label}</strong> · {e(value)}</p>'
+ body+=f'<p>Discuss this study with your oncologist. The study team can confirm eligibility and whether a local site is accepting participants.</p><div class="studyLinks"><a class="cta" href="/trial.html?id={n}">View study and check eligibility →</a><a href="https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?ACTRN={n}">Registry record</a></div>'
+ page(path,name+' | '+n+' | Eva',overview,name,body)
+ anz_links.append(f'<li><a href="{path}">{e(name)}</a></li>')
+anz_list='<details><summary>Current study summaries</summary><ul>'+''.join(anz_links)+'</ul></details>' if anz_links else ''
+page('/anzctr/','Australian breast cancer studies on ANZCTR | Eva','Search Australian breast cancer research by registry status, trial ID, state and sponsor.','ANZCTR breast cancer studies',anz_list+Path('anzctr.inc').read_text(),{'@type':'CollectionPage'})
 collection('/studies/', 'Breast cancer clinical trials in Australia','Find a study by postcode, state or type of research.',rows)
 for k,v in states.items():
  sub=[s for s in rows if any(l['state']==k for l in s['locations'])]

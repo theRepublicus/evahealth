@@ -1,7 +1,7 @@
 """Shared language picker for the finder and translated directories."""
 LANGS={'en':('/', 'English','Language'),'es':('/es/','Español','Idioma'),'zh-Hans':('/zh/','简体中文','语言'),'zh-Hant':('/zh-hant/','繁體中文','語言')}
 def picker(lang):
-    links=''.join(f'<a href="{url}" lang="{code}" hreflang="{code}"'+(' aria-current="page"' if code==lang else '')+f'>{name}</a>' for code,(url,name,_) in LANGS.items())
+    links=''.join(f'<a href="{("/?lang=es" if code=="es" else url)}" lang="{code}" hreflang="{code}"'+(' aria-current="page"' if code==lang else '')+f'>{name}</a>' for code,(url,name,_) in LANGS.items())
     label=LANGS[lang][2]
     return f'''<details class="evaLang"><summary aria-label="{label}" title="{label}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.4" ry="10"/><path d="M2 12h20"/></svg><span hidden>{label}</span></summary><div>{links}</div></details>'''
 style="""
@@ -42,7 +42,7 @@ def publish_languages(write,pages):
     for i,(lang,(path,name,label)) in enumerate((k,LANGS[k]) for k in ('zh-Hans','zh-Hant','es')):
         pack=dict(ui={k:v[i] for k,v in load('translations/ui').items()},briefs={k:v[i] for k,v in records.items() if v[i]})
         write('/locales/'+lang+'.json',json.dumps(pack,ensure_ascii=False,separators=(',',':')))
-        write(path+'index.html',f'''<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><link rel="icon" href="/favicon.png"><link rel="icon" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><title>Eva · {name}</title><link rel="canonical" href="https://evahealth.com.au{path}"><script>location.replace("/?lang={lang}"+location.hash)</script></head><body><a href="/?lang={lang}">{name}</a></body></html>''')
+        write(path+'index.html',f'''<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><link rel="icon" href="/favicon.png"><link rel="icon" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><title>Eva · {name}</title><link rel="canonical" href="https://evahealth.com.au{("/?lang=es" if lang=="es" else path)}"><script>location.replace("/?lang={lang}"+location.hash)</script></head><body><a href="/?lang={lang}">{name}</a></body></html>''')
 
 def forum_language(page,script):
     """Keep the forum's content policy hash-based, including on fallback routes."""
