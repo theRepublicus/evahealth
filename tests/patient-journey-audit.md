@@ -44,3 +44,7 @@ The Spanish and both Chinese finders fell back to English after a save, removal 
 ## Phone-only handoff · 28 December 2026
 
 PUMA and OPTIMA Young reception links showed email instructions and skipped the option event. Label the reception number, retain the availability question and count the rendered option once. The registry click selector also missed both ANZCTR panel formats. Mark only those contact links and keep registry events separate. Run tests/reception.py offline across four languages and widths with dialling and navigation prevented. Check destinations, target size, panel overflow, event order and deduplication. Treat contact option and registry counts across this release as different measurement coverage. No behavioural uplift inferred.
+
+## Return from a direct study link · 29 December 2026
+
+Results restored focus below the viewport when the linked study appeared further down the first page. After history restores scroll, centre the title only if it still has focus and is outside the viewport. Keep visible positions and result order unchanged. Run tests/return_focus.py offline at 320, 390, 768 and 1440 px with touch and keyboard. Check direct entry, list return and reopening separately. A direct view needs no list event. This corrects visibility without establishing a change in patient behaviour.

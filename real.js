@@ -1067,8 +1067,15 @@ function back(){
  const id=mode==='detail'?focused:null
  showList()
  scrollTo(0,scrollAt)
- // Restore the keyboard position as well as the viewport.
- if(id)document.querySelector('[data-study="'+id+'"] .openTitle')?.focus({preventScroll:true})
+ const title=id&&document.querySelector('[data-study="'+id+'"] .openTitle')
+ if(!title)return
+ title.focus({preventScroll:true})
+ // History can restore scroll after popstate. Keep a visible title in place.
+ requestAnimationFrame(()=>{
+  if(document.activeElement!==title)return
+  const rect=title.getBoundingClientRect()
+  if(rect.top<0||rect.bottom>innerHeight)title.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'})
+ })
 }
 function contactLinks(id,site,person,message){
  const email=person.email||''
