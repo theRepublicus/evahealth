@@ -4,7 +4,7 @@ const code=fs.readFileSync('registry.js','utf8')
 const load=new Function('request',code+';retrieve=request;return refreshRegistry()')
 load(async url=>JSON.parse(execFileSync('curl',['--retry','2','--max-time','45','-fsSL',url],{maxBuffer:30000000}))).then(studies=>{
  if(!studies.length)throw Error('No studies. Check registry before rebuilding')
- const asOf=new Date().toISOString().slice(0,10)
+ const asOf=new Intl.DateTimeFormat('sv-SE',{timeZone:'Australia/Sydney'}).format(new Date())
  const reviews=JSON.parse(fs.readFileSync('review.json'))
  const ids=new Set(studies.map(s=>s.id))
  const prior=JSON.parse(fs.readFileSync('au.json')).studies

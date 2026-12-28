@@ -55,7 +55,7 @@ def hospital_pages():
     # Studies with their own page on a hospital group's website, and the hospitals that page names.
     pages={}
     for row in json.loads(read('hospital-sources.json'))['listings']:
-        if row.get('study') and row['open']:pages.setdefault(row['study'],[]).append([row['group'],row['url'],row.get('sites',[])])
+        if row.get('study') and row.get('listed',row['open']):pages.setdefault(row['study'],[]).append([row['group'],row['url'],row.get('sites',[])])
     return pages
 bundle=read('freshness.js')+'\n;const hospitalPages='+json.dumps(hospital_pages(),ensure_ascii=False,separators=(',',':'))+';\n'+read('forum-counts.js')+';\nwindow.evaAccess='+read('access.json')+';window.evaSnapshot='+data+';\n'+'\n;\n'.join(read(name) for name in scripts)
 # Strip comments and formatting while preserving global names used by inline handlers.

@@ -34,7 +34,7 @@ async function icon(){
   if(!fresh.length)break
   rows.push(...fresh)
  }
- return each(rows,async r=>({...r,ids:registryIds(await get(r.url)),open:/^open/i.test(r.status)}))
+ return each(rows,async r=>({...r,ids:registryIds(await get(r.url)),...sourceStatus(r.status)}))
 }
 async function genesis(){
  const base='https://www.genesiscare.com',directory=await get(base+'/au/clinical-trials-directory')
@@ -52,20 +52,31 @@ async function genesis(){
   // Retired trials return the search page.
   if(!registryIds(text.join('\n')).length&&from<0&&!status)return null
   return {group:'GenesisCare',url,name:clean(html.match(/<title>(.*?)<\/title>/s)?.[1]||'').replace(/^(Our )?Clinical trial:\s*/,'').replace(/\s*\|.*$/,''),
-   title:decode(html.match(/<meta name="description" content="([^"]*)"/)?.[1]||''),status,open:!/closed|complete|suspend|coming|not/i.test(status),
+   title:decode(html.match(/<meta name="description" content="([^"]*)"/)?.[1]||''),status,...sourceStatus(status),
    locations,ids:registryIds(text.join('\n')),disease:text[at('Disease')+1]||''}
  })).filter(Boolean)
 }
 const words=s=>new Set(s.toLowerCase().match(/[a-z0-9]{4,}/g)||[])
 const alike=(a,b)=>{const x=words(a),y=words(b),both=[...x].filter(w=>y.has(w)).length;return both/Math.max(1,x.size+y.size-both)}
-// The registry has postcodes such as "SA 5000" and "50000", or a neighbouring postcode for the same suburb.
-const place=/^(cancer|centre|hospital|private|university|genesiscare|icon|health|oncology|medical|radiation|haematology|terrace|south|north|sydney|melbourne|brisbane|perth|adelaide)$/
-function sameCentre(source,l){
- const zip=source.match(/ (\d{4})$/)?.[1]
- if(!zip)return false
- if(String(l.zip).replace(/\D/g,'').slice(0,4)===zip)return true
- const named=(l.name+' '+l.city).toLowerCase()
- return [...words(source.replace(/\d+$/,''))].some(w=>!place.test(w)&&named.includes(w))
+// A source listing must name the same facility. A postcode, suburb or shared
+// word is not a hospital identity: Fiona Stanley and St John of God share 6150.
+const normalName=(value,group)=>String(value||'').normalize('NFKD').toLowerCase()
+ .replace(/\b(?:genesiscare|icon cancer centre)\b/g,'').replace(/\s+\d{4}$/,'')
+ .replace(/[^a-z0-9]+/g,' ').trim().replace(/\s+hospital$/,'')
+const generic=new Set(['','hospital','cancer centre','medical centre','research site','study site','clinical trial site','research facility'])
+function sameCentre(source,l,group){
+ const text=String(source||'').replace(/\s+\d{4}$/,'')
+ const aliases=[text,text.replace(/\([^)]*\)/g,''),...[...text.matchAll(/\(([^)]+)\)/g)].map(m=>m[1])]
+ const facility=normalName(l.name,group)
+ if(generic.has(facility))return false
+ // Accept only the named facility or explicit alias on the study page.
+ return aliases.some(name=>normalName(name,group)===facility)
+}
+function sourceStatus(status){
+ const value=String(status||'').trim()
+ const open=/^(?:open(?: for recruitment)?|recruiting|accepting participants|enrolling)$/i.test(value)
+ const listed=!/closed|complete|suspend|coming|not yet|not recruiting|terminated|withdrawn/i.test(value)
+ return {open,listed}
 }
 async function check(){
  const load=f=>JSON.parse(fs.readFileSync(f)),file='hospital-sources.json'
@@ -90,7 +101,7 @@ async function check(){
   const match=named||(!r.ids.length&&own.find(s=>r.title.length>40&&alike(r.title,s.title)>=.7))||undefined
   r.study=match?.id
   // Eva links a hospital to this page only when the page names that hospital.
-  if(match&&r.open)r.sites=match.sites.filter(l=>r.locations.includes(l.name)||new RegExp(r.group,'i').test(l.name)&&r.locations.some(p=>r.group==='Icon'?[...words(p)].some(w=>(l.name+' '+l.city).toLowerCase().includes(w)):sameCentre(p,l))).map(l=>[l.name,l.city,l.zip].join('|'))
+  if(match&&r.listed)r.sites=match.sites.filter(l=>r.locations.some(p=>sameCentre(p,l,r.group))).map(l=>[l.name,l.city,l.zip].join('|'))
   const old=prior.find(p=>p.url===r.url)
   if(prior.length&&!old)report.push('NEW LISTING · '+r.group+' '+r.name+' · '+r.url)
   if(old&&old.status!==r.status)report.push('STATUS CHANGED · '+r.group+' '+r.name+' · '+old.status+' → '+r.status)
@@ -98,22 +109,21 @@ async function check(){
   if(old&&old.locations.join()!==r.locations.join())report.push('LOCATIONS CHANGED · '+r.group+' '+r.name+' · '+old.locations.join(', ')+' → '+r.locations.join(', '))
   if(!match){if(r.open&&breast)report.push('NOT ON EVA · '+r.group+' '+r.name+' · '+r.ids.join(', ')+' · '+await why(r.ids[0]).catch(()=>'registry not checked')+' · '+r.url);continue}
   const mine=match.sites.filter(l=>new RegExp(r.group,'i').test(l.name))
-  if(!r.open)report.push('SOURCE NOT RECRUITING · '+r.group+' '+r.name+' · '+match.id+' · '+r.status)
-  const has=place=>match.sites.some(l=>{if(sameCentre(place,l))return true
-   const p=[...words(place)].filter(w=>!/^(cancer|centre|hospital|private|university|genesiscare|icon)$/.test(w));return p.length&&p.every(w=>(l.name+' '+l.city).toLowerCase().includes(w))})
+  if(!r.open)report.push('SOURCE RECRUITMENT NOT ESTABLISHED · '+r.group+' '+r.name+' · '+match.id+' · '+(r.status||'status not stated'))
+  const has=place=>match.sites.some(l=>sameCentre(place,l,r.group))
   const missing=r.locations.filter(p=>!has(p))
-  if(r.open&&missing.length)report.push('LOCATION NOT ON EVA · '+r.group+' '+r.name+' · '+match.id+' · '+missing.join(', '))
-  const extra=mine.filter(l=>r.group==='Icon'?!r.locations.some(p=>[...words(p)].some(w=>(l.name+' '+l.city).toLowerCase().includes(w))):!r.locations.some(p=>sameCentre(p,l)))
-  if(r.open&&r.locations.length&&extra.length)report.push('ON EVA, NOT ON SOURCE · '+r.group+' '+r.name+' · '+match.id+' · '+extra.map(l=>l.name+' '+l.zip).join(', '))
+  if(r.listed&&missing.length)report.push('SOURCE LOCATION NOT MATCHED · '+r.group+' '+r.name+' · '+match.id+' · '+missing.join(', '))
+  const extra=mine.filter(l=>!r.locations.some(p=>sameCentre(p,l,r.group)))
+  if(r.listed&&r.locations.length&&extra.length)report.push('EVA LOCATION NOT MATCHED · '+r.group+' '+r.name+' · '+match.id+' · '+extra.map(l=>l.name+' '+l.zip).join(', '))
  }
  for(const p of prior)if(!listings.some(r=>r.url===p.url))report.push('LISTING REMOVED · '+p.group+' '+p.name+' · '+(p.study||'not on Eva'))
  listings.sort((a,b)=>a.url.localeCompare(b.url))
- fs.writeFileSync(file+'.next',JSON.stringify({asOf:new Date().toISOString().slice(0,10),failed,listings},null,1)+'\n')
+ fs.writeFileSync(file+'.next',JSON.stringify({asOf:new Intl.DateTimeFormat('sv-SE',{timeZone:'Australia/Sydney'}).format(new Date()),failed,listings},null,1)+'\n')
  fs.renameSync(file+'.next',file)
  console.log('Hospital listings checked: '+listings.length+', matched to Eva: '+listings.filter(r=>r.study).length)
  for(const f of failed)console.log('NOT CHECKED · '+f)
  console.log(report.length?report.join('\n'):'No differences found')
  return {report,failed}
 }
-module.exports={check}
+module.exports={check,sameCentre,sourceStatus}
 if(require.main===module)check().then(r=>{if(r.failed.length)process.exitCode=1})
