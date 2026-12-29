@@ -11,7 +11,7 @@ guides=load('study-guides.json')
 studies=load('au.json')['studies']+load('anzctr.json')['studies']
 local=re.search(r'const siteStudies=\[.*?\n\]',(root/'real.js').read_text(),re.S)[0]
 extra=re.findall(r"^ \{id:'(NCT\d{8})'",local,re.M)
-assert len(extra)==2,extra
+assert set(extra)=={'NCT06909032','NCT07106632','NCT06253130'},extra
 twins={a for s in studies for a in s.get('aliases',[])}|{'ACTRN12625000309482'}
 missing=[s['id'] for s in studies if s['id'] not in twins and guides.get(s['id'],{}).get('date')!=s['updated']]
 assert not missing,('Write or recheck these guides',missing)

@@ -6,8 +6,8 @@ snapshot,state,study_id,hospital_page,coverage
 2026-12-29,NSW,NCT04585750,https://evahealth.com.au/hospitals/chris-obrien-lifehouse/,linked facility
 2026-12-29,NSW,NCT04889924,https://evahealth.com.au/hospitals/genesiscare-frenchs-forest/,linked facility
 2026-12-29,NSW,NCT04889924,https://evahealth.com.au/hospitals/genesiscare-mater-hospital/,linked facility
-2026-12-29,NSW,NCT04889924,https://evahealth.com.au/hospitals/genesiscare-north-shore/,linked facility
 2026-12-29,NSW,NCT04889924,https://evahealth.com.au/hospitals/genesiscare-norwest/,linked facility
+2026-12-29,NSW,NCT04889924,https://evahealth.com.au/hospitals/genesiscare-st-leonards/,linked facility
 2026-12-29,NSW,NCT04895709,https://evahealth.com.au/hospitals/blacktown-hospital/,linked facility
 2026-12-29,NSW,NCT04895709,https://evahealth.com.au/hospitals/liverpool-hospital/,linked facility
 2026-12-29,NSW,NCT04947189,https://evahealth.com.au/hospitals/the-kinghorn-cancer-centre/,linked facility
@@ -277,13 +277,13 @@ snapshot,state,study_id,hospital_page,coverage
 2026-12-29,WA,NCT05866458,https://evahealth.com.au/hospitals/sir-charles-gairdner-hospital/,linked facility
 2026-12-29,WA,NCT05872295,https://evahealth.com.au/hospitals/linear-clinical-research/,linked facility
 2026-12-29,WA,NCT06103864,,state only
-2026-12-29,WA,NCT06305962,https://evahealth.com.au/hospitals/genesiscare-st-john-of-god-hospital/,linked facility
+2026-12-29,WA,NCT06305962,https://evahealth.com.au/hospitals/genesiscare-st-john-of-god-hospital-murdoch/,linked facility
 2026-12-29,WA,NCT06435429,https://evahealth.com.au/hospitals/st-john-of-god-subiaco-hospital/,linked facility
 2026-12-29,WA,NCT06465069,https://evahealth.com.au/hospitals/linear-clinical-research/,linked facility
 2026-12-29,WA,NCT06618287,https://evahealth.com.au/hospitals/st-john-of-god-subiaco-hospital/,linked facility
 2026-12-29,WA,NCT06756932,https://evahealth.com.au/hospitals/linear-clinical-research/,linked facility
 2026-12-29,WA,NCT06757634,https://evahealth.com.au/hospitals/breast-cancer-research-centre-wa/,linked facility
-2026-12-29,WA,NCT06824155,https://evahealth.com.au/hospitals/genesiscare-st-john-of-god-hospital/,linked facility
+2026-12-29,WA,NCT06824155,https://evahealth.com.au/hospitals/genesiscare-st-john-of-god-hospital-murdoch/,linked facility
 2026-12-29,WA,NCT07060807,https://evahealth.com.au/hospitals/sir-charles-gairdner-hospital/,linked facility
 2026-12-29,WA,NCT07072728,https://evahealth.com.au/hospitals/empax-centre/,linked facility
 2026-12-29,WA,NCT07085767,https://evahealth.com.au/hospitals/breast-cancer-research-centre-wa/,linked facility

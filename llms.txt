@@ -22,6 +22,7 @@ Count each study once per state. Do not sum state totals across Australia. Local
 - [State of breast cancer treatment in Australia](https://evahealth.com.au/research/state-of-breast-cancer/) · [Markdown](https://evahealth.com.au/research/state-of-breast-cancer/report.md) · [JSON with section sources](https://evahealth.com.au/research/state-of-breast-cancer/report.json)
 - Use the dated source links for each claim. Check trial availability with the registry. Study results alone do not establish Australian approval, funding or individual suitability.
 - [Study directory](https://evahealth.com.au/studies/)
+- [GenesisCare centres and breast cancer trials](https://evahealth.com.au/genesiscare/)
 - [City and hospital directory](https://evahealth.com.au/cities/)
 - [Patient guide](https://evahealth.com.au/guide/)
 - [Scope and matching](https://evahealth.com.au/sources/)

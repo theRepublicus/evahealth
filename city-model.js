@@ -35,6 +35,7 @@ function areaFor(l){
 function displayFacility(l){
  const name=siteLabel(l).replace(/\s*(?:\(\s*site\s*#?\d+\s*\)|\/ID#\s*\d+)\s*$/i,'').trim()
  const aliases=[
+ [/^genesiscare north shore$/i,"GenesisCare St Leonards"],[/^genesiscare st john of god hospital$/i,"GenesisCare St John of God Hospital Murdoch"],
  [/^the southern oncology clinical research unit|^socru$/i,"Southern Oncology Clinical Research Unit (SOCRU)"],
  [/^mater hospital,? sydney$/i,'Mater Hospital Sydney'],[/^genesiscare mater( hospital)?$/i,'GenesisCare Mater Hospital'],
  [/^bayside health \(alfred\)/i,'The Alfred'],[/^western health sunshine hospital/i,'Sunshine Hospital'],

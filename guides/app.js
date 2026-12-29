@@ -45,6 +45,7 @@ async function refreshRegistry(){
 }
 
 const localSites={
+ 'NCT06253130|Canopy Clinical Research|Northern Beaches|':{screening:true,label:'Canopy Clinical Research · screening enquiries',url:'https://canopycr.com.au/studies/current-upcoming/current/advanced-ovarian-cancer-and-metastatic-breast-cancer/'},
  "NCT07671092|Research Facility|St Leonards|": {
   "label": "GenesisCare St Leonards",
   "url": "https://www.genesiscare.com/au/clinical-trials/listings/ryz211-001"
@@ -174,6 +175,9 @@ function applySiteSources(s){
   l.key=[s.id,l.name,l.city,l.zip].join('|')+(s.id.startsWith('ACTRN')?'|'+l.state:'')
   l.local=localSites[l.key]
   l.review=s.id.startsWith('ACTRN')?{available:true,label:'ANZCTR location',note:'This location has not confirmed places.'}:l.local?.unlisted?{available:true,label:'Participation confirmed',note:'Places unconfirmed'}:resolveSite(l)
+ }
+ for(const l of s.sites)if(l.local?.screening&&l.review.available&&!l.review.confirmed){
+  l.review={available:true,label:'Screening enquiries',note:'Canopy invites enquiries. Check where treatment takes place.'}
  }
  // Keep every registry row addressable. The search excludes unavailable sites.
  s.sites.sort((a,b)=>Number(b.review.available)-Number(a.review.available)||Number(unnamedSite(a))-Number(unnamedSite(b)))

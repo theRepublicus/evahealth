@@ -46,7 +46,10 @@ for s in records:
  related={t for t in edges[p] if t.startswith('/studies/nct')}
  assert p not in related and len(related)==min(3,sum(t['category']==s['category'] for t in records)-1),p
 for h in pages:
- if h.startswith('/hospitals/'):
+ if h.startswith('/hospitals/genesiscare-') and 'data-centre-only' in file(h).read_text():
+  assert '/genesiscare/' in edges[h] and any(t.startswith('/studies/') for t in edges[h])
+  assert not any(l.get('hospital')==h for s in records for l in s['locations'])
+ elif h.startswith('/hospitals/'):
   assert any(t.startswith('/studies/nct') for t in edges[h]),h
 assert 'noindex' in (root/'team.html').read_text()[:800]
 for f in ('finder','trials','saved','recommended','quiz','trial'):assert 'noindex' in (root/(f+'.html')).read_text()[:800]

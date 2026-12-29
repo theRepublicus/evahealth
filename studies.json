@@ -689,7 +689,7 @@
         },
         {
           "name": "GenesisCare St John of God Hospital",
-          "hospital": "/hospitals/genesiscare-st-john-of-god-hospital/",
+          "hospital": "/hospitals/genesiscare-st-john-of-god-hospital-murdoch/",
           "city": "Murdoch",
           "state": "WA",
           "source": "https://www.genesiscare.com/au/clinical-trials/listings/rad204"
@@ -1006,7 +1006,7 @@
         },
         {
           "name": "GenesisCare St John of God Hospital",
-          "hospital": "/hospitals/genesiscare-st-john-of-god-hospital/",
+          "hospital": "/hospitals/genesiscare-st-john-of-god-hospital-murdoch/",
           "city": "Murdoch",
           "state": "WA",
           "source": "https://www.genesiscare.com/au/clinical-trials/listings/rad202"
@@ -2817,7 +2817,7 @@
         },
         {
           "name": "GenesisCare North Shore",
-          "hospital": "/hospitals/genesiscare-north-shore/",
+          "hospital": "/hospitals/genesiscare-st-leonards/",
           "city": "Sydney",
           "state": "NSW"
         },

@@ -1,0 +1,616 @@
+{
+  "peninsula-private-hospital": {
+    "name": "Langwarrin (Peninsula Private Hospital)",
+    "state": "VIC",
+    "suburb": "Langwarrin",
+    "address": "Peninsula Private Hospital, Ground Floor, Peninsula Private Hospital, 525 McClelland Dr, Langwarrin, VIC, 3910",
+    "phone": "(03) 8784 3600",
+    "hours": "8am - 5pm",
+    "services": [
+      "Radiation oncology"
+    ],
+    "url": "https://www.genesiscare.com/au/our-centres/Peninsula-Private-Hospital"
+  },
+  "albany": {
+    "name": "Spencer Park (Albany)",
+    "state": "WA",
+    "suburb": "Spencer Park",
+    "address": "30 Warden Avenue, Spencer Park, WA, 6330",
+    "phone": "(08) 6819 7900",
+    "hours": "8am - 5pm",
+    "services": [
+      "Radiation oncology"
+    ],
+    "url": "https://www.genesiscare.com/au/our-centres/albany-oncology"
+  },
+  "albury-wodonga": {
+    "name": "Albury Wodonga",
+    "state": "NSW",
+    "suburb": "East Albury",
+    "address": "Albury Wodonga Regional Cancer Centre (AWRCC), 201 Borella Road, East Albury, NSW, 2640",
+    "phone": "(02) 6043 7800",
+    "hours": "7am - 5:00pm",
+    "services": [
+      "Radiation oncology"
+    ],
+    "url": "https://www.genesiscare.com/au/our-centres/albury-wodonga"
+  },
+  "berwick": {
+    "name": "Berwick, St John of God Specialist Centre",
+    "state": "VIC",
+    "suburb": "Berwick",
+    "address": "St John Of God Berwick Specialist Centre, 55 Kangan Drive, Berwick, VIC, 3806",
+    "phone": "(03) 8794 2700",
+    "hours": "8am - 5:30pm",
+    "services": [
+      "Radiation oncology"
+    ],
+    "url": "https://www.genesiscare.com/au/our-centres/berwick-oncology"
+  },
+  "buderim": {
+    "name": "Buderim (Sunshine Coast)",
+    "state": "QLD",
+    "suburb": "Buderim",
+    "address": "10 King Street, Buderim, QLD, 4556",
+    "phone": "(07) 5374 8100",
+    "hours": "7:30am - 4.30pm",
+    "services": [
+      "Radiation oncology"
+    ],
+    "url": "https://www.genesiscare.com/au/our-centres/buderim-oncology"
+  },
+  "bunbury": {
+    "name": "Bunbury (South West Health Campus)",
+    "state": "WA",
+    "suburb": "Bunbury",
+    "address": "South West Health Campus, Corner of Bussell Hwy & Roberston Drive, Bunbury, WA, 6230",
+    "phone": "(08) 9726 6400",
+    "hours": "8am - 5pm",
+    "services": [
+      "Radiation oncology",
+      "Exercise therapy"
+    ],
+    "url": "https://www.genesiscare.com/au/our-centres/bunbury-oncology"
+  },
+  "cabrini-gandel-wing": {
+    "name": "Cabrini Hospital, Malvern",
+    "state": "VIC",
+    "suburb": "Malvern",
+    "address": "Cabrini Hospital Malvern, Level B4, Gandel Wing, 183 Wattletree Road, Malvern, VIC, 3144",
+    "phone": "(03) 9597 6900",
+    "hours": "7:30am - 5:30pm",
+    "services": [
+      "Radiation oncology",
+      "Theranostics"
+    ],
+    "url": "https://www.genesiscare.com/au/our-centres/cabrini-gandel-wing"
+  },
+  "chermside": {
+    "name": "Chermside",
+    "state": "QLD",
+    "suburb": "Chermside",
+    "address": "Chermside Medical Complex, Lower Ground Floor, 956 Gympie Road, Chermside, QLD, 4032",
+    "phone": "(07) 3917 4400",
+    "hours": "7am - 4pm",
+    "services": [
+      "Radiation oncology"
+    ],
+    "url": "https://www.genesiscare.com/au/our-centres/chermside"
+  },
+  "elizabeth-vale-playford-health-hub": {
+    "name": "Elizabeth Vale (Playford Health Hub)",
+    "state": "SA",
+    "suburb": "Elizabeth Vale",
+    "address": "Playford Health Hub, 44-46 John Rice Avenue, Elizabeth Vale, SA, 5112",
+    "phone": "(08) 7285 6400",
+    "hours": "8:30am - 5pm",
+    "services": [
+      "Medical oncology",
+      "Radiation oncology",
+      "Exercise therapy"
+    ],
+    "url": "https://www.genesiscare.com/au/our-centres/elizabeth-vale-playford-health-hub"
+  },
+  "epping": {
+    "name": "Epping Medical Centre",
+    "state": "VIC",
+    "suburb": "Epping",
+    "address": "Epping Medical Centre, Ground Floor, 230 Cooper Street, Epping, VIC, 3076",
+    "phone": "(03) 9409 8000",
+    "hours": "8am - 5pm",
+    "services": [
+      "Radiation oncology"
+    ],
+    "url": "https://www.genesiscare.com/au/our-centres/epping"
+  },
+  "fiona-stanley-hospital": {
+    "name": "Fiona Stanley Hospital (Murdoch)",
+    "state": "WA",
+    "suburb": "Murdoch",
+    "address": "Department of Radiation Oncology, Cancer Centre, Lower Ground Floor, 102-118 Murdoch Drive, Murdoch, WA, 6150",
+    "phone": "(08) 6318 2882",
+    "hours": "9am - 4:30pm",
+    "services": [
+      "Radiation oncology"
+    ],
+    "url": "https://www.genesiscare.com/au/our-centres/fiona-stanley-hospital"
+  },
+  "bedford-park": {
+    "name": "Bedford Park (Flinders Private Hospital)",
+    "state": "SA",
+    "suburb": "Bedford Park",
+    "address": "Flinders Private Hospital, Level 2, 1 Flinders Drive, Bedford Park, SA, 5042",
+    "phone": "(08) 8179 5500",
+    "hours": "7am - 6pm",
+    "services": [
+      "Radiation oncology"
+    ],
+    "url": "https://www.genesiscare.com/au/our-centres/flinders-private-hospital"
+  },
+  "footscray": {
+    "name": "Footscray, Western Private Hospital",
+    "state": "VIC",
+    "suburb": "Footscray",
+    "address": "Western Private Hospital, 1 Marion Street, Footscray, VIC, 3011",
+    "phone": "(03) 9319 3200",
+    "hours": "8am - 5pm",
+    "services": [
+      "Medical oncology",
+      "Radiation oncology",
+      "Chemotherapy"
+    ],
+    "url": "https://www.genesiscare.com/au/our-centres/footscray"
+  },
+  "frankston": {
+    "name": "Frankston Public Surgical Centre",
+    "state": "VIC",
+    "suburb": "Frankston",
+    "address": "Frankston Private Hospital, 5 Susono Way, Frankston, VIC, 3199",
+    "phone": "(03) 9781 8200",
+    "hours": "8am - 5pm",
+    "services": [
+      "Radiation oncology",
+      "Physiotherapy"
+    ],
+    "url": "https://www.genesiscare.com/au/our-centres/frankston"
+  },
+  "henley-beach-western-hospital": {
+    "name": "Henley Beach (Western Hospital)",
+    "state": "SA",
+    "suburb": "Henley Beach",
+    "address": "Western Hospital, 1st Floor 168 Cudmore Terrace, Henley Beach, SA, 5022",
+    "phone": "(08) 8235 9888",
+    "hours": "",
+    "services": [
+      "Haematology",
+      "Medical oncology",
+      "Chemotherapy"
+    ],
+    "url": "https://www.genesiscare.com/au/our-centres/henley-beach-western-hospital"
+  },
+  "bundaberg": {
+    "name": "Bundaberg",
+    "state": "QLD",
+    "suburb": "Bundaberg",
+    "address": "313 Bourbong Street, Bundaberg, QLD, 4670",
+    "phone": "(07) 4154 9900",
+    "hours": "7am - 5pm",
+    "services": [
+      "Radiation oncology"
+    ],
+    "url": "https://www.genesiscare.com/au/our-centres/mater-hospital-bundaberg-oncology"
+  },
+  "noosa": {
+    "name": "Noosa (Sunshine Coast)",
+    "state": "QLD",
+    "suburb": "Noosaville",
+    "address": "Noosa Medical and Professional Centre, 90 Goodchap Street, Noosaville, QLD, 4566",
+    "phone": "(07) 5377 2200",
+    "hours": "8am - 4:30pm",
+    "services": [
+      "Radiation oncology"
+    ],
+    "url": "https://www.genesiscare.com/au/our-centres/noosa"
+  },
+  "north-adelaide-calvary": {
+    "name": "North Adelaide (Calvary North Adelaide Hospital)",
+    "state": "SA",
+    "suburb": "North Adelaide",
+    "address": "Kimberley House, Calvary North Adelaide Hospital, 89 Strangways Terrace, North Adelaide, SA, 5006",
+    "phone": "08 8463 2500",
+    "hours": "",
+    "services": [
+      "Medical oncology",
+      "Chemotherapy",
+      "Immunotherapy",
+      "Haematology"
+    ],
+    "url": "https://www.genesiscare.com/au/our-centres/north-adelaide-calvary"
+  },
+  "norwest": {
+    "name": "Bella Vista (Norwest)",
+    "state": "NSW",
+    "suburb": "Bella Vista",
+    "address": "Level 3, Suite 311, 8 Elizabeth MacArthur Drive, Bella Vista, NSW, 2153",
+    "phone": "(02) 8811 8400",
+    "hours": "7am - 4pm",
+    "services": [
+      "Radiation oncology"
+    ],
+    "url": "https://www.genesiscare.com/au/our-centres/nsw-bella-vista-norwest"
+  },
+  "campbelltown": {
+    "name": "Campbelltown",
+    "state": "NSW",
+    "suburb": "Campbelltown",
+    "address": "38 Camden Road, Campbelltown, NSW, 2560",
+    "phone": "(02) 4632 5500",
+    "hours": "9am - 5pm",
+    "services": [
+      "Haematology",
+      "Medical oncology",
+      "Radiation oncology"
+    ],
+    "url": "https://www.genesiscare.com/au/our-centres/nsw-campbelltown"
+  },
+  "darlinghurst": {
+    "name": "Darlinghurst (St Vincent’s Clinic)",
+    "state": "NSW",
+    "suburb": "Darlinghurst",
+    "address": "St Vincent's Clinic, Level A, 438 Victoria Street, Darlinghurst, NSW, 2010",
+    "phone": "(02) 8302 5400",
+    "hours": "7am - 5pm",
+    "services": [
+      "Radiation oncology"
+    ],
+    "url": "https://www.genesiscare.com/au/our-centres/nsw-darlinghurst-st-vincents"
+  },
+  "frenchs-forest": {
+    "name": "Frenchs Forest",
+    "state": "NSW",
+    "suburb": "Frenchs Forest",
+    "address": "Building 9, 49 Frenchs Forest Rd East, Frenchs Forest, NSW, 2086",
+    "phone": "(02) 9470 5300",
+    "hours": "8am - 5pm",
+    "services": [
+      "Haematology",
+      "Medical oncology",
+      "Radiation oncology"
+    ],
+    "url": "https://www.genesiscare.com/au/our-centres/nsw-frenchs-forest"
+  },
+  "hurstville": {
+    "name": "Hurstville (Waratah Private Hospital)",
+    "state": "NSW",
+    "suburb": "Hurstville",
+    "address": "Waratah Private Hospital, Level 6, 31 Dora Street, Hurstville, NSW, 2220",
+    "phone": "(02) 8568 7600",
+    "hours": "7am - 5pm",
+    "services": [
+      "Haematology",
+      "Medical oncology",
+      "Radiation oncology",
+      "Chemotherapy"
+    ],
+    "url": "https://www.genesiscare.com/au/our-centres/nsw-hurstville"
+  },
+  "kingswood": {
+    "name": "Kingswood",
+    "state": "NSW",
+    "suburb": "Kingswood",
+    "address": "Ground Floor, Somerset Specialist Centre, 38 Somerset Street, Kingswood, NSW, 2747",
+    "phone": "(02) 4726 8700",
+    "hours": "7am - 5pm",
+    "services": [
+      "Haematology",
+      "Medical oncology",
+      "Radiation oncology"
+    ],
+    "url": "https://www.genesiscare.com/au/our-centres/nsw-kingswood"
+  },
+  "maitland": {
+    "name": "Maitland (Hunter Valley)",
+    "state": "NSW",
+    "suburb": "East Maitland",
+    "address": "30 Metford Road, East Maitland, NSW, 2323",
+    "phone": "(02) 4936 3900",
+    "hours": "8am - 5pm",
+    "services": [
+      "Medical oncology",
+      "Radiation oncology",
+      "Chemotherapy",
+      "Immunotherapy"
+    ],
+    "url": "https://www.genesiscare.com/au/our-centres/nsw-maitland"
+  },
+  "newcastle": {
+    "name": "Newcastle (Lake Macquarie Private Hospital)",
+    "state": "NSW",
+    "suburb": "Gateshead",
+    "address": "Lake Macquarie Private Hospital, 36 Pacific Highway, Gateshead, NSW, 2290",
+    "phone": "(02) 4918 4500",
+    "hours": "7am - 5pm",
+    "services": [
+      "Radiation oncology"
+    ],
+    "url": "https://www.genesiscare.com/au/our-centres/nsw-newcastle"
+  },
+  "mater-hospital": {
+    "name": "North Sydney (Mater Hospital)",
+    "state": "NSW",
+    "suburb": "North Sydney",
+    "address": "The Mater Hospital, 25 Rocklands Road, North Sydney, NSW, 2060",
+    "phone": "(02) 9458 8050",
+    "hours": "7am - 5pm",
+    "services": [
+      "Radiation oncology"
+    ],
+    "url": "https://www.genesiscare.com/au/our-centres/nsw-north-sydney-mater"
+  },
+  "st-leonards": {
+    "name": "St Leonards (North Shore Health Hub)",
+    "state": "NSW",
+    "suburb": "St Leonards",
+    "address": "North Shore Health Hub, Tower A, Level 1, 7 Westbourne St, St Leonards, NSW, 2065",
+    "phone": "(02) 8037 4100",
+    "hours": "8am - 5pm",
+    "services": [
+      "Haematology",
+      "Medical oncology",
+      "Radiation oncology",
+      "Theranostics"
+    ],
+    "url": "https://www.genesiscare.com/au/our-centres/nsw-st-leonards-north-shore-health-hub"
+  },
+  "cairns-liz-plummer-cancer-centre": {
+    "name": "Cairns Hospital (Liz Plummer Cancer Care Centre)",
+    "state": "QLD",
+    "suburb": "Cairns",
+    "address": "Block E, Ground Floor, Corner Lake and Grove Streets (enter via Grove Street), Cairns, QLD, 4870",
+    "phone": "(07) 4037 3500",
+    "hours": "8am - 5pm",
+    "services": [
+      "Radiation oncology"
+    ],
+    "url": "https://www.genesiscare.com/au/our-centres/qld-cairns-liz-plummer-cancer-centre"
+  },
+  "redcliffe": {
+    "name": "Redcliffe",
+    "state": "QLD",
+    "suburb": "Redcliffe",
+    "address": "38 Portwood Street, (accessible via Silvyn and Portwood Streets), Redcliffe, QLD, 4020",
+    "phone": "(07) 3094 1200",
+    "hours": "7am - 4pm",
+    "services": [
+      "Radiation oncology"
+    ],
+    "url": "https://www.genesiscare.com/au/our-centres/qld-redcliffe"
+  },
+  "southport": {
+    "name": "Southport (Gold Coast)",
+    "state": "QLD",
+    "suburb": "Southport",
+    "address": "Premion Place, 39 White St, Southport, QLD, 4215",
+    "phone": "(07) 5552 1400",
+    "hours": "8am - 5pm",
+    "services": [
+      "Radiation oncology"
+    ],
+    "url": "https://www.genesiscare.com/au/our-centres/qld-southport-gold-coast"
+  },
+  "tugun": {
+    "name": "Tugun (John Flynn Private Hospital)",
+    "state": "QLD",
+    "suburb": "Tugun",
+    "address": "John Flynn Private Hospital, 42 Inland Drive, Tugun, QLD, 4224",
+    "phone": "(07) 5507 3600",
+    "hours": "7am - 4pm",
+    "services": [
+      "Radiation oncology",
+      "Theranostics"
+    ],
+    "url": "https://www.genesiscare.com/au/our-centres/qld-tugun-gold-coast"
+  },
+  "ringwood": {
+    "name": "Ringwood Private Hospital",
+    "state": "VIC",
+    "suburb": "Ringwood East",
+    "address": "Ringwood Private Hospital, 36 Mount Dandenong Road, Ringwood East, VIC, 3135",
+    "phone": "(03) 8870 3300",
+    "hours": "7:30am - 5:30pm",
+    "services": [
+      "Radiation oncology"
+    ],
+    "url": "https://www.genesiscare.com/au/our-centres/ringwood-oncology"
+  },
+  "rockhampton": {
+    "name": "Rockhampton (Central Queensland)",
+    "state": "QLD",
+    "suburb": "Rockhampton",
+    "address": "Rockhampton Hospital, Lower Ground Floor, Canning Street, Rockhampton, QLD, 4700",
+    "phone": "(07) 4932 5000",
+    "hours": "8am - 6:30pm",
+    "services": [
+      "Radiation oncology"
+    ],
+    "url": "https://www.genesiscare.com/au/our-centres/rockhampton-oncology"
+  },
+  "burnside-hospital-toorak-gardens": {
+    "name": "Toorak Gardens (Burnside Hospital)",
+    "state": "SA",
+    "suburb": "Toorak Gardens",
+    "address": "Burnside Hospital, 120 Kensington Rd, Toorak Gardens, SA, 5065",
+    "phone": "(08) 8463 2500",
+    "hours": "",
+    "services": [
+      "Medical oncology",
+      "Chemotherapy"
+    ],
+    "url": "https://www.genesiscare.com/au/our-centres/sa-burnside-hospital-toorak-gardens"
+  },
+  "kurralta-park-tennyson-centre": {
+    "name": "Kurralta Park (Tennyson Centre)",
+    "state": "SA",
+    "suburb": "Kurralta Park",
+    "address": "Suite 1, Tennyson Centre, 520 South Road, Kurralta Park, SA, 5037",
+    "phone": "(08) 8375 3200",
+    "hours": "8am - 5pm",
+    "services": [
+      "Radiation oncology"
+    ],
+    "url": "https://www.genesiscare.com/au/our-centres/sa-kurralta-park-tennyson-centre"
+  },
+  "shepparton": {
+    "name": "Shepparton",
+    "state": "VIC",
+    "suburb": "Shepparton",
+    "address": "124 Corio Street, Shepparton, VIC, 3630",
+    "phone": "(03) 5825 9700",
+    "hours": "8am - 5pm",
+    "services": [
+      "Radiation oncology"
+    ],
+    "url": "https://www.genesiscare.com/au/our-centres/shepparton"
+  },
+  "st-andrews-321-south-terrace": {
+    "name": "Adelaide, 321 South Terrace",
+    "state": "SA",
+    "suburb": "Adelaide",
+    "address": "St Andrew’s Medical Centre, Level 1, 321 South Terrace, Adelaide, SA, 5000",
+    "phone": "(08) 8463 2500",
+    "hours": "",
+    "services": [
+      "Haematology",
+      "Medical oncology",
+      "Chemotherapy",
+      "Immunotherapy"
+    ],
+    "url": "https://www.genesiscare.com/au/our-centres/south-terrace-st-andrews"
+  },
+  "st-andrews-337-south-terrace": {
+    "name": "Adelaide, 337 South Terrace",
+    "state": "SA",
+    "suburb": "Adelaide",
+    "address": "Level 1, 337 South Terrace, Adelaide, SA, 5000",
+    "phone": "(08) 8228 6700",
+    "hours": "7am - 5pm",
+    "services": [
+      "Radiation oncology"
+    ],
+    "url": "https://www.genesiscare.com/au/our-centres/st-andrews-adelaide-oncology"
+  },
+  "st-vincents": {
+    "name": "Fitzroy, St Vincent's Public Hospital",
+    "state": "VIC",
+    "suburb": "Fitzroy",
+    "address": "St Vincent's Hospital, Basement Level, Building C, 41 Victoria Parade, Fitzroy, VIC, 3065",
+    "phone": "(03) 9427 6500",
+    "hours": "8am - 5pm",
+    "services": [
+      "Radiation oncology"
+    ],
+    "url": "https://www.genesiscare.com/au/our-centres/st-vincents"
+  },
+  "hervey-bay": {
+    "name": "Hervey Bay (Urraween)",
+    "state": "QLD",
+    "suburb": "Urraween",
+    "address": "1 Medical Place, Urraween, QLD, 4655",
+    "phone": "(07) 4120 6600",
+    "hours": "8am - 5pm",
+    "services": [
+      "Radiation oncology"
+    ],
+    "url": "https://www.genesiscare.com/au/our-centres/urraween-fraser-coast-qld"
+  },
+  "werribee": {
+    "name": "Werribee, St Vincent's Private Hospital",
+    "state": "VIC",
+    "suburb": "Werribee",
+    "address": "240 Hoppers Lane, Werribee, VIC, 3030",
+    "phone": "(03)  8007 7300",
+    "hours": "8.00 am - 5.00 pm",
+    "services": [
+      "Radiation oncology"
+    ],
+    "url": "https://www.genesiscare.com/au/our-centres/vic-werribee"
+  },
+  "hollywood": {
+    "name": "Hollywood Private Hospital, Nedlands",
+    "state": "WA",
+    "suburb": "Nedlands",
+    "address": "Hollywood Consulting Centre, Ground Floor, Unit 1, 91 Monash Avenue, Nedlands, WA, 6009",
+    "phone": "(08) 9286 8800",
+    "hours": "8:30am - 4:30pm",
+    "services": [
+      "Radiation oncology"
+    ],
+    "url": "https://www.genesiscare.com/au/our-centres/wa-hollywood-private-hospital-nedlands"
+  },
+  "mandurah-greenfields": {
+    "name": "Mandurah, Greenfields",
+    "state": "WA",
+    "suburb": "Greenfields",
+    "address": "Unit 3/35 Minilya Parkway, Greenfields, WA, 6210",
+    "phone": "(08) 9559 2900",
+    "hours": "8am - 4:30pm",
+    "services": [
+      "Haematology",
+      "Medical oncology",
+      "Radiation oncology"
+    ],
+    "url": "https://www.genesiscare.com/au/our-centres/wa-mandurah-greenfields"
+  },
+  "shenton-house-joondalup": {
+    "name": "Shenton House, Joondalup",
+    "state": "WA",
+    "suburb": "Joondalup",
+    "address": "Shenton House, Level 3, 57 Shenton Avenue, Joondalup, WA, 6027",
+    "phone": "(08) 9400 6202",
+    "hours": "8:30am - 5pm",
+    "services": [
+      "Haematology",
+      "Medical oncology",
+      "Radiation oncology"
+    ],
+    "url": "https://www.genesiscare.com/au/our-centres/wa-shenton-house-joondalup"
+  },
+  "st-john-of-god-hospital-murdoch": {
+    "name": "St John of God Hospital, Murdoch",
+    "state": "WA",
+    "suburb": "Murdoch",
+    "address": "St John of God Hospital, Murdoch, 100 Murdoch Drive, Murdoch, WA, 6150",
+    "phone": "(08) 9366 1500",
+    "hours": "8am - 5pm",
+    "services": [
+      "Haematology",
+      "Radiation oncology",
+      "Theranostics"
+    ],
+    "url": "https://www.genesiscare.com/au/our-centres/wa-st-john-of-god-hospital-murdoch"
+  },
+  "wembley": {
+    "name": "Wembley, Subiaco",
+    "state": "WA",
+    "suburb": "Wembley",
+    "address": "24 Salvado Road, Wembley, WA, 6014",
+    "phone": "(08) 6318 2868",
+    "hours": "8am - 5pm",
+    "services": [
+      "Radiation oncology"
+    ],
+    "url": "https://www.genesiscare.com/au/our-centres/wa-wembley"
+  },
+  "wesley-hospital": {
+    "name": "Wesley Medical Centre (Auchenflower)",
+    "state": "QLD",
+    "suburb": "Auchenflower",
+    "address": "The Wesley Medical Centre, 1/40 Chasely St, Auchenflower, QLD, 4066",
+    "phone": "(07) 3377 4200",
+    "hours": "7am - 5pm",
+    "services": [
+      "Radiation oncology"
+    ],
+    "url": "https://www.genesiscare.com/au/our-centres/wesley-hospital"
+  }
+}

@@ -86,6 +86,7 @@ function about(){popup(`<h2>Data &amp; privacy</h2>
 // Studies a hospital confirmed with Eva that the recruiting registry feed leaves
 // out. The registry record replaces an entry here once it lists an open site.
 const siteStudies=[
+ {id:'NCT06253130',"title": "EIK1003 (IMP1734) for HER2-negative metastatic breast cancer", "updated": "2026-06-15", "start": {"date": "2023-12-11", "type": "ACTUAL"}, "conditions": ["Advanced solid tumours", "Breast cancer"], "age": [18, null], "sex": "ALL", "sponsor": "Eikon Therapeutics", "phase": "Phase 1 / Phase 2", "type": "New treatments", "aliases": [], "sites": [{"name": "Canopy Clinical Research", "city": "Northern Beaches", "zip": "", "state": "NSW"}], "exclusion": "Previous treatment with a selective PARP1 inhibitor or active untreated brain metastases.", "review": {"date": "2026-06-15", "title": "EIK1003 (IMP1734) for HER2-negative metastatic breast cancer", "rule": "", "breastOnly": false, "breastCancerCategory": "New treatments", "desc": "Researchers are studying the safety and dose of EIK1003, a medicine that blocks a protein called PARP1.", "card": "Researchers are studying the safety and dose of EIK1003, a medicine that blocks a protein called PARP1.", "takeaways": {"what": "Researchers are studying the safety and dose of EIK1003, a medicine that blocks a protein called PARP1.", "who": "Adults with HER2-negative metastatic breast cancer and certain inherited or acquired changes in DNA repair genes", "ask": "Does my genetic test result match the breast cancer group, and where would I need to go for treatment?", "detail": "Researchers are studying the safety and dose of EIK1003, a medicine that blocks a protein called PARP1.", "participation": "Canopy offers initial phone screening. Check the location of study visits before travelling."}}},
  {id:'NCT06909032',title:'Accelerated Partial Breast Irradiation Using External Beam Volumetric Modulated Arc Therapy (VMAT): a Randomised Non-inferiority Trial of 30 Gy Versus 26 Gy in Five Fractions Investigating Patient-reported Outcomes',
   updated:'2025-04-03',start:{date:'2025-12-12',type:'ACTUAL'},conditions:['Breast Cancer'],age:[50,null],sex:'FEMALE',sponsor:'Integrated Community Oncology Network',phase:'Phase 3',type:'General research',
   // ANZCTR lists the same trial as recruiting at the five Icon hospitals.
@@ -1091,6 +1092,10 @@ async function contacts(id,message=''){
  const site=selected(findStudy(id)),info=$('#info')
  const fallback='No direct contact found. Ask your treating team about a referral and quote '+id+'.'
  // The registry has no open contact for these, so give the hospital's own number.
+ if(site.local?.screening){
+  info.innerHTML='<div class="site"><b>Canopy Clinical Research</b><p>Ask the oncology team about screening and where visits take place.</p><a href="'+esc(site.local.url)+'" target="_blank" rel="noopener noreferrer">Contact Canopy about EIK1003 ↗</a></div>'
+  return
+ }
  const phone=site.local?.phone
  if(phone){
   info.innerHTML=`<div class="site"><b>${esc(siteLabel(site))}</b><p><a href="tel:${phone.replaceAll(' ','')}"><span>Call reception</span> ${esc(phone)}</a></p><p>Ask reception for the research team.</p></div>`

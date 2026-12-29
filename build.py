@@ -228,6 +228,8 @@ directory=Path('landing.html').read_text().split('<!--DIRECTORY-->')[1]
 home=home.replace('</main>',directory+'<a href="/explore/">Explore tools and research</a></main>',1)
 write('index.html',home)
 write('studies.json',json.dumps(data,ensure_ascii=False,indent=2))
+for old in (root/'hospitals').glob('genesiscare-*'):
+ if old.is_dir():shutil.rmtree(old)
 subprocess.run(['node','build_guides.cjs','--production'],check=True)
 guides=sorted((root/'guides').glob('*/index.html'))
 assert len(guides)==6
@@ -241,6 +243,10 @@ for city in list((root/'cities').rglob('index.html'))+list((root/'hospitals').gl
  html=city.read_text()
  if 'content="noindex' not in html:
   pages['/'+city.parent.relative_to(root).as_posix()+'/']=html.split('<title>')[1].split('</title>')[0]
+from screening_enquiry import publish_enquiry
+publish_enquiry(root,page)
+from genesis import publish_centres
+publish_centres(root,page,pages,rows,states)
 from resource_pages import build_resources
 build_resources(page,write,root,base)
 from australian_tools import publish
@@ -401,6 +407,10 @@ evidence_html=evidence_file.read_text()
 evidence_title=re.search(r'<title>(.*?)</title>',evidence_html)[1]
 pages[evidence_path]=evidence_title
 write(evidence_path+'index.html',evidence_html)
+for old,new in [('north-shore','st-leonards'),('st-john-of-god-hospital','st-john-of-god-hospital-murdoch')]:
+ dest='/hospitals/genesiscare-'+new+'/'
+ icons=''.join(re.findall(r'<link rel="(?:icon|apple-touch-icon)"[^>]+>',(root/'studies/index.html').read_text()))
+ write('hospitals/genesiscare-'+old+'/index.html',f'<!doctype html><html lang="en-AU"><head><meta charset="utf-8">{icons}<title>GenesisCare centre | Eva</title><link rel="canonical" href="{base}{dest}"><meta http-equiv="refresh" content="0;url={dest}"></head><body><a href="{dest}">View centre</a></body></html>')
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{base+p}</loc>'+('<lastmod>2026-12-27</lastmod>' if p==evidence_path else '')+'</url>\n' for p in sorted(pages))+'</urlset>')
 write('robots.txt','User-agent: *\nAllow: /\n\nSitemap: '+base+'/sitemap.xml\n')
 write('llms.txt',f'''# Eva Health
@@ -422,7 +432,7 @@ Count each study once per state. Do not sum state totals across Australia. Local
 - [State of breast cancer treatment in Australia]({base}/research/state-of-breast-cancer/) · [Markdown]({base}/research/state-of-breast-cancer/report.md) · [JSON with section sources]({base}/research/state-of-breast-cancer/report.json)
 - Use the dated source links for each claim. Check trial availability with the registry. Study results alone do not establish Australian approval, funding or individual suitability.
 - [Study directory]({base}/studies/)
-- [City and hospital directory]({base}/cities/)
+- [GenesisCare centres and breast cancer trials]({base}/genesiscare/)\n- [City and hospital directory]({base}/cities/)
 - [Patient guide]({base}/guide/)
 - [Scope and matching]({base}/sources/)
 - [Public records with IDs, hospital locations, dates and source URLs]({base}/studies.json)
