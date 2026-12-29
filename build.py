@@ -156,6 +156,12 @@ for s in rows:
  page(url(s),s['name']+' | '+n+' | Eva',s['what']+' See Australian sites and criteria for '+n+'.',s['name'],body,{'@type':'MedicalWebPage','citation':s['registry'],'mainEntity':{'@type':'MedicalStudy','name':s['title'],'identifier':n,'sameAs':s['registry'],'description':s['what'],'studyLocation':[{'@type':'Place','name':l['name']+', '+l['city']+', '+l['state']} for l in s['locations']]}})
 for category,path,desc in [('New treatments','treatments','Compare Australian breast cancer trials testing medicines or treatment combinations. Open a study to see who it is for, where visits take place and what to ask your oncologist.'),('General research','research','Find studies about scans, surgery, radiation and care. Some may change your treatment.')]:
  collection('/'+path+'/',category+' for breast cancer in Australia',desc,[s for s in rows if s['category']==category])
+ # This independent, curated evidence library is not generated from recruitment records.
+ # Keep its patient navigation in the shared build instead of losing manually added links.
+ evidence_link='<p><a href="/research/treatment-evidence/">Explore breast cancer treatment research explained →</a></p>'
+ target=root/path/'index.html'
+ target.write_text(target.read_text().replace('</main>',evidence_link+'</main>',1))
+
 page('/guide/','How to find a breast cancer clinical trial in Australia | Eva','Find nearby hospitals, understand eligibility checks and prepare questions about joining a breast cancer study.','How do I find a breast cancer trial?', '''<p>Answer a few questions to find studies to discuss with your doctor. If you’re unsure of a test result, choose “I’m not sure”.</p><a class="cta" href="/quiz.html">Start the guided quiz →</a>
 <p style="margin-top:24px">Looking for a routine mammogram? <a href="/tools/breast-screening/">Find free breast screening in your state or territory</a>.</p><h2>Which studies should I look at?</h2><p>Choose <a href="/treatments/">new treatments</a> to see medicines and combinations being tested. Choose <a href="/research/">general research</a> for studies that may involve scans, surgery or how existing care is given. Ask what changes for you if you take part.</p>
 <h2>What if I don’t know my HER2 status?</h2><p>Choose “I’m not sure” to keep your results. Look for HER2 in the lab report from your biopsy or surgery. Ask your care team to explain the final result if the report says 2+ or equivocal.</p>
@@ -388,7 +394,14 @@ from trial_links import publish_trial_links
 publish_trial_links(root,rows)
 from hobart_trials import publish as publish_hobart
 publish_hobart(root,pages,{r["id"] for r in rows})
-write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{base+p}</loc></url>\n' for p in sorted(pages))+'</urlset>')
+# Preserve the independent evidence page without modifying its clinical content.
+evidence_path='/research/treatment-evidence/'
+evidence_file=Path(evidence_path.lstrip('/')+'index.html')
+evidence_html=evidence_file.read_text()
+evidence_title=re.search(r'<title>(.*?)</title>',evidence_html)[1]
+pages[evidence_path]=evidence_title
+write(evidence_path+'index.html',evidence_html)
+write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{base+p}</loc>'+('<lastmod>2026-12-27</lastmod>' if p==evidence_path else '')+'</url>\n' for p in sorted(pages))+'</urlset>')
 write('robots.txt','User-agent: *\nAllow: /\n\nSitemap: '+base+'/sitemap.xml\n')
 write('llms.txt',f'''# Eva Health
 > Australian breast cancer study directory. Eva combines ANZCTR and ClinicalTrials.gov study records with Australian hospital listings, local trial directories and study team updates where available.

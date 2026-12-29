@@ -74,3 +74,11 @@ for page in root.rglob('*.html'):
  icons=Icons(page)
  icons.feed(page.read_text().split('</head>',1)[0].split('<body',1)[0])
  assert sorted(icons.links)==sorted(expected),(page,icons.links)
+
+# Independent research library and forum language integrity cannot disappear on rebuild.
+import re,hashlib,base64
+evidence='/research/treatment-evidence/'
+assert evidence in pages and all(evidence in edges[p] for p in ('/research/','/treatments/'))
+langhash=base64.b64encode(hashlib.sha256((root/'language.js').read_bytes()).digest()).decode()
+for shell in [root/'404.html',*sorted((root/'community').rglob('*.html')),*sorted((root/'c').rglob('*.html'))]:
+ assert re.search(r'src="/language.js\?v=[^"]+" integrity="sha256-([^"]+)"',shell.read_text())[1]==langhash,shell

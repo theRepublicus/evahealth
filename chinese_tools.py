@@ -36,6 +36,14 @@ def publish(root,pages,base,write):
   def tx(x):
    x=' '.join(x.split())
    if x in d:return d[x]
+   m=re.fullmatch(r'\((\d{4})-(\d{2})-(\d{2}), (\d+) studies\) and',x)
+   if m:
+    y,mo,day,n=m.groups()
+    return ['（'+y+'年'+str(int(mo))+'月'+str(int(day))+'日，'+n+' 项研究）及','（'+y+'年'+str(int(mo))+'月'+str(int(day))+'日，'+n+' 項研究）及'][i]
+   m=re.fullmatch(r'\((\d{4})-(\d{2})-(\d{2}), (\d+) additional studies after matching registrations\)\.',x)
+   if m:
+    y,mo,day,n=m.groups()
+    return ['（'+y+'年'+str(int(mo))+'月'+str(int(day))+'日，匹配注册记录后另有 '+n+' 项研究）。','（'+y+'年'+str(int(mo))+'月'+str(int(day))+'日，配對註冊紀錄後另有 '+n+' 項研究）。'][i]
    if re.fullmatch(r'\d{1,2} [A-Za-z]+ \d{4}',x):
     try:
      day=datetime.strptime(x,'%d %B %Y')

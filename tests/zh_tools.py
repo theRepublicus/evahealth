@@ -43,6 +43,12 @@ with sync_playwright() as p:
       t.click('#next');assert '第' in t.inner_text('#step')
     if slug=='trial-access':
      t.fill('main input','NCT');assert '研究' in t.inner_text('output')
+     content=t.inner_text('main')
+     assert 'Where the numbers come from' not in content
+     assert 'We count each trial ID' not in content
+     assert 'Zero means we found' not in content
+     assert 'additional studies after matching registrations' not in content
+     assert ('匹配注册记录后另有' if code=='zh-Hans' else '配對註冊紀錄後另有') in content
     if slug=='breast-cancer-statistics':
      t.select_option('#series',index=1);assert '2026' in t.inner_text('output')
     if slug=='breast-screening':

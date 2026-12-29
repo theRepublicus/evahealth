@@ -19,3 +19,10 @@ assert.equal(mix([n,{...n,id:'NCT00000002'}]).length,3)
 assert.equal(mix([{...n,aliases:['Ref ACTRN- '+a.id.slice(5)]}]).length,1)
 assert.equal(merge({studies:[a],held:[{id:a.id,match:n.id,reason:'cross-registration'}]})([n]).length,1)
 console.log(unique.length,'distinct studies',ct.studies.filter(s=>check(ct.asOf,s.updated,false,now)).length,'flagged at test date')
+// The 28 December registry result no longer lists Cancer Research SA as a recruiting
+// site for this study. Keep the audit consistent with the snapshot, without
+// treating its absence as a permanent closure or removing other Adelaide sites.
+const siteAudit=JSON.parse(read('site-audit.json'))
+const activeKey=(s,l)=>[s.id,l.name,l.city,l.zip].join('|')
+const expectedKeys=new Set(ct.studies.flatMap(s=>s.sites.map(l=>activeKey(s,l))))
+assert.deepEqual(new Set(siteAudit.rows.map(r=>r.key)),expectedKeys,'audit must exactly match registry site keys')

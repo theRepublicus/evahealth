@@ -1386,5 +1386,17 @@
  "Discuss surgery to treat cancer.": [
   "讨论治疗癌症的手术。",
   "討論治療癌症的手術。"
+ ],
+ "Where the numbers come from": [
+  "这些数字来自哪里",
+  "這些數字來自哪裡"
+ ],
+ "We count each trial ID once per region and once across Australia. We count each linked centre once and leave out locations with no known state or territory.": [
+  "每个试验编号在每个地区仅计一次，在澳大利亚全国也仅计一次。每个已关联的中心只计一次，未注明州或领地的地点不计入。",
+  "每個試驗編號在每個地區僅計一次，在澳洲全國也僅計一次。每個已關聯的中心只計一次，未註明州或領地的地點不計入。"
+ ],
+ "Zero means we found no matching records. Ask the centre if it’s recruiting and whether you could take part.": [
+  "零表示未找到匹配的记录。请向研究中心确认是否正在招募以及您是否可以参加。",
+  "零表示未找到相符的紀錄。請向研究中心確認是否正在招募以及您是否可以參加。"
  ]
 }

@@ -531,7 +531,7 @@
   "breastCancerCategory": "New treatments"
  },
  "NCT07085767": {
-  "date": "2026-12-08",
+  "date": "2026-12-28",
   "title": "First hormone treatment for advanced breast cancer",
   "desc": "For hormone-sensitive, HER2-negative cancer, researchers are comparing two hormone treatments. Both groups also take a medicine called ribociclib.",
   "rule": "LM-h",
@@ -818,7 +818,7 @@
   "categoryReason": "Changes the dose and timing of sacituzumab govitecan."
  },
  "NCT06465069": {
-  "date": "2026-12-04",
+  "date": "2026-12-28",
   "title": "New medicine for advanced triple-negative breast cancer",
   "desc": "People with several types of advanced cancer may join. The team checks for side effects of LY4052031 and whether tumours respond.",
   "rule": "-n",
@@ -928,7 +928,7 @@
   }
  },
  "NCT06393374": {
-  "date": "2026-12-14",
+  "date": "2026-12-28",
   "title": "Treatment after surgery for triple-negative breast cancer",
   "desc": "After surgery, researchers compare a targeted drug plus immunotherapy with treatment chosen by the doctor. They want to see whether it lowers the risk of cancer returning.",
   "rule": "EL-n",
@@ -973,7 +973,7 @@
   "breastCancerCategory": "New treatments"
  },
  "NCT04606446": {
-  "date": "2026-10-21",
+  "date": "2026-12-28",
   "title": "New medicine for advanced ER-positive breast cancer",
   "desc": "Researchers are testing PF-07248144 to learn how the body processes it, which doses people can tolerate and whether it slows cancer growth.",
   "rule": "LM-h",
@@ -1024,7 +1024,7 @@
   "breastCancerCategory": "New treatments"
  },
  "NCT06841354": {
-  "date": "2026-12-22",
+  "date": "2026-12-28",
   "title": "Targeted medicine for advanced triple-negative breast cancer",
   "desc": "This study compares chemotherapy with a targeted drug given with or without immunotherapy. Researchers measure how long people live and how long the cancer stays under control.",
   "rule": "LM-n",
@@ -3255,7 +3255,7 @@
   "breastCancerCategory": "New treatments"
  },
  "NCT07062965": {
-  "date": "2026-11-20",
+  "date": "2026-12-28",
   "title": "New tablet with hormone therapy after CDK4/6 treatment",
   "desc": "Researchers are studying whether adding PF-07248144 to hormone treatment helps control advanced hormone-sensitive, HER2-negative breast cancer.",
   "rule": "LM-h",

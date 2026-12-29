@@ -219,7 +219,7 @@
   "length": "Safety checks for up to 90 days after the last dose, then ongoing follow-up"
  },
  "NCT07062965": {
-  "date": "2026-11-20",
+  "date": "2026-12-28",
   "overview": "This study tests a tablet called PF-07248144 with fulvestrant injections for hormone receptor-positive, HER2-negative breast cancer that is advanced and has grown after a CDK4/6 inhibitor. It is compared with everolimus plus hormone therapy. Researchers want to find out if the new combination is safe and how long people live without the cancer growing.",
   "steps": [
    "You have scans to check the cancer. A tumour tissue result may show gene changes that rule you out.",
@@ -463,7 +463,7 @@
   "length": "Up to 10 years of follow-up"
  },
  "NCT06393374": {
-  "date": "2026-12-14",
+  "date": "2026-12-28",
   "overview": "This study tests sacituzumab tirumotecan with pembrolizumab for people with triple-negative breast cancer who still had some cancer at surgery after earlier drug treatment. The combination is compared with pembrolizumab, with or without capecitabine. Researchers want to find out if it lowers the chance of cancer returning.",
   "steps": [
    "A central laboratory tests tissue from your surgery. Any planned radiation is finished before you join a group",
@@ -1108,7 +1108,7 @@
   "length": "3 to 4 visits over 6 months"
  },
  "NCT04606446": {
-  "date": "2026-10-21",
+  "date": "2026-12-28",
   "overview": "This study tests PF-07248144, an experimental tablet that blocks a protein called KAT6, mainly in people with advanced ER-positive, HER2-negative breast cancer. It is given alone or with other cancer medicines, depending on the study part. Researchers want to learn which doses people can tolerate and look for early signs that it affects the cancer.",
   "steps": [
    "The team checks your scans, heart tracing, blood tests, and the ER and HER2 results from your tumour",
@@ -1202,7 +1202,7 @@
   "length": ""
  },
  "NCT06841354": {
-  "date": "2026-12-22",
+  "date": "2026-12-28",
   "overview": "This study tests sacituzumab tirumotecan, alone or with pembrolizumab, for triple-negative breast cancer that has come back and cannot be removed, or has spread. The cancer must have a PD-L1 score (CPS) below 10. It is compared with chemotherapy. Researchers want to find out whether people live longer, or live longer without their cancer growing or spreading.",
   "steps": [
    "Chance decides which of three treatment groups you join. You and your doctors will know which one",
@@ -1317,7 +1317,7 @@
   "length": "Up to about 32 days, including checks beforehand"
  },
  "NCT07085767": {
-  "date": "2026-12-08",
+  "date": "2026-12-28",
   "overview": "This study tests palazestrant with ribociclib as the first treatment for advanced ER-positive, HER2-negative breast cancer. It is compared with letrozole and ribociclib. Researchers want to find out how long each combination keeps the cancer from growing, and what side effects it causes.",
   "steps": [
    "Chance decides, with equal odds, which of two groups you join. You and the study doctors will not know which one",
@@ -1561,7 +1561,7 @@
   "length": ""
  },
  "NCT06465069": {
-  "date": "2026-12-04",
+  "date": "2026-12-28",
   "overview": "This study tests LY4052031, a medicine that attaches to a protein called nectin-4 on some cancer cells and delivers a drug to them. It covers several advanced cancers, including triple-negative breast cancer. There is no standard treatment comparison group. Researchers want to find out the best dose, the side effects and whether tumours shrink.",
   "steps": [
    "You provide stored tumour tissue, or have a biopsy if local rules allow",
