@@ -1,0 +1,47 @@
+#questions{display:grid;grid-template-columns:34% 1fr;gap:7%;align-items:start;padding-block:clamp(46px,7vw,108px)}
+#questions h2{font-size:clamp(42px,4.5vw,72px);line-height:1.02;margin:0}
+#faqArt svg{display:block;width:100%;margin-top:28px;border-radius:90px 90px 26px 26px}
+#questions details{padding:0;border-bottom:1px solid #e8d9d6}
+#questions summary{display:flex;align-items:center;gap:16px;min-height:76px;line-height:1.32;padding:16px 0;list-style:none}
+#questions summary::-webkit-details-marker{display:none}
+#questions summary svg{width:42px;height:42px;padding:10px;background:#ffe4da;color:#8c3154;border-radius:50%;flex:none}
+#questions details:nth-child(2) svg{background:#e2f2ee;color:#285d60}
+#questions details:nth-child(3) svg{background:#fff0c9;color:#804726}
+#questions details:nth-child(4) svg{background:#efe6fc;color:#623d74}
+#questions summary:after{content:"";width:16px;height:16px;flex:none;margin-left:auto;background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 100% no-repeat}
+#questions details[open] summary:after{background-size:100% 2px,0 0}
+#questions details[open] summary{color:#8c3154}
+#questions details p{margin:0 30px 24px 58px;line-height:1.6;max-width:59ch}
+@media(max-width:800px){
+ #questions{display:block}
+ .faqTitle{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+ #questions h2{font-size:clamp(30px,8vw,42px)}
+ #faqArt{width:40%;max-width:190px;flex:none}
+ #faqArt svg{margin:0;height:82px;border-radius:44px 44px 14px 14px}
+ #questions summary{gap:10px;font-size:17px}
+ #questions summary svg{width:34px;height:34px;padding:7px}
+ #questions details p{margin:0 0 22px;font-size:16px}
+}
+#teletrials{background:#edf6f0;color:#342037}
+#teletrials .wrap{display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:center;padding:clamp(32px,5vw,72px) 0}
+#teletrials h2{font-size:clamp(34px,4.1vw,60px);line-height:1.06;margin:10px 0 16px}
+#teletrials p{max-width:49ch;margin:0 0 18px}
+#teletrials .eyebrow{color:#096554;font-size:14px;letter-spacing:.09em;text-transform:uppercase}
+#teletrials .cta{background:#351c32;color:white;white-space:normal;line-height:1.35}
+#teletrials .routes{background:#fffdf9;border-radius:26px;padding:10px 26px}
+.routes div{display:flex;align-items:center;gap:18px;padding:19px 0}
+.routes div+div{border-top:1px solid #eddeda}
+.routes svg{flex:none;background:#fcebe7;padding:12px;border-radius:50%;width:50px;height:50px;stroke:#a61e4a;fill:none;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+.routes strong{display:block}
+#teletrials a{color:#905;text-decoration:underline}
+@media(max-width:750px){#teletrials .wrap{grid-template-columns:1fr;gap:24px}#teletrials .routes{padding:4px 16px}.routes div{gap:12px}}
+
+#mission{background:#fae9eb;color:#351c32}
+#mission .wrap{display:grid;grid-template-columns:1fr 1.08fr;gap:7%;padding-block:clamp(36px,5vw,80px);align-items:center}
+#mission p,#mission h3{font:650 16px/1.45 var(--system),Arial,sans-serif;color:#8c2149;margin:0 0 16px}
+#mission h2{font-size:clamp(32px,3.4vw,54px);line-height:1.09;letter-spacing:-.035em;margin:0;text-wrap:balance}
+#mission ul{margin:0;padding:0;list-style:none}
+#mission li{position:relative;line-height:1.45;padding-left:24px}
+#mission li+li{border-top:1px solid #e5cdd2;padding-top:13px;margin-top:13px}
+#mission li:before{content:"";position:absolute;left:0;margin-top:.48em;width:9px;height:9px;border-radius:50%;background:#b33360}
+@media(max-width:800px){#mission .wrap{grid-template-columns:1fr;gap:26px}#mission li{font-size:16px}#mission h2{font-size:clamp(29px,7vw,38px)}}

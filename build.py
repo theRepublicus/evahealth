@@ -14,7 +14,7 @@ pretty=date.fromisoformat(stamp).strftime('%d %B %Y')
 root.mkdir()
 subprocess.run(['node','audit-sites.cjs'],check=True)
 for asset in ['freshness.js','verification.js','verification.html','site-audit.json']:shutil.copy(asset,root)
-for f in 'favicon.png favicon.svg apple-touch-icon.png directory.css au.json contacts.json review.json eva-rooftop.webp fraunces.ttf pdf-tools.js appointment.js interface.css illustrations.js eva-sunlight.webp report-guide.js team.html finder.html trials.html saved.html recommended.html profile.html quiz.html trial.html'.split():shutil.copy(f,root)
+for f in 'home-sections.css favicon.png favicon.svg apple-touch-icon.png directory.css au.json contacts.json review.json eva-rooftop.webp fraunces.ttf pdf-tools.js appointment.js interface.css illustrations.js eva-sunlight.webp report-guide.js team.html finder.html trials.html saved.html recommended.html profile.html quiz.html trial.html'.split():shutil.copy(f,root)
 shutil.copytree('hospitals',root/'hospitals')
 shutil.copytree('screening-map',root/'screening-map')
 e=html.escape
@@ -225,7 +225,8 @@ home=home.replace('<footer>','<footer><a href="/studies/">Study directory</a><a 
 intro='<main><h1>Find breast cancer trials near you</h1><p>Explore Australian hospitals, check study requirements and save studies for your cancer doctor.</p><a href="/studies/">Browse all studies</a><p>Eva combines ANZCTR and ClinicalTrials.gov records with Australian hospital listings, local directories and study team updates where available. <a href="/sources/">How Eva checks trial information</a></p></main>'
 home=re.sub('<main>.*?</main>',intro,home,count=1,flags=re.S)
 directory=Path('landing.html').read_text().split('<!--DIRECTORY-->')[1]
-home=home.replace('</main>',directory+'<a href="/explore/">Explore tools and research</a></main>',1)
+mission=Path('landing.html').read_text().split('<section id="mission"',1)[1].split('</section>',1)[0]
+home=home.replace('</main>','<section id="mission"'+mission+'</section>'+directory+'<a href="/explore/">Explore tools and research</a></main>',1)
 write('index.html',home)
 write('studies.json',json.dumps(data,ensure_ascii=False,indent=2))
 import networks
