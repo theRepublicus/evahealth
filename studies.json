@@ -56,7 +56,7 @@
         },
         {
           "name": "ICON Cancer Centre Kurralta Park",
-          "hospital": "/hospitals/icon-cancer-centre-kurralta-park/",
+          "hospital": "/hospitals/icon-cancer-centre-adelaide/",
           "city": "Kurralta Park",
           "state": "SA"
         },
@@ -948,7 +948,7 @@
         },
         {
           "name": "ICON Cancer Centre - Kurralta Park",
-          "hospital": "/hospitals/icon-cancer-centre-kurralta-park/",
+          "hospital": "/hospitals/icon-cancer-centre-adelaide/",
           "city": "Kurralta Park",
           "state": "SA"
         },

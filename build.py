@@ -228,6 +228,8 @@ directory=Path('landing.html').read_text().split('<!--DIRECTORY-->')[1]
 home=home.replace('</main>',directory+'<a href="/explore/">Explore tools and research</a></main>',1)
 write('index.html',home)
 write('studies.json',json.dumps(data,ensure_ascii=False,indent=2))
+import networks
+networks.clean(root)
 for old in (root/'hospitals').glob('genesiscare-*'):
  if old.is_dir():shutil.rmtree(old)
 subprocess.run(['node','build_guides.cjs','--production'],check=True)
@@ -247,6 +249,7 @@ from screening_enquiry import publish_enquiry
 publish_enquiry(root,page)
 from genesis import publish_centres
 publish_centres(root,page,pages,rows,states)
+networks.publish_networks(root,page,pages,rows,all_states)
 from resource_pages import build_resources
 build_resources(page,write,root,base)
 from australian_tools import publish
@@ -411,10 +414,14 @@ for old,new in [('north-shore','st-leonards'),('st-john-of-god-hospital','st-joh
  dest='/hospitals/genesiscare-'+new+'/'
  icons=''.join(re.findall(r'<link rel="(?:icon|apple-touch-icon)"[^>]+>',(root/'studies/index.html').read_text()))
  write('hospitals/genesiscare-'+old+'/index.html',f'<!doctype html><html lang="en-AU"><head><meta charset="utf-8">{icons}<title>GenesisCare centre | Eva</title><link rel="canonical" href="{base}{dest}"><meta http-equiv="refresh" content="0;url={dest}"></head><body><a href="{dest}">View centre</a></body></html>')
+dest='/hospitals/icon-cancer-centre-adelaide/'
+write('hospitals/icon-cancer-centre-kurralta-park/index.html',f'<!doctype html><html lang="en-AU"><head><meta charset="utf-8">{icons}<title>Icon Adelaide | Eva</title><link rel="canonical" href="{base}{dest}"><meta http-equiv="refresh" content="0;url={dest}"></head><body><a href="{dest}">Icon Cancer Centre Adelaide</a></body></html>')
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{base+p}</loc>'+('<lastmod>2026-12-27</lastmod>' if p==evidence_path else '')+'</url>\n' for p in sorted(pages))+'</urlset>')
 write('robots.txt','User-agent: *\nAllow: /\n\nSitemap: '+base+'/sitemap.xml\n')
 write('llms.txt',f'''# Eva Health
 > Australian breast cancer study directory. Eva combines ANZCTR and ClinicalTrials.gov study records with Australian hospital listings, local trial directories and study team updates where available.
+
+- [Australian cancer centres]({base}/cancer-centres/) includes contact-only locations. A listing does not imply local recruitment.
 
 ## Trial sources and dates
 - [How Eva checks sources]({base}/sources/). Study sources include ClinicalTrials.gov and the Australian New Zealand Clinical Trials Registry (ANZCTR). See [ANZCTR catalogue]({base}/anzctr/) and [dated Australian registrations]({base}/anzctr-catalogue.json). Check the status and current flag before describing availability.

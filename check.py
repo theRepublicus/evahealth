@@ -45,9 +45,12 @@ for s in records:
  assert hospitals=={h for h in pages if h.startswith('/hospitals/') and p in edges[h]},p
  related={t for t in edges[p] if t.startswith('/studies/nct')}
  assert p not in related and len(related)==min(3,sum(t['category']==s['category'] for t in records)-1),p
+import networks
+parents={networks.url(x):networks.route(x['network']) for x in networks.records()}
 for h in pages:
- if h.startswith('/hospitals/genesiscare-') and 'data-centre-only' in file(h).read_text():
-  assert '/genesiscare/' in edges[h] and any(t.startswith('/studies/') for t in edges[h])
+ if h.startswith('/hospitals/') and 'data-centre-only' in file(h).read_text():
+  parent='/genesiscare/' if h.startswith('/hospitals/genesiscare-') else parents[h]
+  assert parent in edges[h] and h in edges[parent] and not any(t.startswith('/studies/nct') for t in edges[h]) and any(t.startswith('/studies/') for t in edges[h])
   assert not any(l.get('hospital')==h for s in records for l in s['locations'])
  elif h.startswith('/hospitals/'):
   assert any(t.startswith('/studies/nct') for t in edges[h]),h

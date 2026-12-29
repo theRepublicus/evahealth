@@ -55,7 +55,7 @@ function displayFacility(l){
  [/^st\.? john of god.*subiaco/i,'St John of God Subiaco Hospital'],
  [/^breast cancer research centre/i,'Breast Cancer Research Centre WA'],
  [/^genesiscare hollywood/i,'GenesisCare Hollywood'],[/^genesiscare st john of god hospital.*murdoch/i,'GenesisCare St John of God Hospital Murdoch'],
- [/^icon cancer centre -? ?kurralta park/i,'Icon Cancer Centre Kurralta Park'],
+ [/^icon cancer centre -? ?kurralta park/i,'Icon Cancer Centre Adelaide'],
  [/^(?:the )?townsville (university )?hospital/i,'Townsville University Hospital'],
  [/^(?:peninsula health[- ]*)?frankston hospital/i,'Frankston Hospital'],
  [/^peninsula (and|&) south eastern/i,'Peninsula & South Eastern Haematology and Oncology Group'],
