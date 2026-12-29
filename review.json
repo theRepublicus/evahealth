@@ -3386,5 +3386,42 @@
    "type": "ACTUAL"
   },
   "breastCancerCategory": "New treatments"
+ },
+ "NCT06824155": {
+  "date": "2026-09-24",
+  "title": "Targeted radiation for advanced HER2-positive or HER2-low cancer",
+  "desc": "Researchers are testing what dose of a radioactive medicine targeting HER2 can be given safely.",
+  "rule": "",
+  "breastOnly": false,
+  "card": "Researchers are testing what dose of a radioactive medicine targeting HER2 can be given safely.",
+  "takeaways": {
+   "goal": "What dose of RAD202 should researchers study next?",
+   "who": "Adults with advanced HER2-positive or HER2-low solid tumours, including breast cancer, that grew despite treatment",
+   "detail": "Researchers are testing what dose of a radioactive medicine targeting HER2 can be given safely.",
+   "ask": "Is the breast cancer group open here, and what radiation precautions would I need?",
+   "participation": "You have a test dose and scans. If the medicine reaches your tumours and the safety checks are satisfactory, you may receive treatment every six weeks.",
+   "what": "Researchers are testing what dose of a radioactive medicine targeting HER2 can be given safely."
+  },
+  "checks": [
+   [
+    "measure",
+    0,
+    "A tumour measurable on scans under RECIST",
+    "Inclusion",
+    "measurable target lesion"
+   ],
+   [
+    "ecog",
+    2,
+    "ECOG 0, 1 or 2",
+    "Inclusion",
+    "ECOG"
+   ]
+  ],
+  "start": {
+   "date": "2025-02-12",
+   "type": "ACTUAL"
+  },
+  "breastCancerCategory": "New treatments"
  }
 }

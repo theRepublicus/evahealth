@@ -65,6 +65,9 @@ snapshot,state,study_id,hospital_page,coverage
 2026-12-29,NSW,NCT06784193,https://evahealth.com.au/hospitals/the-kinghorn-cancer-centre/,linked facility
 2026-12-29,NSW,NCT06790693,https://evahealth.com.au/hospitals/blacktown-hospital/,linked facility
 2026-12-29,NSW,NCT06790693,https://evahealth.com.au/hospitals/royal-north-shore-hospital/,linked facility
+2026-12-29,NSW,NCT06824155,https://evahealth.com.au/hospitals/macquarie-university-hospital/,linked facility
+2026-12-29,NSW,NCT06824155,https://evahealth.com.au/hospitals/nepean-hospital/,linked facility
+2026-12-29,NSW,NCT06824155,https://evahealth.com.au/hospitals/wollongong-hospital/,linked facility
 2026-12-29,NSW,NCT06841354,https://evahealth.com.au/hospitals/blacktown-hospital/,linked facility
 2026-12-29,NSW,NCT06910657,https://evahealth.com.au/hospitals/westmead-hospital/,linked facility
 2026-12-29,NSW,NCT06926075,https://evahealth.com.au/hospitals/south-western-sydney-local-health-district/,linked facility
@@ -105,7 +108,7 @@ snapshot,state,study_id,hospital_page,coverage
 2026-12-29,NSW,NCT07545122,https://evahealth.com.au/hospitals/sydney-adventist-hospital/,linked facility
 2026-12-29,NSW,NCT07623369,https://evahealth.com.au/hospitals/calvary-mater-newcastle/,linked facility
 2026-12-29,NSW,NCT07660055,,state only
-2026-12-29,NSW,NCT07671092,,state only
+2026-12-29,NSW,NCT07671092,https://evahealth.com.au/hospitals/genesiscare-st-leonards/,linked facility
 2026-12-29,NSW,NCT07801508,,state only
 2026-12-29,NSW,NCT07861932,https://evahealth.com.au/hospitals/scientia-clinical-research/,linked facility
 2026-12-29,VIC,ACTRN12623000657628,,state only
@@ -162,6 +165,7 @@ snapshot,state,study_id,hospital_page,coverage
 2026-12-29,VIC,NCT06756932,https://evahealth.com.au/hospitals/sunshine-hospital/,linked facility
 2026-12-29,VIC,NCT06790693,https://evahealth.com.au/hospitals/maroondah-hospital/,linked facility
 2026-12-29,VIC,NCT06790693,https://evahealth.com.au/hospitals/monash-health/,linked facility
+2026-12-29,VIC,NCT06824155,https://evahealth.com.au/hospitals/st-vincents-hospital-melbourne/,linked facility
 2026-12-29,VIC,NCT06827236,https://evahealth.com.au/hospitals/box-hill-hospital/,linked facility
 2026-12-29,VIC,NCT06827236,https://evahealth.com.au/hospitals/peter-maccallum-cancer-centre/,linked facility
 2026-12-29,VIC,NCT06827236,https://evahealth.com.au/hospitals/st-vincents-hospital-melbourne/,linked facility
@@ -279,6 +283,7 @@ snapshot,state,study_id,hospital_page,coverage
 2026-12-29,WA,NCT06618287,https://evahealth.com.au/hospitals/st-john-of-god-subiaco-hospital/,linked facility
 2026-12-29,WA,NCT06756932,https://evahealth.com.au/hospitals/linear-clinical-research/,linked facility
 2026-12-29,WA,NCT06757634,https://evahealth.com.au/hospitals/breast-cancer-research-centre-wa/,linked facility
+2026-12-29,WA,NCT06824155,https://evahealth.com.au/hospitals/genesiscare-st-john-of-god-hospital/,linked facility
 2026-12-29,WA,NCT07060807,https://evahealth.com.au/hospitals/sir-charles-gairdner-hospital/,linked facility
 2026-12-29,WA,NCT07072728,https://evahealth.com.au/hospitals/empax-centre/,linked facility
 2026-12-29,WA,NCT07085767,https://evahealth.com.au/hospitals/breast-cancer-research-centre-wa/,linked facility

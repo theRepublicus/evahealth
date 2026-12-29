@@ -1,4 +1,6 @@
-const apiURL='https://clinicaltrials.gov/api/v2/studies?query.cond=Breast%20Cancer&query.locn=Australia&filter.overallStatus=RECRUITING&pageSize=100&countTotal=true&fields=NCTId,OrgStudyId,SecondaryId,BriefTitle,Condition,OverallStatus,LastUpdatePostDate,LocationFacility,LocationCity,LocationState,LocationZip,LocationCountry,LocationStatus,StudyType,Phase,DesignPrimaryPurpose,MinimumAge,MaximumAge,Sex,EligibilityCriteria,BriefSummary,LeadSponsorName,StartDate,StartDateType'
+// Only individually reviewed basket protocols can bypass the condition label.
+const reviewedBaskets=new Set(['NCT06824155'])
+const apiURL='https://clinicaltrials.gov/api/v2/studies?query.term=AREA%5BConditionSearch%5D%28Breast%20Cancer%29%20OR%20'+[...reviewedBaskets].join('%20OR%20')+'&query.locn=Australia&filter.overallStatus=RECRUITING&pageSize=100&countTotal=true&fields=NCTId,OrgStudyId,SecondaryId,BriefTitle,Condition,OverallStatus,LastUpdatePostDate,LocationFacility,LocationCity,LocationState,LocationZip,LocationCountry,LocationStatus,StudyType,Phase,DesignPrimaryPurpose,MinimumAge,MaximumAge,Sex,EligibilityCriteria,BriefSummary,LeadSponsorName,StartDate,StartDateType'
 const regions={'New South Wales':'NSW',Queensland:'QLD',Victoria:'VIC',Tasmania:'TAS','South Australia':'SA','Western Australia':'WA','Australian Capital Territory':'ACT','Northern Territory':'NT'}
 function region(l){
  if(regions[l.state])return regions[l.state]
@@ -13,7 +15,7 @@ function study(s){
  const sites=(s.contactsLocationsModule?.locations||[]).filter(l=>l.country==='Australia'&&l.status==='RECRUITING')
  const conditions=s.conditionsModule?.conditions||[]
  const breast=/\b(breast|mammary|tnbc|dcis)\b/i
- if(!sites.length||!conditions.some(c=>breast.test(c)))return
+ if(!sites.length||(!conditions.some(c=>breast.test(c))&&!reviewedBaskets.has(s.identificationModule.nctId)))return
  const {nctId:id,briefTitle:title}=s.identificationModule
  if(!/^NCT\d{8}$/.test(id)||!title)return
  const d=s.designModule||{},e=s.eligibilityModule||{},years=x=>/^\d+ Years?$/i.test(x)?parseInt(x):null

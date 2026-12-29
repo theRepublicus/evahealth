@@ -2697,5 +2697,30 @@
   "chance": null,
   "placebo": false,
   "length": ""
+ },
+ "NCT06824155": {
+  "date": "2026-09-24",
+  "overview": "The HEAT study tests a radioactive medicine called 177Lu-RAD202. It attaches to a protein called HER2 on cancer cells. Researchers are checking side effects and working out a dose for future studies. Several cancers may qualify. Ask the hospital whether it is enrolling people with breast cancer.",
+  "steps": [
+   "The team checks your HER2 results and may test a stored tissue sample or request a biopsy",
+   "You receive a small test dose and have scans to see where the medicine goes",
+   "If the scans and safety checks allow, you may receive treatment every six weeks for three cycles"
+  ],
+  "include": [
+   "Adults with advanced HER2-positive or HER2-low solid tumours, including breast cancer, that grew despite treatment",
+   "Standard treatment has stopped working, is unsuitable or is unlikely to help",
+   "HER2 test shows IHC 3+, IHC 2+ with positive or negative ISH, or IHC 1+",
+   "At least one tumour can be measured on scans",
+   "Able to care for yourself and up for at least half the day (ECOG 0 to 2)"
+  ],
+  "exclude": [
+   "Active, untreated brain metastases. Treated brain metastases must meet stability requirements",
+   "Another active cancer, with some exceptions",
+   "Medical conditions that prevent you from safely having the scans or treatment"
+  ],
+  "people": 30,
+  "chance": false,
+  "placebo": false,
+  "length": ""
  }
 }

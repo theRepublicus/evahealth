@@ -452,5 +452,11 @@
   "exclude": [
    "Previous use of a topoisomerase 1 inhibitor, including certain antibody-drug combinations."
   ]
+ },
+ "NCT06824155": {
+  "date": "2026-09-24",
+  "exclude": [
+   "Active untreated brain metastases or certain other active cancers."
+  ]
  }
 }

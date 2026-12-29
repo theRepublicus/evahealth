@@ -5,7 +5,6 @@
   "NCT07801508",
   "NCT07115043",
   "NCT05123482",
-  "NCT07671092",
   "NCT07660055"
  ],
  "rows": [
@@ -888,6 +887,56 @@
    "conflict": false,
    "source": "https://clinicaltrials.gov/study/NCT07062965",
    "updated": "2026-12-28"
+  },
+  {
+   "key": "NCT06824155|Nepean Hospital|Kingswood|2747",
+   "study": "NCT06824155",
+   "site": "Nepean Hospital, Kingswood, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06824155",
+   "updated": "2026-09-24"
+  },
+  {
+   "key": "NCT06824155|Macquarie University Hospital|Macquarie Park|2109",
+   "study": "NCT06824155",
+   "site": "Macquarie University Hospital, Macquarie Park, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06824155",
+   "updated": "2026-09-24"
+  },
+  {
+   "key": "NCT06824155|Wollongong Hospital|Wollongong|2500",
+   "study": "NCT06824155",
+   "site": "Wollongong Hospital, NSW",
+   "state": "NSW",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06824155",
+   "updated": "2026-09-24"
+  },
+  {
+   "key": "NCT06824155|St Vincents Hospital, Melbourne|Fitzroy|3065",
+   "study": "NCT06824155",
+   "site": "St Vincents Hospital, Melbourne, Fitzroy, VIC",
+   "state": "VIC",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://clinicaltrials.gov/study/NCT06824155",
+   "updated": "2026-09-24"
+  },
+  {
+   "key": "NCT06824155|GenesisCare Murdoch|Murdoch|6150",
+   "study": "NCT06824155",
+   "site": "GenesisCare St John of God Hospital, Murdoch, WA",
+   "state": "WA",
+   "unidentified": false,
+   "conflict": false,
+   "source": "https://www.genesiscare.com/au/clinical-trials/listings/rad202",
+   "updated": "2026-09-24"
   },
   {
    "key": "NCT05184790|Royal North Shore Hospital|Saint Leonards|2065",
@@ -2282,11 +2331,11 @@
   {
    "key": "NCT07671092|Research Facility|St Leonards|",
    "study": "NCT07671092",
-   "site": "St Leonards, NSW",
+   "site": "GenesisCare St Leonards, NSW",
    "state": "NSW",
-   "unidentified": true,
+   "unidentified": false,
    "conflict": false,
-   "source": "https://clinicaltrials.gov/study/NCT07671092",
+   "source": "https://www.genesiscare.com/au/clinical-trials/listings/ryz211-001",
    "updated": "2026-10-13"
   },
   {

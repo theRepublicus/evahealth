@@ -702,5 +702,13 @@
       "Personas de 21 a 80 años que recibieron quimioterapia por cáncer de mama.",
       "Metástasis cerebrales."
     ]
+  },
+  "NCT06824155": {
+    "source": "2fe91a7c208062a525351dcb0b9e74ce35a8f2d6e0aadec7246a5490a28d56c4",
+    "es": [
+      "Se estudia qué dosis del radiofármaco RAD202 dirigido a HER2 se puede administrar de forma segura",
+      "Adultos con tumores sólidos avanzados HER2 positivos o con expresión baja de HER2, incluido el cáncer de mama, que progresaron pese al tratamiento",
+      "Metástasis cerebrales activas sin tratar u otros tipos de cáncer activo en determinados casos"
+    ]
   }
 }

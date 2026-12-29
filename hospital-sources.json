@@ -1242,7 +1242,11 @@
    "ids": [
     "NCT06824155"
    ],
-   "disease": "Breast"
+   "disease": "Breast",
+   "study": "NCT06824155",
+   "sites": [
+    "GenesisCare Murdoch|Murdoch|6150"
+   ]
   },
   {
    "group": "GenesisCare",
@@ -1260,7 +1264,9 @@
    ],
    "disease": "Lung",
    "study": "NCT06305962",
-   "sites": []
+   "sites": [
+    "GenesisCare Murdoch|Murdoch|6150"
+   ]
   },
   {
    "group": "GenesisCare",
@@ -1449,7 +1455,9 @@
    ],
    "disease": "Basket",
    "study": "NCT07671092",
-   "sites": []
+   "sites": [
+    "Research Facility|St Leonards|"
+   ]
   },
   {
    "group": "GenesisCare",

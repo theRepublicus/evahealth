@@ -969,6 +969,53 @@
       "url": "https://evahealth.com.au/studies/nct07062965/"
     },
     {
+      "id": "NCT06824155",
+      "name": "Targeted radiation for advanced HER2-positive or HER2-low cancer",
+      "title": "HEAT Trial (HER2 Antibody Therapy With Lutetium-177)",
+      "category": "New treatments",
+      "what": "Researchers are testing what dose of a radioactive medicine targeting HER2 can be given safely.",
+      "who": "Adults with advanced HER2-positive or HER2-low solid tumours, including breast cancer, that grew despite treatment",
+      "ask": "Is the breast cancer group open here, and what radiation precautions would I need?",
+      "participation": "You have a test dose and scans. If the medicine reaches your tumours and the safety checks are satisfactory, you may receive treatment every six weeks.",
+      "sponsor": "Radiopharm Theranostics, Ltd",
+      "updated": "2026-09-24",
+      "locations": [
+        {
+          "name": "Nepean Hospital",
+          "hospital": "/hospitals/nepean-hospital/",
+          "city": "Kingswood",
+          "state": "NSW"
+        },
+        {
+          "name": "Macquarie University Hospital",
+          "hospital": "/hospitals/macquarie-university-hospital/",
+          "city": "Macquarie Park",
+          "state": "NSW"
+        },
+        {
+          "name": "Wollongong Hospital",
+          "hospital": "/hospitals/wollongong-hospital/",
+          "city": "Wollongong",
+          "state": "NSW"
+        },
+        {
+          "name": "St Vincents Hospital, Melbourne",
+          "hospital": "/hospitals/st-vincents-hospital-melbourne/",
+          "city": "Fitzroy",
+          "state": "VIC"
+        },
+        {
+          "name": "GenesisCare St John of God Hospital",
+          "hospital": "/hospitals/genesiscare-st-john-of-god-hospital/",
+          "city": "Murdoch",
+          "state": "WA",
+          "source": "https://www.genesiscare.com/au/clinical-trials/listings/rad202"
+        }
+      ],
+      "registry": "https://clinicaltrials.gov/study/NCT06824155",
+      "url": "https://evahealth.com.au/studies/nct06824155/"
+    },
+    {
       "id": "NCT05184790",
       "name": "Tumour movement during radiation",
       "title": "LEARN: Learning Environment for Artificial Intelligence in Radiotherapy New Technology",
@@ -2260,10 +2307,11 @@
       "updated": "2026-10-13",
       "locations": [
         {
-          "name": "St Leonards, NSW",
-          "unnamed": true,
+          "name": "GenesisCare St Leonards",
+          "hospital": "/hospitals/genesiscare-st-leonards/",
           "city": "St Leonards",
-          "state": "NSW"
+          "state": "NSW",
+          "source": "https://www.genesiscare.com/au/clinical-trials/listings/ryz211-001"
         },
         {
           "name": "Nedlands, WA",

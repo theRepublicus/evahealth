@@ -112,6 +112,15 @@ function selected(s){
 }
 // Match the complete registry identity. Preserve the sponsor's facility name for contact lookups.
 const localSites={
+ "NCT07671092|Research Facility|St Leonards|": {
+  "label": "GenesisCare St Leonards",
+  "url": "https://www.genesiscare.com/au/clinical-trials/listings/ryz211-001"
+ },
+ "NCT06824155|GenesisCare Murdoch|Murdoch|6150": {
+  "label": "GenesisCare St John of God Hospital",
+  "photo": "gc44",
+  "url": "https://www.genesiscare.com/au/clinical-trials/listings/rad202"
+ },
  "NCT06909032|Icon Cancer Centre Windsor Gardens|Windsor Gardens|5087": {
   label:'Icon Windsor Gardens',participation:'2026-12-26',source:'hospital',status:'open',at:Date.UTC(2026,11,26),
   url:'https://iconcancercentre.com.au/research/find-a-trial/puma/',

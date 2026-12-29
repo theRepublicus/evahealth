@@ -78,6 +78,15 @@ function sourceStatus(status){
  const listed=!/closed|complete|suspend|coming|not yet|not recruiting|terminated|withdrawn/i.test(value)
  return {open,listed}
 }
+// Explicit protocol + registry row + hospital listing. Never reuse a suburb match.
+const namedRows={
+ 'NCT07671092|Research Facility|St Leonards|':'St Leonards (North Shore Health Hub) 2065',
+ 'NCT06824155|GenesisCare Murdoch|Murdoch|6150':'St John of God Hospital, Murdoch 6150',
+ 'NCT06305962|GenesisCare Murdoch|Murdoch|6150':'St John of God Hospital, Murdoch 6150'
+}
+function linked(r,l,place){
+ return sameCentre(place,l,r.group)||(r.group==='GenesisCare'&&namedRows[[r.study,l.name,l.city,l.zip].join('|')]===place)
+}
 async function check(){
  const load=f=>JSON.parse(fs.readFileSync(f)),file='hospital-sources.json'
  const own=[...load('au.json').studies,...load('anzctr.json').studies]
@@ -101,19 +110,19 @@ async function check(){
   const match=named||(!r.ids.length&&own.find(s=>r.title.length>40&&alike(r.title,s.title)>=.7))||undefined
   r.study=match?.id
   // Eva links a hospital to this page only when the page names that hospital.
-  if(match&&r.listed)r.sites=match.sites.filter(l=>r.locations.some(p=>sameCentre(p,l,r.group))).map(l=>[l.name,l.city,l.zip].join('|'))
+  if(match&&r.listed)r.sites=match.sites.filter(l=>r.locations.some(p=>linked(r,l,p))).map(l=>[l.name,l.city,l.zip].join('|'))
   const old=prior.find(p=>p.url===r.url)
   if(prior.length&&!old)report.push('NEW LISTING · '+r.group+' '+r.name+' · '+r.url)
   if(old&&old.status!==r.status)report.push('STATUS CHANGED · '+r.group+' '+r.name+' · '+old.status+' → '+r.status)
-  const breast=r.group==='Icon'||/breast/i.test(r.disease+' '+r.title)
+  const breast=r.group==='Icon'||/breast|basket|solid tumou?r/i.test(r.disease+' '+r.title+' '+r.name)
   if(old&&old.locations.join()!==r.locations.join())report.push('LOCATIONS CHANGED · '+r.group+' '+r.name+' · '+old.locations.join(', ')+' → '+r.locations.join(', '))
-  if(!match){if(r.open&&breast)report.push('NOT ON EVA · '+r.group+' '+r.name+' · '+r.ids.join(', ')+' · '+await why(r.ids[0]).catch(()=>'registry not checked')+' · '+r.url);continue}
+  if(!match){if(r.listed&&breast)report.push('NOT ON EVA · '+r.group+' '+r.name+' · '+r.ids.join(', ')+' · '+await why(r.ids[0]).catch(()=>'registry not checked')+' · '+r.url);continue}
   const mine=match.sites.filter(l=>new RegExp(r.group,'i').test(l.name))
   if(!r.open)report.push('SOURCE RECRUITMENT NOT ESTABLISHED · '+r.group+' '+r.name+' · '+match.id+' · '+(r.status||'status not stated'))
-  const has=place=>match.sites.some(l=>sameCentre(place,l,r.group))
+  const has=place=>match.sites.some(l=>linked(r,l,place))
   const missing=r.locations.filter(p=>!has(p))
   if(r.listed&&missing.length)report.push('SOURCE LOCATION NOT MATCHED · '+r.group+' '+r.name+' · '+match.id+' · '+missing.join(', '))
-  const extra=mine.filter(l=>!r.locations.some(p=>sameCentre(p,l,r.group)))
+  const extra=mine.filter(l=>!r.locations.some(p=>linked(r,l,p)))
   if(r.listed&&r.locations.length&&extra.length)report.push('EVA LOCATION NOT MATCHED · '+r.group+' '+r.name+' · '+match.id+' · '+extra.map(l=>l.name+' '+l.zip).join(', '))
  }
  for(const p of prior)if(!listings.some(r=>r.url===p.url))report.push('LISTING REMOVED · '+p.group+' '+p.name+' · '+(p.study||'not on Eva'))

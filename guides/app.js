@@ -1,6 +1,8 @@
-const publishedIds=["NCT06103864","NCT06242470","NCT06756932","NCT05872295","NCT07527819","NCT06393374","NCT07623369","NCT06084481","NCT06926920","NCT05867251","NCT07173751","NCT06380751","NCT07072728","NCT07492641","NCT06172478","NCT06726148","NCT07801508","NCT06305962","NCT06790693","NCT07861932","NCT07608848","NCT07115043","NCT07368998","NCT05563220","NCT07369505","NCT05706129","NCT07062965","NCT05184790","NCT04802759","NCT04585750","NCT05696626","NCT06926075","NCT07413939","NCT06841354","NCT06400472","NCT06982521","NCT04606446","NCT06435429","NCT05592938","NCT07085767","NCT05633654","NCT05123482","NCT06784193","NCT06445738","NCT04947189","NCT03424005","NCT06533332","NCT05417516","NCT05072314","NCT07100106","NCT06910657","NCT04895709","NCT05866458","NCT06966700","NCT06401304","NCT07671092","NCT06827236","NCT07339176","NCT07545122","NCT05216432","NCT06618287","NCT07524855","NCT07341737","NCT07060807","NCT07174336","NCT05735080","NCT07660055","NCT07358377","NCT04889924","NCT07661641","NCT06120283","NCT06757634","NCT06465069","NCT07222267"];
-const fetchNotes=()=>retrieve('./../../study-notes.json?v=46d2c5196c7f0650')
-const apiURL='https://clinicaltrials.gov/api/v2/studies?query.cond=Breast%20Cancer&query.locn=Australia&filter.overallStatus=RECRUITING&pageSize=100&countTotal=true&fields=NCTId,OrgStudyId,SecondaryId,BriefTitle,Condition,OverallStatus,LastUpdatePostDate,LocationFacility,LocationCity,LocationState,LocationZip,LocationCountry,LocationStatus,StudyType,Phase,DesignPrimaryPurpose,MinimumAge,MaximumAge,Sex,EligibilityCriteria,BriefSummary,LeadSponsorName,StartDate,StartDateType'
+const publishedIds=["NCT06103864","NCT06242470","NCT06756932","NCT05872295","NCT07527819","NCT06393374","NCT07623369","NCT06084481","NCT06926920","NCT05867251","NCT07173751","NCT06380751","NCT07072728","NCT07492641","NCT06172478","NCT06726148","NCT07801508","NCT06305962","NCT06790693","NCT07861932","NCT07608848","NCT07115043","NCT07368998","NCT05563220","NCT07369505","NCT05706129","NCT07062965","NCT06824155","NCT05184790","NCT04802759","NCT04585750","NCT05696626","NCT06926075","NCT07413939","NCT06841354","NCT06400472","NCT06982521","NCT04606446","NCT06435429","NCT05592938","NCT07085767","NCT05633654","NCT05123482","NCT06784193","NCT06445738","NCT04947189","NCT03424005","NCT06533332","NCT05417516","NCT05072314","NCT07100106","NCT06910657","NCT04895709","NCT05866458","NCT06966700","NCT06401304","NCT07671092","NCT06827236","NCT07339176","NCT07545122","NCT05216432","NCT06618287","NCT07524855","NCT07341737","NCT07060807","NCT07174336","NCT05735080","NCT07660055","NCT07358377","NCT04889924","NCT07661641","NCT06120283","NCT06757634","NCT06465069","NCT07222267"];
+const fetchNotes=()=>retrieve('./../../study-notes.json?v=3c71f1a7189f6773')
+// Only individually reviewed basket protocols can bypass the condition label.
+const reviewedBaskets=new Set(['NCT06824155'])
+const apiURL='https://clinicaltrials.gov/api/v2/studies?query.term=AREA%5BConditionSearch%5D%28Breast%20Cancer%29%20OR%20'+[...reviewedBaskets].join('%20OR%20')+'&query.locn=Australia&filter.overallStatus=RECRUITING&pageSize=100&countTotal=true&fields=NCTId,OrgStudyId,SecondaryId,BriefTitle,Condition,OverallStatus,LastUpdatePostDate,LocationFacility,LocationCity,LocationState,LocationZip,LocationCountry,LocationStatus,StudyType,Phase,DesignPrimaryPurpose,MinimumAge,MaximumAge,Sex,EligibilityCriteria,BriefSummary,LeadSponsorName,StartDate,StartDateType'
 const regions={'New South Wales':'NSW',Queensland:'QLD',Victoria:'VIC',Tasmania:'TAS','South Australia':'SA','Western Australia':'WA','Australian Capital Territory':'ACT','Northern Territory':'NT'}
 function region(l){
  if(regions[l.state])return regions[l.state]
@@ -15,7 +17,7 @@ function study(s){
  const sites=(s.contactsLocationsModule?.locations||[]).filter(l=>l.country==='Australia'&&l.status==='RECRUITING')
  const conditions=s.conditionsModule?.conditions||[]
  const breast=/\b(breast|mammary|tnbc|dcis)\b/i
- if(!sites.length||!conditions.some(c=>breast.test(c)))return
+ if(!sites.length||(!conditions.some(c=>breast.test(c))&&!reviewedBaskets.has(s.identificationModule.nctId)))return
  const {nctId:id,briefTitle:title}=s.identificationModule
  if(!/^NCT\d{8}$/.test(id)||!title)return
  const d=s.designModule||{},e=s.eligibilityModule||{},years=x=>/^\d+ Years?$/i.test(x)?parseInt(x):null
@@ -43,6 +45,15 @@ async function refreshRegistry(){
 }
 
 const localSites={
+ "NCT07671092|Research Facility|St Leonards|": {
+  "label": "GenesisCare St Leonards",
+  "url": "https://www.genesiscare.com/au/clinical-trials/listings/ryz211-001"
+ },
+ "NCT06824155|GenesisCare Murdoch|Murdoch|6150": {
+  "label": "GenesisCare St John of God Hospital",
+  "photo": "gc44",
+  "url": "https://www.genesiscare.com/au/clinical-trials/listings/rad202"
+ },
  "NCT06909032|Icon Cancer Centre Windsor Gardens|Windsor Gardens|5087": {
   label:'Icon Windsor Gardens',participation:'2026-12-26',source:'hospital',status:'open',at:Date.UTC(2026,11,26),
   url:'https://iconcancercentre.com.au/research/find-a-trial/puma/',
