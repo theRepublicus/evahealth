@@ -48,3 +48,7 @@ PUMA and OPTIMA Young reception links showed email instructions and skipped the 
 ## Return from a direct study link · 29 December 2026
 
 Results restored focus below the viewport when the linked study appeared further down the first page. After history restores scroll, centre the title only if it still has focus and is outside the viewport. Keep visible positions and result order unchanged. Run tests/return_focus.py offline at 320, 390, 768 and 1440 px with touch and keyboard. Check direct entry, list return and reopening separately. A direct view needs no list event. This corrects visibility without establishing a change in patient behaviour.
+
+## Return to a featured study · 30 December 2026
+
+Returning Home from a featured study restored scroll but lost the keyboard position. Restore focus to the same featured link when it is still present, without changing scroll or taking focus from an institution dialog. Run tests/home_return.py at 320, 390, 768 and 1440 pixels using touch and keyboard. Require the same card order, one direct view, no finder list event and Tab moving to the next card. This tests navigation only. The effect on study discovery is unknown.

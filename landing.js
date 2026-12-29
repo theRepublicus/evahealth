@@ -188,7 +188,7 @@ function refreshHome(){
   link.setAttribute('aria-label','View study · '+s.name)
   link.onclick=e=>{
    if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
-   e.preventDefault();chosen.set(s.id,currentSite());openHomeStudy(s)
+   e.preventDefault();chosen.set(s.id,currentSite());openHomeStudy(s,true)
   }
   cards.append(box)
   if(focus===s.id)link.focus({preventScroll:true})
@@ -300,9 +300,9 @@ function setupInstitutions(){
  }
  list.append(track)
 }
-function openHomeStudy(s){
+function openHomeStudy(s,fromCard=false){
  category=choices.indexOf(s.type)
- history.replaceState({...history.state,homeScroll:scrollY},'',location.href)
+ history.replaceState({...history.state,homeScroll:scrollY,fromCard},'',location.href)
  history.pushState({study:s.id,fromHome:true},'',trialUrl(s.id))
  openTrial(s.id)
 }

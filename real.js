@@ -1273,7 +1273,15 @@ function unavailableStudy(id){
 }
 window.onpopstate=()=>{
  if(modal.open)modal.close()
- if(onHomeRoute()){const y=mode==='detail'&&history.state?.homeScroll!=null?history.state.homeScroll:0;homePage(false);scrollTo(0,y);return}
+ if(onHomeRoute()){
+  const returning=mode==='detail'&&history.state?.homeScroll!=null
+  const card=returning&&history.state.fromCard&&focused
+  homePage(false)
+  scrollTo(0,returning?history.state.homeScroll:0)
+  // Restore only a featured link that survived the refresh, never a sponsor dialog.
+  if(card)homeEl('cards').querySelector(`a[data-trial="${card}"]`)?.focus({preventScroll:true})
+  return
+ }
  const here=place(),id=history.state?.study||here.id
  if(studyId.test(id)){
   if(findStudy(id)){book=!!history.state?.book;mode='detail';openTrial(id)}
