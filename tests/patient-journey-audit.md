@@ -52,3 +52,7 @@ Results restored focus below the viewport when the linked study appeared further
 ## Return to a featured study · 30 December 2026
 
 Returning Home from a featured study restored scroll but lost the keyboard position. Restore focus to the same featured link when it is still present, without changing scroll or taking focus from an institution dialog. Run tests/home_return.py at 320, 390, 768 and 1440 pixels using touch and keyboard. Require the same card order, one direct view, no finder list event and Tab moving to the next card. This tests navigation only. The effect on study discovery is unknown.
+
+## Remote-visit shortcut · 31 December 2026
+
+The Spanish label fit on the fully styled homepage. A test that blocked home-sections.css exposed a fallback problem at 320 and 390 px. Allow the existing button to wrap within its container in the initial inline styles. Check tests/remote_button.py with and without the secondary stylesheet, across four languages and widths. Require a readable label, no horizontal scrolling and the same remote or local visit filter. This test does not establish the frequency of stylesheet failures or a change in patient behaviour.
