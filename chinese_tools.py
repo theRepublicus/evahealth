@@ -35,6 +35,11 @@ def publish(root,pages,base,write):
   d={k:v[i] for k,v in {**ui,**data}.items()}
   def tx(x):
    x=' '.join(x.split())
+   # Snapshot counts change independently of the translation dictionary.
+   m=re.fullmatch(r'(\d+) studies list an Australian state or territory\. ‘State only’ means Eva has no linked hospital for that study in that region\. Ask the study team about places before travelling\.',x)
+   if m:
+    n=m[1]
+    return [f'{n}项研究列有澳大利亚州或领地。仅列地区表示 Eva 未能关联该地区的医院。出发前请向研究团队确认名额。',f'{n}項研究列有澳大利亞州或領地。僅列地區表示 Eva 未能關聯該地區的醫院。出發前請向研究團隊確認名額。'][i]
    if x in d:return d[x]
    m=re.fullmatch(r'\((\d{4})-(\d{2})-(\d{2}), (\d+) studies\) and',x)
    if m:

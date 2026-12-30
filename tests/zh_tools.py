@@ -1,5 +1,5 @@
 from playwright.sync_api import sync_playwright
-import os,threading,http.server,shutil,re
+import os,threading,http.server,shutil,re,json
 class H(http.server.SimpleHTTPRequestHandler):
  def log_message(self,*a): pass
 s=http.server.ThreadingHTTPServer(('127.0.0.1',0),H)
@@ -44,6 +44,17 @@ with sync_playwright() as p:
     if slug=='trial-access':
      t.fill('main input','NCT');assert '研究' in t.inner_text('output')
      content=t.inner_text('main')
+     assert 'studies list an Australian state or territory' not in content
+     # Counts change on registry refreshes; the full explanatory sentence must
+     # remain translated for every total, including the state-only caveat.
+     match=re.search(r'(\d+)\s*项研究列有澳大利亚州或领地' if code=='zh-Hans' else r'(\d+)\s*項研究列有澳大利亞州或領地',content)
+     nct=json.load(open('studies.json'))
+     anz=json.load(open('anzctr.json'))
+     regions=set('ACT NSW NT QLD SA TAS VIC WA'.split())
+     unique={s['id'] for s in nct['studies']+anz['studies'] if any(l['state'] in regions for l in s.get('locations',s.get('sites',[])))}
+     assert match and int(match[1])==len(unique)
+     assert [e.get_attribute('datetime') for e in t.locator('main time').all()]==[nct['asOf'],anz['asOf']]
+     assert ('出发前请向研究团队确认名额' if code=='zh-Hans' else '出發前請向研究團隊確認名額') in content
      assert 'Where the numbers come from' not in content
      assert 'We count each trial ID' not in content
      assert 'Zero means we found' not in content
