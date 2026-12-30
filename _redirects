@@ -1,0 +1,10 @@
+# GitHub Pages serves the HTML fallbacks. Deploy these rules on a compatible edge host.
+/hospitals/genesiscare-north-shore/ /hospitals/genesiscare-st-leonards/ 301
+/hospitals/genesiscare-north-shore /hospitals/genesiscare-st-leonards/ 301
+/hospitals/genesiscare-north-shore/index.html /hospitals/genesiscare-st-leonards/ 301
+/hospitals/genesiscare-st-john-of-god-hospital/ /hospitals/genesiscare-st-john-of-god-hospital-murdoch/ 301
+/hospitals/genesiscare-st-john-of-god-hospital /hospitals/genesiscare-st-john-of-god-hospital-murdoch/ 301
+/hospitals/genesiscare-st-john-of-god-hospital/index.html /hospitals/genesiscare-st-john-of-god-hospital-murdoch/ 301
+/hospitals/icon-cancer-centre-kurralta-park/ /hospitals/icon-cancer-centre-adelaide/ 301
+/hospitals/icon-cancer-centre-kurralta-park /hospitals/icon-cancer-centre-adelaide/ 301
+/hospitals/icon-cancer-centre-kurralta-park/index.html /hospitals/icon-cancer-centre-adelaide/ 301
