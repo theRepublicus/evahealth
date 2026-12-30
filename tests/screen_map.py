@@ -1,6 +1,11 @@
 from playwright.sync_api import sync_playwright
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 import threading,os,shutil,json
+# The retired Henny Penny van stop was removed from the NSW directory on 30 Dec
+# 2026; a nearby permanent clinic remains available for booking information.
+sites=json.load(open('screening-map/sites.json'))['sites']
+assert not any(r[6].endswith('/mobile-vans/east-maitland/') for r in sites)
+assert any(r[0]=='NSW' and r[1]=='Green Hills East Maitland' and not r[5] for r in sites)
 s=ThreadingHTTPServer(('127.0.0.1',0),SimpleHTTPRequestHandler)
 threading.Thread(target=s.serve_forever,daemon=True).start()
 with sync_playwright() as pw:
@@ -21,6 +26,10 @@ with sync_playwright() as pw:
    assert t.locator('.spot .opts [href^="tel:"]').count()==5
    assert t.locator('#bsMap .marker').count()==5
    assert t.evaluate('document.documentElement.scrollWidth<=innerWidth')
+  find('2323')
+  t.wait_for_selector('.spot')
+  assert t.locator('.spot').filter(has_text='Green Hills East Maitland').count()==1
+  assert not t.locator('.spot a[href*="/mobile-vans/east-maitland/"]').count()
   find('0870')
   alice=t.locator('.spot').filter(has_text='Eurilpa House')
   assert alice.count()==1
