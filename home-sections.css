@@ -45,3 +45,53 @@
 #mission li+li{border-top:1px solid #e5cdd2;padding-top:13px;margin-top:13px}
 #mission li:before{content:"";position:absolute;left:0;margin-top:.48em;width:9px;height:9px;border-radius:50%;background:#b33360}
 @media(max-width:800px){#mission .wrap{grid-template-columns:1fr;gap:26px}#mission li{font-size:16px}#mission h2{font-size:clamp(29px,7vw,38px)}}
+
+/* Extend the verification background while keeping the mission gutters. */
+#trustBand.wrap{
+  margin:0 auto;
+  padding:clamp(28px,3.5vw,56px) 0;
+  border-radius:0;
+  box-shadow:0 0 0 100vmax #edf7f1;
+  clip-path:inset(0 -100vmax);
+  gap:16px 7%;
+}
+#trustBand.wrap .trustText{flex:1 1 0}
+#trustBand.wrap h2{font-size:clamp(1.35rem,2vw,1.85rem)}
+#trustBand.wrap p{max-width:48ch;text-wrap:pretty}
+#trustBand.wrap a{font-weight:600}
+#trustBand #trustNumbers:not([hidden]){
+  flex:1.08 1 0;
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+}
+#trustBand #trustNumbers span{
+  display:block;
+  padding:0 clamp(12px,1.4vw,24px);
+  text-align:center;
+  text-wrap:balance;
+}
+#trustBand #trustNumbers span+span{border-top:0;border-left:1px solid #b6d6c9}
+#trustBand #trustNumbers b{
+  display:block;
+  font-size:clamp(2rem,3vw,2.75rem);
+  text-align:center;
+  margin-bottom:6px;
+}
+@media(max-width:1000px){
+  #trustBand.wrap:not([hidden]){display:block}
+  #trustBand #trustNumbers:not([hidden]){margin-top:16px}
+}
+@media(max-width:640px){
+  #trustBand #trustNumbers:not([hidden]){display:block;margin-top:6px}
+  #trustBand #trustNumbers span{
+    display:flex;
+    padding:12px 0;
+    text-align:left;
+    text-wrap:wrap;
+    gap:16px;
+    border-top:1px solid #c7dfd4;
+    border-left:0;
+  }
+  #trustBand #trustNumbers span+span{border-left:0;border-top:1px solid #c7dfd4}
+  #trustBand #trustNumbers b{font-size:1.5rem;margin:0}
+}
