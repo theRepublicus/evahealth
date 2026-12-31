@@ -5308,5 +5308,45 @@
     "此地点尚未确认有名额。",
     "此地點尚未確認有名額。",
     "Este centro aún no ha confirmado plazas."
-  ]
+  ],
+ "Site & contact": [
+  "地点与联系",
+  "地點與聯絡",
+  "Centro y contacto"
+ ],
+ "Find study contacts": [
+  "查找研究联系方式",
+  "查詢研究聯絡方式",
+  "Buscar contactos del estudio"
+ ],
+ "Open ANZCTR contacts": [
+  "查看 ANZCTR 联系方式",
+  "查看 ANZCTR 聯絡方式",
+  "Ver contactos en ANZCTR"
+ ],
+ "Contact the study team instead": [
+  "改为联系研究团队",
+  "改為聯絡研究團隊",
+  "Contactar directamente al equipo del estudio"
+ ],
+ "Open the ANZCTR record and look under Contacts.": [
+  "打开 ANZCTR 登记记录，查看“Contacts”（联系方式）一栏。",
+  "開啟 ANZCTR 登記資料，查看「Contacts」（聯絡方式）一欄。",
+  "Abre la ficha de ANZCTR y busca la sección «Contacts» (contactos)."
+ ],
+ "Copy email address": [
+  "复制邮箱地址",
+  "複製電子郵件地址",
+  "Copiar dirección de correo"
+ ],
+ "Email address copied": [
+  "已复制邮箱地址",
+  "已複製電子郵件地址",
+  "Dirección de correo copiada"
+ ],
+ "Local study team": [
+  "当地研究团队",
+  "當地研究團隊",
+  "Equipo local del estudio"
+ ]
 }

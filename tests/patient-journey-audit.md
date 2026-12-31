@@ -56,3 +56,7 @@ Returning Home from a featured study restored scroll but lost the keyboard posit
 ## Remote-visit shortcut · 31 December 2026
 
 The Spanish label fit on the fully styled homepage. A test that blocked home-sections.css exposed a fallback problem at 320 and 390 px. Allow the existing button to wrap within its container in the initial inline styles. Check tests/remote_button.py with and without the secondary stylesheet, across four languages and widths. Require a readable label, no horizontal scrolling and the same remote or local visit filter. This test does not establish the frequency of stylesheet failures or a change in patient behaviour.
+
+## Site and contact labels · 1 January 2027
+
+The translated study actions had English accessible names, and the separate team button omitted the selected hospital. Reference the visible action and hospital in the accessible name and translate the contact shortcut and registry controls. Run tests/contact_labels.py at four widths in English, Spanish and both Chinese scripts. Check changing hospitals, opening the status form without sending it, the reception number and the registry destination. Keep availability, consent and event logic unchanged. This is an accessibility check. Its effect on contact clicks is unknown.

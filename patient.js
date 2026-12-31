@@ -570,11 +570,11 @@ function sitePanel(s){
  ${sites.length>1?`<div id="sites" hidden>${nearby.length<sites.length?'<p>Includes sites outside your filters.</p>':''}
  ${sites.map(x=>siteOption(s,x,x===l)).join('')}
  <div class="visitPanel">${siteMap(s)}</div></div>`:''}
- <div class="siteCurrent"><div aria-live="polite" aria-atomic="true"><div class="siteIdentity">${hospitalImage(l)}<div><b title="${esc(siteLabel(l))}">${esc(cardSiteName(l))}</b><div>${unnamedSite(l)?'':esc([l.city,l.state].filter(Boolean).join(', '))} ${namedLocation(l)?distanceBadge(l):''}</div></div></div>
+ <div class="siteCurrent"><div aria-live="polite" aria-atomic="true"><div class="siteIdentity">${hospitalImage(l)}<div><b id="contactSiteName" title="${esc(siteLabel(l))}">${esc(cardSiteName(l))}</b><div>${unnamedSite(l)?'':esc([l.city,l.state].filter(Boolean).join(', '))} ${namedLocation(l)?distanceBadge(l):''}</div></div></div>
  ${siteStatus(s,l)}</div>
  ${note?`<div class="openingNote">${note}</div>`:''}
- <div class="applyDock">${direct?`<button id="teamContact" onclick="enquiry('${s.id}',true)">Contact study team →</button>${save}`:''}
- <button id="contact" class="${direct?'quiet':''}" onclick="enquiry('${s.id}')">${verified?'Contact study team →':'Ask Eva to check for me'}</button>
+ <div class="applyDock">${direct?`<button id="teamContact" aria-labelledby="teamContact contactSiteName" onclick="enquiry('${s.id}',true)">Contact study team →</button>${save}`:''}
+ <button id="contact" aria-labelledby="contact contactSiteName" class="${direct?'quiet':''}" onclick="enquiry('${s.id}')">${verified?'Contact study team →':'Ask Eva to check for me'}</button>
  ${direct?'':save}
  <small id="contactHint"></small></div>
  ${window.contactPlan?.(s,l)||""}</div>`
@@ -985,7 +985,6 @@ function updateContact(s){
  const site=selected(s)
  const direct=verifiedSite(s,site)
  const label=isANZ(s.id)?'Find study contacts':direct?'Contact study team':'Ask Eva to check for me'
- contact.setAttribute('aria-label',label+' at '+siteLabel(site))
  contact.textContent=label+(direct||isANZ(s.id)?' →':'')
  contact.onclick=()=>enquiry(s.id)
  $("#contactHint").textContent=direct&&failed?"Ask about the requirement above.":""
