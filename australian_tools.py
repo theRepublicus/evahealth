@@ -87,7 +87,7 @@ def publish(page,write,states,rows,stamp):
         assert sid not in titles
         titles[sid]=esc(study['name'])
         for loc in study.get('locations',study.get('sites',[])):
-            if loc['state'] in groups:
+            if loc['state'] in groups and not loc.get('stateConflict'):
                 paths=groups[loc['state']].setdefault(sid,set())
                 if loc.get('hospital'):paths.add(loc['hospital'])
     total=len(set().union(*groups.values()))

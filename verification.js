@@ -34,7 +34,7 @@
   }
   const locations=(anz?.studies||[]).flatMap(s=>s.sites.map(l=>({
    study:s.id,site:[l.name,l.city,l.state,l.zip].filter(Boolean).join(', '),
-   key:[s.id,l.name,l.city,l.zip,l.state].join('|'),anz:true,states:catalogue?.studies.find(x=>x.id===s.id)?.states.join(', '),geography:!l.state,conflict:false,unidentified:!l.name||l.name==='Study site'
+   key:[s.id,l.name,l.city,l.zip,l.state].join('|'),anz:true,states:catalogue?.studies.find(x=>x.id===s.id)?.states.join(', '),geography:!l.state||!!l.stateConflict,conflict:!!l.stateConflict,source:s.locationEvidence?.source,unidentified:!l.name||l.name==='Study site'
   })))
   const held=(catalogue?.studies||[]).filter(s=>s.status==='Recruiting'&&!s.current).map(s=>({
    study:s.id,site:s.title,held:true,states:s.states.join(', '),

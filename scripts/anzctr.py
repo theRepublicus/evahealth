@@ -74,6 +74,51 @@ def sites(d,states):
   if not any(l['state']==st for l in out):out.append(dict(name='Study site',city='',zip='',state=st))
  return out or [dict(name='Study site',city='Australia',zip='',state='')]
 
+# Reviewed hospital identities for PaxPlus-ABC. The registration's QLD-only
+# state header conflicts with its named ACT and NSW hospitals. Directory sources
+# establish identity/location only; none is a coordinator recruitment response.
+PAX_ID='ACTRN12624001340527'
+PAX_URL='https://anzctr.org.au/Trial/Registration/TrialReview.aspx?ACTRN='+PAX_ID
+PAX_HOSPITALS={
+ 'Royal Brisbane & Womens Hospital - Herston':('QLD','', 'https://metronorth.health.qld.gov.au/rbwh/contact-us'),
+ 'Sunshine Coast University Hospital - Birtinya':('QLD','', 'https://www.sunshinecoast.health.qld.gov.au/hospitals-and-health-centres/sunshine-coast-university-hospital'),
+ 'Gold Coast University Hospital - Southport':('QLD','', 'https://goldcoast.health.qld.gov.au/hospitals-and-health-centres/gold-coast-university-hospital'),
+ 'The Canberra Hospital - Garran':('ACT','2605', PAX_URL),
+ 'Lake Macquarie Private Hospital - Gateshead':('NSW','2290', 'https://www.lakemacquarieprivate.com/About-Us/Contact-Us')
+}
+def pax_evidence(raw,d,states,registered):
+ from html.parser import HTMLParser
+ class PublicFields(HTMLParser):
+  def __init__(self):
+   super().__init__();self.fields={};self.key=None
+  def handle_starttag(self,tag,attrs):
+   if tag=='span':
+    self.key=dict(attrs).get('id')
+    if self.key:self.fields.setdefault(self.key,'')
+  def handle_endtag(self,tag):
+   if tag=='span':self.key=None
+  def handle_data(self,data):
+   if self.key:self.fields[self.key]+=data
+ parser=PublicFields()
+ parser.feed(raw.decode('utf-8') if isinstance(raw,bytes) else raw)
+ read=lambda key:clean(parser.fields[key])
+ raw_states=read('ctl00_body_CXRECRUITMENTSTATE')
+ values=lambda suffix:[clean(v) for k,v in parser.fields.items() if k.endswith(suffix) and '_lbl_' not in k and '_query_' not in k and clean(v)]
+ hospitals=values('_CXHOSPITAL')
+ postcodes=values('_CXPOSTCODE')
+ date=lambda x:dt.datetime.strptime(x,'%d/%m/%Y').date().isoformat()
+ if (states!=['QLD'] or raw_states!='QLD' or set(hospitals)!=set(PAX_HOSPITALS)
+     or set(d['HOSPITAL'])!=set(hospitals) or set(postcodes)!={'2605 - Garran','2290 - Gateshead'}
+     or set(d['POSTCODE'])!=set(postcodes) or date(read('ctl00_body_CXAPPROVALDATE'))!=registered):
+  raise ValueError('PaxPlus-ABC location evidence changed; review before publishing')
+ updated=date(read('ctl00_body_CXUPDATEDATE'))
+ if not registered<=updated<=TODAY.isoformat():raise ValueError('Invalid PaxPlus-ABC update date')
+ locations=[]
+ for hospital,(st,z,source) in PAX_HOSPITALS.items():
+  name,city=hospital.rsplit(' - ',1)
+  locations.append(dict(name=name,city=city,state=st,zip=z,stateConflict=st not in states,identitySource=source))
+ return dict(registered=registered,registryUpdated=updated,locationEvidence=dict(source=PAX_URL,checked=TODAY.isoformat(),states=states,hospitals=hospitals,postcodes=postcodes),sites=locations)
+
 def index_ct(raw,existing):
  if len(raw['studies'])!=raw.get('totalCount') or len(raw['studies'])<len(existing)*.75:raise ValueError('Incomplete ClinicalTrials.gov response')
  ids,titles,acronyms={},{},{}
@@ -161,6 +206,11 @@ def compile_feed(folder):
     end=end,current=bool(current),sponsor=clean(x[58])))
   if status=='Recruiting' and flags:archive[-1]['reviewReasons']=flags
   if not current:continue
+  pax={}
+  if key==PAX_ID:
+   raw=subprocess.check_output(['curl','--retry','3','--max-time','60','-fsSL',PAX_URL])
+   pax=pax_evidence(raw,d,states,registered)
+   archive[-1].update({k:v for k,v in pax.items() if k!='sites'})
   age=[int(x[i]) if x[i+1]=='Years' and str(x[i]).isdigit() else None for i in [13,15]]
   brief=briefs.get(str(k))
   fingerprint=hashlib.sha256(json.dumps([clean(x[i]) for i in [4,12,19,61]]).encode()).hexdigest()
@@ -174,6 +224,9 @@ def compile_feed(folder):
     start=dict(date=start,type='ACTUAL' if x[43] else 'ESTIMATED'),sites=sites(d,states),
     treatment=(k not in (388735,388330) and x[21]=='Treatment' and (any(c in ['Treatment: Drugs','Treatment: Surgery','Treatment: Devices'] for c in d['INTERVENTION CODE']) or k==389029)),
     criteria=clean(x[12])+'\n'+clean(x[19]) if not brief else '',summary=clean(x[61]) if not brief else ''))
+  # Keep legacy updated=registration for existing translation source hashes.
+  # The reviewed registry update is an independent field, never a site confirmation.
+  if pax:active[-1].update(pax)
  if not active or len(archive)<400 or len({s['id'] for s in archive})!=len(archive):raise ValueError('Coverage failure')
  meta=dict(asOf=TODAY.isoformat(),exported=len(broad),coded=len(coded),ctRecords=ct['totalCount'],existing=len(existing),held=held)
  return {'anzctr.json':dict(**meta,studies=active),'anzctr-catalogue.json':dict(**meta,studies=archive)}

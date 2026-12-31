@@ -5278,5 +5278,35 @@
   "评估个性化试验匹配能否帮助更多患者入组。",
   "評估個人化試驗配對能否幫助更多患者加入試驗。",
   "Evaluar si la búsqueda personalizada de ensayos ayuda a que más pacientes se inscriban."
- ]
+ ],
+  "Conflicting reports": [
+    "信息冲突",
+    "資訊衝突",
+    "Información contradictoria"
+  ],
+  "Recruitment state conflicts with the named hospital. Check the ANZCTR record.": [
+    "招募州与列出的医院所在地不一致。请核对 ANZCTR 登记记录。",
+    "招募州與列出的醫院所在地不一致。請核對 ANZCTR 登記紀錄。",
+    "El estado de reclutamiento no coincide con la ubicación del hospital indicado. Consulte el registro ANZCTR."
+  ],
+  "Registered": [
+    "登记于",
+    "登記於",
+    "Registrado"
+  ],
+  "Exported": [
+    "导出于",
+    "匯出於",
+    "Exportado"
+  ],
+  "ANZCTR location": [
+    "ANZCTR 地点",
+    "ANZCTR 地點",
+    "Centro indicado en ANZCTR"
+  ],
+  "This location has not confirmed places.": [
+    "此地点尚未确认有名额。",
+    "此地點尚未確認有名額。",
+    "Este centro aún no ha confirmado plazas."
+  ]
 }

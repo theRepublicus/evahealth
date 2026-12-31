@@ -241,7 +241,7 @@ function applySiteSources(s){
  for(const l of s.sites){
   l.key=[s.id,l.name,l.city,l.zip].join('|')+(s.id.startsWith('ACTRN')?'|'+l.state:'')
   l.local=localSites[l.key]
-  l.review=s.id.startsWith('ACTRN')?{available:true,label:'ANZCTR location',note:'This location has not confirmed places.'}:l.local?.unlisted?{available:true,label:'Participation confirmed',note:'Places unconfirmed'}:resolveSite(l)
+  l.review=s.id.startsWith('ACTRN')?(l.stateConflict?{available:false,label:'Conflicting reports',note:'Recruitment state conflicts with the named hospital. Check the ANZCTR record.'}:{available:true,label:'ANZCTR location',note:'This location has not confirmed places.'}):l.local?.unlisted?{available:true,label:'Participation confirmed',note:'Places unconfirmed'}:resolveSite(l)
  }
  for(const l of s.sites)if(l.local?.screening&&l.review.available&&!l.review.confirmed){
   l.review={available:true,label:'Screening enquiries',note:'Canopy invites enquiries. Check where treatment takes place.'}
@@ -782,7 +782,7 @@ function patientOverview(s){
  return `<div class="patientOverview"><section class="sheet"><h2>Study overview</h2>
  <div id="guideOverview">${g?guideOverview(s,g):guideLoading}</div>
  <details><summary>Study record</summary><div class="recordMeta">${esc(s.sponsor)} · ${esc(s.phase)}<br>
- ${a?'ANZCTR · Registered '+date(s.updated)+' · Exported '+date(anzFeed.asOf):'ClinicalTrials.gov · Updated '+date(s.updated)}
+ ${a?'ANZCTR · <span>Registered</span> '+date(s.registered||s.updated)+(s.registryUpdated?' · <span>Updated</span> '+date(s.registryUpdated):'')+' · <span>Exported</span> '+date(anzFeed.asOf):'ClinicalTrials.gov · Updated '+date(s.updated)}
  <br>${s.id}
  ${a?'<br><a href="/sources/">How Eva summarises ANZCTR records</a>':''}</div></details></section>
  <section class="sheet" id="takePart" tabindex="-1"><h2>Who can take part</h2>

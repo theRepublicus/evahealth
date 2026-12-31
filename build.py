@@ -85,13 +85,16 @@ for record in anz_data['studies']:
  assert path not in pages
  name=record.get('name') or record['title']
  overview=record.get('overview') or record['title']
- regions=', '.join(sorted({x['state'] for x in record['sites'] if x.get('state')}))
+ regions=', '.join(sorted({x['state'] for x in record['sites'] if x.get('state') and not x.get('stateConflict')}))
  body=f'<p><a href="/anzctr/">ANZCTR studies</a> · {n}</p><p>{e(overview)}</p>'
  for field,label in [('inclusion','Who might take part?'),('exclusion','What might rule someone out?')]:
   if record.get(field):body+=f'<h2>{label}</h2><p>{e(record[field])}</p>'
  body+='<h2>Study details</h2>'
  for label,value in [('Registered title',record['title']),('Sponsor',record.get('sponsor')),('Australian locations',regions),('Registry data as of',anz_data['asOf'])]:
   if value:body+=f'<p><strong>{label}</strong> · {e(value)}</p>'
+ if record.get('locationEvidence'):
+  body+='<p>ANZCTR registration date · '+e(record['registered'])+' · Last registry update · '+e(record['registryUpdated'])+'</p>'
+  body+='<p>Named hospitals have a state discrepancy in the registry. Check the official registration before travelling. No hospital has confirmed recruitment with Eva for this record.</p>'
  body+=f'<p>Discuss this study with your oncologist. The study team can confirm eligibility and whether a local site is accepting participants.</p><div class="studyLinks"><a class="cta" href="/trial.html?id={n}">View study and check eligibility →</a><a href="https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?ACTRN={n}">Registry record</a></div>'
  page(path,name+' | '+n+' | Eva',overview,name,body)
  anz_links.append(f'<li><a href="{path}">{e(name)}</a></li>')

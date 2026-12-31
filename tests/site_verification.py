@@ -69,7 +69,7 @@ with sync_playwright() as p:
   page.select_option('#filter','stale')
   assert page.evaluate("Array.from(document.querySelectorAll('article')).every(a=>/refresh due|update due/.test(a.textContent))")
   page.select_option('#filter','geography')
-  expect(page.locator('article')).to_have_count(sum(not l['state'] for s in json.loads(Path('anzctr.json').read_text())['studies'] for l in s['sites']))
+  expect(page.locator('article')).to_have_count(sum(not l['state'] or bool(l.get('stateConflict')) for s in json.loads(Path('anzctr.json').read_text())['studies'] for l in s['sites']))
   expect(page.locator('#stats')).to_contain_text('0 confirmed open')
   page.select_option('#filter','held')
   expect(page.locator('article')).to_have_count(held)
