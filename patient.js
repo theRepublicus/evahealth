@@ -103,15 +103,23 @@ function ordered(s){
  return [...s.sites].sort((a,b)=>Number(b.review.available)-Number(a.review.available)||Number(b.state===locationFilter)-Number(a.state===locationFilter)||(originCode()?siteKm(a)-siteKm(b):0))
 }
 function selected(s){
+ const fixed=fixedSites.get(s.id)
+ const pinned=fixed&&chosen.get(s.id)?.key===fixed.key&&s.sites.find(l=>l.key===fixed.key)
+ if(pinned)return pinned
  const visible=mode==='list'&&visibleSite(s)
  if(visible)return visible
  const sites=ordered(s)
  const cards=cardSites(s)
  // A chosen site or a postcode comes first. Otherwise open on a verified hospital.
- return sites.find(l=>l===chosen.get(s.id))||!originCode()&&cards.find(l=>verifiedSite(s,l))||cards[0]||sites[0]
+ return sites.find(l=>l.key===chosen.get(s.id)?.key)||!originCode()&&cards.find(l=>verifiedSite(s,l))||cards[0]||sites[0]
 }
 // Match the complete registry identity. Preserve the sponsor's facility name for contact lookups.
 const localSites={
+ "NCT06120283|Peter Maccallum Cancer Centre|Melbourne|VIC 3000": {
+  "label": "Peter MacCallum Cancer Centre",
+  "url": "https://www.petermac.org/patients-and-carers/clinical-trials-information-for-patients/looking-for-a-clinical-trial/solid-cancer-clinical-trials/breast-cancer-clinical-trials",
+  "conflict": true
+ },
  'NCT06253130|Canopy Clinical Research|Northern Beaches|':{screening:true,label:'Canopy Clinical Research · screening enquiries',url:'https://canopycr.com.au/studies/current-upcoming/current/advanced-ovarian-cancer-and-metastatic-breast-cancer/'},
  "NCT07671092|Research Facility|St Leonards|": {
   "label": "GenesisCare St Leonards",
@@ -309,16 +317,16 @@ const motionPreference=matchMedia("(prefers-reduced-motion: reduce)")
 const fixedSites=new Map()
 
 // A city link carries a public registry site identity, never a patient location.
-let cityEntry=null
+let cityEntry=history.state?.siteEntry&&history.state.siteEntry.id===opened.id?history.state.siteEntry:null
 if(opened.id&&location.hash){
  try{
   const site=JSON.parse(decodeURIComponent(location.hash.replace(/^#(NCT\d{8}~)?/,'')))
   if(Array.isArray(site)&&site.length===3&&site.every(x=>typeof x==='string'))cityEntry={id:opened.id,site}
  }catch{}
- history.replaceState(null,'',trialUrl(opened.id))
+ history.replaceState({siteEntry:cityEntry},'',trialUrl(opened.id))
 }
 function isFixed(s){
- return chosen.has(s.id)&&fixedSites.get(s.id)===selected(s)
+ return chosen.has(s.id)&&fixedSites.get(s.id)?.key===selected(s)?.key
 }
 function handoutLocation(s,l){
  if(!l)return 'Site to confirm'
@@ -347,6 +355,7 @@ function chooseSite(id,n){
  if(!site)return
  chosen.set(id,site)
  fixedSites.set(id,site)
+ history.replaceState({...history.state,siteEntry:{id,site:[site.name,site.city,site.zip]}},'',location.href)
  refreshSite(s)
  const action=$('#teamContact')||$('#contact')
  action.focus({preventScroll:true})
@@ -960,6 +969,8 @@ function openTrial(id,refresh=false){
  if(mode==='list'){const shown=visibleSite(s);if(shown&&!isFixed(s))chosen.set(id,shown);scrollAt=scrollY;history.pushState({study:id,book},'',trialUrl(id))}
  else if(id!==focused)history.replaceState({study:id,fromHome:history.state?.fromHome},'',trialUrl(id))
  mode='detail';focused=id;updateSaved()
+ const pinned=fixedSites.get(id)
+ if(pinned)history.replaceState({...history.state,siteEntry:{id,site:[pinned.name,pinned.city,pinned.zip]}},'',location.href)
  main.innerHTML=`<section class="wide navigator">
  <div class="navline"><button class="help" onclick="history.back()">← ${history.state?.forumSource==='conversation'?'Back to conversation':history.state?.forumSource==='category'?'Back to category':book?'My trials':history.state?.fromHome?'Home':'Results'}</button>${saveAction(s,true)}</div>
  <div class="studyTitle vista"><h1>${medicalText(s.name)}</h1><span class="vistaArt" aria-hidden="true">${studyIllustration(s.art||0,s.type==='General research')}</span></div>

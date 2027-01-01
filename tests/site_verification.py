@@ -14,7 +14,7 @@ import time,json
 from pathlib import Path
 Thread(target=server.serve_forever,daemon=True).start()
 audit=json.loads(Path('site-audit.json').read_text())
-key=next(r['key'] for r in audit['rows'] if r['conflict'])
+key=next(r['key'] for r in audit['rows'] if r['conflict'] and r['study']=='NCT07085767')
 with sync_playwright() as p:
  browser=p.chromium.launch(executable_path=which('chromium'))
  for width in [375,1440]:

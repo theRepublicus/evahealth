@@ -19,6 +19,9 @@
  far:['No nearby listing within 100 km. Check your state service below for closer options.','100 公里内未找到地点，请向下方当地机构查询。','100 公里內未找到地點，請向下方當地機構查詢。'],
  origin:['Postcode centre','邮编区域中心','郵遞區號區域中心'],
  coverage:['Partial coverage. Mobile stops mapped in NSW, VIC, QLD, SA and WA. Check other visits with your service.','仅涵盖部分地点。流动筛查点覆盖 NSW、VIC、QLD、SA 和 WA。其他地区请致电查询。','僅涵蓋部分地點。流動篩查點涵蓋 NSW、VIC、QLD、SA 和 WA。其他地區請致電查詢。'],
+ albury:['Victorian postcodes cannot use the NSW online booking system. Call the Albury clinic for booking.','维州邮编不能使用新州在线预约系统。请致电 Albury 筛查点预约。','維州郵遞區號不能使用新州網上預約系統。請致電 Albury 篩查點預約。'],
+ nswHelp:['BreastScreen NSW language help','新州乳房筛查简体中文信息','新州乳房篩查繁體中文資訊'],
+ interpreter:['Interpreter: call TIS National 13 14 50','口译预约协助：致电 TIS National 13 14 50','口譯預約協助：致電 TIS National 13 14 50'],
  ask:['You can ask “When is the next screening appointment at this location?”','电话预约时可以说：“When is the next screening appointment at this location?”（这里下一次可预约的筛查是什么时候？）','電話預約時可以說：「When is the next screening appointment at this location?」（這裡下一次可預約的篩查是甚麼時候？）']
  }
  const tr=k=>words[k][({'zh-Hans':1,'zh-Hant':2})[document.documentElement.lang]||0]
@@ -117,8 +120,16 @@
    const service=get('service'+state)
    function link(label,href,cls){const a=el(opts,'a',label,cls);a.href=href;a.rel='noreferrer'}
    const web=service.querySelector('.web'),phone=service.querySelector('.phone')
-   if(web&&!callOnly&&!under)link(tr('book'),web.href,'book')
-   link(tr('call')+' '+phone.textContent.replace(/[^0-9 ]/g,'').trim(),phone.href,'')
+   const albury=state==='NSW'&&name==='Albury Wodonga'&&url.endsWith('/screening-clinics/albury/')
+   const victorian=/^(?:3|8)\d{3}$/.test(get('bsPost').value.trim())
+   if(albury&&victorian)el(card,'p',tr('albury'))
+   if(web&&!callOnly&&!under&&!(albury&&victorian))link(tr('book'),web.href,'book')
+   if(albury)link(tr('call')+' 02 5943 2600','tel:0259432600','')
+   else link(tr('call')+' '+phone.textContent.replace(/[^0-9 ]/g,'').trim(),phone.href,'')
+   if(state==='NSW'&&document.documentElement.lang.startsWith('zh')){
+    link(tr('nswHelp'),'https://www.breastscreen.nsw.gov.au/chinese-'+(document.documentElement.lang==='zh-Hant'?'traditional':'simplified')+'/','')
+    link(tr('interpreter'),'tel:131450','')
+   }
    if(url)link(tr(mobile?'dates':'site'),url,'')
   })
   if(map){map.fitBounds(points,{padding:[36,36],maxZoom:14,animate:false});separate();drawTowns()}

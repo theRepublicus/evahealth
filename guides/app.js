@@ -1,4 +1,4 @@
-const publishedIds=["NCT06103864","NCT06242470","NCT06756932","NCT05872295","NCT07527819","NCT06393374","NCT07623369","NCT06084481","NCT06926920","NCT05867251","NCT07173751","NCT06380751","NCT07072728","NCT07492641","NCT06172478","NCT06726148","NCT07801508","NCT06305962","NCT06790693","NCT07861932","NCT07608848","NCT07115043","NCT07368998","NCT05563220","NCT07369505","NCT05706129","NCT07062965","NCT06824155","NCT05184790","NCT04802759","NCT04585750","NCT05696626","NCT06926075","NCT07413939","NCT06841354","NCT06400472","NCT06982521","NCT04606446","NCT06435429","NCT05592938","NCT07085767","NCT05633654","NCT05123482","NCT06784193","NCT06445738","NCT04947189","NCT03424005","NCT06533332","NCT05417516","NCT05072314","NCT07100106","NCT06910657","NCT04895709","NCT05866458","NCT06966700","NCT06401304","NCT07671092","NCT06827236","NCT07339176","NCT07545122","NCT05216432","NCT06618287","NCT07524855","NCT07341737","NCT07060807","NCT07174336","NCT05735080","NCT07660055","NCT07358377","NCT04889924","NCT07661641","NCT06120283","NCT06757634","NCT06465069","NCT07222267"];
+const publishedIds=["NCT07341737","NCT05592938","NCT07062965","NCT07608848","NCT07100106","NCT05735080","NCT06242470","NCT06910657","NCT07660055","NCT07173751","NCT07339176","NCT06618287","NCT05216432","NCT06400472","NCT06465069","NCT07368998","NCT07524855","NCT07369505","NCT05866458","NCT06401304","NCT07115043","NCT05123482","NCT07492641","NCT05417516","NCT05072314","NCT04802759","NCT06533332","NCT05696626","NCT05184790","NCT07060807","NCT05563220","NCT06827236","NCT07545122","NCT06926920","NCT07527819","NCT06726148","NCT04895709","NCT07413939","NCT06305962","NCT06120283","NCT06966700","NCT06756932","NCT06982521","NCT07661641","NCT03424005","NCT04585750","NCT06445738","NCT06757634","NCT06790693","NCT04889924","NCT04947189","NCT07222267","NCT07671092","NCT07072728","NCT07861932","NCT06435429","NCT05872295","NCT05633654","NCT07358377","NCT06380751","NCT04606446","NCT07801508","NCT07085767","NCT05706129","NCT06824155","NCT06841354","NCT06926075","NCT06084481","NCT05867251","NCT06393374","NCT06172478","NCT06784193","NCT06103864","NCT07623369","NCT07174336"];
 const fetchNotes=()=>retrieve('./../../study-notes.json?v=3c71f1a7189f6773')
 // Only individually reviewed basket protocols can bypass the condition label.
 const reviewedBaskets=new Set(['NCT06824155'])
@@ -45,6 +45,11 @@ async function refreshRegistry(){
 }
 
 const localSites={
+ "NCT06120283|Peter Maccallum Cancer Centre|Melbourne|VIC 3000": {
+  "label": "Peter MacCallum Cancer Centre",
+  "url": "https://www.petermac.org/patients-and-carers/clinical-trials-information-for-patients/looking-for-a-clinical-trial/solid-cancer-clinical-trials/breast-cancer-clinical-trials",
+  "conflict": true
+ },
  'NCT06253130|Canopy Clinical Research|Northern Beaches|':{screening:true,label:'Canopy Clinical Research · screening enquiries',url:'https://canopycr.com.au/studies/current-upcoming/current/advanced-ovarian-cancer-and-metastatic-breast-cancer/'},
  "NCT07671092|Research Facility|St Leonards|": {
   "label": "GenesisCare St Leonards",
@@ -174,7 +179,7 @@ function applySiteSources(s){
  for(const l of s.sites){
   l.key=[s.id,l.name,l.city,l.zip].join('|')+(s.id.startsWith('ACTRN')?'|'+l.state:'')
   l.local=localSites[l.key]
-  l.review=s.id.startsWith('ACTRN')?{available:true,label:'ANZCTR location',note:'This location has not confirmed places.'}:l.local?.unlisted?{available:true,label:'Participation confirmed',note:'Places unconfirmed'}:resolveSite(l)
+  l.review=s.id.startsWith('ACTRN')?(l.stateConflict?{available:false,label:'Conflicting reports',note:'Recruitment state conflicts with the named hospital. Check the ANZCTR record.'}:{available:true,label:'ANZCTR location',note:'This location has not confirmed places.'}):l.local?.unlisted?{available:true,label:'Participation confirmed',note:'Places unconfirmed'}:resolveSite(l)
  }
  for(const l of s.sites)if(l.local?.screening&&l.review.available&&!l.review.confirmed){
   l.review={available:true,label:'Screening enquiries',note:'Canopy invites enquiries. Check where treatment takes place.'}

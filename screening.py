@@ -9,7 +9,8 @@ def finder(states,services):
         phone={'ACT':'02 6205 4444'}.get(k,'13 20 50')
         web='' if not services[k] else f'<a class="web" rel="noreferrer" href="https://{services[k]}">Visit BreastScreen {k} →</a>'
         choices+=f'<button type="button" data-place="{k}" aria-label="{v}" aria-pressed="false">{k}</button>'
-        directory+=f'<div class="bsService" id="service{k}"><strong>{v}</strong><div>{web}<a class="phone" href="tel:{phone.replace(" ","")}">Call {phone}</a></div></div>'
+        help_link='<p class="nswLanguage" lang="en" hidden><a class="nswHelp" href="https://www.breastscreen.nsw.gov.au/community-support/multicultural-women">BreastScreen NSW language help</a> For booking help in your language, contact TIS National on <a href="tel:131450">13 14 50</a>.</p>' if k=='NSW' else ''
+        directory+=f'<div class="bsService" id="service{k}"><strong>{v}</strong><div>{web}<a class="phone" href="tel:{phone.replace(" ","")}">Call {phone}</a></div>{help_link}</div>'
     return """<style>
     .au .bs [hidden]{display:none!important}
     .bs{margin:12px auto 28px}
@@ -74,6 +75,7 @@ def finder(states,services):
       if(!region){booking.replaceChildren(intro);return}
       const service=q('#service'+region).cloneNode(true);
       service.removeAttribute('id');
+      if(!document.documentElement.lang.startsWith('zh'))service.querySelector('.nswLanguage')?.remove();
       booking.replaceChildren(service);
     }
     choose('.places',(i,b)=>{region=i<0?'':b.dataset.place;update()});

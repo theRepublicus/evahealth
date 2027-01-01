@@ -17,6 +17,12 @@ for r in nsw['hits']:
  def val(k):return d[k]['stringValue'] or ''
  add('NSW',r['title'],val('lookupAddress') or BeautifulSoup(val('address'),'html.parser').get_text(' ',strip=True),*val('coordinates').split(','),val('locationType')=='Mobile Van','https://www.breastscreen.nsw.gov.au'+r['url'],call=not d['bookNowAvailable']['booleanValue'] or 'Aboriginal' in val('openingHours'))
 for r in json.loads((D/'www.breastscreen.org.au.json').read_text())['LocationList']:
+ # The Victorian directory explicitly calls this BreastScreen NSW. Deduplicate only
+ # this exact source and address, never merely nearby points or similar names.
+ if r['Link']=='/locations/albury-wodonga-health-breastscreen-nsw':
+  norm=lambda x:re.sub(r'[^a-z0-9]','',x.lower()).replace('australia','')
+  if norm(r['FullAddress'])==norm('647 Dean Street, Albury, NSW 2640') and any(a[0]=='NSW' and a[1]=='Albury Wodonga' and norm(a[2])==norm(r['FullAddress']) for a in sites):continue
+  raise ValueError('Albury cross-border directory address changed; reconcile before publishing')
  add('VIC',r['Title'],r['FullAddress'].removesuffix(', Australia'),r['Lat'],r['Lng'],'-van' in r['MapPin']['url'],'https://www.breastscreen.org.au'+r['Link'])
 for r in csv.DictReader((D/'qcsv').open(encoding='cp1252')):
  m=r['Type']!='Fixed Site'
@@ -65,7 +71,7 @@ for tr in BeautifulSoup((D/'wa').read_text(),'html.parser').select('tr'):
  elif mobile:area('WA',town,town,None,mobile=True)
 print(collections.Counter((r[0],r[5]) for r in sites))
 assert len(sites)>550 and len(centres)>2500
-Path('screening-map/sites.json').write_text(json.dumps(dict(asOf='2026-12-25',postcodes=centres,sites=sites),ensure_ascii=False,separators=(',',':')))
+Path('screening-map/sites.json').write_text(json.dumps(dict(asOf='2027-01-01',postcodes=centres,sites=sites),ensure_ascii=False,separators=(',',':')))
 # Local context for the distance map. Skip non-geographic post-office codes.
 towns=sorted({(town.title(),round(y,4),round(x,4)) for (_,town,z),(y,x) in geo.items() if -44<y<-9 and 111<x<155 and len(town)<24 and not town.endswith((' DC',' BC',' MC',' LPO'))})
 Path('screening-map/towns.json').write_text(json.dumps(towns,ensure_ascii=False,separators=(',',':')))

@@ -12,6 +12,9 @@
 <p>Leave unused costs blank. The total leaves out meals, lost pay and any money you get back.</p>
 <button class="cta" id="printPlan" disabled>Print or save PDF</button></section></div>
 <noscript>Multiply visits by the return fare plus parking. Add the number of nights multiplied by the cost per night.</noscript>
-<h2>Before you book</h2><p>Ask which visits can happen closer to home, what the trial pays for and which receipts you’ll need. Ask a hospital social worker about help with travel costs.</p>
+<section id="travelAdvice"><h2>Before you book</h2><p>Ask which visits can happen closer to home, what the trial pays for and which receipts you’ll need. Ask a hospital social worker about help with travel costs.</p>
+<p>Travel and accommodation assistance has separate eligibility rules. NSW IPTAAS and Victorian VPTAS may cover eligible non-commercial clinical trials, not trials with commercial sponsors or available reimbursement. Ask the service before booking; accommodation is assessed separately. Keep travel and accommodation receipts.</p>
+<ul><li><a href="https://iptaas.health.nsw.gov.au/for-patients/translated-information">NSW IPTAAS information in other languages</a></li><li><a href="https://www.betterhealth.vic.gov.au/victorian-patient-transport-assistance-scheme">Victorian VPTAS rules (English)</a></li></ul>
+<p>For an interpreter call TIS National on <a href="tel:131450">13 14 50</a>.</p></section>
 <p><a href="/tools/appointment-questions/">Prepare questions for your appointment →</a></p>
 <script src="../../planner.js" defer></script>

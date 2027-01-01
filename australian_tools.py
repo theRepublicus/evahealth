@@ -8,7 +8,7 @@ def publish(page,write,states,rows,stamp):
     names=['Find free breast screening','Compare breast cancer rates by age','Explore trial access by state']
     stats=json.loads(Path('incidence.json').read_text())
     anz=json.loads(Path('anzctr.json').read_text())
-    updated=['2026-12-25',stats['updated'],max(stamp,anz['asOf'])]
+    updated=[json.loads(Path('screening-map/sites.json').read_text())['asOf'],stats['updated'],max(stamp,anz['asOf'])]
     style="""<style>
     main .au{max-width:790px;margin:auto}
     .au .panel{background:#f9e7e6;border-radius:22px;padding:clamp(16px,4vw,32px);margin:24px 0}

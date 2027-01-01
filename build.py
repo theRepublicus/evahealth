@@ -98,6 +98,18 @@ for record in anz_data['studies']:
  body+=f'<p>Discuss this study with your oncologist. The study team can confirm eligibility and whether a local site is accepting participants.</p><div class="studyLinks"><a class="cta" href="/trial.html?id={n}">View study and check eligibility →</a><a href="https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?ACTRN={n}">Registry record</a></div>'
  page(path,name+' | '+n+' | Eva',overview,name,body)
  anz_links.append(f'<li><a href="{path}">{e(name)}</a></li>')
+# Previously published ACTRN summaries that are now on review hold must not
+# keep promising an active finder record at their old indexed address.
+known_anz={k for k in json.loads(Path('translations/briefs.json').read_text()) if k.startswith('ACTRN')}
+for record in json.loads(Path('anzctr-catalogue.json').read_text())['studies']:
+ n=record['id']
+ if n not in known_anz or record.get('current') or url(record) in pages:continue
+ path=url(record)
+ body=f'<p>{n} · The ANZCTR record is retained in Eva’s catalogue for review. The study is not in the current finder. This does not establish that recruitment has closed.</p><p>Registry status: {e(record["status"])}. Ask the study team about current availability before travelling.</p><p><a href="/anzctr/">Browse the ANZCTR catalogue</a> · <a href="https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?ACTRN={n}">Official registration</a></p>'
+ page(path,n+' – registry review | Eva','Study retained for registry review; current local availability is not established.',record['title'],body)
+ file=root/(path.lstrip('/')+'index.html')
+ file.write_text(file.read_text().replace('</head>','<meta name="robots" content="noindex,follow"></head>',1))
+ pages.pop(path)
 anz_list='<details><summary>Current study summaries</summary><ul>'+''.join(anz_links)+'</ul></details>' if anz_links else ''
 page('/anzctr/','Australian breast cancer studies on ANZCTR | Eva','Search Australian breast cancer research by registry status, trial ID, state and sponsor.','ANZCTR breast cancer studies',anz_list+Path('anzctr.inc').read_text(),{'@type':'CollectionPage'})
 collection('/studies/', 'Breast cancer clinical trials in Australia','Find a study by postcode, state or type of research.',rows)

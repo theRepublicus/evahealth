@@ -97,7 +97,9 @@ def publish(root,pages,base,write):
      if t=='meta':
       val={'description':desc,'og:description':desc,'og:title':title,'og:url':base+path}.get(dict(attrs).get('property') or dict(attrs).get('name'))
       if val:tag=re.sub('content="[^"]*"','content="'+html.escape(val)+'"',tag)
+     if t=='p' and dict(attrs).get('class')=='nswLanguage':tag='<p class="nswLanguage">'
      if t=='a':
+      if dict(attrs).get('class')=='nswHelp':tag=tag.replace('https://www.breastscreen.nsw.gov.au/community-support/multicultural-women','https://www.breastscreen.nsw.gov.au/chinese-'+['simplified','traditional'][i]+'/')
       tag=re.sub(r'href="([a-z]+\.csv)"',lambda m:'href="'+orig+m[1]+'"',tag)
       tag=tag.replace('href="/tools/','href="'+hub).replace('href="/explore/','href="'+hub)
      if t=='script':

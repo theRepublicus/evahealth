@@ -1251,7 +1251,8 @@ async function load(){
    try{localStorage.setItem(registryCache,payload)}catch{}
   }catch{}
  }
- if(live){
+ // Even the snapshot fallback rebuilds site objects. Preserve exact site identity.
+ {
  for(const [id,l] of chosen){
  const current=findStudy(id)?.sites.find(x=>x.name===l.name&&x.city===l.city&&x.zip===l.zip)
  if(current){

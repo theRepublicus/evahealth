@@ -1398,5 +1398,29 @@
  "Zero means we found no matching records. Ask the centre if it’s recruiting and whether you could take part.": [
   "零表示未找到匹配的记录。请向研究中心确认是否正在招募以及您是否可以参加。",
   "零表示未找到相符的紀錄。請向研究中心確認是否正在招募以及您是否可以參加。"
+ ],
+ "Travel and accommodation assistance has separate eligibility rules. NSW IPTAAS and Victorian VPTAS may cover eligible non-commercial clinical trials, not trials with commercial sponsors or available reimbursement. Ask the service before booking; accommodation is assessed separately. Keep travel and accommodation receipts.": [
+  "交通和住宿补助有独立的申请条件。新州 IPTAAS 和维州 VPTAS 可能补助符合条件的非商业性临床试验，但不包括商业赞助或可获得报销的试验。预订前请向有关机构确认；住宿费用单独审核。请保留交通和住宿收据。",
+  "交通和住宿補助有獨立的申請條件。新州 IPTAAS 和維州 VPTAS 可能補助符合條件的非商業性臨床試驗，但不包括商業贊助或可獲得報銷的試驗。預訂前請向有關機構確認；住宿費用單獨審核。請保留交通和住宿收據。"
+ ],
+ "NSW IPTAAS information in other languages": [
+  "新州 IPTAAS 多语言信息（含简体中文）",
+  "新州 IPTAAS 多語言資訊（含繁體中文）"
+ ],
+ "Victorian VPTAS rules (English)": [
+  "维州 VPTAS 规定（英文）",
+  "維州 VPTAS 規定（英文）"
+ ],
+ "For an interpreter call TIS National on": [
+  "如需口译服务，请致电 TIS National：",
+  "如需口譯服務，請致電 TIS National："
+ ],
+ "BreastScreen NSW language help": [
+  "新州乳房筛查中文信息",
+  "新州乳房篩查中文資訊"
+ ],
+ "For booking help in your language, contact TIS National on": [
+  "如需中文预约协助，请致电 TIS National：",
+  "如需中文預約協助，請致電 TIS National："
  ]
 }

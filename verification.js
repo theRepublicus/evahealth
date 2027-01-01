@@ -68,6 +68,7 @@
     if(r.stale)add(a,'small',r.stale+(r.updated?' · Last update '+r.updated:''))
     if(r.geography)add(a,'small','Recruitment states in ANZCTR · '+(r.states||'Unknown')+' · Do not assume this hospital is recruiting.')
     if(r.anz)add(a,'a','Check ANZCTR record ↗').href='https://www.anzctr.org.au/Trial/Registration/TrialReview.aspx?ACTRN='+encodeURIComponent(r.study)
+    if(r.conflict&&r.study==='NCT06120283')add(a,'small','Peter Mac lists recruitment on hold (checked 1 January 2027); the registry lists this site as recruiting. Keep unavailable pending dated site evidence.')
     if(r.conflict&&r.study==='NCT07085767')add(a,'small','Heidelberg listed recruiting in registry ('+r.updated+'). Victorian directory listed Austin as closed on 10 July 2026. Keep unavailable pending site confirmation.')
     add(a,'a','View trial →').href='/trial.html?id='+r.study
     add(b,'b',r.current?({open:'Confirmed open',closed:'Closed to recruitment',paused:'Recruitment paused',waitlist:'Waitlist only',removed:'No longer participating'})[r.review.status]+(r.due?' · Review due':''):r.conflict?'Conflicting reports':!feed?'Status unavailable':r.due?'Review due':'Up to date')
