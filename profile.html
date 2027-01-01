@@ -1496,7 +1496,12 @@ body dialog .row .help{min-height:44px}
 .startSaved>svg{color:var(--accent)}
 .startSaved p{margin:10px auto 18px;max-width:32ch}
 .startSaved .primary{min-height:46px;padding:10px 24px;border-radius:30px}
-.studyJumps{display:none}
+@media not all and (max-width:950px){
+.studyJumps{display:contents}
+.studyJumps button:first-child{display:none}
+.studyJumps button:last-child{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:1100;display:flex;align-items:center;gap:8px;padding:12px 20px;min-height:44px;border-radius:24px;background:var(--accent);color:white;outline:3px solid white;box-shadow:0 0 0 5px var(--accent)}
+.studyJumps button:not(:focus){clip-path:inset(100%);pointer-events:none}
+}
 body .navigator :is(#studySites,#check,#takePart),body .results .trial{scroll-margin-top:130px}
 @media(max-width:950px){
 .studyJumps{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 14px}

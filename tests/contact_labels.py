@@ -42,11 +42,13 @@ with sync_playwright() as w:
                 rect=button.bounding_box()
                 assert rect['height']>=44 and rect['x']>=0 and rect['x']+rect['width']<=width+1
             p.evaluate("openTrial('NCT06909032')")
-            if width<=950:
-                jump=p.locator('.studyJumps button').last
-                if tr('Site & contact') not in jump.inner_text(): issues.append('jump')
-                use(jump,touch)
-                expect(p.locator('#studySites')).to_be_focused()
+            jump=p.locator('.studyJumps button').last
+            if width>950: jump.focus()
+            if tr('Site & contact') not in jump.inner_text(): issues.append('jump')
+            expect(jump).to_be_in_viewport()
+            use(jump,touch)
+            expect(p.locator('#studySites')).to_be_focused()
+            assert p.evaluate('!modal.open')
             def select(city):
                 use(p.locator('.changeSite'),touch)
                 use(p.locator('.siteSelect').filter(has_text=city).first,touch)

@@ -60,3 +60,7 @@ The Spanish label fit on the fully styled homepage. A test that blocked home-sec
 ## Site and contact labels · 1 January 2027
 
 The translated study actions had English accessible names, and the separate team button omitted the selected hospital. Reference the visible action and hospital in the accessible name and translate the contact shortcut and registry controls. Run tests/contact_labels.py at four widths in English, Spanish and both Chinese scripts. Check changing hospitals, opening the status form without sending it, the reception number and the registry destination. Keep availability, consent and event logic unchanged. This is an accessibility check. Its effect on contact clicks is unknown.
+
+## Keyboard access to the selected site · 2 January 2027
+
+On wide screens the site appears beside the study guide but follows it in keyboard order. Show the existing translated site shortcut on keyboard focus above 950 px. In Chromium across 12 studies at 1440 px, the median from heading to first contact control fell from 25.5 to 6 keystrokes including Enter. The smaller widths kept one-tap access to the site. Run tests/contact_keyboard.py, tests/contact_labels.py and tests/forum_trials.py. Require unchanged hospital selection, no automatic contact dialog and no layout shift. Revert the wide-screen rule and rebuild if these fail. This measures navigation effort only.

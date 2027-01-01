@@ -87,9 +87,19 @@ with sync_playwright() as pw:
         page.evaluate("answers={0:1}; updateCheck(findStudy(focused))")
         expect(page.locator('.needsCheck')).to_contain_text('Check with the study team')
         page.evaluate("answers={0:45}; updateCheck(findStudy(focused))")
-        if page.locator('.studyJumps').is_visible():
-            page.locator('.studyJumps button').last.click()
-            expect(page.locator('#teamContact')).to_be_in_viewport()
+        jump = page.locator('.studyJumps button').last
+        if width <= 950:
+            jump.click()
+        else:
+            page.locator('.studyTitle h1').focus()
+            for _ in range(8):
+                page.keyboard.press('Tab')
+                if jump.evaluate('el => el === document.activeElement'):
+                    break
+            expect(jump).to_be_focused()
+            page.keyboard.press('Enter')
+        expect(page.locator('#studySites')).to_be_focused()
+        expect(page.locator('#teamContact')).to_be_in_viewport()
         page.locator('#teamContact').click()
         email = page.locator('#info a[href^="mailto:"]')
         expect(email).to_be_visible()
