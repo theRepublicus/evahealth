@@ -1,5 +1,5 @@
 {
- "asOf": "2027-01-01",
+ "asOf": "2027-01-02",
  "hidden": [
   "NCT07660055",
   "NCT07115043",
@@ -329,16 +329,6 @@
    "updated": "2025-09-22"
   },
   {
-   "key": "NCT05216432|Peter MacCallum Cancer Center|Melbourne|3000",
-   "study": "NCT05216432",
-   "site": "Peter MacCallum Cancer Center, Melbourne, VIC",
-   "state": "VIC",
-   "unidentified": false,
-   "conflict": false,
-   "source": "https://clinicaltrials.gov/study/NCT05216432",
-   "updated": "2025-09-22"
-  },
-  {
    "key": "NCT05216432|The Alfred Hospital|Melbourne|3004",
    "study": "NCT05216432",
    "site": "The Alfred Hospital, Melbourne, VIC",
@@ -346,6 +336,17 @@
    "unidentified": false,
    "conflict": false,
    "source": "https://clinicaltrials.gov/study/NCT05216432",
+   "updated": "2025-09-22"
+  },
+  {
+   "key": "NCT05216432|Peter MacCallum Cancer Center|Melbourne|3000",
+   "study": "NCT05216432",
+   "site": "Peter MacCallum Cancer Centre, Melbourne, VIC",
+   "state": "VIC",
+   "unidentified": false,
+   "conflict": true,
+   "conflictObserved": "2027-01-02",
+   "source": "https://www.petermac.org/patients-and-carers/clinical-trials-information-for-patients/looking-for-a-clinical-trial/solid-cancer-clinical-trials/breast-cancer-clinical-trials",
    "updated": "2025-09-22"
   },
   {
@@ -1585,6 +1586,7 @@
    "state": "VIC",
    "unidentified": false,
    "conflict": true,
+   "conflictObserved": "2027-01-01",
    "source": "https://www.petermac.org/patients-and-carers/clinical-trials-information-for-patients/looking-for-a-clinical-trial/solid-cancer-clinical-trials/breast-cancer-clinical-trials",
    "updated": "2026-12-02"
   },
@@ -2625,6 +2627,11 @@
    "state": "WA",
    "unidentified": false,
    "conflict": false,
+   "localEvidence": {
+    "source": "hospital",
+    "status": "open",
+    "at": 1798156800000
+   },
    "source": "https://bcrc-wa.com.au/open-clinical-trials/",
    "updated": "2026-12-28"
   },
@@ -2675,6 +2682,7 @@
    "state": "VIC",
    "unidentified": false,
    "conflict": true,
+   "conflictObserved": "2027-01-01",
    "source": "https://trials.cancervic.org.au/details/vctl_nct07085767",
    "updated": "2026-12-28"
   },

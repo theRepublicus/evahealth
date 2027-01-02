@@ -1,5 +1,5 @@
 {
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "studies": [
     {
       "id": "NCT07341737",
@@ -397,12 +397,6 @@
           "hospital": "/hospitals/st-vincents-hospital-sydney/",
           "city": "Sydney",
           "state": "NSW"
-        },
-        {
-          "name": "Peter MacCallum Cancer Center",
-          "hospital": "/hospitals/peter-maccallum-cancer-centre/",
-          "city": "Melbourne",
-          "state": "VIC"
         },
         {
           "name": "The Alfred Hospital",

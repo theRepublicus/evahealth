@@ -13,7 +13,7 @@ stamp=data['asOf']
 pretty=date.fromisoformat(stamp).strftime('%d %B %Y')
 root.mkdir()
 subprocess.run(['node','audit-sites.cjs'],check=True)
-for asset in ['freshness.js','verification.js','verification.html','site-audit.json']:shutil.copy(asset,root)
+for asset in ['freshness.js','site-resolution.js','verification.js','verification.html','site-audit.json']:shutil.copy(asset,root)
 for f in 'home-sections.css favicon.png favicon.svg apple-touch-icon.png directory.css au.json contacts.json review.json eva-rooftop.webp fraunces.ttf pdf-tools.js appointment.js interface.css illustrations.js eva-sunlight.webp report-guide.js team.html finder.html trials.html saved.html recommended.html profile.html quiz.html trial.html'.split():shutil.copy(f,root)
 shutil.copytree('hospitals',root/'hospitals')
 shutil.copytree('screening-map',root/'screening-map')

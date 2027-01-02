@@ -118,7 +118,12 @@ const localSites={
  "NCT06120283|Peter Maccallum Cancer Centre|Melbourne|VIC 3000": {
   "label": "Peter MacCallum Cancer Centre",
   "url": "https://www.petermac.org/patients-and-carers/clinical-trials-information-for-patients/looking-for-a-clinical-trial/solid-cancer-clinical-trials/breast-cancer-clinical-trials",
-  "conflict": true
+  "conflict": true, "conflictObserved": "2027-01-01"
+ },
+ "NCT05216432|Peter MacCallum Cancer Center|Melbourne|3000": {
+  "label": "Peter MacCallum Cancer Centre",
+  "url": "https://www.petermac.org/patients-and-carers/clinical-trials-information-for-patients/looking-for-a-clinical-trial/solid-cancer-clinical-trials/breast-cancer-clinical-trials",
+  "conflict": true, "conflictObserved": "2027-01-02"
  },
  'NCT06253130|Canopy Clinical Research|Northern Beaches|':{screening:true,label:'Canopy Clinical Research · screening enquiries',url:'https://canopycr.com.au/studies/current-upcoming/current/advanced-ovarian-cancer-and-metastatic-breast-cancer/'},
  "NCT07671092|Research Facility|St Leonards|": {
@@ -212,7 +217,7 @@ const localSites={
   "label": "Austin Health",
   "url": "https://trials.cancervic.org.au/details/vctl_nct07085767",
   "photo": 50,
-  "conflict": true
+  "conflict": true, "conflictObserved": "2027-01-01"
  },
  "NCT07085767|Clinical Trial Site|Nedlands|6009": {
   "label": "Breast Cancer Research Centre – WA",
@@ -228,22 +233,45 @@ async function loadEvidence(){
   const feed=res.ok?await res.json():null
   if(Array.isArray(feed)){siteEvidence=feed;return feed}
  }catch{}
+ // An unavailable feed cannot supply a current positive confirmation. Retain
+ // known negative evidence for this session until a subsequent successful read.
+ siteEvidence=siteEvidence.filter(r=>r?.status!=='open')
  return null
 }
 const reviewLabels={open:'Accepting enquiries',waitlist:'Waitlist only',paused:'Recruitment paused',closed:'Closed to recruitment',removed:'No longer participating'}
 const authority=['coordinator','hospital','sponsor','directory','registry']
-function resolveSite(l,now=Date.now()){
- const rows=siteEvidence.filter(r=>r.key===l.key&&authority.includes(r.source)&&Object.hasOwn(reviewLabels,r.status)&&r.at<=now&&now-r.at<30*86400000)
- if(l.local?.status)rows.push(l.local)
- const latest=authority.map(source=>rows.filter(r=>r.source===source).sort((a,b)=>b.at-a.at)[0]).filter(Boolean)
- const best=latest[0]
- const unresolved=l.local?.conflict||latest.some(r=>r.status!=='open')
- if(best?.source==='coordinator'&&!latest.some(r=>r.at>best.at&&r.status!==best.status))
-  return {label:reviewLabels[best.status],note:'Coordinator confirmed · '+new Date(best.at).toLocaleDateString('en-AU'),available:best.status==='open',confirmed:true,at:best.at}
- if(unresolved)return {label:'Conflicting reports',note:'The registry lists this location as recruiting. Ask Eva to check before travelling.',available:false}
- if(best&&best.source!=='registry'&&now-best.at<30*86400000)
+// Compare exact-site evidence. A dated local observation is not the effective
+// date of the hospital decision. A reply must be later than the observation day
+// in Sydney (strictly later for timestamped disagreements).
+function resolveRecruitment(key,local,evidence,now=Date.now()){
+ const day=86400000,sydney=t=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Australia/Sydney'}).format(t)
+ const validDate=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(Date.parse(d))&&new Date(d).toISOString().slice(0,10)===d&&d<=sydney(now)
+ const validAt=r=>Number.isFinite(r.at)&&r.at>0&&r.at<=now
+ const rows=evidence.filter(r=>r&&r.key===key&&authority.includes(r.source)&&Object.hasOwn(reviewLabels,r.status))
+ if(local?.status&&authority.includes(local.source)&&Object.hasOwn(reviewLabels,local.status))rows.push(local)
+ const latest=authority.flatMap(source=>{
+  const group=rows.filter(r=>r.source===source&&validAt(r))
+  const at=Math.max(...group.map(r=>r.at))
+  return group.filter(r=>r.at===at)
+ })
+ const best=latest[0],coordinator=latest.find(r=>r.source==='coordinator')
+ const fresh=r=>r&&now-r.at<30*day
+ // Undated negative evidence and tied, incompatible reports cannot safely reopen a site.
+ const undatedNegative=rows.some(r=>r.status!=='open'&&(!Number.isFinite(r.at)||r.at<=0))
+ const disagreement=coordinator&&latest.some(r=>r.status!==coordinator.status&&r.at>=coordinator.at)
+ const afterObservation=!local?.conflict||(validDate(local.conflictObserved)&&coordinator&&sydney(coordinator.at)>local.conflictObserved)
+ if(fresh(coordinator)&&afterObservation&&!disagreement&&!undatedNegative)
+  return {label:reviewLabels[coordinator.status],note:'Coordinator confirmed · '+new Date(coordinator.at).toLocaleDateString('en-AU'),available:coordinator.status==='open',confirmed:true,at:coordinator.at}
+ const unresolved=local?.conflict||undatedNegative||latest.some(r=>r.status!=='open')
+ if(unresolved)return {label:'Conflicting reports',note:'The registry lists this location as recruiting. Ask Eva to check before travelling.',available:false,unresolved:true}
+ if(fresh(best)&&best.source!=='registry'&&best.source!=='coordinator')
   return {label:({hospital:'Hospital',sponsor:'Sponsor or CRO',directory:'Local directory'})[best.source]+' lists as open',note:'Source checked · '+new Date(best.at).toLocaleDateString('en-AU'),available:true}
- return {label:'Listed as recruiting',note:unnamedSite(l)?'Hospital name unconfirmed':'Registry listing · Places unconfirmed',available:true}
+ return {label:'Listed as recruiting',note:'Registry listing · Places unconfirmed',available:true}
+}
+function resolveSite(l,now=Date.now()){
+ const result=resolveRecruitment(l.key,l.local,siteEvidence,now)
+ if(result.label==='Listed as recruiting'&&unnamedSite(l))result.note='Hospital name unconfirmed'
+ return result
 }
 function applySiteSources(s){
  for(const l of s.sites){

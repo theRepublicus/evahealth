@@ -30,7 +30,7 @@
   const [audit,responses,anz,catalogue]=await Promise.all(['/site-audit.json',api+'/reviews','/anzctr.json','/anzctr-catalogue.json'].map(get))
   const day=86400000,now=Date.now(),feed=Array.isArray(responses)?responses:null,latest=new Map()
   for(const r of feed||[]){
-   if(r.source==='coordinator'&&['open','closed','paused','waitlist','removed'].includes(r.status)&&Number.isFinite(r.at)&&r.at<=now&&r.at>(latest.get(r.key)?.at||0))latest.set(r.key,r)
+   if(r&&r.source==='coordinator'&&['open','closed','paused','waitlist','removed'].includes(r.status)&&Number.isFinite(r.at)&&r.at<=now&&r.at>(latest.get(r.key)?.at||0))latest.set(r.key,r)
   }
   const locations=(anz?.studies||[]).flatMap(s=>s.sites.map(l=>({
    study:s.id,site:[l.name,l.city,l.state,l.zip].filter(Boolean).join(', '),
@@ -43,8 +43,10 @@
   const rows=audit.rows.concat(locations).map(r=>{
    const review=!r.anz&&latest.get(r.key),age=review?(now-review.at)/day:Infinity
    const stale=evaFreshness(r.anz?anz.asOf:audit.asOf,r.updated,r.anz)
-   const current=age<30
-   return {...r,stale,review,open:current&&review.status==='open',other:current&&review.status!=='open',due:age>=14,current,expired:!!review&&age>=30,conflict:r.conflict&&age>=30,unnamed:r.unidentified}
+   const resolved=r.anz?null:resolveRecruitment(r.key,{conflict:r.conflict,conflictObserved:r.conflictObserved,...r.localEvidence},feed||[],now)
+   const current=!!resolved?.confirmed
+   const conflict=r.anz?r.conflict:!!resolved?.unresolved
+   return {...r,stale,review,open:current&&resolved.available,other:current&&!resolved.available,due:!current||age>=14,current,expired:!!review&&age>=30,conflict,unnamed:r.unidentified}
   }).sort((a,b)=>b.conflict-a.conflict||b.unnamed-a.unnamed||b.due-a.due||a.site.localeCompare(b.site))
   function draw(){
    const q=$('input').value.toLowerCase(),f=$('#filter').value,pool=f==='held'?held:rows
